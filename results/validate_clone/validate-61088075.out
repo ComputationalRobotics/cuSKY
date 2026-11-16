@@ -1,0 +1,34 @@
+validate: 2026-11-16T06:11:07-05:00 holygpu8a12502.rc.fas.harvard.edu job 61088075; clone of /n/home00/yukuanwei/cuSKY into /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_validate/61088075
+GPU 0: NVIDIA H200 (UUID: GPU-f381ab37-0b3a-e3f3-14be-8a4fe6a1dff2)
+commit 974f0cab18ec889cb3204fcbe6a1edc02b36871a (build.sh: link test_backend with the CUDA library path)
+apply_gpu_hooks: solver.c and main.c patched
+apply_prof_hooks: solver.c: 29 timer(s)
+apply_prof_hooks: mfipm.c: 1 timer(s)
+apply_prof_hooks: ddend.c: 1 timer(s)
+apply_prof_hooks: postsolve.c: 4 timer(s)
+apply_prof_hooks: presolve.c: 4 timer(s)
+apply_prof_hooks: sparsechol.c: 7 sized timer(s), 3 scope timer(s)
+apply_dump_hooks: solver.c patched
+apply_asm_hooks: solver.c patched
+apply_dense_hooks: sparsechol.c: 7 hook(s)
+apply_dense_hooks: solver.c: sym_eig, prod_pat, aug_maxstep and Lanczos hooks
+apply_dense_hooks: sparsechol.c: schol_fgen
+apply_dense_hooks: solver.c: sparse-Z products, inverse uploads, forget
+apply_dense_hooks: solver.c: sqrt_restore and polish_xmetric's direct LAPACK calls
+apply_dense_hooks: postsolve.c: 16 direct LAPACK/BLAS calls offered to the GPU
+apply_cpu_hooks: presolve.c: sp_from_entries sorted by counting passes
+apply_cpu_hooks: solver.c: Aop_ZR0X on the threads
+apply_policy_hooks: main.c: the matrix-free attempt's rule priced with the device (CUSKY_MFTRY_GPU)
+apply_policy_hooks: solver.c: the Schur complement's dispatch (CUSKY_GPU_SOFTM)
+prepare_sources: brisk/ = BRISK 1.6.5 + cuSKY hooks
+ 4750 |               while (c <= FSRC_CH) cbd[c++] = u1; cbd[FSRC_CH] = u1; }
+      |                                                   ^~~
+build.sh all: done
+--- unit tests
+  ok   NaN in M: info 3001 (nonzero)
+  ok   well-conditioned M: FP64 + PCG to 1.68e-14 in 1 steps
+  ok   well-conditioned M at reg 1e-6: PCG to 1.89e-14 in 2 steps
+unit: 0 failure(s)
+unit tests: exit 0
+pick_cores: device 0 on NUMA node 0; 16 of 16 allowed CPUs local; using [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+--- solves (CAND_ENV: CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000; cores 0,1,2,3,4,5,6,7,8,9,10,11)

@@ -1,0 +1,28 @@
+validate: 2026-11-16T06:03:52-05:00 holygpu8a12301.rc.fas.harvard.edu job 61086558; clone of /n/home00/yukuanwei/cuSKY into /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_validate/61086558
+GPU 0: NVIDIA H200 (UUID: GPU-4089d8b3-0e0b-8b04-012c-c56cc3500fef)
+commit 3067b0782a36d850efba1883ac1b05464816d28d (Add documentation, license, notice and citation)
+apply_gpu_hooks: solver.c and main.c patched
+apply_prof_hooks: solver.c: 29 timer(s)
+apply_prof_hooks: mfipm.c: 1 timer(s)
+apply_prof_hooks: ddend.c: 1 timer(s)
+apply_prof_hooks: postsolve.c: 4 timer(s)
+apply_prof_hooks: presolve.c: 4 timer(s)
+apply_prof_hooks: sparsechol.c: 7 sized timer(s), 3 scope timer(s)
+apply_dump_hooks: solver.c patched
+apply_asm_hooks: solver.c patched
+apply_dense_hooks: sparsechol.c: 7 hook(s)
+apply_dense_hooks: solver.c: sym_eig, prod_pat, aug_maxstep and Lanczos hooks
+apply_dense_hooks: sparsechol.c: schol_fgen
+apply_dense_hooks: solver.c: sparse-Z products, inverse uploads, forget
+apply_dense_hooks: solver.c: sqrt_restore and polish_xmetric's direct LAPACK calls
+apply_dense_hooks: postsolve.c: 16 direct LAPACK/BLAS calls offered to the GPU
+apply_cpu_hooks: presolve.c: sp_from_entries sorted by counting passes
+apply_cpu_hooks: solver.c: Aop_ZR0X on the threads
+apply_policy_hooks: main.c: the matrix-free attempt's rule priced with the device (CUSKY_MFTRY_GPU)
+apply_policy_hooks: solver.c: the Schur complement's dispatch (CUSKY_GPU_SOFTM)
+prepare_sources: brisk/ = BRISK 1.6.5 + cuSKY hooks
+ 4750 |               while (c <= FSRC_CH) cbd[c++] = u1; cbd[FSRC_CH] = u1; }
+      |                                                   ^~~
+build.sh all: done
+--- unit tests
+bin/test_backend: error while loading shared libraries: libcusolver.so.11: cannot open shared object file: No such file or directory

@@ -1,0 +1,39 @@
+validate: 2026-11-16T06:18:13-05:00 holygpu8a12203.rc.fas.harvard.edu job 61089806; clone of /n/home00/yukuanwei/cuSKY into /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_validate/61089806
+GPU 0: NVIDIA H200 (UUID: GPU-29c24704-f990-8f43-a37e-8332f6c6ce7c)
+commit 525ab0c21c048bf0f68a1320e9e23d75f0665ab4 (validate_clone.sbatch: find the input without a failing pipeline)
+apply_gpu_hooks: solver.c and main.c patched
+apply_prof_hooks: solver.c: 29 timer(s)
+apply_prof_hooks: mfipm.c: 1 timer(s)
+apply_prof_hooks: ddend.c: 1 timer(s)
+apply_prof_hooks: postsolve.c: 4 timer(s)
+apply_prof_hooks: presolve.c: 4 timer(s)
+apply_prof_hooks: sparsechol.c: 7 sized timer(s), 3 scope timer(s)
+apply_dump_hooks: solver.c patched
+apply_asm_hooks: solver.c patched
+apply_dense_hooks: sparsechol.c: 7 hook(s)
+apply_dense_hooks: solver.c: sym_eig, prod_pat, aug_maxstep and Lanczos hooks
+apply_dense_hooks: sparsechol.c: schol_fgen
+apply_dense_hooks: solver.c: sparse-Z products, inverse uploads, forget
+apply_dense_hooks: solver.c: sqrt_restore and polish_xmetric's direct LAPACK calls
+apply_dense_hooks: postsolve.c: 16 direct LAPACK/BLAS calls offered to the GPU
+apply_cpu_hooks: presolve.c: sp_from_entries sorted by counting passes
+apply_cpu_hooks: solver.c: Aop_ZR0X on the threads
+apply_policy_hooks: main.c: the matrix-free attempt's rule priced with the device (CUSKY_MFTRY_GPU)
+apply_policy_hooks: solver.c: the Schur complement's dispatch (CUSKY_GPU_SOFTM)
+prepare_sources: brisk/ = BRISK 1.6.5 + cuSKY hooks
+ 4750 |               while (c <= FSRC_CH) cbd[c++] = u1; cbd[FSRC_CH] = u1; }
+      |                                                   ^~~
+build.sh all: done
+--- unit tests
+  ok   NaN in M: info 3001 (nonzero)
+  ok   well-conditioned M: FP64 + PCG to 1.68e-14 in 1 steps
+  ok   well-conditioned M at reg 1e-6: PCG to 1.89e-14 in 2 steps
+unit: 0 failure(s)
+unit tests: exit 0
+pick_cores: device 0 on NUMA node 0; 16 of 16 allowed CPUs local; using [0, 1, 2, 3, 12, 13, 14, 15, 16, 17, 18, 19]
+--- solves (CAND_ENV: CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000; cores 0,1,2,3,12,13,14,15,16,17,18,19)
+NH3_1-A1_STO-6GN10r16g1T2_5: status: OPTIMAL iterations: 17 | compare with the campaign's S8 log: identical (55 lines after removing times)
+G48_mb: status: OPTIMAL iterations: 10 | compare with the campaign's S8 log: identical (60 lines after removing times)
+theta12: status: OPTIMAL iterations: 8 | compare with the campaign's S8 log: identical (72 lines after removing times)
+hamming_9_5_6: status: OPTIMAL iterations: 7 | compare with the campaign's S8 log: identical (54 lines after removing times)
+validate: PASSED 2026-11-16T06:24:27-05:00

@@ -1,0 +1,6 @@
+validate: 2026-11-16T05:57:10-05:00 holygpu8a12604.rc.fas.harvard.edu job 61085444; clone of /n/home00/yukuanwei/cuSKY into /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_validate/61085444
+GPU 0: NVIDIA H200 (UUID: GPU-13448cbc-2282-c04e-27bf-16f78782ba4e)
+error: copy-fd: read returned: Stale file handle
+fatal: failed to copy file to 'cuSKY/.git/objects/0c/d33b8f0d11b16c1d80d0295f2b19ebcf1450ca': Stale file handle
+fatal: not a git repository (or any parent up to mount point /n)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
