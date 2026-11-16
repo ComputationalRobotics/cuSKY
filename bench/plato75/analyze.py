@@ -27,7 +27,12 @@ import scoring as S
 HOME = os.path.expanduser("~/cuSKY/results/plato75")
 R = os.environ.get("PLATO75_DIR", HOME)
 CHK = os.environ.get("PLATO75_CHECKS", os.path.join(R, "checks"))   # the final analysis reads checks_final/ (one checker version)
-A = os.path.join(R, "analysis"); os.makedirs(A, exist_ok=True)
+A = os.environ.get("PLATO75_OUT", os.path.join(R, "analysis")); os.makedirs(A, exist_ok=True)
+# PLATO75_ERR6=in_cone (a sensitivity check, not the protocol): err6 counts towards max |DIMACS| only when X and Z are in
+# the cone to the eigensolver's rounding (node3 defines err6 only when err2 = err4 = 0). The default, "always", is the
+# protocol: the maximum of all six errors.
+ERR6 = os.environ.get("PLATO75_ERR6", "always")
+assert ERR6 in ("always", "in_cone"), ERR6
 WALL_LIMIT = float(os.environ.get("PLATO75_WALL_LIMIT_S", "4500"))
 man = json.load(open(os.path.join(HOME, "manifest.json")))
 runs = json.load(open(os.path.join(R, "runs_parsed.json"))) if os.path.exists(os.path.join(R, "runs_parsed.json")) else []
@@ -97,6 +102,10 @@ def obj_err(c, name):
 
 def run_err(c, norm):
     if not c or not c.get("valid"): return None
+    if ERR6 == "in_cone":
+        e = c["dimacs"] if norm == "official" else c["dimacs_brisk_norm"]
+        in_cone = max(0.0, -c["lmin_X"]) <= c["eig_rounding_X"] and max(0.0, -c["lmin_Z"]) <= c["eig_rounding_Z"]
+        return max(e[0], e[1], e[3], abs(e[4]), abs(e[5]) if in_cone else 0.0)
     return c["max_abs_dimacs"] if norm == "official" else c["max_abs_dimacs_brisk_norm"]
 
 
@@ -217,6 +226,7 @@ def view_summary(vk, title, sc, lc, thr, norm, rows):
 
 
 out = dict(generated_from=R, checks_from=CHK, wall_limit_s=WALL_LIMIT, views={}, instances=[], audits={})
+if ERR6 != "always": out["err6_rule"] = ERR6   # (absent from the protocol's output)
 rows_by_view = {}
 for vk, title, sc, lc, thr, norm in VIEWS:
     rows = []

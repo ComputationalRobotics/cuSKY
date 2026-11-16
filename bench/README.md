@@ -24,7 +24,7 @@ The full procedure is in [results/plato75/README.md](../results/plato75/README.m
 | 1 | inputs | `plato75/make_manifest.py` (`.sbatch`): download, verify and describe the 75 instances |
 | 2 | cuLoRADS | `plato75/culorads/*.sbatch`: install it and its container, then the smoke tests |
 | 3 | the campaign | `plato75/campaign.sbatch`, several jobs in parallel, one H200 each. They share `plato75/queue.txt` and claim instances atomically. Configurations, limits and the GPU-hour budget are in `plato75/campaign.conf`. Each job copies the scripts it runs into `results/plato75/runs/env/<job>/scripts/` |
-| 4 | checks | `plato75/parse_runs.py`, then `plato75/check_all.sbatch`: the independent DIMACS check of every saved solution (`tools/dimacs_check.py`) |
+| 4 | checks | `plato75/parse_runs.py`, then `plato75/check_all.sbatch`: the independent DIMACS check of every saved solution (`tools/dimacs_check.py`). `plato75/crosscheck_printed.py` and `plato75/diag_printed_vs_saved.py` compare the checker with the solvers' printed errors (`results/plato75/dimacs_audit/`) |
 | 5 | analysis | `plato75/analyze.py`, `plots.py`, `make_tables.py`, `report_facts.py`, `plato_page_compare.py`. Scoring rules: `plato75/scoring.py`, tested by `test_scoring.py` |
 
 ## Site-specific paths

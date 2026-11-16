@@ -1,0 +1,82 @@
+diag2: 2026-11-16T13:08:38-05:00 holy8a24501.rc.fas.harvard.edu job 61190183
+=== L4 r1 NH3_1-A1_STO-6GN10r16g1T2_5
+NH3_1-A1_STO-6GN10r16g1T2_5.log: m 2964, blocks 4x8,2x28,64,2x28,64,128,2x64,56,2x224,56,2x736,2x224,154, factor ranks [5, 5, 5, 5, 7, 7, 9, 7, 7, 9, 10, 9, 9, 9, 11, 11, 9, 14, 14, 11, 11, 11], re-opt rounds k 1, j 1
+  primal: ||A(X)-b||_2 1.3596e-03; /(1+sum|b|) 5.6303e-06; /(1+max|b|) 5.0703e-05; printed 5.630422e-06
+  without the largest residual's row 1884: ||.||_2/(1+sum|b|) 5.3993e-06
+  largest residuals: row 1884: +3.854e-04 (b +7.632e-01), row 1012: +2.810e-04 (b +9.673e-01), row 52: +2.783e-04 (b -6.328e+00), row 507: +2.723e-04 (b +9.506e-01), row 1789: +2.080e-04 (b +9.673e-01)
+  dual: lambda_min(Z) -1.6045e-02, negative eigenvalues 915, ||Z_-||_F 1.3610e-01, max|lambda| 9.897e+00
+        -lambda_min/(1+sum|C|) 1.7887e-05; ||Z_-||_F/(1+sum|C|) 1.5173e-04; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 1.7757e-04; printed 1.775689e-04
+  gap: <C,X> 6.79319343e+01, b'y 6.79379882e+01, (<C,X>-b'y)/(1+|.|+|.|) -4.4231e-05; printed 4.423101e-05; log objectives 67.93193 67.93799
+=== L4 r1 Bex2_1_5
+Bex2_1_5.log: m 3002, blocks 32x66, factor ranks [66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66], re-opt rounds k 3, j 3
+  primal: ||A(X)-b||_2 9.4552e-08; /(1+sum|b|) 1.7915e-08; /(1+max|b|) 4.7276e-08; printed 1.791512e-08
+  without the largest residual's row 2982: ||.||_2/(1+sum|b|) 1.7697e-08
+  largest residuals: row 2982: +1.471e-08 (b +0.000e+00), row 986: +1.056e-08 (b +0.000e+00), row 1701: +1.046e-08 (b +0.000e+00), row 2984: +1.041e-08 (b +0.000e+00), row 2932: +1.036e-08 (b +0.000e+00)
+  dual: lambda_min(Z) -2.6616e-02, negative eigenvalues 1117, ||Z_-||_F 3.7505e-02, max|lambda| 2.424e+02
+        -lambda_min/(1+sum|C|) 8.8339e-06; ||Z_-||_F/(1+sum|C|) 1.2448e-05; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 4.5694e-05; printed 3.978583e-05
+  gap: <C,X> 2.97851909e+00, b'y 2.96931146e+00, (<C,X>-b'y)/(1+|.|+|.|) 1.3253e-03; printed 1.325252e-03; log objectives 2.978519 2.969311
+=== L4 r1 BH2_2A1_STO-6GN7r14g1T2
+BH2_2A1_STO-6GN7r14g1T2.log: m 1743, blocks 4x7,2x21,49,2x21,49,98,2x49,35,2x147,35,2x490,2x147,122, factor ranks [4, 4, 4, 4, 7, 7, 8, 7, 7, 8, 10, 8, 8, 8, 10, 10, 8, 13, 13, 10, 10, 10], re-opt rounds k 1, j 1
+  primal: ||A(X)-b||_2 4.1524e-04; /(1+sum|b|) 3.0311e-06; /(1+max|b|) 2.9187e-05; printed 3.031052e-06
+  without the largest residual's row 117: ||.||_2/(1+sum|b|) 2.8967e-06
+  largest residuals: row 117: -1.223e-04 (b +7.426e-01), row 23: -1.219e-04 (b -3.442e+00), row 1513: -1.207e-04 (b +7.595e-01), row 1114: +1.023e-04 (b +7.422e-01), row 14: +1.022e-04 (b -3.406e+00)
+  dual: lambda_min(Z) -1.3333e-02, negative eigenvalues 468, ||Z_-||_F 7.9662e-02, max|lambda| 6.864e+00
+        -lambda_min/(1+sum|C|) 2.2908e-05; ||Z_-||_F/(1+sum|C|) 1.3688e-04; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 2.0549e-04; printed 2.054929e-04
+  gap: <C,X> 3.04335107e+01, b'y 3.04323070e+01, (<C,X>-b'y)/(1+|.|+|.|) 1.9458e-05; printed 1.945792e-05; log objectives 30.43351 30.43231
+=== L4 r1 CH2_1A1_STO-6GN8r14g1T2
+CH2_1A1_STO-6GN8r14g1T2.log: m 1743, blocks 4x7,2x21,49,2x21,49,98,2x49,35,2x147,35,2x490,2x147,122, factor ranks [4, 4, 4, 4, 7, 7, 8, 7, 7, 8, 10, 8, 8, 8, 10, 10, 8, 13, 13, 10, 10, 10], re-opt rounds k 1, j 1
+  primal: ||A(X)-b||_2 1.6051e-03; /(1+sum|b|) 9.4526e-06; /(1+max|b|) 8.1279e-05; printed 9.452601e-06
+  without the largest residual's row 1197: ||.||_2/(1+sum|b|) 9.3039e-06
+  largest residuals: row 1197: -2.836e-04 (b -0.000e+00), row 1185: -2.554e-04 (b -0.000e+00), row 1153: +1.850e-04 (b +1.493e-02), row 891: -1.850e-04 (b +3.040e-01), row 1191: -1.787e-04 (b +7.837e-02)
+  dual: lambda_min(Z) -8.5770e-03, negative eigenvalues 394, ||Z_-||_F 4.7528e-02, max|lambda| 7.719e+00
+        -lambda_min/(1+sum|C|) 1.4061e-05; ||Z_-||_F/(1+sum|C|) 7.7915e-05; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 1.2719e-04; printed 1.271861e-04
+  gap: <C,X> 4.48570084e+01, b'y 4.48550890e+01, (<C,X>-b'y)/(1+|.|+|.|) 2.1159e-05; printed 2.115864e-05; log objectives 44.85701 44.85509
+=== L8 r1 G60_mb
+G60_mb.log: m 7001, blocks 7000, factor ranks [27], re-opt rounds k 3, j 3
+  primal: ||A(X)-b||_2 8.1846e-04; /(1+sum|b|) 1.1691e-07; /(1+max|b|) 4.0923e-04; printed 1.938375e-16
+  without the largest residual's row 7001: ||.||_2/(1+sum|b|) 1.9962e-13
+  largest residuals: row 7001: +8.185e-04 (b +0.000e+00), row 4535: +1.683e-11 (b +1.000e+00), row 783: +1.682e-11 (b +1.000e+00), row 5762: +1.681e-11 (b +1.000e+00), row 4238: +1.681e-11 (b +1.000e+00)
+  dual: lambda_min(Z) -2.0298e-03, negative eigenvalues 9, ||Z_-||_F 2.2978e-03, max|lambda| 2.000e+03
+        -lambda_min/(1+sum|C|) 1.1836e-07; ||Z_-||_F/(1+sum|C|) 1.3399e-07; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 1.1836e-07; printed 1.183607e-07
+  gap: <C,X> 1.92817049e+03, b'y 1.92817072e+03, (<C,X>-b'y)/(1+|.|+|.|) -6.0624e-08; printed 6.062378e-08; log objectives 1928.17 1928.171
+=== L8 r1 foot
+foot.log: m 2209, blocks 2208, factor ranks [67], re-opt rounds k 3, j 3
+  primal: ||A(X)-b||_2 1.9511e-03; /(1+sum|b|) 8.8326e-07; /(1+max|b|) 9.7556e-04; printed 1.495606e-11
+  without the largest residual's row 2209: ||.||_2/(1+sum|b|) 9.9041e-11
+  largest residuals: row 2209: +1.951e-03 (b +0.000e+00), row 504: -1.693e-08 (b +1.000e+00), row 684: -1.659e-08 (b +1.000e+00), row 505: -1.568e-08 (b +1.000e+00), row 635: -1.563e-08 (b +1.000e+00)
+  dual: lambda_min(Z) -1.5960e-11, negative eigenvalues 0, ||Z_-||_F 1.5960e-11, max|lambda| 2.349e+06
+        -lambda_min/(1+sum|C|) 2.1790e-17; ||Z_-||_F/(1+sum|C|) 2.1790e-17; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 2.1790e-17; printed 2.460323e-17
+  gap: <C,X> -5.85302305e+05, b'y -5.85300230e+05, (<C,X>-b'y)/(1+|.|+|.|) -1.7727e-06; printed 1.772668e-06; log objectives -585302.3 -585300.2
+=== L6 r1 shmup4
+shmup4.log: m 800, blocks 1681,1680, factor ranks [40, 40], re-opt rounds k 3, j 3
+  primal: ||A(X)-b||_2 6.5134e-04; /(1+sum|b|) 8.1316e-07; /(1+max|b|) 3.2567e-04; printed 1.341782e-10
+  without the largest residual's row 2: ||.||_2/(1+sum|b|) 8.0171e-07
+  largest residuals: row 2: -1.089e-04 (b +1.000e+00), row 46: -1.006e-04 (b +1.000e+00), row 45: -8.777e-05 (b +1.000e+00), row 765: +8.626e-05 (b +1.000e+00), row 3: -7.450e-05 (b +1.000e+00)
+  dual: lambda_min(Z) -8.2151e-02, negative eigenvalues 348, ||Z_-||_F 4.6417e-01, max|lambda| 3.080e+02
+        -lambda_min/(1+sum|C|) 2.0534e-06; ||Z_-||_F/(1+sum|C|) 1.1602e-05; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 2.1076e-05; printed 5.935234e-06
+  gap: <C,X> -7.99211346e+03, b'y -8.00845926e+03, (<C,X>-b'y)/(1+|.|+|.|) 1.0215e-03; printed 1.021512e-03; log objectives -7992.113 -8008.459
+=== L4 r1 G48_mb
+G48_mb.log: m 3001, blocks 3000, factor ranks [17], re-opt rounds k 0, j 0
+  primal: ||A(X)-b||_2 9.3556e-05; /(1+sum|b|) 3.1175e-08; /(1+max|b|) 4.6778e-05; printed 3.897475e-08
+  without the largest residual's row 190: ||.||_2/(1+sum|b|) 3.1163e-08
+  largest residuals: row 190: +2.617e-06 (b +1.000e+00), row 2201: -2.605e-06 (b +1.000e+00), row 491: +2.595e-06 (b +1.000e+00), row 2083: -2.588e-06 (b +1.000e+00), row 369: +2.568e-06 (b +1.000e+00)
+  dual: lambda_min(Z) -1.9398e-06, negative eigenvalues 1, ||Z_-||_F 1.9398e-06, max|lambda| 3.612e+01
+        -lambda_min/(1+sum|C|) 3.2325e-10; ||Z_-||_F/(1+sum|C|) 3.2325e-10; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 3.2325e-10; printed 3.232498e-10
+  gap: <C,X> 8.21894770e+00, b'y 8.21895722e+00, (<C,X>-b'y)/(1+|.|+|.|) -5.4624e-07; printed 5.462354e-07; log objectives 8.218948 8.218957
+=== L6 r1 neu2g
+neu2g.log: m 3002, blocks 252, factor ranks [78], re-opt rounds k 3, j 3
+  primal: ||A(X)-b||_2 2.1236e-03; /(1+sum|b|) 6.6237e-07; /(1+max|b|) 6.6155e-06; printed 6.623709e-07
+  without the largest residual's row 2400: ||.||_2/(1+sum|b|) 6.5724e-07
+  largest residuals: row 2400: -2.639e-04 (b +0.000e+00), row 2280: -1.542e-04 (b +0.000e+00), row 2401: -1.520e-04 (b +0.000e+00), row 2375: -1.515e-04 (b +0.000e+00), row 2255: -1.512e-04 (b +0.000e+00)
+  dual: lambda_min(Z) -1.9003e-03, negative eigenvalues 49, ||Z_-||_F 4.0894e-03, max|lambda| 4.375e+04
+        -lambda_min/(1+sum|C|) 9.5017e-04; ||Z_-||_F/(1+sum|C|) 2.0447e-03; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 9.5017e-04; printed 2.042775e-05
+  gap: <C,X> 3.40559651e+04, b'y 3.40701722e+04, (<C,X>-b'y)/(1+|.|+|.|) -2.0854e-04; printed 2.085382e-04; log objectives 34055.97 34070.17
+=== L8 r1 neu3
+neu3.log: m 7364, blocks 418, factor ranks [122], re-opt rounds k 3, j 3
+  primal: ||A(X)-b||_2 1.1042e-06; /(1+sum|b|) 5.0192e-08; /(1+max|b|) 1.5775e-07; printed 5.019175e-08
+  without the largest residual's row 922: ||.||_2/(1+sum|b|) 4.7901e-08
+  largest residuals: row 922: -3.298e-07 (b +0.000e+00), row 815: -3.200e-07 (b +0.000e+00), row 576: -3.178e-07 (b +0.000e+00), row 919: -2.494e-07 (b +0.000e+00), row 2139: -2.427e-07 (b +0.000e+00)
+  dual: lambda_min(Z) -3.3038e-05, negative eigenvalues 61, ||Z_-||_F 3.3756e-05, max|lambda| 2.268e+02
+        -lambda_min/(1+sum|C|) 1.1013e-05; ||Z_-||_F/(1+sum|C|) 1.1252e-05; sum over blocks of max(0,-lambda_min(Z_k))/(1+sum|C|) 1.1013e-05; printed 3.652891e-11
+  gap: <C,X> 2.04445778e-08, b'y -7.96009589e-07, (<C,X>-b'y)/(1+|.|+|.|) 8.1645e-07; printed 8.164535e-07; log objectives 2.044458e-08 -7.960096e-07
+diag2: done 2026-11-16T13:09:30-05:00

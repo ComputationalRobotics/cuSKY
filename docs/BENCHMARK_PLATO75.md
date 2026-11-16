@@ -95,7 +95,12 @@ This is the version on the PLATO page: github.com/COPT-Public/cuLoRADS, release 
   * Phase A showed 23 runs with k > 3, where 10^k disagreed with the cross-check. They were recomputed with 10^min(k,3); the superseded results are kept as `*.superseded-kcap3`.
   * Phase B produced the two exceptions above. They were recomputed with the final rule; the superseded results are kept as `*.superseded-rule2`.
   * At the end, every solution is checked again by the final checker into a fresh directory, so that one checker version produced all results.
-* **Printed errors use sums.** cuLoRADS's printed "primal infeasibility (DIMACS)" uses BRISK's normalization (1 + Σ|b_i|): on NH2- it equals our sum-normalized err1 to all printed digits. In the campaign's theta102 run (L5 r1), its printed primal infeasibility, dual infeasibility and primal dual gap equal the checker's sum-normalized err1, err4 and err5 to every printed digit. So all its printed errors use the sum normalization, not node3's.
+* **Printed errors use sums.** cuLoRADS's printed "primal infeasibility (DIMACS)" uses BRISK's normalization (1 + Σ|b_i|): on NH2- it equals our sum-normalized err1 to all printed digits. In the campaign's theta102 run (L5 r1), its printed primal infeasibility, dual infeasibility and primal dual gap equal the checker's sum-normalized err1, err4 and err5 to every printed digit. So its printed errors use the sum normalization, not node3's. Across all 552 runs, the audit in `results/plato75/dimacs_audit/` (2026-11-16) found differences:
+  * its printed gap equals the checker's |err5| (507 to all 7 digits, the rest within 0.6%);
+  * its printed primal infeasibility can leave out a structured constraint's residual;
+  * on multi-block problems its printed dual infeasibility sums the blocks' eigenvalue violations.
+
+  The protocol never uses the printed values.
 * **cuLoRADS is not deterministic.** Two runs of theta102 took different paths (one re-optimization round against none; final dual objectives −38.38952 and −38.33881). Each cuLoRADS run is therefore checked on its own.
 
 ### Configurations
@@ -170,6 +175,9 @@ The check uses the original input, numpy and scipy, and no solver code. It appli
   * err5 = (⟨C,X⟩−b'y) / (1+|⟨C,X⟩|+|b'y|)
   * err6 = ⟨X,Z⟩ / (1+|⟨C,X⟩|+|b'y|)
 * **Qualification uses max_j |err_j|.**
+  * This includes |err6| always, as BRISK's own test does (`brisk_acc_err`), although node3 defines err6 only when err2 = err4 = 0.
+  * The literal reading counts err6 only when X and Z are in the cone to rounding (`PLATO75_ERR6=in_cone`, a sensitivity check). It leaves views B–D unchanged and changes view A for cuLoRADS on one instance (RESULTS_PLATO75.md, section 13).
+* **The checker itself was audited on 2026-11-16** against both solvers' printed errors (`results/plato75/dimacs_audit/`).
 
 BRISK prints its "DIMACS errors" normalized by Σ|b_i| and Σ|C_ij| instead (`problem.c:1772`). That is more lenient by up to the number of constraints, or of entries of C: 1,200× for trto4, 33,280× for hamming_8_3_4. The checker reports both versions. Its BRISK-normalized values reproduce the earlier checker (`tools/check_dimacs.py`) and BRISK's logs to rounding (regression test in `results/plato75/checker_tests/`).
 

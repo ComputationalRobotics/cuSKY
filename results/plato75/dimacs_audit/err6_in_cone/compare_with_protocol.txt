@@ -1,0 +1,11 @@
+err6 rule: in_cone | protocol: always (max of all six errors)
+view     cuSKY solved  cuSKY SGM10  cuLoRADS solved  cuLoRADS SGM10   ratio   (protocol -> err6 only in the cone)
+A       {'': 74, 'a': 1} -> {'': 74, 'a': 1} 9.315 -> 9.315 | {'f': 18, '': 21, 'a': 35, 't': 1} -> {'f': 17, '': 21, 'a': 36, 't': 1} | 272 -> 256 | ratio 29.2 -> 27.5
+B            68 -> 68 19.87 -> 19.87 | 10 -> 10 | 5524 -> 5524 | ratio 278 -> 278
+C            66 -> 66 27.2 -> 27.2 | 4 -> 4 | 8029 -> 8029 | ratio 295 -> 295
+D            53 -> 53 105.2 -> 105.2 | 1 -> 1 | 9945 -> 9945 | ratio 94.6 -> 94.6
+A_sum   {'': 75} -> {'': 75} 9.315 -> 9.315 | {'': 49, 'a': 21, 'f': 4, 't': 1} -> {'': 49, 'a': 22, 'f': 3, 't': 1} | 101.1 -> 94.82 | ratio 10.9 -> 10.2
+B_sum        73 -> 73 9.33 -> 9.33 | 37 -> 40 | 756.2 -> 624.7 | ratio 81.1 -> 67
+C_sum        73 -> 73 10.98 -> 10.98 | 21 -> 23 | 2368 -> 2081 | ratio 216 -> 190
+D_sum        69 -> 69 20.8 -> 20.8 | 12 -> 13 | 4661 -> 4317 | ratio 224 -> 207
+instance rose15 [('A_culorads_time', 10800.0, 124.21132111549377), ('A_culorads_flag', 'f', 'a'), ('A_sum_culorads_time', 10800.0, 124.21132111549377), ('A_sum_culorads_flag', 'f', 'a')]

@@ -74,7 +74,7 @@ The rules behind the table are in the protocol:
 * An unsolved instance counts 10,800 s; flag "a" counts at its time.
 * Each cell is the median run: of three runs when the first took under 60 s, otherwise the single run.
 * Each view sets each solver's documented tolerance option to the view's threshold.
-* cuSKY's `-tol` is tested in the sum normalization. cuLoRADS prints its errors in the same normalization: its printed primal infeasibility, dual infeasibility and gap equal the checker's sum-normalized err1, err4 and err5 to every printed digit (theta102).
+* cuSKY's `-tol` is tested in the sum normalization. cuLoRADS prints its errors in the same normalization: its printed gap equals the checker's sum-normalized |err5| to all 7 digits in 507 of 552 runs. Its printed primal and dual infeasibility do not always describe the solution it saves (section 13).
 
 View A also has two more timing variants:
 
@@ -326,6 +326,17 @@ The longest instances show where this time goes:
   * **Dual scales.** All 564 cuLoRADS dual scales were determined as exact powers of ten; none fell back.
 * **Consistent analysis.** The analysis computed from `checks_final/` reproduces the one computed from `checks/` in every value of every view summary, the oracle table, the structure statistics, the time breakdown and the audits. `plato75_analysis.json` records the directory it read (`checks_from`).
 * **Earlier dual-scale rules.** The rules 10^k and 10^min(k,3) were superseded during the campaign. Their outputs are kept as `*.superseded-kcap3` and `*.superseded-rule2`; none is used.
+* **The DIMACS computation, audited (2026-11-16; [`results/plato75/dimacs_audit/`](../results/plato75/dimacs_audit/README.md)).**
+  * **The checker computes node3's six errors as defined.** Its sum-normalized errors reproduce cuSKY's printed ones on all 225 cuSKY solutions: err1 and err3 in every run, err5 in 223 and err6 in 221, the rest within rounding. BRISK's err2 and err4 are Cholesky bounds, at least the exact values except for 15 runs at most 1.0e-9 below them. So cuSKY's printed errors are node3's formulas with sums in the denominators, not node3's errors.
+  * **cuLoRADS's printed values do not always describe its saved solution.** On its saved solutions the checker reproduces cuLoRADS's printed gap and, on single-block problems, its dual infeasibility. Where they differ, cuLoRADS's printout is the cause:
+    * Its primal infeasibility can leave out the residual of a structured constraint (G40_mb L6: 8.6e-10 printed, 1.2e-5 on the saved solution) or overstate it (1tc.2048 L8: 0.53 against 5.6e-5).
+    * On multi-block problems its dual infeasibility sums the blocks' eigenvalue violations.
+    * In a few runs it misses a negative eigenvalue (swissroll: 0 printed, λmin(Z) = −0.027).
+    * The views score the saved solution.
+  * **The err6 rule.** node3 defines err6 only when X and Z are in the cone, but qualification counts |err6| always. With the literal rule (`PLATO75_ERR6=in_cone`):
+    * views B–D and every cuSKY number are unchanged;
+    * cuLoRADS improves in view A: rose15 changes from f to a, SGM₁₀ 272 → 256, ratio 29.2 → 27.5;
+    * it also improves in the sum views: solved 37 → 40, 21 → 23 and 12 → 13 in B_sum–D_sum.
 * **Faithful records.** No run was discarded or repeated selectively. The interrupted pilot run (stale NFS handle) belongs to the pilot, which is not part of the results.
 
 ## 14. Answers to the brief's eleven questions
@@ -383,6 +394,7 @@ The longest instances show where this time goes:
 * **Time scope in views B–D.** These views are ranked on end-to-end times. Their SGMs on the solvers' reported times are also given (section 3), and change no conclusion.
 * **The 10,800 s penalty dominates the SGMs in views B–D.** The solved counts are the more informative numbers there.
 * **References.** Objective references are our BRISK runs. Nine of them are not OPTIMAL (7 reduced accuracy, 2 numerical difficulties), and two disagree with PLATO's logs (neu2, swissroll). They serve as diagnostics only; qualification uses the recomputed DIMACS errors.
+* **err6.** Qualification counts |err6| always, as BRISK's own test does. node3 defines err6 only when X and Z are in the cone. Reading node3 literally changes view A for cuLoRADS (ratio 29.2 → 27.5) and its sum-view counts, but no ranking (section 13).
 * **Scope.** Only cuSKY and cuLoRADS were compared. PLATO's other codes (CPU, and COPTPUB on GPU) were not run.
 
 ## 16. Figures

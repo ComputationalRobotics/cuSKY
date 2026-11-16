@@ -17,6 +17,7 @@ The protocol is [docs/BENCHMARK_PLATO75.md](../../docs/BENCHMARK_PLATO75.md) and
 | `checks/` | The same checks written incrementally during the campaign, partly by earlier checker versions; identical to `checks_final/` to a relative 1e-9 (`compare_checks.py`). Superseded dual-scale results are kept as `*.superseded-kcap3` and `*.superseded-rule2` |
 | `runs_parsed.json`, `runs_parsed.csv` | One record per run (`parse_runs.py`) |
 | `analysis/` | `plato75_analysis.json` (all views, audits; `checks_from` names the checks directory), `plato75_per_instance.csv` (75 rows), `plato75_runs.csv` (every run with its check), `tables.md`, `report_facts.md` (the other numbers the report quotes), `plato_page_compare.{md,csv}` (our cuLoRADS times against PLATO's), `plots/` |
+| `dimacs_audit/` | The audit of the DIMACS computation (2026-11-16): the checker against both solvers' printed errors (`crosscheck_printed.txt`), diagnoses of the runs where cuLoRADS's printout differs from its saved solution, and the err6 sensitivity analysis (`err6_in_cone/`); its README gives the verdict |
 | `logs/` | The campaign jobs' standard output |
 
 Large files stay outside the repository, on the lab's scratch space:
