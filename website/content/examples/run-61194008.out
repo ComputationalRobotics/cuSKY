@@ -1,0 +1,8 @@
+examples: 2026-11-16T13:33:04-05:00 holygpu8a12304.rc.fas.harvard.edu job 61194008
+GPU 0: NVIDIA H200 (UUID: GPU-c73a2b42-ab47-a51a-e450-75195def485c)
+binary: bin/cusky-b33 257b918982813ee94eb573624b8210f874901048809aee9e17885f159ed66c85
+theta3 default: exit 0
+theta3 benchmark configuration: exit 0
+control1 default: exit 0
+control1 benchmark configuration: exit 0
+examples: done 2026-11-16T13:33:08-05:00

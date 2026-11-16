@@ -1,0 +1,154 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Dashboard from "@/components/bench/Dashboard";
+import TeX from "@/components/TeX";
+import { Callout, MoreLink, PageHeader, SectionTitle } from "@/components/ui";
+import { DownloadIcon } from "@/components/Icons";
+import { BREAKDOWN_LABEL, H73, P75 } from "@/lib/data";
+import { hours, int, ratio, secs } from "@/lib/format";
+import { CULORADS, PLATO, blob, tree } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Benchmarks" };
+
+const DOWNLOADS = [
+  { file: "plato75_instances.csv", what: "75 instances × 8 views, both solvers: counted and raw times, flags, max DIMACS errors, GPU memory, statuses" },
+  { file: "plato75.json", what: "the same with the view summaries, configurations, the oracle table, audits and source checksums" },
+  { file: "historical73_instances.csv", what: "73 instances × 2 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
+  { file: "historical73.json", what: "the same with the campaign's summaries" },
+  { file: "SHA256SUMS", what: "checksums of the four files" },
+];
+
+export default function Benchmarks() {
+  const A = P75.views.A, sens = P75.sensitivityErr6InCone;
+  const oracle = (t: string, n: string) => P75.oracle[`${t}_${n}`];
+  const comps = Object.entries(P75.breakdown.components).sort((a, b) => b[1].share - a[1].share);
+  return (
+    <>
+      <PageHeader eyebrow="Benchmarks" title="Interactive benchmark dashboard"
+        lead={<>Two campaigns on NVIDIA H200 nodes, kept separate: the current comparison of cuSKY with {CULORADS.name} {CULORADS.version} on all
+          75 instances of <a className="link" href={PLATO.url}>PLATO&apos;s sparse-SDP benchmark</a> ({P75.dates}), and the earlier comparison
+          with BRISK 1.6.5 on the 73 instances runnable at the time (2026-11-13/14). Every value is read from their validated result files.</>} />
+
+      <div className="container-page py-12">
+        <Dashboard />
+      </div>
+
+      <div className="container-page space-y-20 py-12">
+        <section aria-labelledby="methodology" className="space-y-10">
+          <SectionTitle id="methodology" eyebrow="Methodology" title="How the numbers are made"
+            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the report with every finding is <a className="link" href={blob("docs/RESULTS_PLATO75.md")}>RESULTS_PLATO75.md</a>.</>} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="card space-y-3 p-6">
+              <h3 className="font-sans text-base font-semibold">Shifted geometric mean</h3>
+              <p className="text-sm leading-relaxed text-ink-2">PLATO ranks solvers by the shifted geometric mean of their times, with a shift of s = {P75.rules.shift} s, so that very short times do not dominate:</p>
+              <TeX display tex={String.raw`\mathrm{SGM}_{10}(t)=\exp\Big(\frac{1}{N}\sum_{i=1}^{N}\log(t_i+10)\Big)-10`} />
+              <p className="text-sm leading-relaxed text-ink-2">A ratio compares two solvers&apos; SGMs over the same instances; PLATO lists ratios with 1 for the fastest.</p>
+            </div>
+            <div className="card space-y-3 p-6">
+              <h3 className="font-sans text-base font-semibold">Failures, flags and time-outs</h3>
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
+                <li><strong className="text-ink">PLATO-style view.</strong> Each solver at its default. A result is flagged <em>a</em> when its max DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
+                <li><strong className="text-ink">Accuracy-qualified views.</strong> Each solver set to 1e-4, 1e-6 or 1e-8. A result counts as solved only if the run ended within the limit and its independently recomputed max error is at most the threshold; otherwise it counts {int(P75.rules.penalty)} s. Solver status messages are not used.</li>
+                <li><strong className="text-ink">Time-outs.</strong> Each solver&apos;s own limit was {int(P75.rules.solverTimeLimit)} s, PLATO&apos;s GPU limit; a time-out counts {int(P75.rules.penalty)} s. Counted at 3,600 s instead, cuLoRADS&apos;s view-A SGM₁₀ is {secs(A.sgmTimeout3600?.culorads)} instead of {secs(A.sgm.culorads)}.</li>
+                <li><strong className="text-ink">Repeats.</strong> {P75.rules.cell}.</li>
+              </ul>
+            </div>
+            <div className="card space-y-3 p-6">
+              <h3 className="font-sans text-base font-semibold">DIMACS errors and their normalization</h3>
+              <p className="text-sm leading-relaxed text-ink-2">Every saved solution was checked by one independent checker on the original problem data. Its six errors are the 7th DIMACS Challenge&apos;s; err1 and err4, for example:</p>
+              <TeX display tex={String.raw`\mathrm{err}_1=\frac{\lVert\mathcal{A}(X)-b\rVert_2}{1+\lVert b\rVert},\qquad \mathrm{err}_4=\frac{\max\{0,-\lambda_{\min}(Z)\}}{1+\lVert C\rVert}`} />
+              <p className="text-sm leading-relaxed text-ink-2">The official definition (<a className="link" href={PLATO.node3}>node3</a>) takes ‖·‖ as the largest absolute entry; both solvers print errors normalized by the sum of absolute entries, which can be thousands of times more lenient. Every view is shown both ways. <Link className="link" href="/docs/accuracy/">The definitions in full</Link>.</p>
+            </div>
+            <div className="card space-y-3 p-6">
+              <h3 className="font-sans text-base font-semibold">Solver configurations</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead><tr className="border-b border-line text-left text-ink"><th className="py-2 pr-3 font-semibold">config</th><th className="py-2 pr-3 font-semibold">solver</th><th className="py-2 pr-3 font-semibold">tolerance</th><th className="py-2 font-semibold">options</th></tr></thead>
+                  <tbody className="text-ink-2">
+                    {Object.entries(P75.configs).map(([k, c]) => (
+                      <tr key={k} className="border-b border-line/60"><td className="py-1.5 pr-3 font-mono text-xs text-ink">{k}</td><td className="py-1.5 pr-3">{c.solver}</td><td className="py-1.5 pr-3">{c.tolerance}</td><td className="py-1.5 font-mono text-xs">{c.options}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs leading-relaxed text-ink-3">cuSKY also ran with its benchmark environment: <code className="break-all font-mono">{P75.solvers.cusky.environment}</code>. cuLoRADS ran its released binary unchanged.</p>
+            </div>
+            <div className="card space-y-3 p-6">
+              <h3 className="font-sans text-base font-semibold">Hardware and timing</h3>
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
+                <li><strong className="text-ink">75 instances:</strong> {P75.hardware.gpu}; {P75.hardware.host}. One run at a time per GPU, on {P75.hardware.nodes} nodes.</li>
+                <li><strong className="text-ink">73 instances:</strong> {H73.hardware.gpu}; {H73.hardware.host}.</li>
+                <li><strong className="text-ink">End-to-end time</strong> is the solver process&apos;s wall time; for cuLoRADS it runs inside an Ubuntu 22.04 container whose start is excluded (with it, cuLoRADS&apos;s view-A SGM₁₀ is {secs(A.sgmOuter?.culorads)}). <strong className="text-ink">Reported time</strong> is the solver&apos;s own, as PLATO lists; cuLoRADS&apos;s leaves out reading the input and its start-up.</li>
+                <li><strong className="text-ink">Against PLATO&apos;s numbers:</strong> PLATO ran cuLoRADS on a B200. Our cuLoRADS times on the H200 are {P75.platoPage.geomean.toFixed(2)}× PLATO&apos;s on average (geometric mean over {P75.platoPage.instances} instances; median {P75.platoPage.median.toFixed(2)}).</li>
+              </ul>
+            </div>
+            <div className="card space-y-3 p-6">
+              <h3 className="font-sans text-base font-semibold">Sensitivity checks</h3>
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
+                <li><strong className="text-ink">Each solver&apos;s best setting, chosen afterwards.</strong> With the fastest qualifying configuration per instance, cuLoRADS reaches 1e-4 (official) on {oracle("0.0001", "official").cuLoRADS_solved} of 75 instances and cuSKY on {oracle("0.0001", "official").cuSKY_solved}.</li>
+                <li><strong className="text-ink">The err6 rule.</strong> node3 defines err6 only when X and Z are in the cone; the protocol counts it always. Read literally, views B–D and cuSKY&apos;s numbers do not change; cuLoRADS&apos;s view-A SGM₁₀ becomes {secs(sens.A.sgm.culorads)} (ratio {ratio(sens.A.sgm.culorads / sens.A.sgm.cusky)} instead of {ratio(A.sgmRatio)}).</li>
+                <li><strong className="text-ink">Audits.</strong> cuSKY&apos;s repeated runs {(P75.audits.determinismMismatches as unknown[]).length === 0 ? "all agreed" : "did not all agree"} in iterations, status and objective; cuLoRADS&apos;s saved duals were rescaled by an exactly identified power of ten in {(P75.audits.dualScale as Record<string, number>)["True"] ?? 0} of {Object.values(P75.audits.dualScale as Record<string, number>).reduce((a, b) => a + b, 0)} runs. The campaign used {hours(P75.audits.gpuHours.cuSKY + P75.audits.gpuHours.cuLoRADS)} of H200 time ({hours(P75.audits.gpuHours.cuSKY)} cuSKY, {hours(P75.audits.gpuHours.cuLoRADS)} cuLoRADS).</li>
+              </ul>
+            </div>
+          </div>
+          <Callout kind="warn" title="Reading the results">
+            cuSKY ranks first in every view. On the solvers&apos; own reported times, cuLoRADS&apos;s low-rank method is faster on {A.reported.culoradsFaster.length} of
+            the {A.reported.bothSolved} instances both solve at the defaults, up to {ratio(A.reported.culoradsFaster[0].ratio)} ({A.reported.culoradsFaster[0].instance}); end to end,
+            reading the input and start-up remove most of that advantage. Choose the time measure in the dashboard to see both.
+          </Callout>
+        </section>
+
+        <section aria-labelledby="more" className="grid gap-10 lg:grid-cols-2">
+          <div className="space-y-5">
+            <SectionTitle id="more" eyebrow="More results" title="Each solver's best configuration" lead="For each instance, the fastest of a solver's four configurations whose median run qualifies. Not a protocol (the choice uses the outcome), but a bound on what tuning could give." />
+            <div className="card overflow-x-auto p-1">
+              <table className="w-full text-sm tnum">
+                <thead><tr className="border-b border-line text-left text-ink"><th className="px-4 py-2.5 font-semibold">threshold</th><th className="px-4 py-2.5 font-semibold">normalization</th><th className="px-4 py-2.5 text-right font-semibold">cuSKY solved · SGM₁₀</th><th className="px-4 py-2.5 text-right font-semibold">cuLoRADS solved · SGM₁₀</th></tr></thead>
+                <tbody className="text-ink-2">
+                  {["0.0001", "1e-06", "1e-08"].flatMap((t) => ["official", "sum"].map((n) => {
+                    const o = oracle(t, n);
+                    return <tr key={t + n} className="border-b border-line/60 last:border-0"><td className="px-4 py-2">{Number(t).toExponential(0).replace("e-", "e-")}</td><td className="px-4 py-2">{n === "official" ? "node3" : "sum"}</td><td className="px-4 py-2 text-right">{o.cuSKY_solved} · {secs(o.cuSKY_sgm10)}</td><td className="px-4 py-2 text-right">{o.cuLoRADS_solved} · {secs(o.cuLoRADS_sgm10)}</td></tr>;
+                  }))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="space-y-5">
+            <SectionTitle eyebrow="More results" title="Where cuSKY's time goes" lead={`cuSKY's own timers on its default runs (${P75.breakdown.note.split(";")[0]}).`} />
+            <div className="card p-5">
+              <ul className="space-y-2.5">
+                {comps.map(([k, c]) => (
+                  <li key={k} className="grid grid-cols-[minmax(0,13rem)_1fr_3rem] items-center gap-3 text-sm">
+                    <span className="truncate text-ink-2" title={BREAKDOWN_LABEL[k] ?? k}>{BREAKDOWN_LABEL[k] ?? k}</span>
+                    <span className="h-2 overflow-hidden rounded-full bg-surface-2"><span className="block h-full rounded-full bg-s-cusky" style={{ width: `${Math.max(1, c.share * 100 / comps[0][1].share)}%` }} /></span>
+                    <span className="text-right tnum text-ink">{Math.round(c.share * 100)}%</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs text-ink-3">Shares of the summed time over the 75 instances; the bar lengths are relative to the largest share.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="downloads" className="space-y-6">
+          <SectionTitle id="downloads" eyebrow="Data and reproducibility" title="Download the data, rerun the analysis"
+            lead={<>The files below are generated from the validated results by <code className="font-mono text-[0.9em]">website/scripts/export-data.mjs</code>, which checks them against the analysis before writing. The dashboard&apos;s CSV and JSON buttons export the current selection.</>} />
+          <ul className="grid gap-3 md:grid-cols-2">
+            {DOWNLOADS.map((d) => (
+              <li key={d.file} className="card flex items-start justify-between gap-4 p-4">
+                <div><p className="font-mono text-sm text-ink">{d.file}</p><p className="mt-1 text-xs leading-relaxed text-ink-3">{d.what}</p></div>
+                <a className="btn-ghost shrink-0 py-2" href={`/data/${d.file}`} download data-testid="download-link"><DownloadIcon size={15} /> Download</a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <MoreLink href={tree("bench/plato75")}>The benchmark scripts (GitHub)</MoreLink>
+            <MoreLink href={tree("results/plato75")}>The raw results (GitHub)</MoreLink>
+            <MoreLink href="/docs/reproducibility/">How to reproduce</MoreLink>
+          </div>
+          <p className="text-xs text-ink-3">GitHub links need access to the private repository.</p>
+        </section>
+      </div>
+    </>
+  );
+}
