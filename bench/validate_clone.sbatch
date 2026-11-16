@@ -26,11 +26,13 @@ git log -1 --format='commit %H (%s)'
 git status --porcelain | head -5
 bash tools/prepare_sources.sh
 BUILD_TAG=clone bash build.sh all 2>&1 | tail -3
-echo "--- unit tests"; bin/test_backend unit 2>&1 | tail -4
+fail=0
+echo "--- unit tests"
+bin/test_backend unit > $W/unit.txt 2>&1 && ut=0 || { ut=$?; fail=1; }
+tail -4 $W/unit.txt; echo "unit tests: exit $ut"
 source bench/plato75/campaign.conf                                   # CAND_ENV, as the campaign used it
 CORES=$(python3 -I bench/pick_cores.py 12 0)
 echo "--- solves (CAND_ENV: $CAND_ENV; cores $CORES)"
-fail=0
 for n in NH3_1-A1_STO-6GN10r16g1T2_5 G48_mb theta12 hamming_9_5_6; do
     in=$(ls $CANON/$n.dat-s $CANON/$n.mat 2>/dev/null | head -1)
     env $CAND_ENV OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c $CORES \

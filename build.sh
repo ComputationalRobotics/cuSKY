@@ -59,7 +59,7 @@ if [ "$WHAT" = cusky ] || [ "$WHAT" = all ]; then
 fi
 if [ "$WHAT" = test ] || [ "$WHAT" = all ]; then
     nvcc -O3 -std=c++17 -gencode arch=compute_80,code=sm_80 -gencode arch=compute_90,code=sm_90 -fmad=false -Xcompiler -fopenmp -I$ROOT/gpu -o $ROOT/bin/test_backend \
-        $ROOT/tools/test_backend.cu $ROOT/gpu/cusky_dense.cu -lcusolver -lcublas -L$OB -Xlinker -rpath -Xlinker $OB -l:libopenblas.so.0 > $LOG/nvcc_test.txt 2>&1 || { cat $LOG/nvcc_test.txt; exit 7; }
+        $ROOT/tools/test_backend.cu $ROOT/gpu/cusky_dense.cu -lcusolver -lcublas -Xlinker -rpath -Xlinker $CUDA_HOME/lib64 -L$OB -Xlinker -rpath -Xlinker $OB -l:libopenblas.so.0 > $LOG/nvcc_test.txt 2>&1 || { cat $LOG/nvcc_test.txt; exit 7; }
     echo "test_backend: built $(date -Is)" >> $LOG/build_env.txt
 fi
 echo "build.sh $WHAT: done"
