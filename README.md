@@ -136,6 +136,8 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
 python3 tools/dimacs_check.py problem.dat-s --brisk sol --out check.json      # reads sol.X and sol.y
 ```
 
+**cuSKY's printed errors are not the official ones.** cuSKY prints the six errors with BRISK's normalization, 1 + Σ|b_i| and 1 + Σ|C_ij|, and decides its status on them. The 7th DIMACS Challenge divides by 1 + max|b_i| and 1 + max|C_ij|. The checker reports both. An audit against cuSKY's and cuLoRADS's printed errors found the checker's computation correct ([results/plato75/dimacs_audit/](results/plato75/dimacs_audit/README.md)).
+
 **What a small error does and does not show.** A small DIMACS error does not certify the objective when the solution's norm is very large. The reports therefore list objective agreement with a reference separately; see [BENCHMARK_PLATO75.md](docs/BENCHMARK_PLATO75.md), section 5.
 
 ## Reproducing the benchmarks
