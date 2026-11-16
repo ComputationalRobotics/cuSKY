@@ -34,7 +34,7 @@ source bench/plato75/campaign.conf                                   # CAND_ENV,
 CORES=$(python3 -I bench/pick_cores.py 12 0)
 echo "--- solves (CAND_ENV: $CAND_ENV; cores $CORES)"
 for n in NH3_1-A1_STO-6GN10r16g1T2_5 G48_mb theta12 hamming_9_5_6; do
-    in=$(ls $CANON/$n.dat-s $CANON/$n.mat 2>/dev/null | head -1)
+    in=$CANON/$n.dat-s; [ -e "$in" ] || in=$CANON/$n.mat                 # (no ls | head: pipefail would stop the script)
     env $CAND_ENV OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c $CORES \
         bin/cusky "$in" -threads 12 -v -timelimit 3600 -mixed 0 > $W/$n.log 2>&1 || true
     r=$(python3 -I bench/compare_logs.py $W/$n.log $REF/$n.log | head -3)
