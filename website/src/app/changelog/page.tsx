@@ -11,7 +11,7 @@ export default function Changelog() {
   const ENTRIES: { date: string; title: string; items: string[] }[] = [
     { date: "2026-11-16", title: "This website (local preview)", items: ["A research website for local review, built from the validated results; not deployed."] },
     { date: "2026-11-16", title: "Repository and audit", items: [
-      `The private repository yukuan-wei/cuSKY, verified at commit ${REPO.verifiedCommit.slice(0, 12)}.`,
+      `The private repository yukuan-wei/cuSKY (now ComputationalRobotics/cuSKY), verified at commit ${REPO.verifiedCommit.slice(0, 12)}.`,
       "An audit of the DIMACS computation against both solvers' printed errors: the checker computes the official errors; cuSKY prints BRISK's sum-normalized ones.",
       "A fresh clone built, passed the GPU unit tests and reproduced the campaign's logs on four instances; build.sh now links the unit tests with the CUDA library path.",
     ] },
