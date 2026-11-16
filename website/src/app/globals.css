@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Every color is an RGB triplet (Tailwind's rgb(var(--x) / alpha)). The chart series colors were
+   validated with the dataviz palette checker on all pairs: light #a51c30 #2a78d6 #c98500 on #ffffff, dark
+   #d94a60 #3987e5 #c98500 on #111927 (lightness band, chroma, CVD separation, normal vision, 3:1 contrast). */
+:root {
+  color-scheme: light;
+  --bg: 250 248 245;
+  --surface: 255 255 255;
+  --surface-2: 243 240 234;
+  --line: 227 221 211;
+  --ink: 20 26 35;
+  --ink-2: 59 67 82;
+  --ink-3: 103 112 128;
+  --crimson: 165 28 48;
+  --crimson-ink: 155 27 45;
+  --navy: 15 27 45;
+  --shadow: 15 27 45;
+  --s-cusky: 165 28 48;
+  --s-culorads: 42 120 214;
+  --s-brisk: 201 133 0;
+  --ok: 21 128 61;
+  --warn: 161 98 7;
+  --bad: 185 28 28;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: 11 17 27;
+    --surface: 17 25 39;
+    --surface-2: 23 34 52;
+    --line: 38 50 74;
+    --ink: 236 239 244;
+    --ink-2: 194 201 214;
+    --ink-3: 142 152 170;
+    --crimson: 224 80 104;
+    --crimson-ink: 240 124 143;
+    --navy: 11 17 27;
+    --shadow: 0 0 0;
+    --s-cusky: 217 74 96;
+    --s-culorads: 57 135 229;
+    --s-brisk: 201 133 0;
+    --ok: 63 184 113;
+    --warn: 227 179 65;
+    --bad: 244 112 103;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 11 17 27;
+  --surface: 17 25 39;
+  --surface-2: 23 34 52;
+  --line: 38 50 74;
+  --ink: 236 239 244;
+  --ink-2: 194 201 214;
+  --ink-3: 142 152 170;
+  --crimson: 224 80 104;
+  --crimson-ink: 240 124 143;
+  --navy: 11 17 27;
+  --shadow: 0 0 0;
+  --s-cusky: 217 74 96;
+  --s-culorads: 57 135 229;
+  --s-brisk: 201 133 0;
+  --ok: 63 184 113;
+  --warn: 227 179 65;
+  --bad: 244 112 103;
+}
+
+@layer base {
+  .grid > * { min-width: 0; }
+  pre { max-width: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgb(var(--crimson) / 0.18); }
+  h1, h2, h3 { @apply font-serif tracking-tight text-ink; }
+  a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid rgb(var(--crimson)); outline-offset: 2px; border-radius: 4px; }
+  code, kbd, pre, samp { @apply font-mono; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
+  .eyebrow { @apply font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-ink-3; }
+  .card { @apply rounded-xl border border-line bg-surface shadow-card; }
+  .hairline { @apply border-line; }
+  .link { @apply text-crimson-ink underline decoration-crimson/30 underline-offset-[3px] transition-colors hover:decoration-crimson; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-ink text-bg hover:bg-ink/90; }
+  .btn-crimson { @apply btn bg-crimson text-white hover:bg-crimson/90; }
+  .btn-ghost { @apply btn border border-line bg-surface text-ink hover:border-ink-3/60 hover:bg-surface-2; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-ink-2; }
+  .kbd { @apply rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.7rem] text-ink-2; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .pnum { font-variant-numeric: proportional-nums; }
+
+  /* long-form documentation */
+  .doc { @apply max-w-prose text-[1.0125rem] leading-[1.75] text-ink-2; }
+  .doc > * + * { margin-top: 1.05em; }
+  .doc h2 { @apply mt-14 scroll-mt-28 border-t border-line pt-10 font-serif text-[1.65rem] font-semibold leading-snug text-ink; }
+  .doc h2:first-child { @apply mt-0 border-t-0 pt-0; }
+  .doc h3 { @apply mt-9 scroll-mt-28 font-sans text-[1.06rem] font-semibold text-ink; }
+  .doc strong { @apply font-semibold text-ink; }
+  .doc ul { @apply list-disc space-y-1.5 pl-5 marker:text-ink-3; }
+  .doc ol { @apply list-decimal space-y-1.5 pl-5 marker:text-ink-3; }
+  .doc a:not(.btn):not(.anchor) { @apply link; }
+  .doc a.anchor { color: inherit; text-decoration: none; }
+  .doc a.anchor:hover { text-decoration: underline; text-decoration-color: rgb(var(--crimson) / 0.5); }
+  .doc :not(pre) > code { @apply rounded border border-line/70 bg-surface-2 px-1 py-[1px] text-[0.86em] text-ink; }
+  .doc table { @apply w-full border-collapse text-[0.92rem]; }
+  .doc th { @apply border-b border-line py-2 pr-4 text-left align-bottom font-semibold text-ink; }
+  .doc td { @apply border-b border-line/70 py-2 pr-4 align-top; }
+  .doc .katex-display { @apply my-5 overflow-x-auto overflow-y-hidden py-1; }
+}
+@media (max-width: 767px) {
+  .doc table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
+/* KaTeX inherits the text color in both themes; a wide display formula scrolls inside itself */
+.katex { color: inherit; font-size: 1.06em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.15rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
