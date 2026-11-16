@@ -1,0 +1,452 @@
+#!/usr/bin/env python3
+"""Unified independent DIMACS check of a returned point on the ORIGINAL problem data (cuSKY vs cuLoRADS, bench/plato75).
+
+No solver code is used. The same rules apply to every solver.
+
+Problem data (the input file both solvers read):
+  * SDPA sparse (.dat-s, also .dat): min <C,X> s.t. <A_i,X> = b_i, X in K, with C = -F0, A_i = F_i, b = the file's
+    c vector (the SDPA dual, BRISK's reading). Negative block sizes are diagonal (LP) blocks.
+  * SeDuMi MAT (.mat; v4/v5/v7 via scipy, v7.3 via h5py): A (m x N) or At (N x m), b, c, K with K.l and K.s
+    (K.f, K.q, K.r are rejected: no instance of the benchmark has them). min c'x s.t. A x = b, x in K; a PSD block is
+    vectorized column-major (n^2 entries) and symmetrized: <A_i,X> uses (A_i + A_i')/2 and <C,X> uses (C + C')/2.
+
+Solutions:
+  * --brisk PREFIX: the files PREFIX.X, PREFIX.y written by BRISK/cuSKY (-x, -y): lines "block i j value" (1-based).
+  * --culorads FILE.out.mat: cuLoRADS 1.1.0's saved solution: primal_sdp (low-rank factors U_k, X_k = U_k U_k'),
+    primal_lp, dual (y). --dual-sign: the sign that maps cuLoRADS's dual vector onto y of the form above (+1 for both
+    .dat-s and SeDuMi .mat inputs, established on the smoke tests). --culorads-log LOG: the run's log; the saved dual
+    is 10^j times the original problem's dual, j an integer with 0 <= j <= k after k re-optimization rounds (usually
+    j = min(k,3); not always), so it is divided by 10^j, j identified from b'y_saved / (the log's dual objective)
+    being an exact power of ten (fallback 10^min(k,3), flagged) and b'y / (the log's dual objective) is recorded as a cross-check ("dual_scale").
+
+Errors (plato.asu.edu/dimacs/node3.html: the 7th DIMACS Challenge definitions the PLATO page uses):
+  err1 = ||A(X) - b||_2 / (1 + ||b||_max)
+  err2 = max(0, -lambda_min,K(X)) / (1 + ||b||_max)
+  err3 = ||A*(y) + Z - C|| / (1 + ||C||_max)        = 0: Z := C - A*(y) for every solver (node3: codes without Z)
+  err4 = max(0, -lambda_min,K(Z)) / (1 + ||C||_max)
+  err5 = (<C,X> - b'y) / (1 + |<C,X>| + |b'y|)
+  err6 = <X,Z> / (1 + |<C,X>| + |b'y|)
+node3 writes ||a||_1 for "the absolute value of the largest component of a" (here ||a||_max); lambda_min,K is the
+smallest eigenvalue over the PSD blocks and the smallest LP component. The qualification measure is max_j |err_j|.
+Also reported: the same six errors with BRISK's normalization (sums of absolute values ||b||_1 and ||C||_1 over the
+full symmetric matrices, problem.c:1772 of BRISK 1.6.5) to compare with BRISK's log, and diagnostics: objectives,
+eigenvalue ranges, the rounding scale eps * n * max|lambda| of each eigenvalue computation, sum |X_ij Z_ij| (the
+rounding scale of <X,Z>), traces, the input's SHA-256.
+
+usage: dimacs_check.py PROBLEM (--brisk PREFIX | --culorads FILE.out.mat [--dual-sign +1|-1] [--culorads-log LOG])
+                       [--out result.json] [--no-hash]
+       dimacs_check.py PROBLEM --summary            (the problem's dimensions and norms only)"""
+import argparse, hashlib, json, math, os, re, sys, time
+import numpy as np
+
+EPS = np.finfo(float).eps
+
+
+# ----------------------------------------------------------------------------------------------- problem readers
+class Problem:
+    """min <C,X> s.t. A(X) = b, X in K. blocks: list of ('s', n) or ('l', n). Constraint and objective entries are
+    upper-triangular (i <= j) coefficients of symmetric matrices: an off-diagonal entry v at (i,j) means v at (i,j)
+    and at (j,i). con = -1 marks C."""
+    def __init__(self, m, blocks, b, con, blk, i, j, v, source):
+        self.m, self.blocks, self.b, self.source = m, blocks, np.asarray(b, float), source
+        con, blk, i, j, v = (np.asarray(a) for a in (con, blk, i, j, v))
+        lo, hi = np.minimum(i, j), np.maximum(i, j)
+        # coalesce duplicates (summed) and drop explicit zeros
+        key = np.lexsort((hi, lo, blk, con))
+        con, blk, lo, hi, v = con[key], blk[key], lo[key], hi[key], v[key]
+        if con.size:
+            new = np.ones(con.size, bool)
+            new[1:] = (con[1:] != con[:-1]) | (blk[1:] != blk[:-1]) | (lo[1:] != lo[:-1]) | (hi[1:] != hi[:-1])
+            self.duplicates = int(con.size - new.sum())
+            starts = np.flatnonzero(new)
+            v = np.add.reduceat(v, starts) if starts.size else v
+            con, blk, lo, hi = con[starts], blk[starts], lo[starts], hi[starts]
+        else:
+            self.duplicates = 0
+        nz = v != 0
+        self.con, self.blk, self.i, self.j, self.v = con[nz].astype(np.int64), blk[nz].astype(np.int64), \
+            lo[nz].astype(np.int64), hi[nz].astype(np.int64), v[nz].astype(float)
+        for k, (kind, n) in enumerate(blocks):
+            sel = self.blk == k
+            if kind == 'l' and np.any(self.i[sel] != self.j[sel]): raise ValueError(f"LP block {k + 1} has off-diagonal entries")
+            if sel.any() and (self.j[sel].max() >= n or self.i[sel].min() < 0): raise ValueError(f"block {k + 1}: index out of range")
+        if self.con.size and (self.con.max() >= m or self.con.min() < -1): raise ValueError("constraint index out of range")
+
+    def dense(self, weights_of_con):
+        """Per block: the dense symmetric matrix (vector for LP) sum over entries w[con] * v, w given per con
+        (index 0 for C, i.e. con = -1, then constraints 0..m-1)."""
+        out = []
+        w = weights_of_con[self.con + 1] * self.v
+        for k, (kind, n) in enumerate(self.blocks):
+            sel = self.blk == k
+            if kind == 'l':
+                out.append(np.bincount(self.i[sel], weights=w[sel], minlength=n).astype(float))
+            else:
+                U = np.bincount(self.i[sel] * n + self.j[sel], weights=w[sel], minlength=n * n).reshape(n, n)
+                out.append(U + np.triu(U, 1).T)
+        return out
+
+    def C(self):
+        w = np.zeros(self.m + 1); w[0] = 1.0
+        return self.dense(w)
+
+    def Aty(self, y):
+        w = np.concatenate(([0.0], np.asarray(y, float)))
+        return self.dense(w)
+
+    def AX(self, X):
+        """(<C,X>, A(X)): sums of the entries' contributions, accumulated per constraint with math.fsum-quality
+        compensated summation (np.bincount accumulates in order; the rounding scale is reported separately)."""
+        contrib = np.empty(self.v.size)
+        for k, (kind, n) in enumerate(self.blocks):
+            sel = np.flatnonzero(self.blk == k)
+            if kind == 'l':
+                contrib[sel] = self.v[sel] * X[k][self.i[sel]]
+            else:
+                xv = X[k][self.i[sel], self.j[sel]]
+                contrib[sel] = self.v[sel] * xv * np.where(self.i[sel] != self.j[sel], 2.0, 1.0)
+        acc = np.bincount(self.con + 1, weights=contrib, minlength=self.m + 1)
+        scale = np.bincount(self.con + 1, weights=np.abs(contrib), minlength=self.m + 1)
+        return acc[0], acc[1:], scale
+
+    def norms(self):
+        Cv = self.v[self.con == -1]; off = (self.i != self.j)[self.con == -1]
+        return dict(b_max=float(np.max(np.abs(self.b))) if self.m else 0.0, b_1=float(np.sum(np.abs(self.b))),
+                    C_max=float(np.max(np.abs(Cv))) if Cv.size else 0.0,
+                    C_1=float(np.sum(np.abs(Cv) * np.where(off, 2.0, 1.0))))
+
+    def summary(self):
+        s = [n for kind, n in self.blocks if kind == 's']; l = sum(n for kind, n in self.blocks if kind == 'l')
+        return dict(m=self.m, psd_blocks=len(s), psd_max=max(s) if s else 0, psd_sum=int(sum(s)),
+                    psd_sizes=_compact(s), lp_size=int(l), nnz_C=int(np.sum(self.con == -1)),
+                    nnz_A=int(np.sum(self.con >= 0)), duplicates_coalesced=self.duplicates, **self.norms())
+
+
+def _compact(sizes):
+    out, k = [], 0
+    while k < len(sizes):
+        r = k
+        while r + 1 < len(sizes) and sizes[r + 1] == sizes[k]: r += 1
+        out.append(f"{r - k + 1}x{sizes[k]}" if r > k else str(sizes[k])); k = r + 1
+    return ",".join(out)
+
+
+_SEP = re.compile(rb"[,{}()\s]+")
+_NUM = re.compile(rb"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eEdD][-+]?\d+)?")
+
+
+def _nums(line):
+    return [t.replace(b"D", b"e").replace(b"d", b"e") for t in _NUM.findall(line)]
+
+
+def read_sdpa(path):
+    data = open(path, "rb").read()
+    pos, m, nb, sizes, c = 0, None, None, [], []
+    # header: comment lines ('"' or '*'); m (first number of its line, trailing text such as "=mDIM" ignored);
+    # the number of blocks (likewise); the block sizes; the m-vector (both may span lines)
+    while m is None or nb is None or len(sizes) < nb or len(c) < m:
+        if pos >= len(data): raise ValueError(f"{path}: truncated header")
+        end = data.find(b"\n", pos); end = len(data) if end < 0 else end
+        line = data[pos:end]; pos = end + 1
+        s = line.strip()
+        if m is None and (not s or s[:1] in (b'"', b'*')): continue
+        t = _nums(s)
+        if not t: continue
+        if m is None: m = int(float(t[0])); continue
+        if nb is None: nb = int(float(t[0])); continue
+        if len(sizes) < nb:
+            take = t[:nb - len(sizes)]; sizes += [int(float(x)) for x in take]; t = t[len(take):]
+        if len(sizes) == nb and t: c += [float(x) for x in t]
+    c = np.array(c[:m])
+    body = data[pos:]
+    letters = re.search(rb"[A-CF-Za-cf-z]", body)   # anything but digits, signs, '.', e/E, d/D and spaces
+    if letters or b"D" in body or b"d" in body:
+        keep = []
+        for ln in body.split(b"\n"):
+            t = [x for x in _SEP.split(ln.strip()) if x]
+            if len(t) >= 5 and all(re.fullmatch(rb"[-+]?\d+", x) for x in t[:4]):
+                keep.append(b" ".join(t[:4] + [t[4].replace(b"D", b"e").replace(b"d", b"e")]))
+        body = b"\n".join(keep)
+    import io
+    a = np.loadtxt(io.BytesIO(body), ndmin=2) if body.strip() else np.zeros((0, 5))
+    if a.shape[1] < 5: raise ValueError(f"{path}: entry lines with {a.shape[1]} columns")
+    a = a[:, :5]
+    matno = a[:, 0].astype(np.int64); blk = a[:, 1].astype(np.int64) - 1
+    i = a[:, 2].astype(np.int64) - 1; j = a[:, 3].astype(np.int64) - 1; v = a[:, 4].copy()
+    blocks = [('l', -s) if s < 0 else ('s', s) for s in sizes]
+    v[matno == 0] *= -1.0                                   # C = -F0
+    return Problem(m, blocks, c, matno - 1, blk, i, j, v, dict(format="sdpa", file=path))
+
+
+def _mat_load(path):
+    head = open(path, "rb").read(128)
+    if head.startswith(b"MATLAB 7.3"):
+        import h5py
+        f = h5py.File(path, "r")
+        def get(name):
+            if name not in f: return None
+            o = f[name]
+            if isinstance(o, h5py.Group) and "jc" in o:   # sparse: data, ir, jc (stored transposed for MATLAB)
+                import scipy.sparse as sp
+                jc, ir = o["jc"][()], o["ir"][()]
+                dat = o["data"][()] if "data" in o else np.ones(ir.size)
+                ncol = jc.size - 1; nrow = int(o.attrs.get("MATLAB_sparse", ir.max() + 1 if ir.size else 0))
+                return sp.csc_matrix((dat, ir, jc), shape=(nrow, ncol))
+            if isinstance(o, h5py.Group):
+                return {k: get(name + "/" + k) for k in o.keys()}
+            return np.array(o[()]).T
+        return {k: get(k) for k in ("A", "At", "b", "c", "K")}
+    import scipy.io as sio
+    d = sio.loadmat(path, squeeze_me=False, struct_as_record=True)
+    out = {k: d.get(k) for k in ("A", "At", "b", "c")}
+    K = d.get("K")
+    if K is not None:
+        out["K"] = {name: np.asarray(K[name][0, 0]).ravel() for name in K.dtype.names}
+    return out
+
+
+def read_sedumi(path):
+    import scipy.sparse as sp
+    d = _mat_load(path)
+    K = d["K"] or {}
+    for name in ("f", "q", "r"):
+        x = np.asarray(K.get(name, np.zeros(0))).ravel()
+        if x.size and np.any(x != 0): raise ValueError(f"{path}: K.{name} is not supported")
+    nl = int(np.asarray(K.get("l", [0])).ravel()[0]) if np.asarray(K.get("l", [0])).size else 0
+    ks = [int(s) for s in np.asarray(K.get("s", [])).ravel() if int(s) > 0]
+    N = nl + sum(n * n for n in ks)
+    b = np.asarray(d["b"].toarray() if sp.issparse(d["b"]) else d["b"], float).ravel()
+    m = b.size
+    A = d.get("At") if d.get("At") is not None else d.get("A")
+    if A is None: raise ValueError(f"{path}: neither A nor At")
+    A = sp.csc_matrix(A) if sp.issparse(A) else sp.csc_matrix(np.asarray(A, float))
+    if A.shape == (N, m) and not (N == m and d.get("At") is None): pass                   # At: N x m
+    elif A.shape == (m, N): A = A.T.tocsc()
+    else: raise ValueError(f"{path}: A has shape {A.shape}, expected {N} x {m} or {m} x {N}")
+    c = d["c"]; c = np.asarray(c.toarray() if sp.issparse(c) else c, float).ravel()
+    if c.size != N: raise ValueError(f"{path}: c has {c.size} entries, N = {N}")
+    A = A.tocoo()                                          # rows: positions in x, cols: constraints
+    con_l, blk_l, i_l, j_l, v_l = [], [], [], [], []
+    blocks, off = [], 0
+    def add(rows, cons, vals, k, kind, n):
+        if kind == 'l':
+            con_l.append(cons); blk_l.append(np.full(rows.size, k)); i_l.append(rows); j_l.append(rows); v_l.append(vals)
+        else:
+            r, q = rows % n, rows // n                      # column-major
+            con_l.append(cons); blk_l.append(np.full(rows.size, k)); i_l.append(np.minimum(r, q)); j_l.append(np.maximum(r, q))
+            v_l.append(np.where(r != q, 0.5, 1.0) * vals)  # (A + A')/2 on the upper triangle
+    for k, (kind, n, size) in enumerate(([('l', nl, nl)] if nl else []) + [('s', n, n * n) for n in ks]):
+        blocks.append((kind, n))
+        sel = (A.row >= off) & (A.row < off + size)
+        add(A.row[sel] - off, A.col[sel], A.data[sel], k, kind, n)
+        cz = np.flatnonzero(c[off:off + size])
+        add(cz, np.full(cz.size, -1), c[off:off + size][cz], k, kind, n)
+        off += size
+    cat = lambda L: np.concatenate(L) if L else np.zeros(0)
+    return Problem(m, blocks, b, cat(con_l), cat(blk_l), cat(i_l), cat(j_l), cat(v_l), dict(format="sedumi", file=path))
+
+
+def read_problem(path):
+    return read_sedumi(path) if path.endswith(".mat") else read_sdpa(path)
+
+
+# ---------------------------------------------------------------------------------------------- solution readers
+def read_brisk_blocks(path, blocks):
+    a = np.loadtxt(path, ndmin=2) if os.path.getsize(path) else np.zeros((0, 4))
+    N = sum(n if kind == 'l' else n * n for kind, n in blocks)
+    if a.size and a.shape[1] == 1 and a.shape[0] == N:
+        # a SeDuMi input: BRISK writes x of the problem as read, one value per line ([x_l; vec(X_1); ...], column-major)
+        x, out, o = a[:, 0], [], 0
+        for kind, n in blocks:
+            if kind == 'l': out.append(x[o:o + n].copy()); o += n
+            else: M = x[o:o + n * n].reshape(n, n, order="F"); out.append((M + M.T) / 2); o += n * n
+        return out
+    if a.size and a.shape[1] != 4: raise ValueError(f"{path}: {a.shape[1]} columns ({a.shape[0]} lines, N = {N})")
+    out = []
+    for k, (kind, n) in enumerate(blocks):
+        sel = a[:, 0] == k + 1
+        i = a[sel, 1].astype(np.int64) - 1; j = a[sel, 2].astype(np.int64) - 1; v = a[sel, 3]
+        if kind == 'l':
+            x = np.zeros(n); x[i] = v; out.append(x)
+        else:
+            M = np.zeros((n, n)); M[i, j] = v; M[j, i] = v; out.append(M)
+    return out
+
+
+def read_brisk(prefix, P):
+    X = read_brisk_blocks(prefix + ".X", P.blocks)
+    y = np.loadtxt(prefix + ".y", ndmin=1)
+    return X, y
+
+
+def _h5_cell(f, ds):
+    import h5py
+    refs = ds[()]
+    return [np.array(f[r][()]).T for r in np.asarray(refs).ravel()] if ds.dtype == h5py.ref_dtype else [np.array(refs).T]
+
+
+def read_culorads(path, P, dual_sign):
+    """X_k = U_k U_k' from primal_sdp (one factor per PSD block, in block order), primal_lp for the LP entries (block
+    order), dual -> y (times dual_sign)."""
+    head = open(path, "rb").read(128)
+    if head.startswith(b"MATLAB 7.3"):
+        import h5py
+        f = h5py.File(path, "r")
+        U = _h5_cell(f, f["primal_sdp"]) if "primal_sdp" in f else []
+        # an empty MATLAB array is stored in v7.3 as its dimension vector with the attribute MATLAB_empty (cuLoRADS 1.1.0
+        # writes primal_lp that way when there is no LP block)
+        empty = lambda k: k not in f or bool(np.asarray(f[k].attrs.get("MATLAB_empty", 0)).ravel()[:1].sum())
+        xl = np.zeros(0) if empty("primal_lp") else np.array(f["primal_lp"][()], float).ravel()
+        y = np.zeros(0) if empty("dual") else np.array(f["dual"][()], float).ravel()
+    else:
+        import scipy.io as sio
+        d = sio.loadmat(path, squeeze_me=False)
+        ps = d.get("primal_sdp")
+        U = [np.asarray(u) for u in ps.ravel()] if ps is not None and ps.dtype == object else ([np.asarray(ps)] if ps is not None else [])
+        xl = np.asarray(d.get("primal_lp", np.zeros(0)), float).ravel(); y = np.asarray(d["dual"], float).ravel()
+    s_blocks = [k for k, (kind, n) in enumerate(P.blocks) if kind == 's']
+    l_blocks = [k for k, (kind, n) in enumerate(P.blocks) if kind == 'l']
+    if len(U) != len(s_blocks): raise ValueError(f"{path}: {len(U)} factors for {len(s_blocks)} PSD blocks")
+    X = [None] * len(P.blocks)
+    for k, Uk in zip(s_blocks, U):
+        n = P.blocks[k][1]
+        Uk = np.asarray(Uk, float)
+        if Uk.ndim == 1: Uk = Uk.reshape(n, -1)
+        if Uk.shape[0] != n and Uk.shape[1] == n: Uk = Uk.T
+        if Uk.shape[0] != n: raise ValueError(f"{path}: factor of shape {Uk.shape} for a block of order {n}")
+        X[k] = Uk @ Uk.T
+    nl = sum(P.blocks[k][1] for k in l_blocks)
+    if xl.size != nl: raise ValueError(f"{path}: primal_lp has {xl.size} entries, LP size {nl}")
+    o = 0
+    for k in l_blocks:
+        n = P.blocks[k][1]; X[k] = xl[o:o + n].astype(float); o += n
+    rank = [int(np.asarray(Uk).shape[1] if np.asarray(Uk).shape[0] == P.blocks[k][1] else np.asarray(Uk).shape[0]) for k, Uk in zip(s_blocks, U)]
+    return X, dual_sign * y, dict(factor_ranks=rank)
+
+
+# ------------------------------------------------------------------------------------------------------ the check
+def eig_info(B):
+    if B.ndim == 1:
+        return (float(np.min(B)) if B.size else 0.0), (float(np.max(np.abs(B))) if B.size else 0.0), 0.0
+    w = np.linalg.eigvalsh(B)
+    amax = float(np.max(np.abs(w)))
+    return float(w[0]), amax, float(EPS * B.shape[0] * amax)
+
+
+def check(P, X, y):
+    t0 = time.time()
+    y = np.asarray(y, float).ravel()
+    if y.size != P.m: raise ValueError(f"y has {y.size} entries, m = {P.m}")
+    finite = all(np.all(np.isfinite(B)) for B in X) and np.all(np.isfinite(y))
+    if not finite: return dict(valid=False, reason="non-finite values in the solution")
+    nr = P.norms()
+    CX, AXv, AXscale = P.AX(X)
+    rp = AXv - P.b
+    by = math.fsum(y * P.b)
+    Cd = P.C(); Ay = P.Aty(y)
+    Z = [Cd[k] - Ay[k] for k in range(len(P.blocks))]
+    del Ay
+    lx, lz, xz, xz_abs = [], [], [], 0.0
+    for k in range(len(P.blocks)):
+        lx.append(eig_info(X[k])); lz.append(eig_info(Z[k]))
+        prod = X[k] * Z[k]
+        xz.append(float(np.sum(prod))); xz_abs += float(np.sum(np.abs(prod)))
+    XZ = math.fsum(xz)
+    lminX = min(v[0] for v in lx); lminZ = min(v[0] for v in lz)
+    den = 1.0 + abs(CX) + abs(by)
+    def errs(bn, cn):
+        return [float(np.linalg.norm(rp)) / (1 + bn), max(0.0, -lminX) / (1 + bn), 0.0,
+                max(0.0, -lminZ) / (1 + cn), (CX - by) / den, XZ / den]
+    e = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
+    kx = int(np.argmin([v[0] for v in lx])); kz = int(np.argmin([v[0] for v in lz]))
+    return dict(valid=True, CX=float(CX), by=float(by), dimacs=e, max_abs_dimacs=max(abs(v) for v in e),
+                dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
+                lmin_X=lminX, lmin_X_block=kx + 1, eig_rounding_X=lx[kx][2], lmax_abs_X=max(v[1] for v in lx),
+                lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=lz[kz][2], lmax_abs_Z=max(v[1] for v in lz),
+                XZ=XZ, XZ_abs_sum=xz_abs, rp_norm2=float(np.linalg.norm(rp)), AX_rounding_scale=float(EPS * np.max(AXscale)),
+                trace_X=float(sum(np.trace(B) if B.ndim == 2 else np.sum(B) for B in X)), y_norm2=float(np.linalg.norm(y)),
+                norms=nr, seconds_check=time.time() - t0)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 24), b""): h.update(chunk)
+    return h.hexdigest()
+
+
+def culorads_log_info(path):
+    """What the dual's scale needs from a cuLoRADS 1.1.0 log: the number of re-optimization rounds (each starts with a
+    'Re-optimization Phase I: ALM' box) and the objectives of the last 'Solution Information' table (the solver's own,
+    printed with 7 digits). Smoke tests (results/plato75/culorads_install/smoke-*) showed that the saved 'dual' vector
+    equals 10^j times the dual of the original problem, j an integer, 0 <= j <= k after k re-optimization rounds
+    (j = min(k,3) in 352 of the first 354 runs, k = 0..12; j = 2 with k = 3 and k = 6 in two), while the saved primal factors
+    and the printed objectives are in the original scale."""
+    t = open(path, encoding="utf-8", errors="replace").read()
+    num = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
+    po = re.findall(r"primal objective value\s*│\s*(" + num + r")", t)
+    do = re.findall(r"dual objective value\s*│\s*(" + num + r")", t)
+    return dict(reopt_rounds=t.count("Re-optimization Phase I: ALM"), log_pobj=float(po[-1]) if po else None,
+                log_dobj=float(do[-1]) if do else None, log_time_limit=("Time Limit" in t), log=path)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("problem")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--brisk", metavar="PREFIX"); g.add_argument("--culorads", metavar="OUT_MAT")
+    g.add_argument("--summary", action="store_true")
+    ap.add_argument("--dual-sign", type=float, default=1.0)
+    ap.add_argument("--culorads-log", metavar="LOG", help="the run's log: the saved dual is divided by 10^j, the exact power of ten b'y_saved / (the log's dual objective), 0 <= j <= its "
+                    "number of re-optimization rounds; b'y of the saved dual over the log's dual objective is recorded as a cross-check")
+    ap.add_argument("--out"); ap.add_argument("--no-hash", action="store_true")
+    a = ap.parse_args()
+    t0 = time.time()
+    P = read_problem(a.problem); t_read = time.time() - t0
+    res = dict(problem=a.problem, problem_sha256=None if a.no_hash else sha256(a.problem), problem_summary=P.summary(),
+               seconds_read=t_read)
+    if a.brisk or a.culorads:
+        try:
+            if a.brisk:
+                X, y = read_brisk(a.brisk, P); res.update(solver_format="brisk", solution=a.brisk)
+            else:
+                X, y, extra = read_culorads(a.culorads, P, a.dual_sign)
+                res.update(solver_format="culorads", solution=a.culorads, dual_sign=a.dual_sign, **extra)
+                by_saved = math.fsum(np.asarray(y, float).ravel() * P.b) if np.asarray(y).size == P.m else None
+                ds = dict(rule="none (no log given)", factor=1.0, by_saved=by_saved)
+                if a.culorads_log:
+                    li = culorads_log_info(a.culorads_log); k = li["reopt_rounds"]
+                    alpha = by_saved / li["log_dobj"] if by_saved is not None and li["log_dobj"] else None
+                    # the factor is an exact power of ten 10^j, 0 <= j <= k: identified from b'y_saved / (the log's dual
+                    # objective) when that ratio is a power of ten to 1e-4 in log10; otherwise (ratio undefined or not a
+                    # power of ten: flagged) the fallback 10^min(k,3), the factor of 352 of the first 354 runs
+                    j = None
+                    if alpha is not None and alpha > 0:
+                        la = math.log10(alpha); jr = int(round(la))
+                        if abs(la - jr) < 1e-4 and 0 <= jr <= k: j = jr
+                    fac = 10.0 ** (j if j is not None else min(k, 3))
+                    ds.update(li, k=k, j=j, factor=fac, alpha_by_saved_over_log_dobj=alpha,
+                              rule=("saved dual / 10^j, 10^j = b'y_saved / log dual objective (exact power of ten, 0 <= j <= k)" if j is not None
+                                    else "saved dual / 10^min(k,3) (fallback: the ratio is undefined or not a power of ten)"),
+                              j_equals_min_k_3=(None if j is None else j == min(k, 3)),
+                              consistent=(None if alpha is None or abs(li["log_dobj"]) < 1e-12 else bool(abs(alpha / fac - 1) < 1e-3)))
+                    y = np.asarray(y, float) / fac
+                res["dual_scale"] = ds
+            res.update(check(P, X, y))
+        except (OSError, ValueError, KeyError) as ex:
+            res.update(valid=False, reason=f"{type(ex).__name__}: {ex}")
+    res["seconds_total"] = time.time() - t0
+    if a.out: json.dump(res, open(a.out, "w"), indent=1)
+    if "dimacs" in res:
+        print(f"dimacs_check: max |DIMACS| {res['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in res["dimacs"])
+              + f" | BRISK-normalized max {res['max_abs_dimacs_brisk_norm']:.2e} | <C,X> {res['CX']:.10e} b'y {res['by']:.10e}"
+              + (f" | dual /10^{res['dual_scale']['k']} (b'y_saved/log dobj {res['dual_scale']['alpha_by_saved_over_log_dobj']:.6g},"
+                 f" consistent {res['dual_scale']['consistent']})" if res.get("dual_scale", {}).get("k") is not None else ""))
+    elif a.summary:
+        print(json.dumps(res["problem_summary"]))
+    else:
+        print(f"dimacs_check: INVALID ({res.get('reason')})")
+
+
+if __name__ == "__main__":
+    main()
