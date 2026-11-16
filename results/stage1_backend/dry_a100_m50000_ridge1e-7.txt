@@ -1,0 +1,30 @@
+srun: job 59850335 queued and waiting for resources
+srun: job 59850335 has been allocated resources
+NVIDIA A100-SXM4-40GB, 40960 MiB
+unlimited
+cuSKY: dense Schur complement m = 50000 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 20.02 GB allocated, 0.7 of 21.1 GB free
+cuSKY: upload m = 50000: 10.10 GB in 0.402 s (25.1 GB/s, page-locked), mirror 0.030 s
+cuSKY: upload m = 50000: 10.10 GB in 0.402 s (25.1 GB/s, page-locked), mirror 0.030 s
+cuSKY: FP64 Cholesky m = 50000 reg 0.0e+00: info 0 pmin 1.15e-07, load 0.034 s, potrf 5.810 s
+cuSKY: FP64 Cholesky m = 50000 reg 1.1e-11: info 0 pmin 1.15e-07, load 0.034 s, potrf 5.804 s
+cuSKY: no device room for the FP32 factor (m = 50000, 10.0 GB; 0.7 GB free): FP64 only
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 50000, peak device memory in use 20.41 GB
+cuSKY summary: uploads 2 (20.20 GB, 0.804 s, 25.1 GB/s; page-locking 2.107 s), mirror 0.060 s
+cuSKY summary: FP64 Cholesky 2 (0 failed) 11.613 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.068 s
+cuSKY summary: solves 6 calls / 6 columns 0.193 s, products 8 calls / 8 columns 0.295 s, triangular 0 0.000 s
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 50000, peak device memory in use 20.41 GB
+cuSKY summary: uploads 2 (20.20 GB, 0.804 s, 25.1 GB/s; page-locking 2.107 s), mirror 0.060 s
+cuSKY summary: FP64 Cholesky 2 (0 failed) 11.613 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.068 s
+cuSKY summary: solves 6 calls / 6 columns 0.193 s, products 8 calls / 8 columns 0.295 s, triangular 0 0.000 s
+== largest-memory dry run, m = 50000 (dense M 20.00 GB)
+   device: 20.77 GB free of 21.07 GB before
+  ok   create (0.05 s)
+  ok   FP64 Cholesky reg 0: info 0, pmin 1.15e-07, 5.84 s
+  FAIL solve + residual with the unshifted M + PCG: rel residual 9.60e-08, 1 steps, 0.18 s
+  FAIL retry at reg m u = 1.1e-11: info 0, 5.84 s; PCG to 1.11e-07 in 2 steps, 0.24 s
+   FP32 Cholesky: info -1, pmin -1.00e+00, 0.00 s; PCG to -1.00e+00 in -1 steps, 0.00 s
+   timings: host generation 2.2 s, create 0.05 s, upload #1 (with page-locking) 2.54 s, upload #2 0.43 s
+            one product 0.0366 s, one solve 0.0320 s
+   device memory in use: after create 20.07 GB, after the FP64 factor 20.11 GB, with the FP32 array 20.11 GB (of 21.07 GB)
+dry: 2 failure(s)
+srun: error: holygpu7c26105: task 0: Exited with exit code 1

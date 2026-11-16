@@ -1,0 +1,1 @@
+check_dimacs: max |DIMACS| 3.47e-07 (Z = C - A'y): 5.3e-10 0.0e+00 0.0e+00 0.0e+00 -9.4e-10 3.5e-07 | log: 5.3e-10 0.0e+00 0.0e+00 1.7e-11 -9.4e-10 3.5e-07 | agrees True

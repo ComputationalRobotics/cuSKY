@@ -1,0 +1,4 @@
+config S8 solver cusky tolerance [1e-8 (BRISK default)] instance G48_mb input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48_mb.dat-s
+node holygpu8a12601.rc.fas.harvard.edu job 60971969 gpu GPU-c4e43fd4-728e-96c8-6c22-33cf3369f7a2 cores 56,57,58,59,60,61,62,63,80,81,82,83
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,60,61,62,63,80,81,82,83 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48_mb.dat-s -threads 12 -v -timelimit 3600 -mixed 0 
+start 1794801336.985432013 end 1794801349.772041317 wall 12.787 exit 0 loadavg_before 7.20 loadavg_after 6.57 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

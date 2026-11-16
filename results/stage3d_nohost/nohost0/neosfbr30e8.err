@@ -1,0 +1,9 @@
+brisk: note: 4 line(s) of text after the last entry of /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neosfbr30e8.dat-s ignored
+brisk: note: 4 line(s) of text after the last entry of /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neosfbr30e8.dat-s ignored
+brisk: note: 4 line(s) of text after the last entry of /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neosfbr30e8.dat-s ignored
+brisk: note: 4 line(s) of text after the last entry of /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neosfbr30e8.dat-s ignored
+cuSKY: dense Schur complement m = 25201 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 5.09 GB allocated, 15.6 of 21.1 GB free
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 25201, peak device memory in use 7.60 GB
+cuSKY summary: uploads 0 (0.00 GB, 0.000 s, 0.0 GB/s; page-locking 0.268 s), device assemblies 11, mirror (and host copies) 1.318 s
+cuSKY summary: FP64 Cholesky 11 (0 failed) 8.649 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.102 s
+cuSKY summary: solves 57 calls / 79 columns 0.895 s, products 79 calls / 79 columns 0.770 s, triangular 0 0.000 s

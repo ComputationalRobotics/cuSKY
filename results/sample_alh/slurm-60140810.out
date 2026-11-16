@@ -1,0 +1,3 @@
+time: total 448.866s (read 0.363, presolve+analysis 0.286) | schur 267.048  chol/solve 8.552  dense 150.282  step 14.519  postsolve 1.088  setup 0.652  other 6.438
+samples: 530
+ALLDONE

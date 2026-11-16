@@ -1,0 +1,34 @@
+BRISK 1.6.5
+Problem:  16,129 equality constraints, 1 semidefinite block (largest of order 256)
+Presolve: symmetry reduction: constraints 16,129 -> 83, blocks 1 -> 4, largest block 256 -> 16
+          chordal decomposition: none; facial reduction: none; low-rank data: none
+Number of threads: 12 (forced by user)
+Method: interior-point method, self-dual embedding, HKM direction
+ ITE  PRIMAL OBJ        DUAL OBJ           PFEAS    DFEAS    GAP      MU       STEP   TIME
+   0  -9.03138542e-02  -9.03138542e-02   1.6e-16  9.8e+00  2.8e-16  3.6e-03  0.000   0.78
+   1  -5.03436469e-01  -4.18483322e-01   8.0e-17  3.5e+00  4.4e-02  1.2e-03  0.785   0.79
+   2  -1.29354965e+01  -1.25176080e+01   1.1e-16  3.9e+00  1.6e-02  8.2e-04  0.388   0.79
+   3  -1.77946400e+01  -1.76491021e+01   8.8e-17  6.6e-01  4.0e-03  1.1e-04  0.893   0.79
+   4  -2.32379258e+01  -2.32046305e+01   9.8e-17  1.9e-01  7.0e-04  2.4e-05  0.896   0.79
+   5  -2.53241522e+01  -2.53180319e+01   1.1e-16  2.4e-02  1.2e-04  2.7e-06  0.986   0.79
+   6  -2.55975511e+01  -2.55974965e+01   1.1e-16  1.6e-04  1.0e-06  1.9e-08  1.000   0.79
+   7  -2.55999986e+01  -2.55999985e+01   1.2e-16  9.6e-08  6.2e-10  1.1e-11  1.000   0.79
+   8  -2.56000000e+01  -2.56000000e+01   3.6e-14  1.1e-09  6.9e-12  1.2e-13  0.990   0.79
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   16,129 equality constraints, 1 semidefinite block (largest of order 256)
+  Preprocessing:     symmetry reduction: constraints 16,129 -> 83, blocks 1 -> 4,
+                     largest block 256 -> 16
+  Solve:             interior-point method: self-dual embedding, HKM direction, 8 iterations
+  Time:              0.79 s (presolve 0.78 s, solve 0.02 s)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = -2.5599999984e+01, dual b'y = -2.5599999984e+01
+  DIMACS errors:     pinf 1.2e-14, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 2.0e-12, gap -6.9e-12,
+                     compl -6.9e-12
+Solved to DIMACS error 6.9e-12
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

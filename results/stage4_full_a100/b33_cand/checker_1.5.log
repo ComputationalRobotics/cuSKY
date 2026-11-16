@@ -1,0 +1,24 @@
+BRISK 1.6.5
+every constraint fixes a diagonal entry (n = 3970): the Burer-Monteiro method first (-bm 0 turns this off)
+BRISK 1.6.5 Burer-Monteiro (-bm)
+Number of threads: 8 (forced by user)
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/checker_1.5.dat-s: m = 3970, 1 SDP blocks, 0 LP blocks, read 0.01s
+bm: fixed diagonal, n = 3970, m = 3970, rank 19
+bm: fixed diagonal, n = 3970, rank 19, 3 colours
+bm:     33 sweeps    0 TR  rank  19  obj 3.3065999007e+03  lambda_min(Z) -1.63e-03  |ZR| 2.1e+00  err2 4.8e-08  0.06s
+bm:     33 sweeps    1 TR  rank  19  obj 3.3054879853e+03  lambda_min(Z) -1.19e-03  |ZR| 1.6e-01  err2 3.5e-08  0.09s
+bm:     33 sweeps   13 TR  rank  19  obj 3.3038924203e+03  lambda_min(Z) 7.80e-06  |ZR| 1.5e-02  err2 0.0e+00  0.18s
+bm: the bound checked: Z + 8.11e-06 I factors
+bm:     33 sweeps   16 TR  rank  19  obj 3.3038845414e+03  lambda_min(Z) 2.82e-07  |ZR| 1.1e-04  err2 0.0e+00  0.27s
+bm: the bound checked: Z + 1.68e-07 I factors
+bm:     33 sweeps   17 TR  rank  19  obj 3.3038845413e+03  lambda_min(Z) 3.19e-09  |ZR| 1.2e-06  err2 0.0e+00  0.34s
+bm: the bound checked: Z + 1.82e-09 I factors
+bm: time in the sweeps 0.01s, the trust region 0.11s, Lanczos 0.16s, the bound's factorizations 0.07s; 0 escapes
+status: OPTIMAL (max rel error 2.9e-14)   rank 19
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -3.3038845413e+03
+primal objective 3.303884541340e+03  dual objective 3.303884541340e+03
+errors: primal 3.0e-18  dual (lambda_min) 2.9e-14  gap 0.0e+00
+  DIMACS errors: 3.0e-18 0.0e+00 0.0e+00 2.9e-14 0.0e+00 0.0e+00
+certified lower bound 3.303884534133e+03 (Z + 1.82e-09 I factored): gap to the objective 1.1e-09
+  Time:              0.36 s (reading 0.01 s)
+cuSKY profile: schol_factor                   33 calls      0.052 s

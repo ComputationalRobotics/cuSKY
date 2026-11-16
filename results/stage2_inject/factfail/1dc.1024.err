@@ -1,0 +1,34 @@
+cuSKY: dense Schur complement m = 6057 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 0.29 GB allocated, 20.4 of 21.1 GB free
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.001 s
+cuSKY: FP64 Cholesky m = 6057 reg 0.0e+00: info 6057 pmin -1.00e+00, load 0.001 s, potrf 0.039 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 6057 pmin -1.00e+00, load 0.000 s, potrf 0.016 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-10: info 6057 pmin -1.00e+00, load 0.000 s, potrf 0.016 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-08: info 0 pmin 1.00e+00, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-10: info 0 pmin 9.58e-01, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.5 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 7.93e-01, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 2.69e-01, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 2.00e-01, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 2.95e-02, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.5 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 1.35e-02, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 1.02e-03, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 5.56e-05, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.5 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 8.87e-06, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 1.45e-06, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.5 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 5.53e-08, load 0.000 s, potrf 0.016 s
+cuSKY: upload m = 6057: 0.16 GB in 0.006 s (24.6 GB/s, page-locked), mirror 0.000 s
+cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 3.05e-09, load 0.000 s, potrf 0.016 s
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 6057, peak device memory in use 0.64 GB
+cuSKY summary: uploads 13 (2.07 GB, 0.084 s, 24.6 GB/s; page-locking 0.009 s), mirror 0.006 s
+cuSKY summary: FP64 Cholesky 16 (3 failed) 0.282 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.008 s
+cuSKY summary: solves 151 calls / 201 columns 0.342 s, products 284 calls / 284 columns 0.179 s, triangular 0 0.000 s

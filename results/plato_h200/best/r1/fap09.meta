@@ -1,0 +1,6 @@
+node holygpu8a12402.rc.fas.harvard.edu job 60129687 start 2026-11-12T20:58:07-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/fap09.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/cusky-b22 sha256 5907039686872cf9ec40ccc85f43992b06b1dbdf786b6ea4548b52e8bb3733b3
+flags [-threads 12 -v -timelimit 3600 -mixed 0 -x /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol/best/fap09.X -y /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol/best/fap09.y -z /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol/best/fap09.Z] cores [16,17,18,19,20,21,22,23,24,25,26,27] OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=0 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_VERBOSE=1 
+0, NVIDIA H200, 0 MiB, 143771 MiB;
+exit 0 end 2026-11-12T20:58:13-05:00

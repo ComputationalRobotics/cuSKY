@@ -1,0 +1,31 @@
+== primal cand8, dual ref8 (02:29:51)
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/tools/cross_bound.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+== primal ref8, dual cand8 (02:29:51)
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/tools/cross_bound.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+== primal cand8, dual cand8 (02:29:51)
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/tools/cross_bound.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+== primal cand6, dual ref8 (02:29:51)
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/tools/cross_bound.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+== primal ref6, dual ref8 (02:29:51)
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/tools/cross_bound.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+== primal ref8, dual ref8 (02:29:51)
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/tools/cross_bound.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+done 02:29:51

@@ -1,0 +1,57 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.04s)
+chordal (moment form): no clique decomposition of block 1 (n = 500; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+matrix-free interior-point method first: m = 37467 and few dense blocks (-mftry 0 turns this off)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/theta102.dat-s: m = 37467, 1 SDP blocks (max n = 500), 0 LP variables, read 0.02s
+Schur routes: 13000 sparse-sparse, 24467 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+matrix-free IPM: m = 37467, 1 block(s), sum n^3 1.25e+08 (M v 5.00e+08 flops), 37966 nonzeros; A A' not formed (0.00s); rho 10, rmax 4, kmax 8000
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma   cg(pred,corr) k     kbulk    time
+  0 -1.30590170e+05 +0.00000000e+00 5.59e+03 2.50e+02 1.00e+00 5.84e+03 0.990 1.000 0.000     1     0     0 1.0e+00      0.3
+  1 -1.43214927e+03 -1.11812543e+04 5.59e+01 0.00e+00 7.73e-01 5.84e+01 0.991 1.000 0.000     1     1     0 1.1e+00      0.5
+  2 -1.43585411e+01 -1.11641431e+04 5.16e-01 3.97e-14 9.97e-01 5.83e-01 1.000 1.000 0.000     1     1     0 1.1e+00      0.8
+  3 -1.13408997e+00 -9.52457450e+03 9.71e-05 2.71e-17 1.00e+00 3.81e-02 1.000 0.952 0.000     2     1     0 1.2e+00      1.1
+  4 -1.18509851e+00 -4.53995600e+02 3.58e-07 1.86e-14 9.93e-01 1.81e-03 1.000 1.000 0.200     3     3     0 4.7e+00      1.4
+  5 -5.28664474e+00 -9.59475677e+01 1.22e-06 6.26e-16 8.87e-01 3.63e-04 1.000 0.781 0.186     7     6     0 1.6e+01      1.8
+  6 -2.54559293e+01 -5.40428084e+01 4.61e-06 3.21e-16 3.55e-01 1.14e-04 0.825 0.840 0.036    39    35  1749 3.9e+03      3.1
+  7 -3.54447672e+01 -4.10609895e+01 3.43e-06 1.78e-16 7.25e-02 2.25e-05 0.869 0.877 0.034    97    82  1801 8.3e+04      5.5
+  8 -3.78795410e+01 -3.87623510e+01 4.10e-06 8.76e-17 1.14e-02 3.53e-06 0.853 0.891 0.060   301   256  1961 3.9e+06     12.4
+matrix-free IPM: 301 CG steps a solve at iteration 8 after 97 (cap 3000): growing, the interior-point method with the factored Schur complement is cheaper
+matrix-free IPM: 8 iterations, 837 CG steps (52.3 per solve), 863 products M v (7.8s), preconditioner 2.7s (setup 0.6s), NT 0.5s, total 12.4s
+matrix-free interior-point method first: 2.1e-03 after 12.5 s; the factored method is not expected to finish in the 287 s left of the time limit: this result is kept
+status: SOLVED TO REDUCED ACCURACY (max rel error 2.1e-03)   iterations: 8
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 3.8283413366e+01
+  primal obj <C,X> = -3.8283413366e+01   dual obj b'y = -3.8444426334e+01
+  DIMACS errors: 5.3e-06 0.0e+00 0.0e+00 0.0e+00 2.1e-03 2.1e-03
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 1.14e-02 pinf 4.10e-06 dinf 8.76e-17 compl 1.14e-02)
+direction: NT
+(solver setup 0.000s)
+time: total 12.543s (read 0.023, presolve+analysis 0.024) | schur 7.787  chol/solve 2.733  dense 0.499  step 0.000  postsolve 0.010  setup 0.000  other 1.489
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   37,467 equality constraints, 1 semidefinite block (largest of order 500)
+  Preprocessing:     none applied
+  Solve:             matrix-free interior-point method (conjugate gradients), 8 iterations
+                     matrix-free interior-point method, tried first automatically (-mftry): its result is returned (12.5 s)
+  Time:              12.54 s (presolve 0.02, solve and re-solves 12.52; reading the file 0.02 s more)
+  Number of threads: 12 (forced by user)
+  Status:            SOLVED TO REDUCED ACCURACY (DIMACS error 2.1e-03)
+  Objective:         primal <C,X> = -3.8283413366e+01, dual b'y = -3.8444426334e+01
+  DIMACS errors:     pinf 5.3e-06, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 0.0e+00, gap 2.1e-03, compl 2.1e-03
+Solved to DIMACS error 2.1e-03
+For the default interior-point method:
+  -mfipm 0
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY profile: mfipm_solve                     1 calls     12.404 s
+cuSKY profile: facial_reduction                2 calls      0.018 s
+cuSKY profile: postsolve                       1 calls      0.010 s
+cuSKY profile: ps_lammin_tol                   2 calls      0.004 s
+cuSKY profile: remove_dependent_rows           2 calls      0.003 s
+cuSKY profile: lifted_faces                    2 calls      0.001 s
+cuSKY profile: clique_faces                    2 calls      0.000 s

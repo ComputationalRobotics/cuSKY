@@ -1,0 +1,103 @@
+
+╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                                            ║
+║                            L                           RRRRRR           A          DDDDDD         SSSSSS   ║
+║                            L                           R     R         A A         D     D       S         ║
+║   CCCCC       U    U       L              OOOO         R     R        A   A        D     D       S         ║
+║  C            U    U       L             O    O        RRRRRR        AAAAAAA       D     D        SSSSSS   ║
+║  C            U    U       L             O    O        R    R        A     A       D     D              S  ║
+║  C            U    U       L             O    O        R     R       A     A       D     D              S  ║
+║   CCCCC        UUUU        LLLLLLL        OOOO         R     R       A     A       DDDDDD         SSSSSS   ║
+║                                                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+@ Solver Parameters
+    ┌──────────────────┬───────────────┐
+  ↳ │ Parameter        │ Value         │
+    ├──────────────────┼───────────────┤
+    │ initRho          │ 0.00e+00      │
+    │ rhoMax           │ 5.00e+03      │
+    │ maxALMIter       │ 200           │
+    │ maxADMMIter      │ 10000         │
+    │ timesLogRank     │ 2.00          │
+    │ constRank        │ [-1]          │
+    │ ALMRhoFactor     │ 2.00          │
+    │ ADMMRhoFreq      │ 5             │
+    │ ADMMRhoFactor    │ 1.20          │
+    │ phase1Tol        │ 1.00e-03      │
+    │ phase2Tol        │ 1.00e-05      │
+    │ timeSecLimit     │ 3600.00       │
+    │ heuristicFactor  │ 1.00          │
+    │ lbfgsListLength  │ 2             │
+    │ reoptLevel       │ 4             │
+    │ dyrankLevel      │ 2             │
+    │ enhancementMode  │ true          │
+    │ accLevel         │ 1             │
+    └──────────────────┴───────────────┘
+
+➔ Reading Problem File ✅ (0.00 seconds) 
+
+@ Problem Information
+  ↳ sdp block dims: [2]
+  ↳ lp dim: 0
+  ↳ number of constraints: 2
+  ↳ special sparse A: maxcut-diagonal, terms=2
+
+@ Storage Format (S --- Sparse or D --- Dense)
+  ↳ objective matrices: [D]
+  ↳ vectorized objective matrix: D
+
+➔ Transfering Date To GPU ✅ (0.19 seconds) 
+
+➔ Initializing GPU Solver ✅ (0.00 seconds) 
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                             Start Phase I: ALM                                             │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Initial Ranks: [2]                                                                                         │
+├──────┬─────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────────┬──────────┤
+│ Iter │ In Iter │ P Obj       │ D Obj       │ P Infea 1   │ P Infea Inf │ PD Gap      │ Rho      │ Time     │
+├──────┼─────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────────┼──────────┤
+│ 1    │ 6       │ -4.8226e+00 │ -1.9959e+00 │ 6.6530e-01  │ 9.9795e-01  │ 3.6154e-01  │ 1.41e+00 │ 0.36     │
+│ 2    │ 7       │ -2.0029e+00 │ -2.0000e+00 │ 1.7869e-03  │ 2.6803e-03  │ 5.7411e-04  │ 5.66e+00 │ 0.56     │
+│ 3    │ 8       │ -2.0004e+00 │ -2.0021e+00 │ 2.2767e-04  │ 3.4150e-04  │ 3.4744e-04  │ 1.13e+01 │ 0.56     │
+└──────┴─────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴──────────┴──────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                          Switch To Phase II: ADMM                                          │
+├──────┬─────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────────┬──────────┤
+│ Iter │ CG Iter │ P Obj       │ D Obj       │ P Infea 1   │ P Infea Inf │ PD Gap      │ Rho      │ Time     │
+├──────┼─────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────────┼──────────┤
+│ 3    │ 13      │ -2.0000e+00 │ -2.0000e+00 │ 1.7014e-08  │ 2.5520e-08  │ 2.0245e-07  │ 1.13e+01 │ 0.56     │
+└──────┴─────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴──────────┴──────────┘
+
+➔ Initial Solving Finished ✅ (0.56 seconds)
+
+➔ Evaluating Dual Infeasibility ✅ (1.76 seconds) 
+
+@ Solution Information
+    ┌────────────────────────────────┬───────────────┐
+  ↳ │ Name                           │ Value         │
+    ├────────────────────────────────┼───────────────┤
+    │ primal objective value         │ -2.000000e+00 │
+    │ dual objective value           │ -1.999999e+00 │
+    │ primal infeasibility (DIMACS)  │ 1.701350e-08  │
+    │ dual infeasibility (DIMACS)    │ 2.368304e-07  │
+    │ primal dual gap (DIMACS)       │ 2.024496e-07  │
+    └────────────────────────────────┴───────────────┘
+
+➔ Evaluating Dual Infeasibility ✅ (0.00 seconds) 
+
+@ Solution Information
+    ┌────────────────────────────────┬───────────────┐
+  ↳ │ Name                           │ Value         │
+    ├────────────────────────────────┼───────────────┤
+    │ primal objective value         │ -2.000000e+00 │
+    │ dual objective value           │ -1.999999e+00 │
+    │ primal infeasibility (DIMACS)  │ 1.701350e-08  │
+    │ dual infeasibility (DIMACS)    │ 2.368304e-07  │
+    │ primal dual gap (DIMACS)       │ 2.019963e-07  │
+    └────────────────────────────────┴───────────────┘
+
+➔ Problem Solved ✅ (0.56 seconds)
+

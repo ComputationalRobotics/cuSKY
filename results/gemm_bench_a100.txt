@@ -1,0 +1,13 @@
+srun: job 60302124 queued and waiting for resources
+srun: job 60302124 has been allocated resources
+NVIDIA A100-SXM4-40GB, 00000000:31:00.0, 1410 MHz
+n  5477  atomics not allowed     44.35 ms    7.41 TF/s
+n  5477  atomics allowed         44.35 ms    7.41 TF/s
+n  5504  atomics not allowed     44.48 ms    7.50 TF/s
+n  5504  atomics allowed         44.48 ms    7.50 TF/s
+n  6513  atomics not allowed     73.87 ms    7.48 TF/s
+n  6513  atomics allowed         73.86 ms    7.48 TF/s
+n  6528  atomics not allowed     73.86 ms    7.53 TF/s
+n  6528  atomics allowed         73.86 ms    7.53 TF/s
+n  4096  atomics not allowed     18.36 ms    7.49 TF/s
+n  4096  atomics allowed         18.36 ms    7.49 TF/s

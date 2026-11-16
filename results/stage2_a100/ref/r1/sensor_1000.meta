@@ -1,0 +1,6 @@
+node holygpu7c26204.rc.fas.harvard.edu job 59840365 start 2026-11-11T18:31:24-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/sensor_1000.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/brisk-ref-b6 sha256 f779912cce3e15e8c2178c8a9e3893242acc65139c69471ba24ce1d244d0ba10
+flags [-threads 8 -v -timelimit 3600  ] cores [39,40,41,42,43,44,45,46] OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=MIG-994f4d72-053c-510f-bcfe-9424d52cdfcf 
+0, NVIDIA A100-SXM4-40GB, 1215 MiB, 40960 MiB;
+exit 0 end 2026-11-11T18:31:38-05:00

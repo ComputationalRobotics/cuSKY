@@ -1,0 +1,149 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-7aeed640-592c-3abf-3200-6a5724f43c81)
+  MIG 3g.20gb     Device  0: (UUID: MIG-37e22da3-01d1-5528-ad44-005d3158089a)
+cores 40,41,42,43,48,49,50,51
+== nohost theta12: identical (72 lines after removing times) 
+time: total 14.564s (read 0.027, presolve+analysis 0.083) | schur 1.276  chol/solve 3.281  dense 1.248  step 0.424  postsolve 0.015  setup 0.386  other 7.850
+time: total 13.515s (read 0.027, presolve+analysis 0.084) | schur 0.311  chol/solve 3.279  dense 1.260  step 0.434  postsolve 0.015  setup 0.219  other 7.911
+== nohost NH3_1-A1_STO-6GN10r16g1T2_5: identical (55 lines after removing times) 
+time: total 17.103s (read 0.085, presolve+analysis 0.282) | schur 4.146  chol/solve 0.195  dense 8.530  step 3.175  postsolve 0.048  setup 0.370  other 0.357
+time: total 17.226s (read 0.086, presolve+analysis 0.286) | schur 4.095  chol/solve 0.229  dense 8.584  step 3.238  postsolve 0.048  setup 0.388  other 0.357
+== nohost fap09: identical (75 lines after removing times) 
+time: total 7.845s (read 0.044, presolve+analysis 1.313) | schur 1.375  chol/solve 3.868  dense 0.482  step 0.127  postsolve 0.004  setup 0.257  other 0.419
+time: total 6.789s (read 0.044, presolve+analysis 1.306) | schur 0.287  chol/solve 3.860  dense 0.474  step 0.125  postsolve 0.004  setup 0.253  other 0.481
+== nohost 1dc.1024: identical (60 lines after removing times) 
+time: total 3.808s (read 0.078, presolve+analysis 0.401) | schur 0.298  chol/solve 0.528  dense 1.421  step 0.632  postsolve 0.086  setup 0.212  other 0.229
+time: total 3.693s (read 0.080, presolve+analysis 0.398) | schur 0.144  chol/solve 0.527  dense 1.415  step 0.649  postsolve 0.082  setup 0.255  other 0.222
+== nohost theta102: identical (73 lines after removing times) 
+time: total 54.775s (read 0.025, presolve+analysis 0.079) | schur 5.529  chol/solve 24.308  dense 1.109  step 0.409  postsolve 0.010  setup 0.265  other 23.066
+time: total 50.712s (read 0.035, presolve+analysis 0.079) | schur 1.270  chol/solve 24.293  dense 1.133  step 0.411  postsolve 0.010  setup 0.227  other 23.289
+== nohost neosfbr30e8: identical (72 lines after removing times) 
+time: total 78.668s (read 0.392, presolve+analysis 0.627) | schur 17.408  chol/solve 10.436  dense 8.107  step 1.154  postsolve 0.085  setup 1.926  other 38.926
+time: total 76.951s (read 0.411, presolve+analysis 0.640) | schur 14.828  chol/solve 10.431  dense 8.279  step 1.241  postsolve 0.085  setup 2.029  other 39.419
+== G60_mb: G60_mb         SAME status ref [OPTIMAL] new [OPTIMAL] | its 16 -> 16 | pobj rel diff 5.2e-11 dobj 0.0e+00 | DIMACS ref [6.4e-14 1.0e-12 0.0e+00 9.4e-12 2.3e-09 2.4e-09] new [2.8e-13 0.0e+00 0.0e+00 9.3e-12 2.4e-09 2.4e-09] | total 232.185 -> 86.433 s, chol/solve 0.446 -> 0.449 s
+cuSKY dense offload: gemm 122 calls 17.457 s (transfers 6.176 s, 4792.0 GF/s); potrf 52 calls 2.931 s (transfers 1.756 s, 2027.6 GF/s); potri_full 17 calls 2.054 s (transfers 0.578 s, 1892.0 GF/s); total 22.443 s
+time: total 232.185s (read 6.776, presolve+analysis 25.607) | schur 1.839  chol/solve 0.446  dense 165.082  step 18.808  postsolve 14.512  setup 4.543  other 1.348
+time: total 86.433s (read 6.751, presolve+analysis 25.431) | schur 1.821  chol/solve 0.449  dense 32.042  step 11.037  postsolve 10.367  setup 4.097  other 1.189
+cuSKY profile: brisk_solve                     1 calls    191.855 s
+cuSKY profile: brisk_solve_impl                1 calls    191.855 s
+cuSKY profile: pdgemm n>=4096                123 calls    143.534 s
+cuSKY profile: facial_reduction                1 calls     18.282 s
+cuSKY profile: brisk_dpotrf n>=4096           53 calls     15.344 s
+cuSKY profile: postsolve                       1 calls     14.512 s
+cuSKY profile: try_step                       32 calls     10.113 s
+cuSKY profile: brisk_dpotri_full n>=4096      17 calls      9.339 s
+cuSKY profile: sdp_maxstep_lam                66 calls      7.868 s
+cuSKY profile: maxstep                        64 calls      7.816 s
+cuSKY profile: ps_lammin_tol                   4 calls      6.721 s
+cuSKY profile: remove_dependent_rows           1 calls      1.850 s
+cuSKY profile: pdsymm n>=4096                  2 calls      0.539 s
+cuSKY profile: schur_factor                   17 calls      0.436 s
+== inc_1200: inc_1200       SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 30 -> 33 | pobj rel diff 9.1e-06 dobj 8.6e-06 | DIMACS ref [3.4e-13 1.1e-09 0.0e+00 1.0e-12 -4.3e-08 -4.3e-08] new [1.4e-12 2.4e-09 0.0e+00 1.0e-12 -2.1e-07 -2.1e-07] | total 60.235 -> 41.535 s, chol/solve 1.491 -> 1.828 s
+cuSKY dense offload: gemm 766 calls 1.993 s (transfers 1.561 s, 1325.0 GF/s); symm 63 calls 0.171 s (transfers 0.132 s, 1272.8 GF/s); trsm 320 calls 0.986 s (transfers 0.596 s, 559.1 GF/s); trmm 164 calls 0.423 s (transfers 0.314 s, 668.4 GF/s); potrf 125 calls 0.391 s (transfers 0.300 s, 183.6 GF/s); potri_full 34 calls 0.171 s (transfers 0.053 s, 228.2 GF/s); sytrd 79 calls 1.486 s (transfers 0.167 s, 122.1 GF/s); syevd 3 calls 0.074 s (transfers 0.005 s, 631.2 GF/s); total 5.696 s
+time: total 60.235s (read 0.193, presolve+analysis 1.355) | schur 9.547  chol/solve 1.491  dense 34.498  step 4.299  postsolve 0.691  setup 0.772  other 7.583
+time: total 41.535s (read 0.193, presolve+analysis 1.351) | schur 10.466  chol/solve 1.828  dense 18.547  step 3.412  postsolve 0.618  setup 0.731  other 4.582
+cuSKY profile: brisk_solve                     1 calls     57.477 s
+cuSKY profile: brisk_solve_impl                1 calls     57.477 s
+cuSKY profile: hsd_run                         1 calls     50.471 s
+cuSKY profile: pdgemm n<4096                 787 calls     14.872 s
+cuSKY profile: eig_outside_                   77 calls     11.875 s
+cuSKY profile: brisk_dsytrd_low n<4096        77 calls      4.580 s
+cuSKY profile: aug_endgame                     1 calls      3.288 s
+cuSKY profile: sdp_maxstep_lam               426 calls      3.112 s
+cuSKY profile: maxstep                       418 calls      3.088 s
+cuSKY profile: pdtrsm n<4096                 308 calls      2.744 s
+cuSKY profile: polish_xmetric                  2 calls      1.752 s
+cuSKY profile: brisk_dpotrf n<4096           110 calls      1.695 s
+cuSKY profile: ps_lammin_tol                  14 calls      1.433 s
+cuSKY profile: postsolve                       2 calls      1.396 s
+== shmup5: shmup5         SAME status ref [OPTIMAL] new [OPTIMAL] | its 120 -> 120 | pobj rel diff 1.2e-08 dobj 1.2e-08 | DIMACS ref [1.0e-13 1.9e-11 0.0e+00 1.0e-12 5.6e-09 5.6e-09] new [1.1e-13 3.0e-12 0.0e+00 1.0e-12 5.5e-09 5.5e-09] | total 117.640 -> 109.145 s, chol/solve 0.808 -> 0.807 s
+cuSKY dense offload: potrf 808 calls 4.069 s (transfers 3.192 s, 440.9 GF/s); total 4.069 s
+time: total 117.640s (read 0.034, presolve+analysis 3.007) | schur 12.452  chol/solve 0.808  dense 26.733  step 25.274  postsolve 5.278  setup 0.516  other 43.571
+time: total 109.145s (read 0.034, presolve+analysis 2.995) | schur 12.397  chol/solve 0.807  dense 26.815  step 20.123  postsolve 4.747  setup 0.461  other 40.801
+cuSKY profile: brisk_solve                     2 calls    176.972 s
+cuSKY profile: brisk_solve_impl                2 calls    176.972 s
+cuSKY profile: hsd_run                         1 calls     71.325 s
+cuSKY profile: sdp_maxstep_lam              3256 calls     19.985 s
+cuSKY profile: maxstep                       808 calls     19.877 s
+cuSKY profile: try_step                      240 calls     11.792 s
+cuSKY profile: brisk_dpotrf n<4096           808 calls     10.479 s
+cuSKY profile: ps_lammin_tol                  20 calls      6.345 s
+cuSKY profile: ps_lammin                      10 calls      5.701 s
+cuSKY profile: ps_measure_xc                   1 calls      3.886 s
+cuSKY profile: probe_polish                    1 calls      1.422 s
+cuSKY profile: postsolve                       1 calls      1.393 s
+cuSKY profile: measure_candidate               1 calls      1.378 s
+cuSKY profile: cand_lammin                     8 calls      1.304 s
+== NH4+.1A1.STO6GN.r18: NH4+.1A1.STO6GN.r18 SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 24 -> 24 | pobj rel diff 5.8e-08 dobj 4.8e-08 | DIMACS ref [9.4e-11 0.0e+00 0.0e+00 6.9e-11 2.3e-08 2.4e-08] new [1.0e-10 0.0e+00 0.0e+00 8.6e-11 2.8e-08 2.9e-08] | total 78.797 -> 59.062 s, chol/solve 7.134 -> 7.107 s
+cuSKY dense offload: gemm 956 calls 1.867 s (transfers 1.491 s, 1195.6 GF/s); symm 12 calls 0.024 s (transfers 0.018 s, 1171.9 GF/s); trsm 348 calls 0.813 s (transfers 0.493 s, 499.6 GF/s); trmm 176 calls 0.354 s (transfers 0.259 s, 579.9 GF/s); potrf 124 calls 0.345 s (transfers 0.262 s, 139.9 GF/s); potri_full 50 calls 0.211 s (transfers 0.066 s, 184.5 GF/s); sytrd 86 calls 1.252 s (transfers 0.152 s, 106.9 GF/s); syevd 6 calls 0.112 s (transfers 0.009 s, 562.5 GF/s); total 4.979 s
+time: total 78.797s (read 0.155, presolve+analysis 0.173) | schur 19.326  chol/solve 7.134  dense 30.018  step 5.414  postsolve 0.462  setup 0.550  other 15.721
+time: total 59.062s (read 0.154, presolve+analysis 0.173) | schur 19.298  chol/solve 7.107  dense 12.884  step 4.568  postsolve 0.401  setup 0.569  other 14.060
+cuSKY profile: brisk_solve                     1 calls     77.577 s
+cuSKY profile: brisk_solve_impl                1 calls     77.577 s
+cuSKY profile: hsd_run                         1 calls     62.855 s
+cuSKY profile: pdgemm n<1024                   0 calls      0.000 s   (+ 376752 calls in parallel regions, 36.815 thread-s)
+cuSKY profile: pdgemm n<4096                1046 calls     15.219 s   (+ 14400 calls in parallel regions, 2.410 thread-s)
+cuSKY profile: polish_xmetric                  1 calls     13.521 s
+cuSKY profile: sqrt_restore                    1 calls     13.030 s
+cuSKY profile: eig_outside_                   88 calls      6.483 s   (+ 674 calls in parallel regions, 0.915 thread-s)
+cuSKY profile: sdp_maxstep_lam              5981 calls      4.146 s
+cuSKY profile: maxstep                       298 calls      4.076 s
+cuSKY profile: brisk_dsytrd_low n<4096        88 calls      4.026 s
+cuSKY profile: pdgemm n<256                    0 calls      0.000 s   (+ 242830 calls in parallel regions, 3.418 thread-s)
+cuSKY profile: ps_lammin_tol                 129 calls      1.843 s
+cuSKY profile: pdtrsm n<4096                 356 calls      1.720 s
+== AlH_1-Sigma+_STO-6GN14r20g1T2_5: AlH_1-Sigma+_STO-6GN14r20g1T2_5 SAME status ref [OPTIMAL] new [OPTIMAL] | its 26 -> 25 | pobj rel diff 7.0e-09 dobj 5.4e-09 | DIMACS ref [7.2e-13 0.0e+00 0.0e+00 7.1e-12 2.0e-09 2.0e-09] new [5.9e-11 0.0e+00 0.0e+00 5.9e-12 1.2e-09 1.5e-09] | total 222.835 -> 189.119 s, chol/solve 1.253 -> 1.187 s
+cuSKY dense offload: gemm 90 calls 0.346 s (transfers 0.262 s, 1572.6 GF/s); symm 452 calls 1.951 s (transfers 1.489 s, 1412.8 GF/s); trsm 352 calls 1.595 s (transfers 1.003 s, 672.6 GF/s); trmm 176 calls 0.696 s (transfers 0.504 s, 770.5 GF/s); potrf 140 calls 0.567 s (transfers 0.445 s, 250.8 GF/s); potri_full 52 calls 0.344 s (transfers 0.129 s, 307.3 GF/s); sytrd 88 calls 2.376 s (transfers 0.252 s, 150.5 GF/s); total 7.876 s
+time: total 222.835s (read 0.278, presolve+analysis 0.279) | schur 60.529  chol/solve 1.253  dense 141.075  step 12.492  postsolve 1.099  setup 0.946  other 5.162
+time: total 189.119s (read 0.281, presolve+analysis 0.283) | schur 58.202  chol/solve 1.187  dense 114.153  step 9.158  postsolve 0.708  setup 0.942  other 4.487
+cuSKY profile: brisk_solve                     1 calls    221.448 s
+cuSKY profile: brisk_solve_impl                1 calls    221.448 s
+cuSKY profile: hsd_run                         1 calls    220.475 s
+cuSKY profile: eig_outside_                   94 calls     13.496 s   (+ 822 calls in parallel regions, 2.341 thread-s)
+cuSKY profile: pdsymm n<4096                 472 calls     15.197 s
+cuSKY profile: brisk_dsytrd_low n<4096        94 calls      8.707 s
+cuSKY profile: sdp_maxstep_lam              6895 calls      8.456 s
+cuSKY profile: maxstep                       326 calls      8.415 s
+cuSKY profile: pdgemm n<1024                   0 calls      0.000 s   (+ 2148 calls in parallel regions, 6.945 thread-s)
+cuSKY profile: pdtrsm n<4096                 376 calls      4.747 s
+cuSKY profile: try_step                       54 calls      4.064 s
+cuSKY profile: brisk_dpotrf n<4096           148 calls      3.983 s
+cuSKY profile: pdgemm n<4096                 176 calls      3.130 s
+cuSKY profile: pdtrmm n<4096                 188 calls      2.427 s
+== diamond_patch: diamond_patch  DIFF status ref [NUMERICAL DIFFICULTIES] new [SOLVED TO REDUCED ACCURACY] | its 73 -> 72 | pobj rel diff 3.9e-06 dobj 5.4e-07 | DIMACS ref [5.7e-13 2.4e-05 0.0e+00 0.0e+00 -2.0e-06 -2.0e-06] new [2.3e-13 7.5e-07 0.0e+00 0.0e+00 1.5e-07 1.5e-07] | total 387.837 -> 333.188 s, chol/solve 1.628 -> 1.501 s
+cuSKY dense offload: symm 2 calls 0.260 s (transfers 0.168 s, 2527.9 GF/s); trmm 2 calls 0.123 s (transfers 0.064 s, 2662.3 GF/s); potrf 142 calls 5.219 s (transfers 3.453 s, 1489.9 GF/s); syevd 1 calls 0.780 s (transfers 0.024 s, 1896.9 GF/s); total 6.382 s
+time: total 387.837s (read 0.017, presolve+analysis 1.263) | schur 94.352  chol/solve 1.628  dense 86.994  step 32.451  postsolve 1.779  setup 1.408  other 167.962
+time: total 333.188s (read 0.016, presolve+analysis 1.261) | schur 90.241  chol/solve 1.501  dense 82.494  step 20.400  postsolve 1.337  setup 1.172  other 134.781
+cuSKY profile: brisk_solve                     2 calls    659.292 s
+cuSKY profile: brisk_solve_impl                2 calls    659.292 s
+cuSKY profile: hsd_run                         1 calls    224.822 s
+cuSKY profile: polish_xmetric                  2 calls     48.227 s
+cuSKY profile: sqrt_restore                    1 calls     34.929 s
+cuSKY profile: brisk_dpotrf n>=4096          149 calls     22.900 s
+cuSKY profile: sym_eig                         1 calls     22.090 s
+cuSKY profile: try_step                      147 calls     21.758 s
+cuSKY profile: sdp_maxstep_lam               540 calls     20.018 s
+cuSKY profile: maxstep                       534 calls     19.904 s
+cuSKY profile: pdsymm n>=4096                  2 calls      5.012 s
+cuSKY profile: postsolve                       2 calls      2.665 s
+cuSKY profile: ps_lammin_tol                   4 calls      2.241 s
+cuSKY profile: schur_factor                   75 calls      1.533 s
+== biomedP: biomedP        SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 31 -> 24 | pobj rel diff 1.7e-08 dobj 2.0e-08 | DIMACS ref [6.7e-11 1.0e-12 0.0e+00 6.3e-16 1.0e-08 1.0e-08] new [5.6e-11 1.0e-12 0.0e+00 9.5e-13 8.8e-09 1.3e-08] | total 689.118 -> 277.785 s, chol/solve 0.907 -> 0.545 s
+cuSKY dense offload: gemm 243 calls 29.178 s (transfers 11.205 s, 4601.8 GF/s); symm 52 calls 6.347 s (transfers 2.430 s, 4526.7 GF/s); trmm 2 calls 0.183 s (transfers 0.091 s, 3017.8 GF/s); potrf 95 calls 4.633 s (transfers 2.853 s, 1888.8 GF/s); potri_full 25 calls 2.632 s (transfers 0.770 s, 1749.6 GF/s); syevd 4 calls 4.749 s (transfers 0.122 s, 2094.2 GF/s); total 47.722 s
+time: total 689.118s (read 4.059, presolve+analysis 24.818) | schur 3.012  chol/solve 0.907  dense 277.559  step 26.886  postsolve 39.221  setup 4.398  other 312.318
+time: total 277.785s (read 4.002, presolve+analysis 24.471) | schur 1.991  chol/solve 0.545  dense 44.060  step 10.739  postsolve 11.886  setup 4.242  other 179.850
+cuSKY profile: brisk_solve                     1 calls    606.379 s
+cuSKY profile: brisk_solve_impl                1 calls    606.379 s
+cuSKY profile: pdgemm n>=4096                304 calls    279.176 s
+cuSKY profile: aug_endgame                     1 calls    275.439 s
+cuSKY profile: pdsymm n>=4096                 58 calls     64.923 s
+cuSKY profile: postsolve                       2 calls     57.625 s
+cuSKY profile: nt_scaling                      1 calls     43.336 s
+cuSKY profile: nt_eig                          1 calls     39.088 s
+cuSKY profile: sym_eig                         1 calls     39.088 s
+cuSKY profile: brisk_dpotrf n>=4096          128 calls     28.030 s
+cuSKY profile: facial_reduction                1 calls     19.210 s
+cuSKY profile: try_step                       62 calls     16.183 s
+cuSKY profile: brisk_dpotri_full n>=4096      32 calls     14.365 s
+cuSKY profile: ps_lammin_tol                  15 calls     14.322 s
+ALLDONE

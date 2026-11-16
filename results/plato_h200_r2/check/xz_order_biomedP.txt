@@ -1,0 +1,8 @@
+== best2
+den 6.819903e+01  sum |X_q Z_q| 1.269e+10  (|C.X| 3.360e+01)
+err6 sequential (BRISK's order) -1.846e-10   pairwise (numpy, the checker) +2.395e-09   correctly rounded +2.376e-09
+err6 in the log -1.800e-10
+== ref
+den 6.819903e+01  sum |X_q Z_q| 7.252e+07  (|C.X| 3.360e+01)
+err6 sequential (BRISK's order) +1.057e-08   pairwise (numpy, the checker) +1.058e-08   correctly rounded +1.058e-08
+err6 in the log +1.100e-08

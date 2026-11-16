@@ -1,0 +1,6 @@
+node holygpu7c26105.rc.fas.harvard.edu job 59850995 start 2026-11-11T19:30:20-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/taha1b.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/cusky-b6 sha256 e469be5bc8b5c6f9903a9d4103bc08e63db13679c9ae59d0e4b01c86acc5929c
+flags [-threads 8 -v -timelimit 3600 -mixed 0 ] cores [0,1,16,17,18,24,25,26] OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=MIG-c09c7c27-9b0d-56f0-abdb-5d89f9c5b36c CUSKY_VERBOSE=1 
+0, NVIDIA A100-SXM4-40GB, 9334 MiB, 40960 MiB;
+exit 10 end 2026-11-11T19:30:22-05:00

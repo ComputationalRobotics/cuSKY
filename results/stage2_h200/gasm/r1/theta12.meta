@@ -1,0 +1,6 @@
+node holygpu8a12201.rc.fas.harvard.edu job 59835390 start 2026-11-11T22:48:21-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/theta12.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/cusky-b10 sha256 9d9b64168a50ffe2b01d57728825f44149564b984ef0633b58b080fb0c8d0a05
+flags [-threads 12 -v -timelimit 3600  ] cores [72,73,74,75,76,77,78,79,80,81,82,83] OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=0 CUSKY_GPUASM=1 CUSKY_VERBOSE=1 
+0, NVIDIA H200, 0 MiB, 143771 MiB;
+exit 0 end 2026-11-11T22:48:37-05:00

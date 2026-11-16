@@ -1,0 +1,74 @@
+core groups: [13,14,15,24,25,26,27,28,29,30,34,35] [36,37,47,48,49,50,51,52,53,55,56,57] [58,59,68,69,74,75,76,77,80,81,82,83] [84,85,86,87,88,95,96,97,98,99,101,102]
+rose15 campaign vs ref: first difference at cleaned line 15:
+  a: 0 -9.33333333e+00 -9.33333333e+00 8.39e+00 8.47e+00 4.13e-14 1.45e+00 0.000 0.000 0.000 0.05 kap/mu
+  b: 0 -9.33333333e+00 -9.33333333e+00 8.39e+00 8.47e+00 4.13e-14 1.45e+00 0.000 0.000 0.000 0.06 kap/mu
+rose15 campaign vs cusky0: first difference at cleaned line 15:
+  a: 0 -9.33333333e+00 -9.33333333e+00 8.39e+00 8.47e+00 4.13e-14 1.45e+00 0.000 0.000 0.000 0.05 kap/mu
+  b: 0 -9.33333333e+00 -9.33333333e+00 8.39e+00 8.47e+00 4.13e-14 1.45e+00 0.000 0.000 0.000 0.04 kap/mu
+rose15 campaign vs cuskyF: first difference at cleaned line 15:
+  a: 0 -9.33333333e+00 -9.33333333e+00 8.39e+00 8.47e+00 4.13e-14 1.45e+00 0.000 0.000 0.000 0.05 kap/mu
+  b: 0 -9.33333333e+00 -9.33333333e+00 8.39e+00 8.47e+00 4.13e-14 1.45e+00 0.000 0.000 0.000 0.03 kap/mu
+taha1a campaign vs ref: first difference at cleaned line 16:
+  a: 0 +1.20000000e+00 +0.00000000e+00 4.08e+00 3.18e+01 5.45e-01 3.00e-01 0.000 0.000 0.000 0.26 kap/mu
+  b: 0 +1.20000000e+00 +0.00000000e+00 4.08e+00 3.18e+01 5.45e-01 3.00e-01 0.000 0.000 0.000 0.31 kap/mu
+taha1a campaign vs cusky0: first difference at cleaned line 16:
+  a: 0 +1.20000000e+00 +0.00000000e+00 4.08e+00 3.18e+01 5.45e-01 3.00e-01 0.000 0.000 0.000 0.26 kap/mu
+  b: 0 +1.20000000e+00 +0.00000000e+00 4.08e+00 3.18e+01 5.45e-01 3.00e-01 0.000 0.000 0.000 0.24 kap/mu
+taha1a campaign vs cuskyF: first difference at cleaned line 16:
+  a: 0 +1.20000000e+00 +0.00000000e+00 4.08e+00 3.18e+01 5.45e-01 3.00e-01 0.000 0.000 0.000 0.26 kap/mu
+  b: 0 +1.20000000e+00 +0.00000000e+00 4.08e+00 3.18e+01 5.45e-01 3.00e-01 0.000 0.000 0.000 0.24 kap/mu
+mater-6 campaign vs ref: first difference at cleaned line 10:
+  a: 0 +1.07247605e+00 +0.00000000e+00 8.53e+03 1.17e+02 5.17e-01 1.07e+00 0.000 0.000 0.000 1.41 kap/mu
+  b: 0 +1.07247605e+00 +0.00000000e+00 8.53e+03 1.17e+02 5.17e-01 1.07e+00 0.000 0.000 0.000 1.45 kap/mu
+mater-6 campaign vs cusky0: first difference at cleaned line 10:
+  a: 0 +1.07247605e+00 +0.00000000e+00 8.53e+03 1.17e+02 5.17e-01 1.07e+00 0.000 0.000 0.000 1.41 kap/mu
+  b: 0 +1.07247605e+00 +0.00000000e+00 8.53e+03 1.17e+02 5.17e-01 1.07e+00 0.000 0.000 0.000 1.37 kap/mu
+mater-6 campaign vs cuskyF: first difference at cleaned line 10:
+  a: 0 +1.07247605e+00 +0.00000000e+00 8.53e+03 1.17e+02 5.17e-01 1.07e+00 0.000 0.000 0.000 1.41 kap/mu
+  b: 0 +1.07247605e+00 +0.00000000e+00 8.53e+03 1.17e+02 5.17e-01 1.07e+00 0.000 0.000 0.000 1.37 kap/mu
+yalsdp campaign vs ref: first difference at cleaned line 12:
+  a: 0 -1.53273156e-02 -1.53273155e-02 1.23e-09 1.73e+01 1.67e-11 4.00e-03 0.000 0.000 0.000 2.20 kap/mu
+  b: 0 -1.53273156e-02 -1.53273155e-02 1.23e-09 1.73e+01 1.67e-11 4.00e-03 0.000 0.000 0.000 2.35 kap/mu
+yalsdp campaign vs cusky0: first difference at cleaned line 12:
+  a: 0 -1.53273156e-02 -1.53273155e-02 1.23e-09 1.73e+01 1.67e-11 4.00e-03 0.000 0.000 0.000 2.20 kap/mu
+  b: 0 -1.53273156e-02 -1.53273155e-02 1.23e-09 1.73e+01 1.67e-11 4.00e-03 0.000 0.000 0.000 2.24 kap/mu
+yalsdp campaign vs cuskyF: first difference at cleaned line 12:
+  a: 0 -1.53273156e-02 -1.53273155e-02 1.23e-09 1.73e+01 1.67e-11 4.00e-03 0.000 0.000 0.000 2.20 kap/mu
+  b: 0 -1.53273156e-02 -1.53273155e-02 1.23e-09 1.73e+01 1.67e-11 4.00e-03 0.000 0.000 0.000 2.24 kap/mu
+neu2c campaign vs ref: first difference at cleaned line 13:
+  a: 0 +3.40602706e+02 +0.00000000e+00 3.16e+00 3.48e+01 9.97e-01 3.00e-01 0.000 0.000 0.000 0.20 kap/mu
+  b: 0 +3.40602706e+02 +0.00000000e+00 3.16e+00 3.48e+01 9.97e-01 3.00e-01 0.000 0.000 0.000 0.25 kap/mu
+neu2c campaign vs cusky0: first difference at cleaned line 13:
+  a: 0 +3.40602706e+02 +0.00000000e+00 3.16e+00 3.48e+01 9.97e-01 3.00e-01 0.000 0.000 0.000 0.20 kap/mu
+  b: 0 +3.40602706e+02 +0.00000000e+00 3.16e+00 3.48e+01 9.97e-01 3.00e-01 0.000 0.000 0.000 0.17 kap/mu
+neu2c campaign vs cuskyF: first difference at cleaned line 13:
+  a: 0 +3.40602706e+02 +0.00000000e+00 3.16e+00 3.48e+01 9.97e-01 3.00e-01 0.000 0.000 0.000 0.20 kap/mu
+  b: 0 +3.40602706e+02 +0.00000000e+00 3.16e+00 3.48e+01 9.97e-01 3.00e-01 0.000 0.000 0.000 0.17 kap/mu
+vibra4 campaign vs ref: first difference at cleaned line 75:
+  a: 0 +5.08973939e-01 -1.39580854e-05 1.15e+02 4.60e+01 3.37e-01 1.56e+00 0.000 0.000 0.000 2.54 kap/mu
+  b: 0 +5.08973939e-01 -1.39580854e-05 1.15e+02 4.60e+01 3.37e-01 1.56e+00 0.000 0.000 0.000 9.53 kap/mu
+vibra4 campaign vs cusky0: first difference at cleaned line 75:
+  a: 0 +5.08973939e-01 -1.39580854e-05 1.15e+02 4.60e+01 3.37e-01 1.56e+00 0.000 0.000 0.000 2.54 kap/mu
+  b: 0 +5.08973939e-01 -1.39580854e-05 1.15e+02 4.60e+01 3.37e-01 1.56e+00 0.000 0.000 0.000 2.62 kap/mu
+vibra4 campaign vs cuskyF: first difference at cleaned line 75:
+  a: 0 +5.08973939e-01 -1.39580854e-05 1.15e+02 4.60e+01 3.37e-01 1.56e+00 0.000 0.000 0.000 2.54 kap/mu
+  b: 0 +5.08973939e-01 -1.39580854e-05 1.15e+02 4.60e+01 3.37e-01 1.56e+00 0.000 0.000 0.000 2.61 kap/mu
+1dc.1024 campaign vs ref: first difference at cleaned line 19:
+  a: 0 -1.00000000e+00 -1.00000000e+00 5.51e-18 6.24e+01 0.00e+00 1.91e-03 0.000 0.000 0.000 0.68 kap/mu
+  b: 0 -1.00000000e+00 -1.00000000e+00 5.51e-18 6.24e+01 0.00e+00 1.91e-03 0.000 0.000 0.000 0.71 kap/mu
+1dc.1024 campaign vs cusky0: first difference at cleaned line 19:
+  a: 0 -1.00000000e+00 -1.00000000e+00 5.51e-18 6.24e+01 0.00e+00 1.91e-03 0.000 0.000 0.000 0.68 kap/mu
+  b: 0 -1.00000000e+00 -1.00000000e+00 5.51e-18 6.24e+01 0.00e+00 1.91e-03 0.000 0.000 0.000 0.65 kap/mu
+1dc.1024 campaign vs cuskyF: first difference at cleaned line 19:
+  a: 0 -1.00000000e+00 -1.00000000e+00 5.51e-18 6.24e+01 0.00e+00 1.91e-03 0.000 0.000 0.000 0.68 kap/mu
+  b: 0 -1.00000000e+00 -1.00000000e+00 5.51e-18 6.24e+01 0.00e+00 1.91e-03 0.000 0.000 0.000 0.64 kap/mu
+hand campaign vs ref: identical (52 lines after removing times)
+hand campaign vs cusky0: identical (52 lines after removing times)
+hand campaign vs cuskyF: identical (52 lines after removing times)
+G40_mb campaign vs ref: identical (54 lines after removing times)
+G40_mb campaign vs cusky0: identical (54 lines after removing times)
+G40_mb campaign vs cuskyF: identical (54 lines after removing times)
+theta12 campaign vs ref: identical (73 lines after removing times)
+theta12 campaign vs cusky0: identical (73 lines after removing times)
+theta12 campaign vs cuskyF: identical (73 lines after removing times)
+ALLDONE

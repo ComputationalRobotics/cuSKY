@@ -1,0 +1,13 @@
+rose15: 8 dumps, 910M; status: OPTIMAL   iterations: 24
+yalsdp: 3 dumps, 585M; status: OPTIMAL   iterations: 9
+neu2c: 6 dumps, 413M; status: OPTIMAL   iterations: 22
+vibra5: 13 dumps, 1.1G; status: OPTIMAL   iterations: 106
+swissroll: 10 dumps, 872M; status: NUMERICAL DIFFICULTIES (max rel error 3.9e-06, within 100x the 1e-06 reduced-accuracy level)   iterations: 50
+inc_1200: 8 dumps, 1.6G; status: SOLVED TO REDUCED ACCURACY (max rel error 6.7e-08)   iterations: 32
+sensor_1000: 6 dumps, 1.4G; status: OPTIMAL   iterations: 20
+1dc.1024: 4 dumps, 1.1G; status: OPTIMAL   iterations: 13
+reimer5: 4 dumps, 1.2G; status: OPTIMAL   iterations: 13
+taha1c: 4 dumps, 1.2G; status: OPTIMAL   iterations: 12
+neosfbr25: 4 dumps, 2.0G; status: OPTIMAL   iterations: 12
+fap09: 5 dumps, 7.4G; status: OPTIMAL   iterations: 17
+ALLDONE

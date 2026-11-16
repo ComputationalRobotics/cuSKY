@@ -1,0 +1,8 @@
+NVIDIA A100-SXM4-40GB
+cores 18,24,25,26,27,28,29,30
+theta12 mftry0: theta12        SAME status ref [OPTIMAL] new [OPTIMAL] | its 8 -> 8 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [1.7e-16 0.0e+00 0.0e+00 1.0e-12 1.5e-14 9.1e-15] new [1.7e-16 0.0e+00 0.0e+00 1.0e-12 1.5e-14 9.1e-15] | total 18.384 -> 10.592 s, chol/solve 4.734 -> 4.749 s
+theta102 mftry0: theta102       SAME status ref [OPTIMAL] new [OPTIMAL] | its 8 -> 8 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [9.5e-15 0.0e+00 0.0e+00 1.0e-12 9.3e-14 7.9e-14] new [9.5e-15 0.0e+00 0.0e+00 1.0e-12 9.3e-14 7.9e-14] | total 59.448 -> 36.017 s, chol/solve 26.762 -> 26.777 s
+neosfbr30e8 mftry0: neosfbr30e8    SAME status ref [OPTIMAL] new [OPTIMAL] | its 11 -> 11 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [5.9e-13 1.6e-10 0.0e+00 1.0e-12 3.7e-10 3.7e-10] new [5.9e-13 1.6e-10 0.0e+00 1.0e-12 3.7e-10 3.7e-10] | total 140.161 -> 102.877 s, chol/solve 22.911 -> 22.800 s
+diamond_patch nopolishx: diamond_patch  SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 75 -> 75 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [4.5e-13 1.0e-06 0.0e+00 0.0e+00 2.2e-08 2.2e-08] new [4.5e-13 1.0e-06 0.0e+00 0.0e+00 2.2e-08 2.2e-08] | total 339.238 -> 327.656 s, chol/solve 2.192 -> 2.186 s
+biomedP nodd: biomedP        SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 29 -> 29 | pobj rel diff 2.4e-08 dobj 2.1e-08 | DIMACS ref [3.0e-11 1.0e-12 0.0e+00 6.3e-16 1.0e-08 1.0e-08] new [4.5e-11 1.0e-12 0.0e+00 1.0e-12 1.2e-08 1.2e-08] | total 689.864 -> 377.113 s, chol/solve 1.211 -> 1.213 s
+ALLDONE

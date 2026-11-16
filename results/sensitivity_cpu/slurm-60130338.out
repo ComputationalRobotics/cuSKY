@@ -1,0 +1,18 @@
+Model name:          Intel(R) Xeon(R) Platinum 8480CL
+cores 0,1,2,3,4,5,6,7,8,9,10,11
+NH2-.1A1.STO6G.r14   default      status: OPTIMAL   iterations: 25 | time: total 12.762s
+NH2-.1A1.STO6G.r14   ASMF=0       status: OPTIMAL   iterations: 25 | time: total 12.697s
+NH2-.1A1.STO6G.r14   SYTRF=0      status: OPTIMAL   iterations: 24 | time: total 13.546s
+NH2-.1A1.STO6G.r14   MVFREE=0     status: OPTIMAL   iterations: 25 | time: total 12.713s
+NH2-.1A1.STO6G.r14   ASMSERIAL=1  status: OPTIMAL   iterations: 25 | time: total 12.732s
+trto5                default      status: OPTIMAL   iterations: 98 | time: total 23.004s
+trto5                ASMF=0       status: OPTIMAL   iterations: 98 | time: total 23.037s
+trto5                SYTRF=0      status: OPTIMAL   iterations: 98 | time: total 23.050s
+trto5                MVFREE=0     status: OPTIMAL   iterations: 98 | time: total 23.097s
+trto5                ASMSERIAL=1  status: OPTIMAL   iterations: 98 | time: total 23.148s
+inc_1200             default      status: SOLVED TO REDUCED ACCURACY (max rel error 6.7e-08)   iteration | time: total 57.841s
+inc_1200             ASMF=0       status: SOLVED TO REDUCED ACCURACY (max rel error 6.7e-08)   iteration | time: total 57.547s
+inc_1200             SYTRF=0      status: SOLVED TO REDUCED ACCURACY (max rel error 6.7e-08)   iteration | time: total 57.719s
+inc_1200             MVFREE=0     status: SOLVED TO REDUCED ACCURACY (max rel error 6.7e-08)   iteration | time: total 57.632s
+inc_1200             ASMSERIAL=1  status: SOLVED TO REDUCED ACCURACY (max rel error 6.7e-08)   iteration | time: total 57.721s
+ALLDONE

@@ -1,0 +1,19 @@
+NVIDIA A100-SXM4-40GB, 00000000:E3:00.0
+cores 37,38,39,40,60,61,62
+e_moment_stable_17_0.5_2_2         ref   0.635 OPTIMAL      | r2   0.847 OPTIMAL      | r2soft   0.563 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+biggs                              ref   0.640 OPTIMAL      | r2   0.799 OPTIMAL      | r2soft   0.766 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+spar060-020-1_LS                   ref   0.493 OPTIMAL      | r2   0.505 OPTIMAL      | r2soft   0.591 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+taha1b                             ref   1.228 SOLVED TO RE | r2   1.254 SOLVED TO RE | r2soft   1.366 SOLVED TO RE | CUSKY_GPU_SOFTM = 3000) on the 
+vibra4                             ref   7.866 OPTIMAL      | r2   6.865 OPTIMAL      | r2soft   7.036 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+hand                               ref   6.567 OPTIMAL      | r2   2.667 OPTIMAL      | r2soft   2.642 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+BH2_2A1_STO-6GN7r14g1T2            ref  17.978 OPTIMAL      | r2  17.890 OPTIMAL      | r2soft  18.003 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+CH2_1A1_STO-6GN8r14g1T2            ref  14.651 OPTIMAL      | r2  14.529 OPTIMAL      | r2soft  14.816 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+NH2-.1A1.STO6G.r14                 ref  18.120 OPTIMAL      | r2  18.348 OPTIMAL      | r2soft  18.421 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+tiger_texture                      ref  15.405 OPTIMAL      | r2   9.963 OPTIMAL      | r2soft  10.089 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+G40_mb                             ref  14.164 OPTIMAL      | r2   5.699 OPTIMAL      | r2soft   5.745 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+rendl1_2000_1e-6                   ref  11.845 OPTIMAL      | r2   5.621 OPTIMAL      | r2soft   4.983 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+foot                               ref  21.661 SOLVED TO RE | r2  10.197 OPTIMAL      | r2soft  10.448 SOLVED TO RE | CUSKY_GPU_SOFTM = 3000) on the 
+H3O+_1-A1_STO-6GN10r16g1T2_5       ref  36.361 OPTIMAL      | r2  15.743 OPTIMAL      | r2soft  15.727 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+NH3_1-A1_STO-6GN10r16g1T2_5        ref  40.581 OPTIMAL      | r2  17.141 OPTIMAL      | r2soft  17.113 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+buck5                              ref  36.258 OPTIMAL      | r2  36.535 OPTIMAL      | r2soft  35.435 OPTIMAL      | CUSKY_GPU_SOFTM = 3000) on the 
+ALLDONE

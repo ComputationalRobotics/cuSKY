@@ -1,0 +1,23 @@
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 4500 taskset -c 56,57,58,59,60,61,62,63,80,81,82,83 singularity exec --nv --cleanenv -B /n/netscratch,/n/home00 --env CUDA_VISIBLE_DEVICES=0 --env CULORADS_CACHE_DIR=/tmp/culorads-cache-60971969 /n/netscratch/hankyang_lab/Lab/yukuanwei/culorads/container/ubuntu-22.04.sif bash -c t0=$(date +%s.%N); "$0" "$@"; rc=$?; echo "$t0 $(date +%s.%N) $rc" > /n/home00/yukuanwei/cuSKY/results/plato75/runs/L6/r1/1et.2048.inner; exit $rc /n/netscratch/hankyang_lab/Lab/yukuanwei/culorads/cuLoRADS-1.1.0-linux-x86_64/bin/cuLoRADS --filePath /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/1et.2048.dat-s --outputPath /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/L6/r1/1et.2048 --timeSecLimit 3600 --phase2Tol 1e-6"
+	User time (seconds): 61.39
+	System time (seconds): 4.71
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:05.91
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2288788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 33
+	Minor (reclaiming a frame) page faults: 2348361
+	Voluntary context switches: 15065
+	Involuntary context switches: 2429
+	Swaps: 0
+	File system inputs: 4658
+	File system outputs: 35808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

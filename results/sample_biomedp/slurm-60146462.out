@@ -1,0 +1,72 @@
+time: total 441.744s (read 7.487, presolve+analysis 33.276) | schur 18.401  chol/solve 1.520  dense 113.265  step 27.724  postsolve 18.872  setup 5.293  other 223.393
+samples: 271
+271 samples
+main thread, innermost BRISK frame (share of samples):
+   29.2%  dlatrd_ [dsymv_L_SKYLAKEX]
+   13.3%  cuStreamSynchronize
+    4.1%  brisk_solve_body
+    3.7%  msort_with_tmp.part
+    3.7%  blk_ATy [dgemv_kernel_4x1]
+    3.3%  do_wait
+    3.3%  aug_endgame
+    3.0%  blk_Aop_serial [dgemv_kernel_4x1]
+    2.6%  sp_add.constprop.1.isra
+    1.8%  cmp_ent
+    1.8%  chol_reg [dgemm_kernel_SKYLAKEX]
+    1.5%  pcopy_cols
+    1.5%  cuEventSynchronize
+    1.5%  brisk_dtrsv1 [dgemv_kernel_4x4]
+    1.5%  blk_ATy [dgemv_]
+    1.5%  polish_xmetric
+    1.1%  schur_sdp_id._omp_fn [dgemm_beta_SKYLAKEX]
+    1.1%  sp_inner.isra
+    1.1%  rect_mv2
+    1.1%  brisk_dtrsv1 [dgemv_kernel_4x4.isra]
+    1.1%  dsterf_ [dsyev_]
+    0.7%  build_blocks
+    0.7%  ps_orig_build
+    0.7%  brisk_solve_body._omp_fn
+    0.7%  add_norm2._omp_fn
+main thread, chains:
+   30.3%  dlatrd_ < aug_maxstep.isra < aug_endgame < brisk_solve_body
+   10.3%  cuStreamSynchronize < cudaStreamSynchronize < cusky_dn_prod3 < prod_pat
+    4.1%  brisk_solve_body < brisk_solve_thr < brisk_solve < run_pipeline_core
+    3.3%  blk_ATy < brisk_solve_body < brisk_solve_thr < brisk_solve
+    3.3%  aug_endgame < brisk_solve_body < brisk_solve_thr < brisk_solve
+    3.0%  msort_with_tmp.part < msort_with_tmp.part < msort_with_tmp.part < msort_with_tmp.part
+    3.0%  blk_Aop_serial < brisk_solve_body < brisk_solve_thr < brisk_solve
+    3.0%  brisk_dtrsv1 < sdp_maxstep_lam.constprop < maxstep.constprop < brisk_solve_body
+    2.6%  sp_add.constprop.1.isra < brisk_solve_body < brisk_solve_thr < brisk_solve
+    2.2%  do_wait < pd_fast < pd_run < pdsymm
+    2.2%  chol_reg < part_t_sdp < recover_pass.constprop < postsolve
+    1.8%  schur_sdp_id._omp_fn < schur_sdp_id < brisk_solve_body < brisk_solve_thr
+    1.8%  polish_xmetric < brisk_solve_body < brisk_solve_thr < brisk_solve
+    1.5%  cmp_ent < msort_with_tmp.part < msort_with_tmp.part < msort_with_tmp.part
+    1.1%  do_wait < pd_fast < pd_run < pdgemm
+    1.1%  rect_mv2 < par_symv._omp_fn < par_symv.constprop < sdp_maxstep_lam.constprop
+    1.1%  cuStreamSynchronize < cudaStreamSynchronize < cusky_dn_potrf < brisk_dpotrf
+    1.1%  cuStreamSynchronize < cudaStreamSynchronize < cusky_dn_symm < pdsymm
+    1.1%  dsterf_ < aug_maxstep.isra < aug_endgame < brisk_solve_body
+    0.7%  build_blocks < read_sdpa < run_pipeline_core < brisk_main_run
+    0.7%  ps_orig_build < run_pipeline_core < brisk_main_run < brisk_main
+    0.7%  msort_with_tmp.part < msort_with_tmp.part < qsort_r < sp_from_entries.constprop
+    0.7%  sp_inner.isra < brisk_solve_body < brisk_solve_thr < brisk_solve
+    0.7%  brisk_solve_body._omp_fn < brisk_solve_body < brisk_solve_thr < brisk_solve
+    0.7%  add_norm2._omp_fn < add_norm2 < brisk_solve_body < brisk_solve_thr
+worker threads, innermost frame (share of worker samples):
+   57.6%  do_wait
+   32.7%  poll
+    4.5%  do_spin
+    0.8%  rect_mv2
+    0.6%  pcopy_cols
+    0.5%  brisk_solve_body._omp_fn
+    0.5%  add_norm2._omp_fn
+    0.5%  ddot_n._omp_fn
+    0.3%  pd_fast._omp_fn [dsymm_iltcopy_SKYLAKEX]
+    0.3%  d2h_rect
+    0.3%  try_step._omp_fn
+    0.3%  rcand_offer._omp_fn
+    0.3%  schur_sdp_id._omp_fn
+    0.3%  pzero._omp_fn
+    0.3%  symmetrize._omp_fn
+ALLDONE

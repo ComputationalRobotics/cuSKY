@@ -1,0 +1,13 @@
+NVIDIA A100-SXM4-40GB, 00000000:E3:00.0
+cores 38,39,40,41,50,51,52
+hand                       ref   7.860 OPTIMAL    | b31   2.774 OPTIMAL    | b32@1e11   3.118 OPTIMAL    | cold start: 28 call(s), 9.52e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); then CUDA start
+foot                       ref  22.152 SOLVED TO  | b31  11.234 SOLVED TO  | b32@1e11  10.665 SOLVED TO  | cold start: 7 call(s), 8.60e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); then CUDA starte
+rendl1_2000_1e-6           ref  12.342 OPTIMAL    | b31   5.218 OPTIMAL    | b32@1e11   5.408 OPTIMAL    | cold start: 8 call(s), 8.00e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); then CUDA starte
+G40_mb                     ref  14.600 OPTIMAL    | b31   6.109 OPTIMAL    | b32@1e11   6.307 OPTIMAL    | cold start: 8 call(s), 7.99e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); then CUDA starte
+tiger_texture              ref  15.589 OPTIMAL    | b31  10.349 OPTIMAL    | b32@1e11  10.598 OPTIMAL    | cold start: 63 call(s), 9.94e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); then CUDA start
+buck5                      ref  36.455 OPTIMAL    | b31  34.748 OPTIMAL    | b32@1e11  36.134 OPTIMAL    | cold start: 63 call(s), 9.96e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); then CUDA start
+vibra4                     ref   7.982 OPTIMAL    | b31   6.971 OPTIMAL    | b32@1e11   8.047 OPTIMAL    | cold start: 96 call(s), 5.53e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); CUDA not starte
+biggs                      ref   0.661 OPTIMAL    | b31   0.810 OPTIMAL    | b32@1e11   0.647 OPTIMAL    | cold start: 20 call(s), 4.01e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); CUDA not starte
+BH2_2A1_STO-6GN7r14g1T2    ref  18.334 OPTIMAL    | b31  18.501 OPTIMAL    | b32@1e11  18.433 OPTIMAL    | cold start: 28 call(s), 4.94e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); CUDA not starte
+G48_mb                     ref  11.988 OPTIMAL    | b31   8.932 OPTIMAL    | b32@1e11   8.767 OPTIMAL    | cold start: 4 call(s), 3.60e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 1.0e+11); CUDA not started
+ALLDONE

@@ -1,0 +1,81 @@
+time: total 208.672s (read 0.017, presolve+analysis 1.267) | schur 12.785  chol/solve 1.143  dense 69.310  step 26.723  postsolve 2.267  setup 2.177  other 92.999
+samples: 177
+176 samples
+main thread, innermost BRISK frame (share of samples):
+   29.0%  cuStreamSynchronize
+    8.0%  Aop_ZR0X
+    8.0%  hsd_run._omp_fn
+    5.1%  cuMemcpy2DAsync_v2
+    4.5%  cuMemcpyHtoDAsync_v2
+    4.5%  symmetrize._omp_fn
+    4.0%  schol_ltsolve
+    4.0%  cuMemcpyDtoHAsync_v2
+    3.4%  brisk_solve_body
+    3.4%  pcopy_cols
+    2.8%  d2h_rect
+    2.8%  polish_xmetric
+    2.3%  schol_order
+    2.3%  hsd_run
+    2.3%  clock_gettime
+    1.7%  try_step._omp_fn
+    1.7%  do_spin
+    1.7%  pcopy._omp_fn
+    1.7%  do_wait
+    1.1%  setup_residual_pattern.isra
+    1.1%  cuEventSynchronize
+    0.6%  sr_top_solve [dgemm_kernel_SKYLAKEX]
+    0.6%  malloc
+    0.6%  dtrtri_LN_single [dgemm_kernel_SKYLAKEX]
+    0.6%  sdp_maxstep_lam.constprop
+    0.6%  schol_inverse._omp_fn
+    0.6%  cusky_dn_syevd
+    0.6%  schur_sdp_id._omp_fn
+    0.6%  pzero._omp_fn
+main thread, chains:
+   17.6%  cuStreamSynchronize < cudaStreamSynchronize < cusky_zsp_prod < prod_zsp
+    8.5%  cuStreamSynchronize < cudaStreamSynchronize < cusky_asm_block < gpuasm_try_
+    8.0%  Aop_ZR0X < brisk_solve_body < brisk_solve_thr < brisk_solve
+    8.0%  hsd_run._omp_fn < hsd_run < brisk_solve_body < brisk_solve_thr
+    4.5%  cuMemcpyHtoDAsync_v2 < cudaMemcpyAsync < cusky_asm_block < gpuasm_try_
+    4.5%  symmetrize._omp_fn < symmetrize < hsd_run < brisk_solve_body
+    3.4%  cuMemcpyDtoHAsync_v2 < cudaMemcpyAsync < cusky_dn_lz_op < sdp_maxstep_lam.constprop
+    2.8%  brisk_solve_body < brisk_solve_thr < brisk_solve < run_pipeline_core
+    2.8%  d2h_rect < d2h_rect < cusky_zsp_prod < prod_zsp
+    2.8%  polish_xmetric < brisk_solve_body < brisk_solve_thr < brisk_solve
+    2.3%  schol_order < schol_analyze < schol_analyze_sym < schol_analyze_adj
+    2.3%  pcopy_cols < h2d_rect < cusky_zsp_prod < prod_zsp
+    2.3%  hsd_run < brisk_solve_body < brisk_solve_thr < brisk_solve
+    2.3%  schol_ltsolve < sdp_maxstep_lam.constprop < maxstep.constprop < hsd_run
+    1.7%  cuStreamSynchronize < cudaStreamSynchronize < cusky_zsp_prod < prod_zsp2
+    1.7%  schol_ltsolve < sdp_maxstep_lam.constprop < maxstep.constprop < brisk_solve_body
+    1.7%  cuMemcpy2DAsync_v2 < cudaMemcpy2DAsync < h2d_rect < cusky_dn_potrf
+    1.7%  pcopy._omp_fn < try_step.constprop < hsd_run < brisk_solve_body
+    1.7%  do_wait < schur_sdp_id._omp_fn < schur_sdp_id < polish_xmetric
+    1.1%  try_step._omp_fn < try_step.constprop < brisk_solve_body < brisk_solve_thr
+    1.1%  setup_residual_pattern.isra < brisk_solve_body < brisk_solve_thr < brisk_solve
+    1.1%  cuMemcpy2DAsync_v2 < cudaMemcpy2DAsync < h2d_rect < cusky_dn_lz_begin
+    1.1%  clock_gettime < cuStreamSynchronize < cudaStreamSynchronize < cusky_zsp_prod
+    1.1%  cuMemcpy2DAsync_v2 < cudaMemcpy2DAsync < d2h_rect < cusky_dn_potrf
+    1.1%  cuEventSynchronize < cudaEventSynchronize < d2h_rect < cusky_zsp_prod
+    0.6%  do_spin < do_wait < try_step.constprop < brisk_solve_body
+    0.6%  cuMemcpyDtoHAsync_v2 < cudaMemcpyAsync < cusky_dense_factor_d < schur_factor
+    0.6%  sr_top_solve < schol_inverse._omp_fn < schol_inverse < brisk_solve_body
+    0.6%  brisk_solve_body < brisk_solve_thr < brisk_solve < brisk_solve_body
+    0.6%  do_spin < do_wait < hsd_run < brisk_solve_body
+worker threads, innermost frame (share of worker samples):
+   45.3%  do_wait
+   33.3%  poll
+    5.6%  hsd_run._omp_fn
+    4.5%  do_spin
+    3.0%  symmetrize._omp_fn
+    2.1%  pcopy_cols
+    1.5%  d2h_rect
+    1.5%  try_step._omp_fn
+    1.1%  pcopy._omp_fn
+    0.6%  schur_sdp_id._omp_fn
+    0.4%  cpu_relax
+    0.4%  schol_inverse._omp_fn
+    0.4%  pzero._omp_fn
+    0.3%  sr_top_solve [dgemm_kernel_SKYLAKEX]
+    0.1%  sr_top_solve [dgemm_itcopy_SKYLAKEX]
+ALLDONE

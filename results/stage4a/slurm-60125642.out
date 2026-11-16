@@ -1,0 +1,80 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+cores 4,7,8,9,10,11,12,13
+== NH2-.1A1.STO6G.r14
+   [cuSKY GPU assembly: block 0 (n 7): 28 sparse constraints, 49 entries, 49 rows in all; light (rows <= 16) 28, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 1 (n 7): 28 sparse constraints, 49 entries, 49 rows in all; light (rows <= 16) 28, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 2 (n 7): 28 sparse constraints, 49 entries, 49 rows in all; light (rows <= 16) 28, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 3 (n 7): 28 sparse constraints, 49 entries, 49 rows in all; light (rows <= 16) 28, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 4 (n 21): 231 sparse constraints, 441 entries, 441 rows in all; light (rows <= 16) 231, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 5 (n 21): 231 sparse constraints, 441 entries, 441 rows in all; light (rows <= 16) 231, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 6 (n 49): 1225 sparse constraints, 2401 entries, 2401 rows in all; light (rows <= 16) 1225, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 7 (n 21): 259 sparse constraints, 693 entries, 693 rows in all; light (rows <= 16) 259, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   GPU route totals: rows+light 78.6 ms, heavy 994.5 ms, dense 0.0 ms
+status: OPTIMAL   iterations: 25
+time: total 11.170s (read 0.044, presolve+analysis 0.124) | schur 1.268  chol/solve 1.096  dense 3.497  step 1.991  postsolve 0.059  setup 0.259  other 2.878
+== NH4+.1A1.STO6GN.r18
+   [cuSKY GPU assembly: block 0 (n 9): 45 sparse constraints, 81 entries, 81 rows in all; light (rows <= 16) 45, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 1 (n 9): 45 sparse constraints, 81 entries, 81 rows in all; light (rows <= 16) 45, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 2 (n 9): 45 sparse constraints, 81 entries, 81 rows in all; light (rows <= 16) 45, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 3 (n 9): 45 sparse constraints, 81 entries, 81 rows in all; light (rows <= 16) 45, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 4 (n 36): 666 sparse constraints, 1296 entries, 1296 rows in all; light (rows <= 16) 666, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 5 (n 36): 666 sparse constraints, 1296 entries, 1296 rows in all; light (rows <= 16) 666, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 6 (n 81): 3321 sparse constraints, 6561 entries, 6561 rows in all; light (rows <= 16) 3321, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 7 (n 36): 711 sparse constraints, 1872 entries, 1872 rows in all; light (rows <= 16) 711, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   GPU route totals: rows+light 737.7 ms, heavy 12985.4 ms, dense 0.0 ms
+status: SOLVED TO REDUCED ACCURACY (max rel error 5.2e-08)   iterations: 26
+time: total 69.758s (read 0.149, presolve+analysis 0.171) | schur 15.023  chol/solve 7.713  dense 24.741  step 5.530  postsolve 0.450  setup 0.528  other 15.603
+== neosfbr30e8
+   [cuSKY GPU assembly: block 0 (n 842): 25172 sparse constraints, 1719497 entries, 143637 rows in all; light (rows <= 12) 23520, heavy 1652 (rows 30 to 59) in 26 batches of 64]
+cuSKY GPU assembly: 11 assemblies, uploads of X and Z^-1 0.013 s, kernels 52.395 s
+   GPU route totals: rows+light 50116.5 ms, heavy 1706.7 ms, dense 196.7 ms
+status: OPTIMAL   iterations: 11
+time: total 127.351s (read 0.355, presolve+analysis 0.628) | schur 54.960  chol/solve 21.431  dense 7.968  step 1.160  postsolve 0.085  setup 1.913  other 39.206
+== diamond_patch
+   [cuSKY GPU assembly: block 0: no device room for its data]
+== G60_mb CUSKY_DENSE=0
+status: OPTIMAL   iterations: 16
+  DIMACS errors: 5.5e-14 0.0e+00 0.0e+00 9.3e-12 2.3e-09 2.3e-09
+time: total 229.834s (read 6.677, presolve+analysis 23.011) | schur 1.752  chol/solve 0.723  dense 168.343  step 19.011  postsolve 12.170  setup 3.885  other 0.940
+  DIMACS errors:     pinf 5.5e-14, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 9.3e-12, gap 2.3e-09, compl 2.3e-09
+cuSKY profile: brisk_solve                     1 calls    194.444 s
+cuSKY profile: brisk_solve_impl                1 calls    194.444 s
+cuSKY profile: pdgemm n>=4096                127 calls    146.958 s
+cuSKY profile: facial_reduction                1 calls     16.899 s
+cuSKY profile: brisk_dpotrf n>=4096           52 calls     14.874 s
+cuSKY profile: postsolve                       1 calls     12.170 s
+cuSKY profile: try_step                       32 calls      9.950 s
+cuSKY profile: brisk_dpotri_full n>=4096      17 calls      9.375 s
+cuSKY profile: sdp_maxstep_lam                66 calls      8.289 s
+cuSKY profile: maxstep                        64 calls      8.226 s
+cuSKY profile: ps_lammin_tol                   4 calls      6.145 s
+cuSKY profile: remove_dependent_rows           1 calls      1.155 s
+cuSKY profile: schur_factor                   17 calls      0.437 s
+cuSKY profile: pdsymm n>=4096                  2 calls      0.408 s
+cuSKY profile: schur_solve                    36 calls      0.351 s
+cuSKY profile: lifted_faces                    1 calls      0.238 s
+cuSKY profile: clique_faces                    1 calls      0.000 s
+== G60_mb CUSKY_DENSE=1
+status: OPTIMAL   iterations: 16
+  DIMACS errors: 6.9e-13 0.0e+00 0.0e+00 9.3e-12 2.4e-09 2.3e-09
+time: total 96.396s (read 6.637, presolve+analysis 22.960) | schur 1.724  chol/solve 0.585  dense 44.769  step 13.121  postsolve 8.820  setup 3.494  other 0.923
+  DIMACS errors:     pinf 6.9e-13, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 9.3e-12, gap 2.4e-09, compl 2.3e-09
+cuSKY dense offload: gemm 126 calls 29.174 s (transfers 17.523 s, 2961.5 GF/s); potrf 52 calls 5.584 s (transfers 4.396 s, 1064.4 GF/s); potri_full 17 calls 3.108 s (transfers 1.516 s, 1250.4 GF/s); total 37.865 s
+cuSKY profile: brisk_solve                     1 calls     64.410 s
+cuSKY profile: brisk_solve_impl                1 calls     64.410 s
+cuSKY profile: pdgemm n>=4096                127 calls     29.778 s
+cuSKY profile: facial_reduction                1 calls     16.867 s
+cuSKY profile: postsolve                       1 calls      8.820 s
+cuSKY profile: sdp_maxstep_lam                66 calls      8.167 s
+cuSKY profile: maxstep                        64 calls      8.101 s
+cuSKY profile: brisk_dpotrf n>=4096           52 calls      5.585 s
+cuSKY profile: try_step                       32 calls      4.188 s
+cuSKY profile: brisk_dpotri_full n>=4096      17 calls      3.108 s
+cuSKY profile: ps_lammin_tol                   4 calls      2.953 s
+cuSKY profile: remove_dependent_rows           1 calls      1.161 s
+cuSKY profile: schur_factor                   17 calls      0.443 s
+cuSKY profile: pdsymm n>=4096                  2 calls      0.405 s
+cuSKY profile: lifted_faces                    1 calls      0.239 s
+cuSKY profile: schur_solve                    36 calls      0.215 s
+cuSKY profile: clique_faces                    1 calls      0.000 s
+ALLDONE

@@ -1,0 +1,8 @@
+cuSKY: dense Schur complement m = 5478 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 0.24 GB allocated, 20.5 of 21.1 GB free
+cuSKY asm: CUDA error out of memory at /n/home00/yukuanwei/cuSKY/gpu/cusky_asm.cu:110
+cuSKY: CUDA error out of memory at /n/home00/yukuanwei/cuSKY/gpu/cusky_dense.cu:292 (cudaGetLastError())
+cuSKY: unrecoverable device error; rerun with CUSKY_GPU=0 for BRISK's CPU path
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 5478, peak device memory in use 0.59 GB
+cuSKY summary: uploads 0 (0.00 GB, 0.000 s, 0.0 GB/s; page-locking 0.011 s), device assemblies 0, mirror (and host copies) 0.000 s
+cuSKY summary: FP64 Cholesky 0 (0 failed) 0.000 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.000 s
+cuSKY summary: solves 0 calls / 0 columns 0.000 s, products 0 calls / 0 columns 0.000 s, triangular 0 0.000 s

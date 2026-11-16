@@ -1,0 +1,4 @@
+config S8 solver cusky tolerance [1e-8 (BRISK default)] instance rendl1_2000_1e-6 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/rendl1_2000_1e-6.dat-s
+node holygpu8a12203.rc.fas.harvard.edu job 60971925 gpu GPU-0a2f0264-810a-2e83-ebce-4a486d0df263 cores 56,57,58,59,76,77,78,79,80,81,82,83
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,76,77,78,79,80,81,82,83 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/rendl1_2000_1e-6.dat-s -threads 12 -v -timelimit 3600 -mixed 0 
+start 1794800087.869706517 end 1794800095.452704819 wall 7.583 exit 0 loadavg_before 8.50 loadavg_after 8.27 gpumem_base_mib 0 gpumem_peak_mib 1017 leftover_killed 0

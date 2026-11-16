@@ -1,0 +1,4 @@
+config W solver cusky tolerance [warm-up] instance tiny input /n/netscratch/hankyang_lab/Lab/yukuanwei/culorads/cuLoRADS-1.1.0-linux-x86_64/examples/tiny.dat-s
+node holygpu8a12203.rc.fas.harvard.edu job 60971925 gpu GPU-0a2f0264-810a-2e83-ebce-4a486d0df263 cores 56,57,58,59,76,77,78,79,80,81,82,83
+command env  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,76,77,78,79,80,81,82,83 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/culorads/cuLoRADS-1.1.0-linux-x86_64/examples/tiny.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -x /n/home00/yukuanwei/cuSKY/results/plato75/runs/env/60971925/warm/cusky/sol/tiny.X -y /n/home00/yukuanwei/cuSKY/results/plato75/runs/env/60971925/warm/cusky/sol/tiny.y
+start 1794797926.305687511 end 1794797926.519354119 wall 0.214 exit 0 loadavg_before 15.96 loadavg_after 15.96 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

@@ -1,0 +1,135 @@
+2026-11-13T20:20:37-05:00
+holygpu8a12603.rc.fas.harvard.edu
+NVIDIA H200, 00000000:DD:00.0, Enabled, 610.57.04
+potrf  n   7001  lda=n    order   7001 lda   7001        6.39 ms   17.90 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n   7001  lda%8    order   7001 lda   7008        6.22 ms   18.39 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n   7001  lda%32   order   7001 lda   7008        6.23 ms   18.35 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n   7001  lda%128  order   7001 lda   7040        6.23 ms   18.35 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n   7001  n%128    order   7040 lda   7040        5.21 ms   21.94 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  25201  lda=n    order  25201 lda  25201      146.96 ms   36.30 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  25201  lda%8    order  25201 lda  25208      139.36 ms   38.28 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  25201  lda%32   order  25201 lda  25216      133.02 ms   40.11 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  25201  lda%128  order  25201 lda  25216      135.20 ms   39.46 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  25201  n%128    order  25216 lda  25216      124.38 ms   42.89 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  37467  lda=n    order  37467 lda  37467      457.34 ms   38.33 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  37467  lda%8    order  37467 lda  37472      419.86 ms   41.76 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  37467  lda%32   order  37467 lda  37472      420.47 ms   41.70 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  37467  lda%128  order  37467 lda  37504      421.42 ms   41.60 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  37467  n%128    order  37504 lda  37504      391.00 ms   44.84 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  90020  lda=n    order  90020 lda  90020     5223.60 ms   46.55 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  90020  lda%8    order  90020 lda  90024     5231.39 ms   46.48 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  90020  lda%32   order  90020 lda  90048     5171.57 ms   47.02 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  90020  lda%128  order  90020 lda  90112     5172.93 ms   47.01 TF/s (counting n^3/3 of the order n)  info 0
+potrf  n  90020  n%128    order  90112 lda  90112     5177.41 ms   46.97 TF/s (counting n^3/3 of the order n)  info 0
+gemm   n   1450  lda=n    order   1450 lda   1450       0.221 ms   27.59 TF/s (counting the flops of order n)
+syrk   n   1450  lda=n    order   1450 lda   1450       0.114 ms   26.74 TF/s (counting the flops of order n)
+trsm   n   1450  lda=n    order   1450 lda   1450       0.844 ms    3.61 TF/s (counting the flops of order n)
+gemm   n   1450  lda%8    order   1450 lda   1456       0.138 ms   44.15 TF/s (counting the flops of order n)
+syrk   n   1450  lda%8    order   1450 lda   1456       0.093 ms   32.76 TF/s (counting the flops of order n)
+trsm   n   1450  lda%8    order   1450 lda   1456       0.786 ms    3.88 TF/s (counting the flops of order n)
+gemm   n   1450  lda%32   order   1450 lda   1472       0.137 ms   44.51 TF/s (counting the flops of order n)
+syrk   n   1450  lda%32   order   1450 lda   1472       0.093 ms   32.92 TF/s (counting the flops of order n)
+trsm   n   1450  lda%32   order   1450 lda   1472       0.782 ms    3.90 TF/s (counting the flops of order n)
+gemm   n   1450  lda%128  order   1450 lda   1536       0.137 ms   44.60 TF/s (counting the flops of order n)
+syrk   n   1450  lda%128  order   1450 lda   1536       0.093 ms   32.73 TF/s (counting the flops of order n)
+trsm   n   1450  lda%128  order   1450 lda   1536       0.782 ms    3.90 TF/s (counting the flops of order n)
+gemm   n   1450  n%128    order   1536 lda   1536       0.144 ms   42.45 TF/s (counting the flops of order n)
+syrk   n   1450  n%128    order   1536 lda   1536       0.096 ms   31.92 TF/s (counting the flops of order n)
+trsm   n   1450  n%128    order   1536 lda   1536       0.824 ms    3.70 TF/s (counting the flops of order n)
+gemm   n   3721  lda=n    order   3721 lda   3721       2.653 ms   38.84 TF/s (counting the flops of order n)
+syrk   n   3721  lda=n    order   3721 lda   3721       1.394 ms   36.96 TF/s (counting the flops of order n)
+trsm   n   3721  lda=n    order   3721 lda   3721       3.250 ms   15.85 TF/s (counting the flops of order n)
+gemm   n   3721  lda%8    order   3721 lda   3728       2.375 ms   43.38 TF/s (counting the flops of order n)
+syrk   n   3721  lda%8    order   3721 lda   3728       1.260 ms   40.90 TF/s (counting the flops of order n)
+trsm   n   3721  lda%8    order   3721 lda   3728       3.115 ms   16.54 TF/s (counting the flops of order n)
+gemm   n   3721  lda%32   order   3721 lda   3744       2.333 ms   44.17 TF/s (counting the flops of order n)
+syrk   n   3721  lda%32   order   3721 lda   3744       1.240 ms   41.56 TF/s (counting the flops of order n)
+trsm   n   3721  lda%32   order   3721 lda   3744       3.098 ms   16.63 TF/s (counting the flops of order n)
+gemm   n   3721  lda%128  order   3721 lda   3840       2.299 ms   44.82 TF/s (counting the flops of order n)
+syrk   n   3721  lda%128  order   3721 lda   3840       1.193 ms   43.19 TF/s (counting the flops of order n)
+trsm   n   3721  lda%128  order   3721 lda   3840       3.075 ms   16.76 TF/s (counting the flops of order n)
+gemm   n   3721  n%128    order   3840 lda   3840       1.833 ms   56.21 TF/s (counting the flops of order n)
+syrk   n   3721  n%128    order   3840 lda   3840       0.978 ms   52.65 TF/s (counting the flops of order n)
+trsm   n   3721  n%128    order   3840 lda   3840       2.983 ms   17.27 TF/s (counting the flops of order n)
+gemm   n   5477  lda=n    order   5477 lda   5477       7.870 ms   41.75 TF/s (counting the flops of order n)
+syrk   n   5477  lda=n    order   5477 lda   5477       4.184 ms   39.27 TF/s (counting the flops of order n)
+trsm   n   5477  lda=n    order   5477 lda   5477       7.221 ms   22.75 TF/s (counting the flops of order n)
+gemm   n   5477  lda%8    order   5477 lda   5480       7.339 ms   44.77 TF/s (counting the flops of order n)
+syrk   n   5477  lda%8    order   5477 lda   5480       3.999 ms   41.08 TF/s (counting the flops of order n)
+trsm   n   5477  lda%8    order   5477 lda   5480       7.012 ms   23.43 TF/s (counting the flops of order n)
+gemm   n   5477  lda%32   order   5477 lda   5504       6.978 ms   47.09 TF/s (counting the flops of order n)
+syrk   n   5477  lda%32   order   5477 lda   5504       3.759 ms   43.71 TF/s (counting the flops of order n)
+trsm   n   5477  lda%32   order   5477 lda   5504       6.950 ms   23.64 TF/s (counting the flops of order n)
+gemm   n   5477  lda%128  order   5477 lda   5504       6.984 ms   47.05 TF/s (counting the flops of order n)
+syrk   n   5477  lda%128  order   5477 lda   5504       3.769 ms   43.59 TF/s (counting the flops of order n)
+trsm   n   5477  lda%128  order   5477 lda   5504       6.872 ms   23.91 TF/s (counting the flops of order n)
+gemm   n   5477  n%128    order   5504 lda   5504       5.405 ms   60.79 TF/s (counting the flops of order n)
+syrk   n   5477  n%128    order   5504 lda   5504       3.012 ms   54.54 TF/s (counting the flops of order n)
+trsm   n   5477  n%128    order   5504 lda   5504       6.733 ms   24.40 TF/s (counting the flops of order n)
+gemm   n   6514  lda=n    order   6514 lda   6514      10.040 ms   55.06 TF/s (counting the flops of order n)
+syrk   n   6514  lda=n    order   6514 lda   6514       6.192 ms   44.64 TF/s (counting the flops of order n)
+trsm   n   6514  lda=n    order   6514 lda   6514      12.227 ms   22.61 TF/s (counting the flops of order n)
+gemm   n   6514  lda%8    order   6514 lda   6520       9.334 ms   59.23 TF/s (counting the flops of order n)
+syrk   n   6514  lda%8    order   6514 lda   6520       5.171 ms   53.46 TF/s (counting the flops of order n)
+trsm   n   6514  lda%8    order   6514 lda   6520      10.061 ms   27.47 TF/s (counting the flops of order n)
+gemm   n   6514  lda%32   order   6514 lda   6528       8.937 ms   61.86 TF/s (counting the flops of order n)
+syrk   n   6514  lda%32   order   6514 lda   6528       5.070 ms   54.52 TF/s (counting the flops of order n)
+trsm   n   6514  lda%32   order   6514 lda   6528      10.072 ms   27.44 TF/s (counting the flops of order n)
+gemm   n   6514  lda%128  order   6514 lda   6528       8.951 ms   61.76 TF/s (counting the flops of order n)
+syrk   n   6514  lda%128  order   6514 lda   6528       5.057 ms   54.66 TF/s (counting the flops of order n)
+trsm   n   6514  lda%128  order   6514 lda   6528       9.505 ms   29.08 TF/s (counting the flops of order n)
+gemm   n   6514  n%128    order   6528 lda   6528       9.069 ms   60.95 TF/s (counting the flops of order n)
+syrk   n   6514  n%128    order   6528 lda   6528       5.108 ms   54.12 TF/s (counting the flops of order n)
+trsm   n   6514  n%128    order   6528 lda   6528      12.021 ms   22.99 TF/s (counting the flops of order n)
+gemm   n   7000  lda=n    order   7000 lda   7000      11.719 ms   58.54 TF/s (counting the flops of order n)
+syrk   n   7000  lda=n    order   7000 lda   7000       6.497 ms   52.79 TF/s (counting the flops of order n)
+trsm   n   7000  lda=n    order   7000 lda   7000      11.143 ms   30.78 TF/s (counting the flops of order n)
+gemm   n   7000  lda%8    order   7000 lda   7000      11.242 ms   61.02 TF/s (counting the flops of order n)
+syrk   n   7000  lda%8    order   7000 lda   7000       6.481 ms   52.92 TF/s (counting the flops of order n)
+trsm   n   7000  lda%8    order   7000 lda   7000      11.199 ms   30.63 TF/s (counting the flops of order n)
+gemm   n   7000  lda%32   order   7000 lda   7008      11.206 ms   61.22 TF/s (counting the flops of order n)
+syrk   n   7000  lda%32   order   7000 lda   7008       6.405 ms   53.55 TF/s (counting the flops of order n)
+trsm   n   7000  lda%32   order   7000 lda   7008      11.390 ms   30.11 TF/s (counting the flops of order n)
+gemm   n   7000  lda%128  order   7000 lda   7040      11.121 ms   61.68 TF/s (counting the flops of order n)
+syrk   n   7000  lda%128  order   7000 lda   7040       6.484 ms   52.90 TF/s (counting the flops of order n)
+trsm   n   7000  lda%128  order   7000 lda   7040      11.392 ms   30.11 TF/s (counting the flops of order n)
+gemm   n   7000  n%128    order   7040 lda   7040      11.257 ms   60.94 TF/s (counting the flops of order n)
+syrk   n   7000  n%128    order   7040 lda   7040       6.636 ms   51.69 TF/s (counting the flops of order n)
+trsm   n   7000  n%128    order   7040 lda   7040      11.261 ms   30.46 TF/s (counting the flops of order n)
+--- init_bench, CUDA_MODULE_LOADING unset
+cudaGetDeviceCount                              646.19 ms
+cudaSetDevice(0)                                  0.00 ms
+cudaFree(0) (context)                             0.02 ms
+cudaStreamCreate                                  0.02 ms
+cublasCreate #1                                  15.81 ms
+cusolverDnCreate #1                               3.64 ms
+cusolverDnSetDeterministicMode                    0.00 ms
+cudaMalloc 3 x 8 MB                               0.21 ms
+first DGEMM 1024                                 40.28 ms
+second DGEMM 1024                                 0.07 ms
+potrf bufferSize                                  0.02 ms
+first potrf 1024                                  6.97 ms
+second potrf 1024                                 0.42 ms
+cudaHostAlloc 2 x 64 MB                          46.20 ms
+cudaHostRegister 200 MB                           6.53 ms
+cudaHostUnregister 200 MB                         3.19 ms
+CUDA_MODULE_LOADING=(unset)
+--- init_bench, CUDA_MODULE_LOADING=EAGER
+cudaGetDeviceCount                              666.03 ms
+cudaSetDevice(0)                                  0.00 ms
+cudaFree(0) (context)                             0.01 ms
+cudaStreamCreate                                  0.01 ms
+cublasCreate #1                                3275.23 ms
+cusolverDnCreate #1                            2155.60 ms
+cusolverDnSetDeterministicMode                    0.00 ms
+cudaMalloc 3 x 8 MB                               0.20 ms
+first DGEMM 1024                                 49.31 ms
+second DGEMM 1024                                 0.06 ms
+potrf bufferSize                                  0.02 ms
+first potrf 1024                                  0.49 ms
+second potrf 1024                                 0.42 ms
+cudaHostAlloc 2 x 64 MB                          46.04 ms
+cudaHostRegister 200 MB                           6.62 ms
+cudaHostUnregister 200 MB                         3.21 ms
+CUDA_MODULE_LOADING=EAGER
+ALLDONE

@@ -1,0 +1,125 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.17s)
+presolve: facial reduction removed 1 constraint(s), 1 cone dimension(s), depth 1; 0 unused index(es)
+presolve: facial reduction: the per-iteration cost model gives 1.00x for the problem as read
+chordal (moment form): no clique decomposition of block 1 (n = 799; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/swissroll.dat-s: m = 3379, 1 SDP blocks (max n = 799), 0 LP variables, read 0.08s
+Schur routes: 3375 sparse-sparse, 0 row-product, 0 pattern row-product, 4 dense-BLAS3; 0 low-rank block(s), total rank 0
+Dictionary route: 1 block(s), lifted size 803, 4 constraint parts through shared vectors
+Number of threads: 8 (forced by user)
+   self-dual embedding first (dense work 6.1e+09 <= Schur factor 1.3e+10)
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 -3.27091374e+05 -1.54333232e+03 8.59e+02 2.87e+01 9.91e-01 1.10e+00 0.000 0.000 0.000    1.23  kap/mu 1.0e+00
+  1 -1.38979542e+04 +2.05851239e+04 2.98e+01 9.95e-01 1.00e+00 3.35e-03 0.723 0.723 0.162    1.67  kap/mu 5.7e+01
+  2 -7.90018939e+03 -1.71785846e+03 7.34e+00 2.46e-01 6.43e-01 4.45e-04 0.969 0.969 0.105    2.28  kap/mu 2.1e+01
+  3 -9.78364273e+03 -7.63708964e+03 2.64e+00 8.82e-02 1.23e-01 7.88e-05 0.943 0.943 0.128    2.79  kap/mu 9.8e+00
+  4 -1.67343818e+04 -1.52447283e+04 1.27e+00 4.23e-02 4.66e-02 2.01e-05 0.866 0.866 0.139    3.32  kap/mu 8.2e+00
+  5 -2.94432562e+04 -2.74219787e+04 1.31e+00 4.37e-02 3.55e-02 1.24e-05 0.455 0.455 0.159    3.68  kap/mu 6.7e+00
+  6 -1.45636287e+05 -1.40798738e+05 1.00e+00 3.36e-02 1.69e-02 2.02e-06 0.947 0.947 0.116    4.17  kap/mu 4.8e+00
+  7 -4.29071297e+05 -4.20170045e+05 6.22e-01 2.08e-02 1.05e-02 4.53e-07 0.871 0.871 0.110    4.64  kap/mu 5.3e+00
+  8 -5.50199384e+05 -5.48487189e+05 1.62e-01 5.43e-03 1.56e-03 7.98e-08 0.910 0.910 0.094    5.15  kap/mu 2.6e+00
+  9 -5.65734310e+05 -5.65045671e+05 8.10e-02 2.71e-03 6.09e-04 4.09e-08 0.567 0.567 0.141    5.64  kap/mu 2.2e+00
+ 10 -5.70249646e+05 -5.69992299e+05 3.40e-02 1.14e-03 2.26e-04 1.68e-08 0.678 0.678 0.130    5.97  kap/mu 1.9e+00
+ 11 -5.68598730e+05 -5.68496082e+05 1.35e-02 4.51e-04 9.03e-05 5.67e-09 0.775 0.775 0.146    6.38  kap/mu 1.6e+00
+ 12 -5.65336120e+05 -5.65295010e+05 4.18e-03 1.40e-04 3.64e-05 1.31e-09 0.863 0.863 0.108    6.89  kap/mu 1.6e+00
+ 13 -5.62814758e+05 -5.62785799e+05 2.05e-03 6.86e-05 2.57e-05 4.17e-10 0.761 0.761 0.106    7.33  kap/mu 1.5e+00
+ 14 -5.60741716e+05 -5.60716047e+05 1.24e-03 4.15e-05 2.29e-05 1.57e-10 0.705 0.705 0.114    7.72  kap/mu 1.3e+00
+ 15 -5.58422968e+05 -5.58396766e+05 7.68e-04 2.57e-05 2.35e-05 5.35e-11 0.741 0.741 0.111    8.19  kap/mu 1.2e+00
+ 16 -5.54783238e+05 -5.54750515e+05 4.14e-04 1.39e-05 2.95e-05 1.29e-11 0.838 0.838 0.094    8.55  kap/mu 1.3e+00
+ 17 -5.53123354e+05 -5.53084742e+05 3.62e-04 1.21e-05 3.49e-05 7.46e-12 0.499 0.499 0.155    8.78  kap/mu 1.1e+00
+ 18 -5.49855485e+05 -5.49809640e+05 2.57e-04 8.59e-06 4.17e-05 2.91e-12 0.696 0.696 0.124    9.09  kap/mu 1.0e+00
+ 19 -5.43948419e+05 -5.43886038e+05 1.45e-04 4.85e-06 5.73e-05 7.18e-13 0.837 0.837 0.100    9.44  kap/mu 1.1e+00
+ 20 -5.39087284e+05 -5.39008132e+05 1.08e-04 3.60e-06 7.34e-05 2.89e-13 0.680 0.680 0.120    9.78  kap/mu 1.0e+00
+ 21 -5.38823899e+05 -5.38743586e+05 1.07e-04 3.57e-06 7.45e-05 2.76e-13 0.046 0.046 0.113   10.00  kap/mu 1.0e+00
+ 22 -5.30954639e+05 -5.30859668e+05 6.92e-05 2.31e-06 8.94e-05 9.16e-14 0.733 0.733 0.098   10.47  kap/mu 9.9e-01
+ 23 -5.25891612e+05 -5.25786054e+05 5.79e-05 1.93e-06 1.00e-04 5.17e-14 0.482 0.482 0.110   10.94  kap/mu 9.1e-01
+ 24 -5.18145929e+05 -5.18030940e+05 4.21e-05 1.41e-06 1.11e-04 2.30e-14 0.610 0.610 0.099   11.42  kap/mu 8.5e-01
+ 25 -5.12222266e+05 -5.12103039e+05 3.37e-05 1.13e-06 1.16e-04 1.31e-14 0.482 0.482 0.111   11.92  kap/mu 7.9e-01
+ 26 -5.05943041e+05 -5.05822637e+05 2.63e-05 8.78e-07 1.19e-04 7.24e-15 0.488 0.488 0.094   12.44  kap/mu 7.4e-01
+ 27 -4.99829218e+05 -4.99710299e+05 2.04e-05 6.82e-07 1.19e-04 4.14e-15 0.471 0.471 0.098   12.86  kap/mu 7.0e-01
+ 28 -4.92066249e+05 -4.91958634e+05 1.36e-05 4.50e-07 1.09e-04 1.91e-15 0.590 0.590 0.092   13.27  kap/mu 6.8e-01
+ 29 -4.80168053e+05 -4.80118730e+05 5.00e-06 7.71e-08 5.14e-05 2.02e-16 0.951 0.951 0.059   13.73  kap/mu 1.1e+00
+ 30 -4.76197576e+05 -4.76188481e+05 6.86e-06 1.32e-08 9.55e-06 2.73e-17 0.966 0.966 0.104   14.27  kap/mu 9.4e-01
+ 31 -4.76154151e+05 -4.76145598e+05 6.89e-06 1.24e-08 8.98e-06 2.56e-17 0.076 0.076 0.187   14.72  kap/mu 9.4e-01
+ 32 -4.76115784e+05 -4.76107728e+05 6.94e-06 1.18e-08 8.46e-06 2.41e-17 0.075 0.075 0.193   15.17  kap/mu 9.3e-01
+ 33 -4.76077505e+05 -4.76069940e+05 7.00e-06 1.11e-08 7.95e-06 2.25e-17 0.079 0.079 0.191   15.60  kap/mu 9.3e-01
+ 34 -4.76056528e+05 -4.76049229e+05 7.03e-06 1.07e-08 7.67e-06 2.17e-17 0.046 0.046 0.198   16.02  kap/mu 9.3e-01
+ 35 -4.76032116e+05 -4.76025127e+05 7.07e-06 1.02e-08 7.34e-06 2.07e-17 0.056 0.056 0.196   16.45  kap/mu 9.3e-01
+ 36 -4.76020424e+05 -4.76013583e+05 7.09e-06 1.00e-08 7.19e-06 2.03e-17 0.028 0.028 0.197   16.84  kap/mu 9.3e-01
+ 37 -4.76011626e+05 -4.76004894e+05 7.10e-06 9.86e-09 7.07e-06 1.99e-17 0.021 0.021 0.197   17.23  kap/mu 9.3e-01
+ 38 -4.75980815e+05 -4.75974471e+05 7.16e-06 9.43e-09 6.66e-06 1.87e-17 0.075 0.075 0.200   17.64  kap/mu 9.2e-01
+ 39 -4.75966622e+05 -4.75960457e+05 7.19e-06 9.18e-09 6.48e-06 1.82e-17 0.037 0.037 0.199   18.03  kap/mu 9.2e-01
+ 40 -4.75955796e+05 -4.75949767e+05 7.22e-06 8.91e-09 6.33e-06 1.77e-17 0.029 0.029 0.196   18.43  kap/mu 9.2e-01
+ 41 -4.75941198e+05 -4.75935353e+05 7.25e-06 8.62e-09 6.14e-06 1.72e-17 0.040 0.040 0.199   18.82  kap/mu 9.2e-01
+ 42 -4.75928733e+05 -4.75923045e+05 7.28e-06 8.42e-09 5.98e-06 1.67e-17 0.035 0.035 0.199   19.22  kap/mu 9.2e-01
+ 43 -4.75918322e+05 -4.75912767e+05 7.30e-06 8.23e-09 5.84e-06 1.63e-17 0.030 0.030 0.198   19.62  kap/mu 9.2e-01
+ 44 -4.75905376e+05 -4.75899983e+05 7.33e-06 8.09e-09 5.67e-06 1.58e-17 0.038 0.038 0.198   20.02  kap/mu 9.2e-01
+ 45 -4.75889753e+05 -4.75884556e+05 7.37e-06 7.67e-09 5.46e-06 1.52e-17 0.047 0.047 0.199   20.42  kap/mu 9.2e-01
+ 46 -4.75875566e+05 -4.75870547e+05 7.40e-06 7.55e-09 5.27e-06 1.47e-17 0.044 0.044 0.199   20.82  kap/mu 9.2e-01
+ 47 -4.75860196e+05 -4.75855371e+05 7.43e-06 7.36e-09 5.07e-06 1.41e-17 0.049 0.049 0.197   21.23  kap/mu 9.2e-01
+ 48 -4.75855868e+05 -4.75851099e+05 7.44e-06 7.14e-09 5.01e-06 1.39e-17 0.015 0.015 0.197   21.63  kap/mu 9.2e-01
+ 49 -4.75838573e+05 -4.75834020e+05 7.48e-06 6.83e-09 4.78e-06 1.33e-17 0.058 0.058 0.194   22.04  kap/mu 9.2e-01
+ 50 -4.75829849e+05 -4.75825405e+05 7.50e-06 6.70e-09 4.67e-06 1.29e-17 0.031 0.031 0.196   22.45  kap/mu 9.2e-01
+ 51 -4.75816065e+05 -4.75811795e+05 7.53e-06 6.45e-09 4.49e-06 1.24e-17 0.050 0.050 0.199   22.84  kap/mu 9.1e-01
+   (HSD: 115 centrality correctors accepted)
+   (HSD: 15 refinement passes)
+   (HSD: second-order passes kept in 4 iterations, worse than the first direction in 3)
+   double-double endgame skipped: too many constraints (m 3379, sum of the squared block orders 6.4e+05, 1 iterations within the budget; -ddmaxm 1200, -ddmaxn2 8e+07, -ddfactor 1)
+   square-root-metric polishing: failed (no step keeps X positive semidefinite)
+   X-metric polishing: failed (no step keeps X positive definite)
+   polishing: score 3.91e-03 -> 4.51e-06 (Gram CG residual 3.7e-16) accepted
+   (Schur regularized in 33 its; 0 Newton refinements; 1056 PCG steps)
+   (Schur factor 0.401s, solves 1.740s in 393 calls)
+status: NUMERICAL DIFFICULTIES (max rel error 4.5e-06, within 100x the 1e-06 reduced-accuracy level)   iterations: 51
+  likely cause: the optimum may not be attained: y grows without bound (sum of |y_i| 1.0e+11 here), so the primal problem may have no strictly feasible point
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 4.7581606394e+05
+  primal obj <C,X> = -4.7581606394e+05   dual obj b'y = -4.7581179460e+05
+  DIMACS errors: 5.0e-13 3.2e-08 0.0e+00 1.1e-09 -4.5e-06 -4.5e-06
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 4.49e-06 pinf 2.05e-11 dinf 4.62e-10 compl 4.51e-06)
+  postsolve: 1 constraint(s) removed by presolve, 1 dual(s) recovered, 0 not (0.190s)
+direction: HKM
+(solver setup 0.407s)
+time: total 24.133s (read 0.076, presolve+analysis 0.650) | schur 1.100  chol/solve 2.092  dense 13.893  step 4.178  postsolve 0.190  setup 0.407  other 1.624
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   3,380 equality constraints, 1 semidefinite block (largest of order 800)
+  Preprocessing:     low-rank data: 4 constraints used through factors of total rank 4
+                     facial reduction: 1 constraint removed
+  Solve:             interior-point method: self-dual embedding, HKM direction, 51 iterations
+                     end phase on the augmented Newton system: score 4.5e-06 -> 4.5e-06, nothing gained
+  Time:              24.13 s (presolve 0.65, solve and re-solves 23.48; reading the file 0.08 s more)
+  Number of threads: 8 (forced by user)
+  Status:            NUMERICAL DIFFICULTIES (DIMACS error 4.5e-06)
+                     likely cause: the optimum may not be attained: y grows without bound (sum of
+                     |y_i| 1.0e+11 here), so the primal problem may have no strictly feasible point
+  Objective:         primal <C,X> = -4.7581606394e+05, dual b'y = -4.7581179460e+05
+  DIMACS errors:     pinf 5.0e-13, X>=0 3.2e-08, dinf 0.0e+00, Z>=0 1.1e-09, gap -4.5e-06, compl -4.5e-06
+Solved to DIMACS error 4.5e-06
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY profile: brisk_solve                     1 calls     22.909 s
+cuSKY profile: brisk_solve_impl                1 calls     22.909 s
+cuSKY profile: hsd_run                         1 calls     21.631 s
+cuSKY profile: schur_solve                   189 calls      0.704 s
+cuSKY profile: postsolve                       2 calls      0.571 s
+cuSKY profile: ps_lammin_tol                  24 calls      0.475 s
+cuSKY profile: aug_endgame                     1 calls      0.445 s
+cuSKY profile: schur_factor                   54 calls      0.401 s
+cuSKY profile: facial_reduction                1 calls      0.312 s
+cuSKY profile: ps_lammin                       8 calls      0.311 s
+cuSKY profile: polish_xmetric                  2 calls      0.265 s
+cuSKY profile: polish_solution                 1 calls      0.125 s
+cuSKY profile: sqrt_restore                    1 calls      0.124 s
+cuSKY profile: measure_candidate               1 calls      0.056 s
+cuSKY profile: cand_lammin                     2 calls      0.045 s
+cuSKY profile: remove_dependent_rows           1 calls      0.012 s
+cuSKY profile: lifted_faces                    1 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

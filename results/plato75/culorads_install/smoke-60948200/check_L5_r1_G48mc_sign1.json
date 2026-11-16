@@ -1,0 +1,23 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48mc.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 3000,
+  "psd_blocks": 1,
+  "psd_max": 3000,
+  "psd_sum": 3000,
+  "psd_sizes": "3000",
+  "lp_size": 0,
+  "nnz_C": 9000,
+  "nnz_A": 3000,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 3000.0,
+  "C_max": 2.0,
+  "C_1": 12000.0
+ },
+ "seconds_read": 0.012204885482788086,
+ "valid": false,
+ "reason": "ValueError: /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/smoke-60948200/L5/r1/G48mc.out.mat: primal_lp has 1 entries, LP size 0",
+ "seconds_total": 0.31191444396972656
+}

@@ -1,0 +1,55 @@
+== unit tests, m = 700
+  ok   create
+  ok   FP64 Cholesky: device info 0, LAPACK info 0
+  ok   smallest squared pivot: device 1.175745e-03, LAPACK 1.175745e-03
+  ok   FP64 solve column 0: |b - M x| / |b| = 5.96e-13 (unrefined; ridge 1e-6)
+  ok   FP64 solve column 1: |b - M x| / |b| = 3.30e-13 (unrefined; ridge 1e-6)
+  ok   FP64 solve column 2: |b - M x| / |b| = 4.74e-13 (unrefined; ridge 1e-6)
+  ok   products 2 M x + 0.5 y, 3 columns: max rel diff 2.57e-16
+  ok   L^-1 D v: max rel diff 5.04e-13 (device vs LAPACK factor)
+  ok   D L^-T z: max rel diff 7.17e-13
+  ok   FP64 + PCG refinement: device 1.75e-13 (1 steps), host LAPACK 1.60e-13 (1 steps)
+  ok   FP64 at reg 1e-8 + PCG: info 0, rel residual 1.95e-13 after 2 steps (unshifted host floor 1.60e-13)
+  ok   FP32 factor (pmin 1.18e-03) + PCG: rel residual 1.92e-11 after 2 steps
+  ok   upper copy intact after 4 factorizations: product max rel diff 2.60e-16
+  ok   indefinite M: info 351 (> 0)
+  ok   NaN in M: info 351 (nonzero)
+  ok   well-conditioned M: FP64 + PCG to 6.77e-15 in 0 steps
+  ok   well-conditioned M at reg 1e-6: PCG to 3.32e-15 in 2 steps
+== unit tests, m = 2500
+  ok   create
+  ok   FP64 Cholesky: device info 0, LAPACK info 0
+  ok   smallest squared pivot: device 2.119510e-06, LAPACK 2.119510e-06
+  ok   FP64 solve column 0: |b - M x| / |b| = 4.87e-10 (unrefined; ridge 1e-6)
+  ok   FP64 solve column 1: |b - M x| / |b| = 7.16e-10 (unrefined; ridge 1e-6)
+  ok   FP64 solve column 2: |b - M x| / |b| = 6.00e-10 (unrefined; ridge 1e-6)
+  ok   products 2 M x + 0.5 y, 3 columns: max rel diff 6.22e-16
+  ok   L^-1 D v: max rel diff 6.22e-10 (device vs LAPACK factor)
+  ok   D L^-T z: max rel diff 5.97e-10
+  ok   FP64 + PCG refinement: device 1.04e-10 (1 steps), host LAPACK 1.35e-10 (1 steps)
+  ok   FP64 at reg 1e-8 + PCG: info 0, rel residual 1.37e-10 after 4 steps (unshifted host floor 1.35e-10)
+  ok   FP32 factor (pmin 3.73e-06) + PCG: rel residual 1.73e-10 after 17 steps
+  ok   upper copy intact after 4 factorizations: product max rel diff 6.31e-16
+  ok   indefinite M: info 1251 (> 0)
+  ok   NaN in M: info 1251 (nonzero)
+  ok   well-conditioned M: FP64 + PCG to 4.46e-14 in 0 steps
+  ok   well-conditioned M at reg 1e-6: PCG to 1.36e-14 in 2 steps
+== unit tests, m = 6000
+  ok   create
+  ok   FP64 Cholesky: device info 0, LAPACK info 0
+  ok   smallest squared pivot: device 1.310522e-06, LAPACK 1.310522e-06
+  ok   FP64 solve column 0: |b - M x| / |b| = 8.13e-09 (unrefined; ridge 1e-6)
+  ok   FP64 solve column 1: |b - M x| / |b| = 8.58e-09 (unrefined; ridge 1e-6)
+  ok   FP64 solve column 2: |b - M x| / |b| = 8.47e-09 (unrefined; ridge 1e-6)
+  ok   products 2 M x + 0.5 y, 3 columns: max rel diff 1.10e-15
+  ok   L^-1 D v: max rel diff 7.17e-09 (device vs LAPACK factor)
+  ok   D L^-T z: max rel diff 5.55e-09
+  ok   FP64 + PCG refinement: device 1.03e-09 (1 steps), host LAPACK 2.40e-09 (1 steps)
+  ok   FP64 at reg 1e-8 + PCG: info 0, rel residual 1.14e-09 after 5 steps (unshifted host floor 2.40e-09)
+  note FP32 factorization failed (info 3059): expected only for ill-conditioned M
+  ok   upper copy intact after 4 factorizations: product max rel diff 1.12e-15
+  ok   indefinite M: info 3001 (> 0)
+  ok   NaN in M: info 3001 (nonzero)
+  ok   well-conditioned M: FP64 + PCG to 1.68e-14 in 1 steps
+  ok   well-conditioned M at reg 1e-6: PCG to 1.89e-14 in 2 steps
+unit: 0 failure(s)

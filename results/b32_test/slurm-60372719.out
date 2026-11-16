@@ -1,0 +1,25 @@
+NVIDIA A100-SXM4-40GB, 00000000:CA:00.0
+cores 35,36,37,38,50,51,54
+unit: 0 failure(s)
+biggs                            ref   0.655 OPTIMAL    | b31   0.818 OPTIMAL    | b32   0.649 OPTIMAL    | cold start: 20 call(s), 4.01e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this 
+spar060-020-1_LS                 ref   0.491 OPTIMAL    | b31   0.715 OPTIMAL    | b32   0.502 OPTIMAL    | cold start: 17 call(s), 3.83e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this 
+taha1b                           ref   1.247 SOLVED TO  | b31   1.456 SOLVED TO  | b32   1.244 SOLVED TO  | cold start: 18 call(s), 2.66e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this 
+e_moment_stable_17_0.5_2_2       ref   0.558 OPTIMAL    | b31   0.565 OPTIMAL    | b32   0.565 OPTIMAL    | 
+ros_2000                         ref   0.443 OPTIMAL    | b31   0.514 OPTIMAL    | b32   0.446 OPTIMAL    | 
+mater-6                          ref   3.898 OPTIMAL    | b31   3.992 OPTIMAL    | b32   3.934 OPTIMAL    | 
+chs_5000                         ref   3.084 OPTIMAL    | b31   3.142 OPTIMAL    | b32   3.038 OPTIMAL    | 
+Bst_jcbpaf2                      ref   2.723 OPTIMAL    | b31   2.696 OPTIMAL    | b32   2.726 OPTIMAL    | 
+NH2-.1A1.STO6G.r14               ref  18.359 OPTIMAL    | b31  18.698 OPTIMAL    | b32  18.378 OPTIMAL    | cold start: 3 call(s), 5.30e+09 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this l
+BH2_2A1_STO-6GN7r14g1T2          ref  18.162 OPTIMAL    | b31  18.453 OPTIMAL    | b32  18.248 OPTIMAL    | cold start: 28 call(s), 4.94e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this 
+CH2_1A1_STO-6GN8r14g1T2          ref  14.885 OPTIMAL    | b31  15.054 OPTIMAL    | b32  14.877 OPTIMAL    | cold start: 23 call(s), 4.06e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this 
+1et.2048                         ref   6.889 OPTIMAL    | b31   7.171 OPTIMAL    | b32   6.844 OPTIMAL    | cold start: 3 call(s), 8.59e+09 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this l
+shmup4                           ref  12.771 SOLVED TO  | b31  12.202 SOLVED TO  | b32  11.828 SOLVED TO  | cold start: 2 call(s), 3.16e+09 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); CUDA not started by this l
+hand                             ref   6.686 OPTIMAL    | b31   2.731 OPTIMAL    | b32   3.387 OPTIMAL    | cold start: 55 call(s), 1.99e+11 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); then CUDA started
+foot                             ref  21.678 SOLVED TO  | b31  10.705 SOLVED TO  | b32  11.370 SOLVED TO  | cold start: 13 call(s), 1.94e+11 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); then CUDA started
+rendl1_2000_1e-6                 ref  11.984 OPTIMAL    | b31   5.176 OPTIMAL    | b32   5.685 OPTIMAL    | cold start: 15 call(s), 1.92e+11 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); then CUDA started
+G40_mb                           ref  14.362 OPTIMAL    | b31   5.960 OPTIMAL    | b32   6.491 OPTIMAL    | cold start: 15 call(s), 1.92e+11 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); then CUDA started
+shmup5                           ref 123.742 OPTIMAL    | b31  98.937 OPTIMAL    | b32  99.213 OPTIMAL    | cold start: 37 call(s), 1.96e+11 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 2.0e+11); then CUDA started
+repeat biggs: identical (57 lines after removing times)
+repeat NH2-.1A1.STO6G.r14: identical (68 lines after removing times)
+repeat shmup4: identical (114 lines after removing times)
+ALLDONE

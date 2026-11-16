@@ -1,0 +1,4 @@
+config S6 solver cusky tolerance [1e-6 (-acc low)] instance vibra4 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/vibra4.dat-s
+node holygpu8a12604.rc.fas.harvard.edu job 60971950 gpu GPU-5b3f53ff-1b3d-eadb-32ee-0dc3105abbde cores 16,17,18,19,20,21,22,23,24,25,26,27
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 16,17,18,19,20,21,22,23,24,25,26,27 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/vibra4.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -acc low 
+start 1794807883.025543097 end 1794807885.678624802 wall 2.653 exit 0 loadavg_before 9.05 loadavg_after 9.05 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

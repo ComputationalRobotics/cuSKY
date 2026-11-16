@@ -1,0 +1,23 @@
+campaign: job 60955904 start 2026-11-15T21:14:36-05:00 on holygpu8a12104.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/plato75/pilot/runs; queue /n/home00/yukuanwei/cuSKY/bench/plato75/queue_pilot.txt; limits 300/420 s; budget 5 GPU-h (plato75-pilot); resume 0
+grep: /n/home00/yukuanwei/cuSKY/results/plato75/pilot/runs/S8/r1/NH2-.1A1.STO6G.r14.meta: No such file or directory
+grep: /n/home00/yukuanwei/cuSKY/results/plato75/pilot/runs/S8/r1/NH2-.1A1.STO6G.r14.meta: No such file or directory
+grep: /n/home00/yukuanwei/cuSKY/results/plato75/pilot/runs/S8/r1/NH2-.1A1.STO6G.r14.meta: No such file or directory
+grep: /n/home00/yukuanwei/cuSKY/results/plato75/pilot/runs/S8/r1/NH2-.1A1.STO6G.r14.meta: No such file or directory
+grep: /n/home00/yukuanwei/cuSKY/results/plato75/pilot/runs/S8/r1/NH2-.1A1.STO6G.r14.meta: No such file or directory
+21:17:13 phase A NH2-.1A1.STO6G.r14 done: S8  s, L5 37.137 s; load 6.13; 0.00 GPU-h used
+21:18:08 phase A hamming_8_3_4 done: S8 0.963 s, L5 17.563 s; load 4.93; 0.00 GPU-h used
+21:21:37 phase A prob_2_4_0 done: S8 16.389 s, L5 46.961 s; load 4.21; 0.00 GPU-h used
+21:26:03 phase A theta102 done: S8 37.241 s, L5 23.353 s; load 8.60; 0.00 GPU-h used
+21:27:28 phase B NH2-.1A1.STO6G.r14 done: S4 4.686 s, L4 20.961 s; load 6.82; 0.00 GPU-h used
+21:28:22 phase B hamming_8_3_4 done: S4 0.936 s, L4 15.881 s; load 5.44; 0.00 GPU-h used
+21:31:44 phase B prob_2_4_0 done: S4 14.493 s, L4 47.516 s; load 18.73; 0.00 GPU-h used
+21:33:32 phase B theta102 done: S4 12.775 s, L4 19.651 s; load 11.11; 0.00 GPU-h used
+21:35:08 phase C NH2-.1A1.STO6G.r14 done: S6 7.099 s, L6 65.905 s; load 22.33; 0.00 GPU-h used
+21:36:03 phase C hamming_8_3_4 done: S6 0.929 s, L6 16.848 s; load 14.14; 0.00 GPU-h used
+21:39:32 phase C prob_2_4_0 done: S6 15.021 s, L6 47.781 s; load 7.82; 0.00 GPU-h used
+21:43:05 phase C theta102 done: S6 31.660 s, L6 26.078 s; load 9.05; 0.00 GPU-h used
+21:46:50 phase D NH2-.1A1.STO6G.r14 done: S8D 12.630 s, L8 186.595 s; load 17.16; 0.00 GPU-h used
+21:47:46 phase D hamming_8_3_4 done: S8D 0.923 s, L8 17.909 s; load 19.70; 0.00 GPU-h used
+21:51:11 phase D prob_2_4_0 done: S8D 16.428 s, L8 52.005 s; load 19.23; 0.00 GPU-h used
+21:55:21 phase D theta102 done: S8D 37.207 s, L8 40.295 s; load 10.09; 0.00 GPU-h used
+campaign: job 60955904 done 2026-11-15T21:55:21-05:00 (16 items)

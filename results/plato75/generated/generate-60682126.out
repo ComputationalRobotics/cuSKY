@@ -1,0 +1,24 @@
+node holy8a24101.rc.fas.harvard.edu 2026-11-14T22:07:28-05:00 matlab /n/sw/ncf/apps/matlab/R2015b/bin/matlab
+prob_2_4_0: exit 0, 38 s
+rng twister seed 0
+       FINAL values m,n,gap,NoP,NoD:  200  400  200  100  100
+GENERATOR b'y = 201818056450.75049 <C,X> = 201818056450.75021 status 1
+total 240533
+drwxr-sr-x. 2 yukuanwei hankyang_lab      4096 Nov 14 22:07 .
+drwxr-sr-x. 2 yukuanwei hankyang_lab      4096 Nov 14 22:07 ..
+-rw-r--r--. 1 yukuanwei hankyang_lab       800 Nov 14 22:08 matlab.log
+-rw-r--r--. 1 yukuanwei hankyang_lab 246302406 Nov 14 22:08 pro.mat
+-rw-r--r--. 1 yukuanwei hankyang_lab      1286 Nov 14 22:07 prob_2_4_0.m
+41f98b60daaf8990efcb5988e8f6771376e7205c197db16c5f50ab05f145f942  /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/prob_2_4/prob_2_4_0/pro.mat
+prob_2_4_1: exit 0, 52 s
+rng twister seed 0
+       FINAL values m,n,gap,NoP,NoD:  200  400  200  100  100
+GENERATOR b'y = 322581483428.24109 <C,X> = 322581483428.24115 status 1
+total 604715
+drwxr-sr-x. 2 yukuanwei hankyang_lab      4096 Nov 14 22:08 .
+drwxr-sr-x. 2 yukuanwei hankyang_lab      4096 Nov 14 22:08 ..
+-rw-r--r--. 1 yukuanwei hankyang_lab       813 Nov 14 22:08 matlab.log
+-rw-r--r--. 1 yukuanwei hankyang_lab 619225145 Nov 14 22:08 prob.dat-s
+-rw-r--r--. 1 yukuanwei hankyang_lab      1259 Nov 14 22:08 prob_2_4_1.m
+6c5976da7967821f93ad8dabe77f594a022337558bc6889538066517656de7ff  /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/prob_2_4/prob_2_4_1/prob.dat-s
+done 2026-11-14T22:09:00-05:00

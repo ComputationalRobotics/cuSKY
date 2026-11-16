@@ -1,0 +1,68 @@
+BRISK 1.6.5
+presolve: sign symmetry: 14 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (12 block(s) checked, 0 by the fast test, 0.02s)
+chordal (moment form): no clique decomposition of block 1 (n = 252; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+moment relaxation: NT direction and the centred start
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neu2c.dat-s: m = 3002, 14 SDP blocks (max n = 252), 0 LP variables, read 0.06s
+Schur routes: 1456 sparse-sparse, 15914 row-product, 0 pattern row-product, 0 dense-BLAS3; 2 low-rank block(s), total rank 18
+Entry-class route: 5 block(s), 6435 entry classes for 9456 constraint matrices
+Number of threads: 12 (forced by user)
+   self-dual embedding first (dense work 3.6e+08 <= Schur factor 9.0e+09)
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 +3.40602706e+02 +0.00000000e+00 3.16e+00 3.48e+01 9.97e-01 3.00e-01 0.000 0.000 0.000    0.18  kap/mu 1.0e+00
+  1 +6.46916972e+02 +8.29181462e+02 2.69e+00 2.97e+01 1.23e-01 1.20e-01 0.697 0.697 0.140    0.41  kap/mu 1.0e+00
+  2 +7.21463167e+02 +1.42573249e+03 1.80e+00 1.98e+01 3.28e-01 4.19e-02 0.770 0.770 0.153    0.63  kap/mu 1.1e+00
+  3 -1.82041777e+03 -7.42204850e+02 1.05e+00 1.15e+01 4.21e-01 1.21e-02 0.803 0.803 0.114    0.88  kap/mu 1.0e+00
+  4 +1.76458698e+03 +2.22202749e+03 3.51e-01 3.87e+00 1.15e-01 2.91e-03 0.884 0.884 0.141    1.13  kap/mu 9.1e-01
+  5 +2.13726033e+04 +2.14187349e+04 8.45e-02 9.31e-01 1.08e-03 9.92e-04 0.772 0.772 0.147    1.41  kap/mu 6.6e-01
+  6 +2.59888083e+04 +2.60188265e+04 4.38e-02 4.83e-01 5.77e-04 5.09e-04 0.561 0.561 0.133    1.65  kap/mu 7.7e-01
+  7 +3.12934948e+04 +3.13071287e+04 1.06e-02 1.17e-01 2.18e-04 1.01e-04 0.896 0.896 0.106    1.90  kap/mu 1.0e+00
+  8 +3.31513891e+04 +3.31561797e+04 3.85e-03 4.24e-02 7.22e-05 3.53e-05 0.739 0.739 0.119    2.08  kap/mu 9.7e-01
+  9 +3.37321400e+04 +3.37337021e+04 1.34e-03 1.47e-02 2.32e-05 1.26e-05 0.745 0.745 0.139    2.29  kap/mu 9.5e-01
+ 10 +3.38581235e+04 +3.38590353e+04 7.88e-04 8.68e-03 1.35e-05 7.69e-06 0.456 0.456 0.143    2.47  kap/mu 9.7e-01
+ 11 +3.40229395e+04 +3.40230862e+04 1.64e-04 1.80e-03 2.16e-06 1.69e-06 0.862 0.862 0.095    2.72  kap/mu 8.4e-01
+ 12 +3.40501143e+04 +3.40501908e+04 8.09e-05 8.92e-04 1.12e-06 8.45e-07 0.579 0.579 0.137    2.90  kap/mu 8.8e-01
+ 13 +3.40648295e+04 +3.40648818e+04 5.14e-05 5.66e-04 7.68e-07 5.20e-07 0.456 0.456 0.157    3.07  kap/mu 9.1e-01
+ 14 +3.40724312e+04 +3.40724735e+04 4.03e-05 4.44e-04 6.21e-07 3.97e-07 0.264 0.264 0.102    3.26  kap/mu 9.0e-01
+ 15 +3.40874910e+04 +3.40875076e+04 1.65e-05 1.82e-04 2.44e-07 1.57e-07 0.625 0.625 0.033    3.48  kap/mu 8.5e-01
+ 16 +3.40951702e+04 +3.40951766e+04 6.01e-06 6.62e-05 9.45e-08 5.48e-08 0.671 0.671 0.029    3.67  kap/mu 8.5e-01
+ 17 +3.40966401e+04 +3.40966446e+04 4.12e-06 4.54e-05 6.58e-08 3.71e-08 0.343 0.343 0.059    3.84  kap/mu 8.5e-01
+ 18 +3.40994423e+04 +3.40994430e+04 7.63e-07 8.41e-06 9.48e-09 6.80e-09 0.837 0.837 0.024    4.07  kap/mu 6.9e-01
+ 19 +3.40998216e+04 +3.40998217e+04 2.12e-07 2.33e-06 1.98e-09 1.90e-09 0.741 0.741 0.028    4.31  kap/mu 6.2e-01
+ 20 +3.40999590e+04 +3.40999591e+04 4.19e-08 3.21e-07 1.29e-09 2.59e-10 0.903 0.903 0.047    4.61  kap/mu 4.5e-01
+ 21 +3.40999791e+04 +3.40999798e+04 1.27e-08 4.97e-08 9.86e-09 4.10e-11 0.882 0.882 0.043    4.94  kap/mu 3.4e-01
+ 22 +3.40999820e+04 +3.40999820e+04 2.56e-07 4.53e-09 7.07e-10 4.03e-12 0.916 0.916 0.008    5.43  kap/mu 2.2e-01
+   (HSD: 28 centrality correctors accepted)
+   (HSD: 5 refinement passes)
+   (HSD: second-order passes kept in 0 iterations, worse than the first direction in 3)
+   polishing: score 7.02e-10 (the probe's candidate)
+   (Schur regularized in 1 its; 0 Newton refinements; 141 PCG steps)
+   (Schur factor 0.693s, solves 0.367s in 142 calls)
+   (NT direction: Gram split used in 0 iterations, unavailable in 0; least-squares refinement accepted 0/0)
+status: OPTIMAL   iterations: 22
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -3.4099981975e+04
+  primal obj <C,X> = 3.4099981975e+04   dual obj b'y = 3.4099982023e+04
+  DIMACS errors: 3.4e-13 7.0e-10 0.0e+00 5.5e-11 -7.0e-10 -7.0e-10
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 7.02e-10 pinf 1.31e-12 dinf 0.00e+00 compl 7.01e-10)
+direction: NT
+(solver setup 0.008s)
+time: total 5.471s (read 0.063, presolve+analysis 0.079) | schur 0.773  chol/solve 1.053  dense 2.791  step 0.542  postsolve 0.014  setup 0.008  other 0.211
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   3,002 equality constraints, 14 semidefinite blocks (largest of order 252)
+  Preprocessing:     low-rank data: 18 constraints used through factors of total rank 18
+  Solve:             interior-point method: self-dual embedding, NT direction, 22 iterations
+  Time:              5.47 s (presolve 0.08, solve and re-solves 5.39; reading the file 0.06 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 3.4099981975e+04, dual b'y = 3.4099982023e+04
+  DIMACS errors:     pinf 3.4e-13, X>=0 7.0e-10, dinf 0.0e+00, Z>=0 5.5e-11, gap -7.0e-10, compl -7.0e-10
+Solved to DIMACS error 7.0e-10
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

@@ -1,0 +1,106 @@
+
+╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                                            ║
+║                            L                           RRRRRR           A          DDDDDD         SSSSSS   ║
+║                            L                           R     R         A A         D     D       S         ║
+║   CCCCC       U    U       L              OOOO         R     R        A   A        D     D       S         ║
+║  C            U    U       L             O    O        RRRRRR        AAAAAAA       D     D        SSSSSS   ║
+║  C            U    U       L             O    O        R    R        A     A       D     D              S  ║
+║  C            U    U       L             O    O        R     R       A     A       D     D              S  ║
+║   CCCCC        UUUU        LLLLLLL        OOOO         R     R       A     A       DDDDDD         SSSSSS   ║
+║                                                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+
+@ Solver Parameters
+    ┌──────────────────┬───────────────┐
+  ↳ │ Parameter        │ Value         │
+    ├──────────────────┼───────────────┤
+    │ initRho          │ 0.00e+00      │
+    │ rhoMax           │ 5.00e+03      │
+    │ maxALMIter       │ 200           │
+    │ maxADMMIter      │ 10000         │
+    │ timesLogRank     │ 2.00          │
+    │ constRank        │ [-1]          │
+    │ ALMRhoFactor     │ 2.00          │
+    │ ADMMRhoFreq      │ 5             │
+    │ ADMMRhoFactor    │ 1.20          │
+    │ phase1Tol        │ 1.00e-03      │
+    │ phase2Tol        │ 1.00e-05      │
+    │ timeSecLimit     │ 60.00         │
+    │ heuristicFactor  │ 1.00          │
+    │ lbfgsListLength  │ 2             │
+    │ reoptLevel       │ 4             │
+    │ dyrankLevel      │ 2             │
+    │ enhancementMode  │ true          │
+    │ accLevel         │ 1             │
+    └──────────────────┴───────────────┘
+
+➔ Reading Problem File ✅ (0.00 seconds) 
+
+@ Problem Information
+  ↳ sdp block dims: [2]
+  ↳ lp dim: 0
+  ↳ number of constraints: 2
+  ↳ special sparse A: maxcut-diagonal, terms=2
+
+@ Storage Format (S --- Sparse or D --- Dense)
+  ↳ objective matrices: [D]
+  ↳ vectorized objective matrix: D
+
+➔ Transfering Date To GPU ✅ (0.19 seconds) 
+
+➔ Initializing GPU Solver ✅ (0.59 seconds) 
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                             Start Phase I: ALM                                             │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Initial Ranks: [2]                                                                                         │
+├──────┬─────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────────┬──────────┤
+│ Iter │ In Iter │ P Obj       │ D Obj       │ P Infea 1   │ P Infea Inf │ PD Gap      │ Rho      │ Time     │
+├──────┼─────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────────┼──────────┤
+│ 1    │ 2       │ -4.8099e+00 │ -1.9877e+00 │ 6.6298e-01  │ 9.9447e-01  │ 3.6193e-01  │ 1.41e+00 │ 2.25     │
+│ 2    │ 4       │ -2.0079e+00 │ -1.9992e+00 │ 7.0846e-03  │ 1.0627e-02  │ 1.7400e-03  │ 2.83e+00 │ 2.73     │
+│ 3    │ 5       │ -2.0020e+00 │ -2.0050e+00 │ 1.7522e-03  │ 2.6282e-03  │ 5.8743e-04  │ 5.66e+00 │ 2.73     │
+│ 4    │ 6       │ -1.9995e+00 │ -2.0020e+00 │ 2.9582e-04  │ 4.4373e-04  │ 5.1088e-04  │ 1.13e+01 │ 2.73     │
+└──────┴─────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴──────────┴──────────┘
+
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                          Switch To Phase II: ADMM                                          │
+├──────┬─────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────────┬──────────┤
+│ Iter │ CG Iter │ P Obj       │ D Obj       │ P Infea 1   │ P Infea Inf │ PD Gap      │ Rho      │ Time     │
+├──────┼─────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────────┼──────────┤
+│ 3    │ 13      │ -2.0000e+00 │ -2.0000e+00 │ 1.7236e-06  │ 2.5853e-06  │ 7.5634e-08  │ 1.13e+01 │ 3.21     │
+└──────┴─────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴──────────┴──────────┘
+
+➔ Initial Solving Finished ✅ (3.21 seconds)
+
+➔ Evaluating Dual Infeasibility ✅ (1.85 seconds) 
+
+@ Solution Information
+    ┌────────────────────────────────┬───────────────┐
+  ↳ │ Name                           │ Value         │
+    ├────────────────────────────────┼───────────────┤
+    │ primal objective value         │ -2.000000e+00 │
+    │ dual objective value           │ -1.999999e+00 │
+    │ primal infeasibility (DIMACS)  │ 1.723557e-06  │
+    │ dual infeasibility (DIMACS)    │ 8.482981e-08  │
+    │ primal dual gap (DIMACS)       │ 7.563437e-08  │
+    └────────────────────────────────┴───────────────┘
+
+➔ Evaluating Dual Infeasibility ✅ (0.00 seconds) 
+
+@ Solution Information
+    ┌────────────────────────────────┬───────────────┐
+  ↳ │ Name                           │ Value         │
+    ├────────────────────────────────┼───────────────┤
+    │ primal objective value         │ -2.000000e+00 │
+    │ dual objective value           │ -1.999999e+00 │
+    │ primal infeasibility (DIMACS)  │ 1.723557e-06  │
+    │ dual infeasibility (DIMACS)    │ 8.482981e-08  │
+    │ primal dual gap (DIMACS)       │ 7.548792e-08  │
+    └────────────────────────────────┴───────────────┘
+
+➔ Problem Solved ✅ (3.21 seconds)
+
+Smoke-test log: /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/smoke-60948200/example/tiny.run.log
+Smoke-test solution: /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/smoke-60948200/example/tiny.out.mat

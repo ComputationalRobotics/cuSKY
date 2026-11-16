@@ -1,0 +1,6 @@
+node holy8a26402.rc.fas.harvard.edu job 60297234 start 2026-11-13T11:37:49-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neu2c.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/cusky-b27 sha256 96e28e7ef915bb4c8e7e99925fc9015cc47abef9035daa1be3a15bb0f4ae5964
+flags [-threads 12 -v -timelimit 1800  ] cores [77,78,79,80,81,82,83,84,85,86,87,88] OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
+CUSKY_GPU=0 CUSKY_SORT=0 
+
+exit 0 end 2026-11-13T11:37:55-05:00

@@ -1,0 +1,41 @@
+writesdpa exit 0
+For product information, visit www.mathworks.com.
+	Academic License
+Number of constraints: 200 
+Number of SDP blocks: 1 
+Number of LP vars: 0 
+total 845246
+drwxr-sr-x. 2 yukuanwei hankyang_lab      4096 Nov 14 22:12 .
+drwxr-sr-x. 2 yukuanwei hankyang_lab      4096 Nov 14 22:08 ..
+-rw-r--r--. 1 yukuanwei hankyang_lab       800 Nov 14 22:08 matlab.log
+-rw-r--r--. 1 yukuanwei hankyang_lab 246302406 Nov 14 22:08 pro.mat
+-rw-r--r--. 1 yukuanwei hankyang_lab 619225614 Nov 14 22:12 prob.dat-s
+-rw-r--r--. 1 yukuanwei hankyang_lab      1286 Nov 14 22:07 prob_2_4_0.m
+-rw-r--r--. 1 yukuanwei hankyang_lab       424 Nov 14 22:12 writesdpa.log
+a0a7903c998c7cc5597c6f95be7a46ff2819143c004ee54e04a23d796151596a  prob.dat-s
+brisk exit 0
+-- ours:
+Problem:  200 equality constraints, 1 semidefinite block (largest of order 400)
+   0  -4.55140666e+12  +2.01818057e+11   1.9e+01  2.0e+01  1.0e+00  1.1e+00  0.000  11.66
+   1  -1.22427569e+11  +2.71137060e+11   1.3e+00  1.4e+00  1.0e+00  7.6e-02  1.000  12.34
+   2  +1.95807369e+11  +2.03070789e+11   2.4e-02  2.5e-02  1.8e-02  1.4e-03  1.000  12.93
+   3  +2.01758081e+11  +2.01830704e+11   2.4e-04  2.5e-04  1.8e-04  1.4e-05  0.991  13.53
+   4  +2.01817563e+11  +2.01818304e+11   2.9e-06  3.1e-06  1.8e-06  1.7e-07  0.989  13.97
+   5  +2.01818175e+11  +2.01818183e+11   1.5e-07  1.6e-07  2.1e-08  1.3e-08  0.980  14.45
+   6  +2.01818071e+11  +2.01818077e+11   1.4e-08  1.5e-08  1.4e-08  6.6e-09  0.840  14.87
+   7  +2.01818060e+11  +2.01818061e+11   2.1e-09  2.2e-09  1.7e-09  1.1e-11  0.828  15.45
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 2.0181806052e+11, dual b'y = 2.0181806068e+11
+-- PLATO:
+Problem:  200 equality constraints, 1 semidefinite block (largest of order 400)
+   0  -4.55140666e+12  +2.01818057e+11   1.9e+01  2.0e+01  1.0e+00  1.1e+00  0.000   8.66
+   1  -1.22427569e+11  +2.71137060e+11   1.3e+00  1.4e+00  1.0e+00  7.6e-02  1.000   9.12
+   2  +1.95807369e+11  +2.03070789e+11   2.4e-02  2.5e-02  1.8e-02  1.4e-03  1.000   9.51
+   3  +2.01758081e+11  +2.01830704e+11   2.4e-04  2.5e-04  1.8e-04  1.4e-05  0.991   9.87
+   4  +2.01817563e+11  +2.01818304e+11   2.9e-06  3.1e-06  1.8e-06  1.7e-07  0.989  10.21
+   5  +2.01818175e+11  +2.01818183e+11   1.5e-07  1.6e-07  2.1e-08  1.3e-08  0.980  10.57
+   6  +2.01818071e+11  +2.01818077e+11   1.4e-08  1.5e-08  1.4e-08  6.6e-09  0.840  10.90
+   7  +2.01818060e+11  +2.01818061e+11   2.1e-09  2.2e-09  1.7e-09  1.1e-11  0.828  11.27
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 2.0181806052e+11, dual b'y = 2.0181806068e+11
+done 2026-11-14T22:12:45-05:00

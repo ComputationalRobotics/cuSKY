@@ -1,0 +1,22 @@
+NVIDIA A100-SXM4-40GB
+1dc.1024 nomem vs ref: identical (61 lines after removing times)
+1dc.1024 factfail: 1dc.1024       SAME status ref [OPTIMAL] new [OPTIMAL] | its 13 -> 13 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [4.4e-16 0.0e+00 0.0e+00 1.0e-12 3.2e-14 2.6e-14] new [2.6e-12 0.0e+00 0.0e+00 1.0e-12 2.6e-12 1.1e-14] | total 7.692 -> 5.664 s, chol/solve 3.087 -> 0.918 s
+    cuSKY: FP64 Cholesky m = 6057 reg 0.0e+00: info 6057 pmin -1.00e+00, load 0.001 s, potrf 0.039 s
+    cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 6057 pmin -1.00e+00, load 0.000 s, potrf 0.016 s
+    cuSKY: FP64 Cholesky m = 6057 reg 1.3e-10: info 6057 pmin -1.00e+00, load 0.000 s, potrf 0.016 s
+    cuSKY: FP64 Cholesky m = 6057 reg 1.3e-08: info 0 pmin 1.00e+00, load 0.000 s, potrf 0.016 s
+    cuSKY: FP64 Cholesky m = 6057 reg 1.3e-10: info 0 pmin 9.58e-01, load 0.000 s, potrf 0.016 s
+    cuSKY: FP64 Cholesky m = 6057 reg 1.3e-12: info 0 pmin 7.93e-01, load 0.000 s, potrf 0.016 s
+1dc.1024 floatfail: 1dc.1024       SAME status ref [OPTIMAL] new [OPTIMAL] | its 13 -> 13 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [4.4e-16 0.0e+00 0.0e+00 1.0e-12 3.2e-14 2.6e-14] new [3.4e-14 0.0e+00 0.0e+00 1.0e-12 9.4e-13 1.0e-12] | total 7.692 -> 5.465 s, chol/solve 3.087 -> 0.652 s
+    cuSKY summary: FP64 Cholesky 13 (0 failed) 0.225 s, FP32 Cholesky 1 (1 failed) 0.020 s, loads 0.007 s
+theta12 nomem vs ref: identical (73 lines after removing times)
+theta12 factfail: theta12        SAME status ref [OPTIMAL] new [OPTIMAL] | its 8 -> 8 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [3.4e-14 0.0e+00 0.0e+00 1.0e-12 -4.8e-14 -7.7e-14] new [3.9e-16 0.0e+00 0.0e+00 1.0e-12 2.2e-14 9.2e-15] | total 35.054 -> 19.471 s, chol/solve 21.447 -> 5.731 s
+    cuSKY: FP64 Cholesky m = 17979 reg 0.0e+00: info 17979 pmin -1.00e+00, load 0.005 s, potrf 0.314 s
+    cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 17979 pmin -1.00e+00, load 0.005 s, potrf 0.300 s
+    cuSKY: FP64 Cholesky m = 17979 reg 4.0e-10: info 17979 pmin -1.00e+00, load 0.005 s, potrf 0.301 s
+    cuSKY: FP64 Cholesky m = 17979 reg 4.0e-08: info 0 pmin 1.00e+00, load 0.005 s, potrf 0.300 s
+    cuSKY: FP64 Cholesky m = 17979 reg 4.0e-10: info 0 pmin 9.26e-01, load 0.005 s, potrf 0.300 s
+    cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 0 pmin 8.33e-01, load 0.005 s, potrf 0.299 s
+theta12 floatfail: theta12        SAME status ref [OPTIMAL] new [OPTIMAL] | its 8 -> 8 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [3.4e-14 0.0e+00 0.0e+00 1.0e-12 -4.8e-14 -7.7e-14] new [2.7e-15 0.0e+00 0.0e+00 1.0e-12 -2.5e-15 1.1e-14] | total 35.054 -> 18.013 s, chol/solve 21.447 -> 4.161 s
+    cuSKY summary: FP64 Cholesky 8 (0 failed) 2.413 s, FP32 Cholesky 1 (1 failed) 0.297 s, loads 0.040 s
+ALLDONE

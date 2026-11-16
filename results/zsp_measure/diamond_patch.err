@@ -1,0 +1,25 @@
+   [loop phases: Zi 2.856 residuals 7.933 predictor 7.382 pred steps X 1.361 pred steps Z 0.382 corrector rhs 1.563 corrector dX 8.345 refine 4.602 corr steps X 1.594 corr steps Z 0.505 try X 1.468 try Z 0.256; sparse products: F R 25.605, solves 73.010]
+Command exited with non-zero status 10
+	Command being timed: "/n/home00/yukuanwei/cuSKY/bin/cusky-b24 /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/diamond_patch.dat-s -threads 7 -v -mixed 0"
+	User time (seconds): 1148.81
+	System time (seconds): 31.79
+	Percent of CPU this job got: 455%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:19.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7901704
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 142
+	Minor (reclaiming a frame) page faults: 531408
+	Voluntary context switches: 280095
+	Involuntary context switches: 8014
+	Swaps: 0
+	File system inputs: 25904
+	File system outputs: 104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 10

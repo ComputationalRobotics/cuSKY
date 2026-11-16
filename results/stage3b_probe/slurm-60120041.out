@@ -1,0 +1,65 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+cores 4,7,8,9,10,11,12,13
+== NH4+.1A1.STO6GN.r18
+   [cuSKY GPU assembly: LP block 21 (n 190): 89424 pairs, grouped in 0.004 s]
+   [cuSKY asm probe 1, iteration 0: m 4743, 22 blocks; BRISK CPU assembly 3.651 s; GPU 0.668 s (X, Z^-1 uploads 0.006 s, kernels 0.661 s; constraint data once 0.027 s); max |dM_ij|/sqrt(M_ii M_jj) 6.34e-08 (0 entries above 1e-6), max |dM| 6.67e-08, max |M| 1.05e+00; BRISK's row products in single precision]
+   [cuSKY asm probe 4, iteration 3: m 4743, 22 blocks; BRISK CPU assembly 3.655 s; GPU 0.580 s (X, Z^-1 uploads 0.005 s, kernels 0.575 s; constraint data once 0.027 s); max |dM_ij|/sqrt(M_ii M_jj) 9.67e-08 (0 entries above 1e-6), max |dM| 6.17e-07, max |M| 9.97e+00; BRISK's row products in single precision]
+   [cuSKY asm probe 8, iteration 7: m 4743, 22 blocks; BRISK CPU assembly 3.646 s; GPU 0.579 s (X, Z^-1 uploads 0.005 s, kernels 0.575 s; constraint data once 0.027 s); max |dM_ij|/sqrt(M_ii M_jj) 3.76e-07 (0 entries above 1e-6), max |dM| 2.50e-04, max |M| 7.30e+03; BRISK's row products in single precision]
+== NH2-.1A1.STO6G.r14
+   [cuSKY GPU assembly: LP block 21 (n 122): 32340 pairs, grouped in 0.001 s]
+   [cuSKY asm probe 1, iteration 0: m 1743, 22 blocks; BRISK CPU assembly 0.356 s; GPU 0.069 s (X, Z^-1 uploads 0.001 s, kernels 0.068 s; constraint data once 0.007 s); max |dM_ij|/sqrt(M_ii M_jj) 6.30e-16 (0 entries above 1e-6), max |dM| 6.66e-16, max |M| 1.06e+00]
+   [cuSKY asm probe 4, iteration 3: m 1743, 22 blocks; BRISK CPU assembly 0.344 s; GPU 0.048 s (X, Z^-1 uploads 0.001 s, kernels 0.046 s; constraint data once 0.007 s); max |dM_ij|/sqrt(M_ii M_jj) 8.15e-16 (0 entries above 1e-6), max |dM| 7.11e-15, max |M| 9.38e+01]
+   [cuSKY asm probe 8, iteration 7: m 1743, 22 blocks; BRISK CPU assembly 0.343 s; GPU 0.048 s (X, Z^-1 uploads 0.001 s, kernels 0.046 s; constraint data once 0.007 s); max |dM_ij|/sqrt(M_ii M_jj) 6.65e-16 (0 entries above 1e-6), max |dM| 1.82e-12, max |M| 2.12e+04]
+== neosfbr30e8
+   [cuSKY asm probe 1, iteration 0: m 25201, 1 blocks; BRISK CPU assembly 6.027 s; GPU 4.795 s (X, Z^-1 uploads 0.001 s, kernels 4.794 s; constraint data once 0.024 s); max |dM_ij|/sqrt(M_ii M_jj) 6.80e-15 (0 entries above 1e-6), max |dM| 6.44e-15, max |M| 1.79e+00; BRISK's row products in single precision]
+   [cuSKY asm probe 4, iteration 3: m 25201, 1 blocks; BRISK CPU assembly 5.744 s; GPU 4.797 s (X, Z^-1 uploads 0.001 s, kernels 4.796 s; constraint data once 0.024 s); max |dM_ij|/sqrt(M_ii M_jj) 4.34e-15 (0 entries above 1e-6), max |dM| 7.11e-15, max |M| 4.58e+01; BRISK's row products in single precision]
+   [cuSKY asm probe 8, iteration 7: m 25201, 1 blocks; BRISK CPU assembly 5.737 s; GPU 4.798 s (X, Z^-1 uploads 0.001 s, kernels 4.797 s; constraint data once 0.024 s); max |dM_ij|/sqrt(M_ii M_jj) 2.21e-12 (0 entries above 1e-6), max |dM| 5.82e-11, max |M| 5.54e+05]
+== neosfbr25
+   [cuSKY GPU assembly: block 1 (n 240) has a special route, not in the prototype]
+   [cuSKY asm probe 1: no comparison]
+   [cuSKY GPU assembly: block 1 (n 240) has a special route, not in the prototype]
+   [cuSKY asm probe 4: no comparison]
+   [cuSKY GPU assembly: block 1 (n 240) has a special route, not in the prototype]
+   [cuSKY asm probe 8: no comparison]
+== inc_1200
+   [cuSKY GPU assembly: LP block 1 (n 5174): 5174 pairs, grouped in 0.000 s]
+   [cuSKY asm probe 1, iteration 0: m 5174, 2 blocks; BRISK CPU assembly 0.187 s; GPU 0.037 s (X, Z^-1 uploads 0.002 s, kernels 0.035 s; constraint data once 0.006 s); max |dM_ij|/sqrt(M_ii M_jj) 5.28e-14 (0 entries above 1e-6), max |dM| 5.51e-14, max |M| 1.08e+00; BRISK's row products in single precision]
+   [cuSKY asm probe 4, iteration 3: m 5174, 2 blocks; BRISK CPU assembly 0.130 s; GPU 0.008 s (X, Z^-1 uploads 0.002 s, kernels 0.006 s; constraint data once 0.006 s); max |dM_ij|/sqrt(M_ii M_jj) 4.76e-15 (0 entries above 1e-6), max |dM| 7.11e-15, max |M| 2.60e+01; BRISK's row products in single precision]
+   [cuSKY asm probe 8, iteration 7: m 5174, 2 blocks; BRISK CPU assembly 0.130 s; GPU 0.008 s (X, Z^-1 uploads 0.002 s, kernels 0.006 s; constraint data once 0.006 s); max |dM_ij|/sqrt(M_ii M_jj) 6.57e-12 (0 entries above 1e-6), max |dM| 2.47e-13, max |M| 7.22e+02; BRISK's row products in single precision]
+== G60_mb
+   [cuSKY asm probe 1, iteration 0: m 7000, 1 blocks; BRISK CPU assembly 0.315 s; GPU 0.127 s (X, Z^-1 uploads 0.075 s, kernels 0.052 s; constraint data once 0.039 s); max |dM_ij|/sqrt(M_ii M_jj) 4.47e-10 (0 entries above 1e-6), max |dM| 7.56e-16, max |M| 1.18e-02]
+   [cuSKY asm probe 4, iteration 3: m 7000, 1 blocks; BRISK CPU assembly 0.320 s; GPU 0.088 s (X, Z^-1 uploads 0.075 s, kernels 0.013 s; constraint data once 0.039 s); max |dM_ij|/sqrt(M_ii M_jj) 1.73e-15 (0 entries above 1e-6), max |dM| 1.98e-20, max |M| 1.67e+00]
+   [cuSKY asm probe 8, iteration 7: m 7000, 1 blocks; BRISK CPU assembly 0.318 s; GPU 0.086 s (X, Z^-1 uploads 0.073 s, kernels 0.013 s; constraint data once 0.039 s); max |dM_ij|/sqrt(M_ii M_jj) 9.49e-13 (0 entries above 1e-6), max |dM| 3.80e-19, max |M| 1.96e+01]
+== biomedP
+   [cuSKY asm probe 1, iteration 0: m 6514, 1 blocks; BRISK CPU assembly 0.270 s; GPU 0.100 s (X, Z^-1 uploads 0.063 s, kernels 0.038 s; constraint data once 0.032 s); max |dM_ij|/sqrt(M_ii M_jj) 3.79e-10 (0 entries above 1e-6), max |dM| 7.12e-16, max |M| 1.22e-02]
+   [cuSKY asm probe 4, iteration 3: m 6514, 1 blocks; BRISK CPU assembly 0.274 s; GPU 0.076 s (X, Z^-1 uploads 0.065 s, kernels 0.011 s; constraint data once 0.032 s); max |dM_ij|/sqrt(M_ii M_jj) 3.29e-13 (0 entries above 1e-6), max |dM| 7.94e-18, max |M| 2.85e+01]
+   [cuSKY asm probe 8, iteration 7: m 6514, 1 blocks; BRISK CPU assembly 0.275 s; GPU 0.076 s (X, Z^-1 uploads 0.065 s, kernels 0.011 s; constraint data once 0.032 s); max |dM_ij|/sqrt(M_ii M_jj) 1.42e-12 (0 entries above 1e-6), max |dM| 5.83e-16, max |M| 1.61e+02]
+== diamond_patch
+   [cuSKY GPU assembly: block 0: no device room for its data]
+== fap09
+   [cuSKY GPU assembly: LP block 1 (n 28050): 28050 pairs, grouped in 0.001 s]
+   [cuSKY GPU assembly: LP block 2 (n 1): 1 pairs, grouped in 0.000 s]
+   [cuSKY asm probe 1, iteration 0: m 14026, 3 blocks; BRISK CPU assembly 0.127 s; GPU 0.026 s (X, Z^-1 uploads 0.000 s, kernels 0.026 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 2.10e-16 (0 entries above 1e-6), max |dM| 2.22e-16, max |M| 1.07e+00; BRISK's row products in single precision]
+   [cuSKY asm probe 4, iteration 3: m 14026, 3 blocks; BRISK CPU assembly 0.108 s; GPU 0.013 s (X, Z^-1 uploads 0.000 s, kernels 0.013 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 3.05e-16 (0 entries above 1e-6), max |dM| 1.78e-15, max |M| 1.94e+01; BRISK's row products in single precision]
+   [cuSKY asm probe 8, iteration 7: m 14026, 3 blocks; BRISK CPU assembly 0.107 s; GPU 0.013 s (X, Z^-1 uploads 0.000 s, kernels 0.013 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 4.35e-16 (0 entries above 1e-6), max |dM| 2.27e-13, max |M| 1.42e+03; BRISK's row products in single precision]
+== reimer5
+   [cuSKY GPU assembly: LP block 1 (n 102144): 2144964 pairs, grouped in 0.147 s]
+   [cuSKY asm probe 1, iteration 0: m 6187, 2 blocks; BRISK CPU assembly 0.182 s; GPU 0.095 s (X, Z^-1 uploads 0.001 s, kernels 0.094 s; constraint data once 0.153 s); max |dM_ij|/sqrt(M_ii M_jj) 2.28e-08 (0 entries above 1e-6), max |dM| 2.55e-08, max |M| 1.13e+00; BRISK's row products in single precision]
+   [cuSKY asm probe 4, iteration 3: m 6187, 2 blocks; BRISK CPU assembly 0.174 s; GPU 0.095 s (X, Z^-1 uploads 0.001 s, kernels 0.094 s; constraint data once 0.153 s); max |dM_ij|/sqrt(M_ii M_jj) 2.10e-08 (0 entries above 1e-6), max |dM| 3.29e-06, max |M| 3.14e+02; BRISK's row products in single precision]
+   [cuSKY asm probe 8, iteration 7: m 6187, 2 blocks; BRISK CPU assembly 0.296 s; GPU 0.094 s (X, Z^-1 uploads 0.001 s, kernels 0.094 s; constraint data once 0.153 s); max |dM_ij|/sqrt(M_ii M_jj) 3.00e-15 (0 entries above 1e-6), max |dM| 6.55e-11, max |M| 5.35e+04]
+== vibra5
+   [cuSKY GPU assembly: LP block 2 (n 3280): 3280 pairs, grouped in 0.000 s]
+   [cuSKY asm probe 1, iteration 0: m 3280, 3 blocks; BRISK CPU assembly 0.094 s; GPU 0.026 s (X, Z^-1 uploads 0.009 s, kernels 0.016 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 3.34e-16 (0 entries above 1e-6), max |dM| 2.22e-16, max |M| 6.96e-01]
+   [cuSKY asm probe 4, iteration 3: m 3280, 3 blocks; BRISK CPU assembly 0.092 s; GPU 0.025 s (X, Z^-1 uploads 0.009 s, kernels 0.016 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 1.84e-14 (0 entries above 1e-6), max |dM| 1.22e-15, max |M| 6.64e-02]
+   [cuSKY asm probe 8, iteration 7: m 3280, 3 blocks; BRISK CPU assembly 0.090 s; GPU 0.025 s (X, Z^-1 uploads 0.009 s, kernels 0.016 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 9.94e-12 (0 entries above 1e-6), max |dM| 3.21e-14, max |M| 8.60e-03]
+== trto5
+   [cuSKY GPU assembly: LP block 1 (n 3280): 3280 pairs, grouped in 0.000 s]
+   [cuSKY asm probe 1, iteration 0: m 3280, 2 blocks; BRISK CPU assembly 0.046 s; GPU 0.012 s (X, Z^-1 uploads 0.004 s, kernels 0.008 s; constraint data once 0.001 s); max |dM_ij|/sqrt(M_ii M_jj) 6.57e-16 (0 entries above 1e-6), max |dM| 4.44e-16, max |M| 7.36e-01]
+   [cuSKY asm probe 4, iteration 3: m 3280, 2 blocks; BRISK CPU assembly 0.044 s; GPU 0.012 s (X, Z^-1 uploads 0.004 s, kernels 0.008 s; constraint data once 0.001 s); max |dM_ij|/sqrt(M_ii M_jj) 5.34e-14 (0 entries above 1e-6), max |dM| 3.50e-15, max |M| 6.55e-02]
+   [cuSKY asm probe 8, iteration 7: m 3280, 2 blocks; BRISK CPU assembly 0.044 s; GPU 0.012 s (X, Z^-1 uploads 0.004 s, kernels 0.008 s; constraint data once 0.001 s); max |dM_ij|/sqrt(M_ii M_jj) 6.22e-10 (0 entries above 1e-6), max |dM| 4.09e-13, max |M| 5.04e-02]
+== buck5
+   [cuSKY GPU assembly: LP block 4 (n 1680): 1680 pairs, grouped in 0.000 s]
+   [cuSKY asm probe 1, iteration 0: m 1680, 5 blocks; BRISK CPU assembly 0.041 s; GPU 0.013 s (X, Z^-1 uploads 0.004 s, kernels 0.008 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 4.99e-16 (0 entries above 1e-6), max |dM| 3.33e-16, max |M| 6.97e-01]
+   [cuSKY asm probe 4, iteration 3: m 1680, 5 blocks; BRISK CPU assembly 0.038 s; GPU 0.012 s (X, Z^-1 uploads 0.004 s, kernels 0.008 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 1.59e-14 (0 entries above 1e-6), max |dM| 1.15e-15, max |M| 7.52e-02]
+   [cuSKY asm probe 8, iteration 7: m 1680, 5 blocks; BRISK CPU assembly 0.038 s; GPU 0.012 s (X, Z^-1 uploads 0.004 s, kernels 0.008 s; constraint data once 0.002 s); max |dM_ij|/sqrt(M_ii M_jj) 2.80e-11 (0 entries above 1e-6), max |dM| 2.00e-13, max |M| 4.15e-02]
+ALLDONE

@@ -1,0 +1,44 @@
+1e05c32454a47026230335e0d1ac666c71b11726f7550cdf9afde3e0d5c5cffb  /n/home00/yukuanwei/cuSKY/results/plato75/runs/env/60971938/scripts/campaign.sh
+587660fa6ca46c18554e08c799f6e0a5f939fc0863473d6ba8b36fb8a1ec15ae  /n/home00/yukuanwei/cuSKY/results/plato75/runs/env/60971938/scripts/run_one.sh
+campaign: job 60971938 start 2026-11-15T21:58:40-05:00 on holygpu8a12604.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/plato75/runs; queue /n/home00/yukuanwei/cuSKY/bench/plato75/queue.txt; limits 3600/4500 s; budget 56 GPU-h (plato75); resume 0
+23:00:41 phase A taha1c done: S8 13.960 s, L5 3624.549 s; load 9.52; 6.18 GPU-h used
+23:08:17 phase B taha1b done: S4 1.033 s, L4 450.003 s; load 4.05; 6.94 GPU-h used
+23:13:35 phase B trto5 done: S4 5.376 s, L4 294.000 s; load 5.33; 7.47 GPU-h used
+23:24:52 phase B reimer5 done: S4 6.686 s, L4 647.491 s; load 5.07; 8.59 GPU-h used
+23:28:31 phase B spar060-020-1_LS done: S4 0.579 s, L4 215.262 s; load 3.10; 8.96 GPU-h used
+23:31:25 phase B neu1g done: S4 0.312 s, L4 52.658 s; load 2.14; 9.25 GPU-h used
+23:35:34 phase B neu1 done: S4 0.297 s, L4 56.523 s; load 2.71; 9.66 GPU-h used
+23:38:27 phase B AlH_1-Sigma+_STO-6GN14r20g1T2_5 done: S4 23.255 s, L4 25.826 s; load 4.50; 9.95 GPU-h used
+23:39:24 phase B cnhil10 done: S4 0.177 s, L4 19.079 s; load 4.20; 10.05 GPU-h used
+23:41:41 phase B e_moment_stable_17_0.5_2_2 done: S4 0.712 s, L4 44.281 s; load 4.41; 10.28 GPU-h used
+23:43:54 phase B NH4+.1A1.STO6GN.r18 done: S4 14.304 s, L4 27.396 s; load 8.24; 10.50 GPU-h used
+23:45:45 phase B neu3 done: S4 0.226 s, L4 43.777 s; load 4.95; 10.68 GPU-h used
+23:47:19 phase B 1zc.1024 done: S4 5.657 s, L4 22.958 s; load 7.46; 10.84 GPU-h used
+23:49:03 phase B BH2_2A1_STO-6GN7r14g1T2 done: S4 5.292 s, L4 20.758 s; load 5.15; 11.01 GPU-h used
+23:50:05 phase B ros_2000 done: S4 0.567 s, L4 19.820 s; load 3.52; 11.12 GPU-h used
+23:50:59 phase B checker_1.5 done: S4 0.304 s, L4 16.116 s; load 2.84; 11.21 GPU-h used
+23:51:41 phase B G48mc done: S4 0.212 s, L4 12.630 s; load 3.88; 11.28 GPU-h used
+00:52:58 phase C taha1c done: S6 12.562 s, L6 3625.271 s; load 11.63; 17.40 GPU-h used
+00:56:17 phase C theta102 done: S6 29.093 s, L6 24.194 s; load 15.13; 17.74 GPU-h used
+00:57:33 phase C e_moment_stable_17_0.5_2_2 done: S6 0.722 s, L6 71.179 s; load 12.64; 17.86 GPU-h used
+01:00:11 phase C NH4+.1A1.STO6GN.r18 done: S6 21.728 s, L6 66.386 s; load 10.23; 18.13 GPU-h used
+01:02:11 phase C neu3 done: S6 0.232 s, L6 117.415 s; load 4.32; 18.33 GPU-h used
+01:05:10 phase C 1zc.1024 done: S6 5.209 s, L6 51.467 s; load 8.68; 18.62 GPU-h used
+01:06:16 phase C ice_2.0 done: S6 0.914 s, L6 15.514 s; load 7.96; 18.74 GPU-h used
+01:08:17 phase C G48_mb done: S6 12.548 s, L6 21.636 s; load 6.99; 18.94 GPU-h used
+01:09:15 phase C checker_1.5 done: S6 0.382 s, L6 16.860 s; load 6.93; 19.03 GPU-h used
+01:10:09 phase C hamming_8_3_4 done: S6 0.935 s, L6 16.469 s; load 6.83; 19.12 GPU-h used
+01:11:56 phase D sensor_1000 done: S8D 10.680 s, L8 72.937 s; load 7.93; 19.30 GPU-h used
+01:18:20 phase D buck5 done: S8D 32.744 s, L8 284.503 s; load 9.59; 19.94 GPU-h used
+02:20:21 phase D vibra5 done: S8D 27.405 s, L8 3637.262 s; load 10.99; 26.14 GPU-h used
+02:56:08 phase D rabmo done: S8D 3.360 s, L8 2136.097 s; load 4.29; 29.72 GPU-h used
+03:04:16 phase D biomedP done: S8D 109.960 s, L8 376.443 s; load 6.16; 30.53 GPU-h used
+03:10:22 phase D neosfbr30e8 done: S8D 63.652 s, L8 301.637 s; load 4.39; 31.14 GPU-h used
+03:36:57 phase D neu3g done: S8D 0.305 s, L8 1593.427 s; load 4.81; 33.80 GPU-h used
+03:38:45 phase D 1dc.1024 done: S8D 5.279 s, L8 90.822 s; load 6.79; 33.98 GPU-h used
+03:46:44 phase D CH2_1A1_STO-6GN8r14g1T2 done: S8D 10.029 s, L8 447.355 s; load 7.41; 34.78 GPU-h used
+03:53:18 phase D BH2_2A1_STO-6GN7r14g1T2 done: S8D 12.249 s, L8 355.413 s; load 6.38; 35.44 GPU-h used
+03:55:56 phase D chs_5000 done: S8D 3.253 s, L8 51.205 s; load 5.05; 35.70 GPU-h used
+03:57:21 phase D ros_2000 done: S8D 0.622 s, L8 26.076 s; load 4.58; 35.84 GPU-h used
+03:58:58 phase D G59mc done: S8D 1.637 s, L8 30.447 s; load 5.44; 36.00 GPU-h used
+campaign: job 60971938 done 2026-11-16T03:58:58-05:00 (40 items)

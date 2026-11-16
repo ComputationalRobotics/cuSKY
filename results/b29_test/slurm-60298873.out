@@ -1,0 +1,22 @@
+NVIDIA A100-SXM4-40GB, 00000000:E3:00.0, 40960 MiB, 1410 MHz, 1410 MHz, 400.00 W
+=== diamond_patch LDPAD=0 11:35:44
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 1.2e-07)   iterations: 70
+time: total 128.685s (read 0.016, presolve+analysis 1.266) | schur 5.487  chol/solve 1.161  dense 41.609  step 15.964  postsolve 1.245  setup 1.211  other 60.743
+   [cuSKY GPU assembly: BRISK's estimate 3.51e+10 flops an assembly, threshold 1.00e+10 (a block of order >= CUSKY_GPUASM_LARGEN): on]
+cuSKY GPU assembly: 70 assemblies, uploads of X and Z^-1 3.643 s, kernels 5.504 s
+cuSKY sparse-Z products (CUSKY_ZSP_TIMING): 379 calls: gather 0.080 s, uploads 5.734 s, T kernel 2.044 s, GEMM 16.911 s, download 4.338 s
+   [cuSKY asm timing: block 0: rows + light 1.27 ms, heavy 64.11 ms (1 batches), dense 0.00 ms]
+   [cuSKY asm timing: block 0: rows + light 1.26 ms, heavy 63.71 ms (1 batches), dense 0.00 ms]
+grep: write error: Broken pipe
+=== diamond_patch LDPAD=1 11:37:55
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 1.2e-07)   iterations: 70
+time: total 130.241s (read 0.017, presolve+analysis 1.264) | schur 5.520  chol/solve 1.151  dense 42.143  step 16.473  postsolve 1.224  setup 1.242  other 61.223
+   [cuSKY GPU assembly: BRISK's estimate 3.51e+10 flops an assembly, threshold 1.00e+10 (a block of order >= CUSKY_GPUASM_LARGEN): on]
+cuSKY GPU assembly: 70 assemblies, uploads of X and Z^-1 3.701 s, kernels 5.510 s
+cuSKY sparse-Z products (CUSKY_ZSP_TIMING): 379 calls: gather 0.083 s, uploads 5.854 s, T kernel 2.025 s, GEMM 16.905 s, download 4.394 s
+   [cuSKY asm timing: block 0: rows + light 1.26 ms, heavy 64.43 ms (1 batches), dense 0.01 ms]
+   [cuSKY asm timing: block 0: rows + light 1.26 ms, heavy 63.45 ms (1 batches), dense 0.00 ms]
+grep: write error: Broken pipe
+ALLDONE

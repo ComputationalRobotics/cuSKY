@@ -1,0 +1,23 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/theta102.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 37467,
+  "psd_blocks": 1,
+  "psd_max": 500,
+  "psd_sum": 500,
+  "psd_sizes": "500",
+  "lp_size": 0,
+  "nnz_C": 125250,
+  "nnz_A": 37966,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 250000.0
+ },
+ "seconds_read": 0.1113126277923584,
+ "valid": false,
+ "reason": "ValueError: /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/smoke-60948200/L5/r1/theta102.out.mat: primal_lp has 1 entries, LP size 0",
+ "seconds_total": 0.2848944664001465
+}

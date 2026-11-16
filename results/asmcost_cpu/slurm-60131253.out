@@ -1,0 +1,22 @@
+trto5                                 [embedding-first rule: dense 6.55e+10, factor 1.18e+10, assembly 1.03e+10]
+buck5                                 [embedding-first rule: dense 3.27e+10, factor 1.58e+09, assembly 9.32e+09]
+vibra5                                [embedding-first rule: dense 1.31e+11, factor 1.18e+10, assembly 2.28e+10]
+inc_1200                              [embedding-first rule: dense 2.07e+10, factor 4.62e+10, assembly 4.30e+09]
+fap09                                 [embedding-first rule: dense 6.32e+07, factor 9.20e+11, assembly 4.88e+09]
+reimer5                            
+NH2-.1A1.STO6G.r14                 
+NH4+.1A1.STO6GN.r18                
+G60_mb                                [embedding-first rule: dense 4.11e+12, factor 1.14e+11, assembly 6.37e+08]
+biomedP                               [embedding-first rule: dense 3.32e+12, factor 9.21e+10, assembly 5.52e+08]
+theta12                               [embedding-first rule: dense 2.59e+09, factor 1.94e+12, assembly 1.32e+10]
+theta102                              [embedding-first rule: dense 1.50e+09, factor 1.75e+13, assembly 4.43e+10]
+neosfbr30e8                        
+AlH_1-Sigma+_STO-6GN14r20g1T2_5       [embedding-first rule: dense 7.79e+10, factor 1.26e+11, assembly 2.22e+12]
+NH3_1-A1_STO-6GN10r16g1T2_5           [embedding-first rule: dense 1.02e+10, factor 8.68e+09, assembly 1.91e+11]
+BH2_2A1_STO-6GN7r14g1T2               [embedding-first rule: dense 3.02e+09, factor 1.77e+09, assembly 4.41e+10]
+1dc.1024                              [embedding-first rule: dense 8.10e+08, factor 7.41e+10, assembly 4.84e+09]
+taha1c                                [embedding-first rule: dense 3.18e+09, factor 7.89e+10, assembly 1.30e+11]
+sensor_1000                           [embedding-first rule: dense 1.14e+10, factor 5.70e+10, assembly 5.90e+09]
+neosfbr25                             [embedding-first rule: dense 6.25e+08, factor 1.79e+11, assembly 5.31e+10]
+diamond_patch                         [embedding-first rule: dense 1.97e+12, factor 5.48e+10, assembly 3.51e+10]
+ALLDONE

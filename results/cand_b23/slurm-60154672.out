@@ -1,0 +1,25 @@
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-ef9b0f28-5557-abaf-44e4-0c4fef7b1795)
+  MIG 3g.20gb     Device  0: (UUID: MIG-b43985b9-b966-5ee1-b596-5e4440ba80a5)
+Model name:          Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+b23 G60_mb         SAME status ref [OPTIMAL] new [OPTIMAL] | its 16 -> 16 | pobj rel diff 1.0e-10 dobj 0.0e+00 | DIMACS ref [2.4e-14 1.0e-12 0.0e+00 9.4e-12 2.3e-09 2.2e-09] new [1.7e-13 0.0e+00 0.0e+00 9
+time: total 77.111s (read 6.739, presolve+analysis 23.005) | schur 5.040  chol/solve 0.593  dense 29.270  step 7.102  postsolve 7.939  setup 3.434  other 0.729
+lanczos 64 calls 3.911 s (transfers 2.091 s, 31.3 GF/s)
+cuSKY profile: sdp_maxstep_lam                66 calls      3.970 s
+b22 G60_mb         SAME status ref [OPTIMAL] new [OPTIMAL] | its 16 -> 16 | pobj rel diff 1.0e-10 dobj 0.0e+00 | DIMACS ref [2.4e-14 1.0e-12 0.0e+00 9.4e-12 2.3e-09 2.2e-09] new [4.0e-13 0.0e+00 0.0e+00 9
+time: total 81.410s (read 6.667, presolve+analysis 23.074) | schur 5.099  chol/solve 0.592  dense 29.330  step 11.258  postsolve 7.940  setup 3.374  other 0.744
+cuSKY profile: sdp_maxstep_lam                66 calls      8.127 s
+b23 AlH_1-Sigma+_STO-6GN14r20g1T2_5 SAME status ref [OPTIMAL] new [OPTIMAL] | its 26 -> 25 | pobj rel diff 1.1e-08 dobj 8.7e-09 | DIMACS ref [1.7e-11 0.0e+00 0.0e+00 1.4e-12 3.5e-10 4.1e-10] new [6.0e-11 
+time: total 94.696s (read 0.287, presolve+analysis 0.276) | schur 57.877  chol/solve 1.184  dense 23.837  step 8.565  postsolve 0.700  setup 0.952  other 1.306
+lanczos 624 calls 4.708 s (transfers 1.681 s, 12.9 GF/s)
+cuSKY profile: sdp_maxstep_lam              6540 calls      7.611 s
+b22 AlH_1-Sigma+_STO-6GN14r20g1T2_5 SAME status ref [OPTIMAL] new [OPTIMAL] | its 26 -> 25 | pobj rel diff 1.1e-08 dobj 8.8e-09 | DIMACS ref [1.7e-11 0.0e+00 0.0e+00 1.4e-12 3.5e-10 4.1e-10] new [6.0e-11 
+time: total 94.974s (read 0.272, presolve+analysis 0.276) | schur 57.881  chol/solve 1.176  dense 23.803  step 8.879  postsolve 0.700  setup 0.934  other 1.325
+cuSKY profile: sdp_maxstep_lam              6540 calls      7.921 s
+b23 diamond_patch  SAME status ref [NUMERICAL DIFFICULTIES] new [NUMERICAL DIFFICULTIES] | its 70 -> 78 | pobj rel diff 2.7e-05 dobj 2.9e-05 | DIMACS ref [1.6e-12 1.3e-06 0.0e+00 0.0e+00 9.4e-07 9.4e-07] 
+time: total 256.764s (read 0.020, presolve+analysis 1.265) | schur 45.654  chol/solve 1.779  dense 93.716  step 16.870  postsolve 1.341  setup 1.086  other 95.052
+lanczos 285 calls 11.047 s (transfers 6.920 s, 21.6 GF/s)
+cuSKY profile: sdp_maxstep_lam               576 calls     15.018 s
+b22 diamond_patch  DIFF status ref [NUMERICAL DIFFICULTIES] new [SOLVED TO REDUCED ACCURACY] | its 70 -> 72 | pobj rel diff 2.2e-05 dobj 2.4e-05 | DIMACS ref [1.6e-12 1.3e-06 0.0e+00 0.0e+00 9.4e-07 9.4e-
+time: total 239.233s (read 0.016, presolve+analysis 1.260) | schur 39.968  chol/solve 1.480  dense 81.351  step 19.955  postsolve 1.274  setup 1.095  other 92.850
+cuSKY profile: sdp_maxstep_lam               528 calls     19.584 s
+ALLDONE

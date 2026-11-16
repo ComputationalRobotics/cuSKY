@@ -1,0 +1,25 @@
+cuSKY: dense Schur complement m = 90020 on NVIDIA H200 (device 0): 64.88 GB allocated, 84.3 of 150.1 GB free
+cuSKY: upload m = 90020: 32.60 GB in 0.586 s (55.6 GB/s, page-locked), mirror 0.019 s
+cuSKY: upload m = 90020: 32.60 GB in 0.586 s (55.6 GB/s, page-locked), mirror 0.019 s
+cuSKY: FP64 Cholesky m = 90020 reg 0.0e+00: info 0 pmin 1.03e-02, load 0.022 s, potrf 5.408 s
+cuSKY: FP64 Cholesky m = 90020 reg 2.0e-11: info 0 pmin 1.03e-02, load 0.022 s, potrf 5.377 s
+cuSKY: FP32 Cholesky m = 90020: info 0 pmin 1.03e-02, load 0.019 s, potrf 5.066 s
+cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 90020, peak device memory in use 98.36 GB
+cuSKY summary: uploads 2 (65.20 GB, 1.172 s, 55.6 GB/s; page-locking 10.616 s), mirror 0.037 s
+cuSKY summary: FP64 Cholesky 2 (0 failed) 10.785 s, FP32 Cholesky 1 (0 failed) 5.066 s, loads 0.063 s
+cuSKY summary: solves 9 calls / 9 columns 0.178 s, products 12 calls / 12 columns 0.348 s, triangular 0 0.000 s
+cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 90020, peak device memory in use 98.36 GB
+cuSKY summary: uploads 2 (65.20 GB, 1.172 s, 55.6 GB/s; page-locking 10.616 s), mirror 0.037 s
+cuSKY summary: FP64 Cholesky 2 (0 failed) 10.785 s, FP32 Cholesky 1 (0 failed) 5.066 s, loads 0.063 s
+cuSKY summary: solves 9 calls / 9 columns 0.178 s, products 12 calls / 12 columns 0.348 s, triangular 0 0.000 s
+== largest-memory dry run, m = 90020 (dense M 64.83 GB)
+   device: 149.55 GB free of 150.10 GB before
+  ok   create (0.03 s)
+  ok   FP64 Cholesky reg 0: info 0, pmin 1.03e-02, 5.43 s
+  ok   solve + residual with the unshifted M + PCG: rel residual 1.32e-12, 1 steps, 0.14 s
+  ok   retry at reg m u = 2.0e-11: info 0, 5.40 s; PCG to 1.76e-12 in 1 steps, 0.13 s
+   FP32 Cholesky: info 0, pmin 1.03e-02, 5.09 s; PCG to 2.44e-12 in 3 steps, 0.21 s
+   timings: host generation 3.5 s, create 0.03 s, upload #1 (with page-locking) 11.22 s, upload #2 0.60 s
+            one product 0.0287 s, one solve 0.0219 s
+   device memory in use: after create 65.26 GB, after the FP64 factor 65.39 GB, with the FP32 array 97.80 GB (of 150.10 GB)
+dry: 0 failure(s)

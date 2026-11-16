@@ -1,0 +1,63 @@
+node holy8a24301.rc.fas.harvard.edu 2026-11-14T21:42:53-05:00
+Model name:          Intel(R) Xeon(R) Platinum 8480CL
+== R2012b-ncf: module load failed
+== R2015b-ncf: module load failed
+== R2019b-fasrc01-ncf: module load failed
+== R2022b-fasrc01 (/n/sw/helmod/apps/centos7/Core/matlab/R2022b-fasrc01/bin/matlab)
+  [0]  probe: MATLAB 9.13.0.2049777 (R2022b), rng twister seed 0 at entry
+  [0]  probe flag 0: status 1  b'y = 198694879329.32401  <C,X> = 198694879329.32388  sum|y| = 1093924.1492674083
+  [0]  probe flag 0: sha256 At cb3fa5fc4c47fb37307de176fda2b033d45d36b272c2662291cfc925712101d6  b 43d742055f76eefacab2eaffe435574d3cbe3c7bb4e1284243fda51e9babd71d  c 7a411419bce43839323233176020816b1995aa38a8557f730addcbbf88a4785e
+  [0]  probe flag 0: max|A1-A1'| = 3.37e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.35e-14  min eig(Z) = -3.5e-14  norm(Z*X,'fro') = 2.42e-11
+  [0]  exit 0, 168 s
+  [1]  probe: MATLAB 9.13.0.2049777 (R2022b), rng twister seed 0 at entry
+  [1]  probe flag 1: status 1  b'y = 318232533459.6593  <C,X> = 318232533459.65906  sum|y| = 1093924.1492674083
+  [1]  probe flag 1: sha256 At f6e4f089a5ca26029be869f538d731e5502205a2737b16101b9a85264a9f7a4b  b 655cefc11a2809839538359ad8dfea3717b58850ac1db2cba9b7aa3e6f38dc65  c fcf95dd6972e941f50ee1fabc011763902952439cd115036c8d82dfdea675626
+  [1]  probe flag 1: max|A1-A1'| = 3.37e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.35e-14  min eig(Z) = -3.5e-14  norm(Z*X,'fro') = 2.42e-11
+  [1]  exit 0, 70 s
+  [0 1]  probe: MATLAB 9.13.0.2049777 (R2022b), rng twister seed 0 at entry
+  [0 1]  probe flag 0: status 1  b'y = 198694879329.32401  <C,X> = 198694879329.32388  sum|y| = 1093924.1492674083
+  [0 1]  probe flag 0: sha256 At cb3fa5fc4c47fb37307de176fda2b033d45d36b272c2662291cfc925712101d6  b 43d742055f76eefacab2eaffe435574d3cbe3c7bb4e1284243fda51e9babd71d  c 7a411419bce43839323233176020816b1995aa38a8557f730addcbbf88a4785e
+  [0 1]  probe flag 0: max|A1-A1'| = 3.37e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.35e-14  min eig(Z) = -3.5e-14  norm(Z*X,'fro') = 2.42e-11
+  [0 1]  probe flag 1: status 1  b'y = -133855920177.03879  <C,X> = -133855920177.03903  sum|y| = 983437.80863633088
+  [0 1]  probe flag 1: sha256 At b2d85ffe142f448f434b055deef8270e756957152c5a421f2d346e35b2dde364  b 4922fcab39d16f53eb5ee3f04d0eab57d13c22c7012fab1256825f252540f05c  c a692446248d3d2553e939d365546592153cf62cee326555107122e8d8b78a8c4
+  [0 1]  probe flag 1: max|A1-A1'| = 3.64e-11  max|C-C'| = 2.38e-07  min eig(X) = -3.04e-14  min eig(Z) = -3.44e-14  norm(Z*X,'fro') = 2.21e-11
+  [0 1]  exit 0, 71 s
+== R2024b-fasrc01 (/n/sw/matlab-R2024b/bin/matlab)
+  [0]  probe: MATLAB 24.2.0.2863752 (R2024b) Update 5, rng twister seed 0 at entry
+  [0]  probe flag 0: status 1  b'y = 198694879329.25909  <C,X> = 198694879329.25925  sum|y| = 1093924.1492674083
+  [0]  probe flag 0: sha256 At bddb7917c8e0c81dd92ff56f734175f2354d225cce532128947e6df1cfe5330e  b a060ecf612a3b1b0a73ea7252cf3c681186ed0c217345f7211c24e821f72a13e  c 4832e0425efbeb4da63648945ac53ff7d5553f4d93e395467fcdb5b46f046cf4
+  [0]  probe flag 0: max|A1-A1'| = 3.46e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.45e-14  min eig(Z) = -3.31e-14  norm(Z*X,'fro') = 2.42e-11
+  [0]  exit 0, 172 s
+  [1]  probe: MATLAB 24.2.0.2863752 (R2024b) Update 5, rng twister seed 0 at entry
+  [1]  probe flag 1: status 1  b'y = 318232533459.60583  <C,X> = 318232533459.60583  sum|y| = 1093924.1492674083
+  [1]  probe flag 1: sha256 At 8390e2946774a47527d1255f7301c3a047c3b40c590c798066907af2934d7d7b  b 9733eb96a2101355d484c613f704ce570b028efab19e60778731aaa9c0732142  c f0bebced01a0ef0b0aeefa329262cd61292334e776668ed16fba8d7a0a4b9dc5
+  [1]  probe flag 1: max|A1-A1'| = 3.46e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.45e-14  min eig(Z) = -3.31e-14  norm(Z*X,'fro') = 2.42e-11
+  [1]  exit 0, 71 s
+  [0 1]  probe: MATLAB 24.2.0.2863752 (R2024b) Update 5, rng twister seed 0 at entry
+  [0 1]  probe flag 0: status 1  b'y = 198694879329.25909  <C,X> = 198694879329.25925  sum|y| = 1093924.1492674083
+  [0 1]  probe flag 0: sha256 At bddb7917c8e0c81dd92ff56f734175f2354d225cce532128947e6df1cfe5330e  b a060ecf612a3b1b0a73ea7252cf3c681186ed0c217345f7211c24e821f72a13e  c 4832e0425efbeb4da63648945ac53ff7d5553f4d93e395467fcdb5b46f046cf4
+  [0 1]  probe flag 0: max|A1-A1'| = 3.46e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.45e-14  min eig(Z) = -3.31e-14  norm(Z*X,'fro') = 2.42e-11
+  [0 1]  probe flag 1: status 1  b'y = -133855920177.03833  <C,X> = -133855920177.03838  sum|y| = 983437.80863633088
+  [0 1]  probe flag 1: sha256 At f428835ed318abe557060fa52544ae17956d2451520c7acdc1f42ec2b46795af  b 0c332221b6f91e707242228baea97d9b69908789a1b63243710101d5740b37d1  c 6ba70df93690ac37dc088e822576fe542d92327f99c70e22bcc2fdb95105374e
+  [0 1]  probe flag 1: max|A1-A1'| = 4e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.11e-14  min eig(Z) = -3.35e-14  norm(Z*X,'fro') = 2.18e-11
+  [0 1]  exit 0, 83 s
+== R2026a-fasrc01 (/n/sw/matlab/matlab-R2026a/bin/matlab)
+  [0]  probe: MATLAB 26.1.0.3276743 (R2026a) Update 3, rng twister seed 0 at entry
+  [0]  probe flag 0: status 1  b'y = 198694879329.25903  <C,X> = 198694879329.25885  sum|y| = 1093924.1492674083
+  [0]  probe flag 0: sha256 At c5a66ca3633496d511dc3b4c4e12dc9448f552873c957c569c7862c869c9d54a  b 8f90bbf3f47f810725776b53f8b778f7d57da9e09e8e6b3aca53b446d65ad662  c 8608bc42e9680b06ea79fc7d7da14d7c73a1b4e0861f5ee91e56880a51b33e58
+  [0]  probe flag 0: max|A1-A1'| = 3.09e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.74e-14  min eig(Z) = -3.54e-14  norm(Z*X,'fro') = 2.42e-11
+  [0]  exit 0, 175 s
+  [1]  probe: MATLAB 26.1.0.3276743 (R2026a) Update 3, rng twister seed 0 at entry
+  [1]  probe flag 1: status 1  b'y = 318232533459.60571  <C,X> = 318232533459.60565  sum|y| = 1093924.1492674083
+  [1]  probe flag 1: sha256 At c2db17c9a8513b40c7dd6492f8dd525c8ff07107d6d4c416268dd6be9f73e546  b 020881726596f995c4c8276075f34b1f9e315a7148a27500d7fab6c1b87bb6e1  c 2cdeeeaffb92c3860a39a475ea96f83f4b4d08db6659c63235712532d893592e
+  [1]  probe flag 1: max|A1-A1'| = 3.09e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.74e-14  min eig(Z) = -3.54e-14  norm(Z*X,'fro') = 2.42e-11
+  [1]  exit 0, 57 s
+  [0 1]  probe: MATLAB 26.1.0.3276743 (R2026a) Update 3, rng twister seed 0 at entry
+  [0 1]  probe flag 0: status 1  b'y = 198694879329.25903  <C,X> = 198694879329.25885  sum|y| = 1093924.1492674083
+  [0 1]  probe flag 0: sha256 At c5a66ca3633496d511dc3b4c4e12dc9448f552873c957c569c7862c869c9d54a  b 8f90bbf3f47f810725776b53f8b778f7d57da9e09e8e6b3aca53b446d65ad662  c 8608bc42e9680b06ea79fc7d7da14d7c73a1b4e0861f5ee91e56880a51b33e58
+  [0 1]  probe flag 0: max|A1-A1'| = 3.09e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.74e-14  min eig(Z) = -3.54e-14  norm(Z*X,'fro') = 2.42e-11
+  [0 1]  probe flag 1: status 1  b'y = -133855920177.03854  <C,X> = -133855920177.03854  sum|y| = 983437.80863633088
+  [0 1]  probe flag 1: sha256 At 8d30aa9e8679b44e7eebca21d435a5c77c8846657ec7ba917eb5abd1ddc02268  b 9cb171487f2f53352db09bf0d4a0b4b4183777d9759cd1ebd99055ce797a6b0e  c 362fed7173c79d273380f49d9b46666042eceda9c332148a2e506f5911eb7b1f
+  [0 1]  probe flag 1: max|A1-A1'| = 4e-11  max|C-C'| = 4.77e-07  min eig(X) = -3.01e-14  min eig(Z) = -3.54e-14  norm(Z*X,'fro') = 2.18e-11
+  [0 1]  exit 0, 59 s
+done 2026-11-14T21:58:25-05:00

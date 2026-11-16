@@ -1,0 +1,82 @@
+2026-11-11T21:24:44-05:00 H200 job 59830962 on holygpu8a12204, 32 cores, limit 12:00:00; spare requests cancelled
+unit: unit: 3 failure(s)
+stage2_h200 check: done 2026-11-11T21:24:57-05:00
+stage2_h200_all: unit tests failed on this GPU (faulty device?): stopping
+== unit tests, m = 2500
+  FAIL create
+== unit tests, m = 6000
+  FAIL create
+unit: 3 failure(s)
+srun: error: holygpu8a12204: task 0: Exited with exit code 3
+2026-11-11T21:24:57-05:00 session ended (exit 0)
+2026-11-11T21:25:45-05:00 job 59830962 GPU (holygpu8a12204, bus 3D:00.0) has 2 uncorrected ECC errors and failed every device allocation: cancelled; also cancelled the spare 59839562, 59860918; running the session in 59835390 (holygpu8a12201)
+2026-11-11T21:25:52-05:00 session start in 59835390
+unit: unit: 0 failure(s)
+stage2_h200 check: done 2026-11-11T21:25:57-05:00
+dry: dry: 0 failure(s)
+stage2_h200 dry: done 2026-11-11T21:26:34-05:00
+21:54:57 theta123 r1: ref time: total 1501.458s gpu time: total 92.445s gpu64 time: total 93.037s
+stage2_h200 runs: done 2026-11-11T21:54:57-05:00
+21:55:07 rose15 r1: ref time: total 3.573s gpu time: total 2.180s gpu64 time: total 1.979s
+21:55:21 yalsdp r1: ref time: total 3.796s gpu time: total 4.177s gpu64 time: total 3.280s
+21:55:40 1dc.1024 r1: ref time: total 5.862s gpu time: total 4.967s gpu64 time: total 4.475s
+21:56:06 neosfbr25 r1: ref time: total 9.980s gpu time: total 7.496s gpu64 time: total 6.455s
+21:56:38 reimer5 r1: ref time: total 9.926s gpu time: total 8.649s gpu64 time: total 9.035s
+21:57:12 sensor_1000 r1: ref time: total 11.510s gpu time: total 10.339s gpu64 time: total 9.903s
+21:57:56 taha1c r1: ref time: total 13.713s gpu time: total 13.848s gpu64 time: total 13.413s
+21:58:33 fap09 r1: ref time: total 23.746s gpu time: total 6.152s gpu64 time: total 5.513s
+21:59:54 swissroll r1: ref time: total 24.969s gpu time: total 26.089s gpu64 time: total 26.013s
+22:00:51 theta12 r1: ref time: total 27.255s gpu time: total 14.074s gpu64 time: total 13.191s
+22:03:37 inc_1200 r1: ref time: total 56.143s gpu time: total 58.397s gpu64 time: total 48.193s
+22:07:42 theta102 r1: ref time: total 167.539s gpu time: total 37.005s gpu64 time: total 36.355s
+22:13:55 neosfbr30e8 r1: ref time: total 159.049s gpu time: total 107.735s gpu64 time: total 97.253s
+22:14:04 rose15 r2: ref time: total 3.533s gpu time: total 2.178s gpu64 time: total 1.966s
+22:14:17 yalsdp r2: ref time: total 3.811s gpu time: total 4.152s gpu64 time: total 3.282s
+22:14:35 1dc.1024 r2: ref time: total 5.829s gpu time: total 4.916s gpu64 time: total 4.739s
+22:15:01 neosfbr25 r2: ref time: total 9.937s gpu time: total 7.464s gpu64 time: total 6.380s
+22:15:32 reimer5 r2: ref time: total 9.874s gpu time: total 8.791s gpu64 time: total 9.077s
+22:16:05 sensor_1000 r2: ref time: total 11.521s gpu time: total 10.323s gpu64 time: total 9.947s
+22:16:48 taha1c r2: ref time: total 13.692s gpu time: total 13.742s gpu64 time: total 13.538s
+22:17:25 fap09 r2: ref time: total 23.668s gpu time: total 6.037s gpu64 time: total 5.540s
+22:18:44 swissroll r2: ref time: total 24.966s gpu time: total 25.990s gpu64 time: total 25.864s
+22:19:40 theta12 r2: ref time: total 27.272s gpu time: total 14.352s gpu64 time: total 13.182s
+22:22:29 inc_1200 r2: ref time: total 56.409s gpu time: total 58.408s gpu64 time: total 48.702s
+22:22:38 rose15 r3: ref time: total 3.579s gpu time: total 2.221s gpu64 time: total 1.971s
+22:22:51 yalsdp r3: ref time: total 3.814s gpu time: total 4.202s gpu64 time: total 3.271s
+22:23:08 1dc.1024 r3: ref time: total 5.855s gpu time: total 4.916s gpu64 time: total 4.509s
+22:23:34 neosfbr25 r3: ref time: total 9.983s gpu time: total 7.448s gpu64 time: total 6.329s
+22:24:04 reimer5 r3: ref time: total 9.884s gpu time: total 8.640s gpu64 time: total 9.027s
+22:24:37 sensor_1000 r3: ref time: total 11.452s gpu time: total 10.362s gpu64 time: total 9.890s
+22:25:20 taha1c r3: ref time: total 13.723s gpu time: total 13.844s gpu64 time: total 13.346s
+22:25:57 fap09 r3: ref time: total 23.817s gpu time: total 6.307s gpu64 time: total 5.482s
+22:27:19 swissroll r3: ref time: total 25.290s gpu time: total 26.292s gpu64 time: total 26.228s
+22:28:15 theta12 r3: ref time: total 27.444s gpu time: total 14.122s gpu64 time: total 13.339s
+22:31:01 inc_1200 r3: ref time: total 56.004s gpu time: total 58.572s gpu64 time: total 48.703s
+stage2_h200 runs: done 2026-11-11T22:31:01-05:00
+grep: /n/home00/yukuanwei/cuSKY/results/stage2_h200/ref/r1/NH3_1-A1_STO-6GN10r16g1T2_5: No such file or directory
+grep: H3O+_1-A1_STO-6GN10r16g1T2_5: Is a directory
+grep: AlH_1-Sigma+_STO-6GN14r20g1T2_5.log: No such file or directory
+grep: /n/home00/yukuanwei/cuSKY/results/stage2_h200/gpu/r1/NH3_1-A1_STO-6GN10r16g1T2_5: No such file or directory
+grep: H3O+_1-A1_STO-6GN10r16g1T2_5: Is a directory
+grep: AlH_1-Sigma+_STO-6GN14r20g1T2_5.log: No such file or directory
+grep: /n/home00/yukuanwei/cuSKY/results/stage2_h200/gasm/r1/NH3_1-A1_STO-6GN10r16g1T2_5: No such file or directory
+grep: H3O+_1-A1_STO-6GN10r16g1T2_5: Is a directory
+grep: AlH_1-Sigma+_STO-6GN14r20g1T2_5.log: No such file or directory
+22:31:02 NH3_1-A1_STO-6GN10r16g1T2_5 H3O+_1-A1_STO-6GN10r16g1T2_5 AlH_1-Sigma+_STO-6GN14r20g1T2_5: ref  gpu  gasm 
+stage2_h200 gasm: done 2026-11-11T22:31:02-05:00
+snap: snap: 0 failure(s)
+stage2_h200 snap: done 2026-11-11T22:32:13-05:00
+stage2_h200_all: done 2026-11-11T22:32:13-05:00
+2026-11-11T22:32:13-05:00 session ended (exit 0)
+2026-11-11T22:32:33-05:00 rerun of the gasm step (the list bug fixed)
+22:33:46 NH3_1-A1_STO-6GN10r16g1T2_5: ref time: total 26.365s gpu time: total 26.379s gasm time: total 14.106s
+22:34:50 H3O+_1-A1_STO-6GN10r16g1T2_5: ref time: total 24.621s gpu time: total 24.329s gasm time: total 13.181s
+22:47:52 AlH_1-Sigma+_STO-6GN14r20g1T2_5: ref time: total 322.431s gpu time: total 319.300s gasm time: total 134.745s
+stage2_h200 gasm: done 2026-11-11T22:47:52-05:00
+2026-11-11T22:47:52-05:00 gasm rerun ended (exit 0)
+22:48:43 theta12: ref time: total 27.255s gpu time: total 14.074s gasm time: total 13.505s combo time: total 4.499s
+22:49:33 theta102: ref time: total 167.539s gpu time: total 37.005s gasm time: total 35.114s combo time: total 12.753s
+22:52:19 neosfbr30e8: ref time: total 159.049s gpu time: total 107.735s gasm time: total 107.437s combo time: total 55.964s
+22:55:00 theta123: ref time: total 1501.458s gpu time: total 92.445s gasm time: total 83.723s combo time: total 71.318s
+combo: done 2026-11-11T22:55:00-05:00
+2026-11-11T22:55:28-05:00 H200 job 59835390 released (session complete)

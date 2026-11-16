@@ -1,0 +1,23 @@
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 1800 taskset -c 77,78,79,80,81,82,83,84,85,86,87,88 /n/home00/yukuanwei/cuSKY/bin/cusky-b27 /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/shmup5.dat-s -threads 12 -v -timelimit 1800"
+	User time (seconds): 864.58
+	System time (seconds): 42.67
+	Percent of CPU this job got: 894%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:41.44
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3456964
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 1997359
+	Voluntary context switches: 594793
+	Involuntary context switches: 17508
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

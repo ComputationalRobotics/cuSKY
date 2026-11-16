@@ -1,0 +1,6 @@
+node holygpu7c26206.rc.fas.harvard.edu job 60303801 start 2026-11-13T11:58:44-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/biggs.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/brisk-ref-b6 sha256 f779912cce3e15e8c2178c8a9e3893242acc65139c69471ba24ce1d244d0ba10
+flags [-threads 7 -v -timelimit 1800  ] cores [37,38,39,40,60,61,62] OMP_NUM_THREADS=7 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=MIG-014a1df6-281b-5125-a801-ed4c51d43292 
+0, NVIDIA A100-SXM4-40GB, 203 MiB, 40960 MiB;
+exit 0 end 2026-11-13T11:58:45-05:00

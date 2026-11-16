@@ -1,0 +1,12 @@
+status: Counter({'verified': 75})
+objective agreement: Counter({'agrees <= 1e-6': 66, 'agrees <= 1e-4': 5, 'differs (solver outcome)': 2, "iteration table identical to PLATO's BRISK log": 2})
+20 NH4*.r18     NH4+.1A1.STO6GN.r18                verified  agrees <= 1e-4               hist-differs=False  brisk objective rel. diff 1.8e-06; mosek objective rel. diff 2.3e-06; copt objective rel. diff 2.0e-06
+30 dia_patch    diamond_patch                      verified  agrees <= 1e-4               hist-differs=False  brisk objective rel. diff 9.2e-06; mosek objective rel. diff 5.1e-05; copt objective rel. diff 5.7e-05
+35 hamming_8    hamming_8_3_4                      verified  agrees <= 1e-6               hist-differs=True  problem line identical; brisk objective rel. diff 0.0e+00; mosek objective rel. diff 6.3e-10; copt objective rel. diff 1.9e-07
+39 inc_1200     inc_1200                           verified  agrees <= 1e-4               hist-differs=False  brisk objective rel. diff 1.9e-05; mosek objective rel. diff 1.1e-05; copt objective rel. diff 9.2e-05
+45 neu2         neu2                               verified  differs (solver outcome)     hist-differs=False  brisk objective rel. diff 6.0e+02; mosek objective rel. diff 6.0e+02; copt objective rel. diff 6.0e+02
+51 prob_2_4_0   prob_2_4_0                         verified  iteration table identical to PLATO's BRISK log hist-differs=False  problem line identical; brisk objective rel. diff 0.0e+00; mosek objective rel. diff 2.6e-01; copt objective rel. diff 2.6e-08
+52 prob_2_4_1   prob_2_4_1                         verified  iteration table identical to PLATO's BRISK log hist-differs=False  problem line identical; brisk objective rel. diff 0.0e+00; mosek objective rel. diff 7.1e-07; copt objective rel. diff 7.0e-08
+62 swissroll    swissroll                          verified  differs (solver outcome)     hist-differs=False  brisk objective rel. diff 5.3e-03; mosek objective rel. diff 1.1e-01; copt objective rel. diff 1.9e-01
+72 trto5        trto5                              verified  agrees <= 1e-4               hist-differs=False  brisk objective rel. diff 1.2e-06; mosek objective rel. diff 1.4e-06; copt objective rel. diff 2.5e-06
+74 vibra5       vibra5                             verified  agrees <= 1e-4               hist-differs=False  brisk objective rel. diff 6.2e-06; mosek objective rel. diff 8.4e-06; copt objective rel. diff 3.4e-04

@@ -1,0 +1,7 @@
+core groups: [0,1,2,3,4,5,6,7,8,9,10,11] [12,13,14,15,16,17,18,19,20,21,22,23] [24,25,26,27,28,29,30,31,48,49,50,51]
+diamond_patch ref vs sort: identical (130 lines after removing times)
+diamond_patch ref vs qsort: identical (130 lines after removing times)
+   ref: time: total 273.911s (read 0.018, presolve+analysis 1.333) | schur 30.164  chol/ | 
+   sort: time: total 267.487s (read 0.018, presolve+analysis 1.323) | schur 30.465  chol/ | cuSKY profile: facial_reduction                1 calls      0.016 s
+   qsort: time: total 268.037s (read 0.018, presolve+analysis 1.328) | schur 30.187  chol/ | cuSKY profile: facial_reduction                1 calls      0.017 s
+ALLDONE

@@ -1,0 +1,69 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+presolve: facial reduction removed 1 constraint(s), 1 cone dimension(s), depth 1; 0 unused index(es)
+presolve: facial reduction: the per-iteration cost model gives 1.00x for the problem as read
+chordal (moment form): no clique decomposition of block 1 (n = 6999; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/G60_mb.dat-s: m = 7000, 1 SDP blocks (max n = 6999), 0 LP variables, read 7.36s
+Schur routes: 6999 sparse-sparse, 0 row-product, 0 pattern row-product, 1 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 8 (forced by user)
+   best iterate: X and Z stored (0.78 GB; 51.67 GB available after a reserve of 5.29 GB for the solve)
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 -8.57522503e+03 -8.57522503e+03 1.17e-10 8.38e+01 4.22e-12 1.23e+02 0.000 0.000 0.000   5.50
+  1 -8.54066751e+03 -8.54008103e+03 1.17e-12 1.73e+00 3.43e-05 2.53e+00 0.989 0.979 0.000  17.66
+  2 -8.52227473e+03 +5.77182493e+02 1.16e-12 1.14e-01 1.00e+00 1.47e+00 0.010 0.934 0.450  29.87
+  3 -5.44333000e+03 +9.26953905e+02 4.47e-13 8.19e-03 1.00e+00 9.22e-01 0.861 0.928 0.575  42.65
+  4 -4.19840716e+03 -1.44131516e+03 3.54e-13 4.43e-04 4.89e-01 3.95e-01 0.946 0.946 0.395  55.17
+  5 -3.38068898e+03 -1.56647419e+03 1.87e-13 3.44e-05 3.67e-01 2.59e-01 0.619 0.922 0.471  68.02
+  6 -2.89294562e+03 -1.73109084e+03 2.48e-13 2.37e-06 2.51e-01 1.66e-01 0.918 0.931 0.610  80.53
+  7 -2.39894460e+03 -1.87992125e+03 5.19e-13 1.15e-07 1.21e-01 7.42e-02 0.952 0.952 0.419  92.98
+  8 -2.23315674e+03 -1.91287384e+03 1.11e-12 7.59e-09 7.72e-02 4.58e-02 0.934 0.934 0.590 105.38
+  9 -1.98751736e+03 -1.92589967e+03 5.84e-12 8.82e-10 1.57e-02 8.80e-03 0.962 0.884 0.157 117.84
+ 10 -1.97310410e+03 -1.92755109e+03 1.86e-12 6.71e-11 1.17e-02 6.51e-03 0.681 0.924 0.628 132.70
+ 11 -1.94979863e+03 -1.92790085e+03 1.72e-13 3.41e-12 5.65e-03 3.13e-03 0.949 0.949 0.453 144.93
+ 12 -1.92943321e+03 -1.92805936e+03 2.94e-12 1.28e-13 3.56e-04 1.96e-04 0.972 0.962 0.035 156.90
+ 13 -1.92810360e+03 -1.92806782e+03 7.73e-14 1.01e-14 9.28e-06 5.11e-06 0.974 0.977 0.000 171.91
+ 14 -1.92806942e+03 -1.92806803e+03 2.95e-13 1.01e-14 3.62e-07 1.99e-07 0.962 0.977 0.001 181.55
+ 15 -1.92806814e+03 -1.92806803e+03 4.93e-13 1.01e-14 2.75e-08 1.52e-08 0.932 0.972 0.008 191.17
+ 16 -1.92806804e+03 -1.92806803e+03 1.35e-12 1.01e-14 2.33e-09 1.29e-09 0.940 0.963 0.026 200.74
+   (Schur regularized in 0 its; 2 Newton refinements; 40 PCG steps)
+   (13 Schur factorizations in single precision)
+   (Schur factor 0.615s, solves 0.213s in 36 calls)
+status: OPTIMAL   iterations: 16
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -1.9280680434e+03
+  primal obj <C,X> = 1.9280680434e+03   dual obj b'y = 1.9280680343e+03
+  DIMACS errors: 2.1e-14 1.0e-12 0.0e+00 9.3e-12 2.3e-09 2.3e-09
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 2.33e-09 pinf 1.35e-12 dinf 1.01e-14 compl 2.33e-09)
+  postsolve: 1 constraint(s) removed by presolve, 1 dual(s) recovered, 0 not (14.673s)
+direction: HKM
+(solver setup 4.694s)
+time: total 242.798s (read 7.358, presolve+analysis 26.283) | schur 5.460  chol/solve 0.751  dense 170.336  step 18.829  postsolve 14.673  setup 4.694  other 1.772
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   7,001 equality constraints, 1 semidefinite block (largest of order 7000)
+  Preprocessing:     facial reduction: 1 constraint removed
+  Solve:             interior-point method: infeasible start, HKM direction, 16 iterations
+  Time:              242.80 s (presolve 26.28, solve and re-solves 216.51; reading the file 7.36 s more)
+  Number of threads: 8 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 1.9280680434e+03, dual b'y = 1.9280680343e+03
+  DIMACS errors:     pinf 2.1e-14, X>=0 1.0e-12, dinf 0.0e+00, Z>=0 9.3e-12, gap 2.3e-09, compl 2.3e-09
+Solved to DIMACS error 2.3e-09
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY profile: brisk_solve                     1 calls    201.633 s
+cuSKY profile: brisk_solve_impl                1 calls    201.633 s
+cuSKY profile: facial_reduction                1 calls     18.318 s
+cuSKY profile: postsolve                       1 calls     14.673 s
+cuSKY profile: ps_lammin_tol                   4 calls      6.731 s
+cuSKY profile: remove_dependent_rows           1 calls      1.838 s
+cuSKY profile: schur_factor                   17 calls      0.615 s
+cuSKY profile: lifted_faces                    1 calls      0.296 s
+cuSKY profile: schur_solve                    36 calls      0.213 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

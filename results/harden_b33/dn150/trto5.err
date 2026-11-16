@@ -1,0 +1,8 @@
+cuSKY: dense Schur complement m = 3280 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 0.09 GB allocated, 20.6 of 21.1 GB free
+cuSKY dense offload: injected device failure (CUSKY_DN_INJECT)
+cuSKY dense offload: off (lanczos operator: BRISK's CPU operator)
+cuSKY: dense Schur complement m = 3280 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 0.09 GB allocated, 20.5 of 21.1 GB free
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 2 dense Schur handle(s), largest m 3280, peak device memory in use 0.61 GB
+cuSKY summary: uploads 104 (5.15 GB, 0.210 s, 24.5 GB/s; page-locking 0.006 s), device assemblies 0, mirror (and host copies) 0.016 s
+cuSKY summary: FP64 Cholesky 133 (29 failed) 0.391 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.020 s
+cuSKY summary: solves 369 calls / 522 columns 0.507 s, products 576 calls / 576 columns 0.111 s, triangular 0 0.000 s

@@ -1,0 +1,71 @@
+BRISK 1.6.5
+presolve: sign symmetry: 21 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (21 block(s) checked, 18 by the fast test, 0.08s)
+presolve: 61 free variable(s) (split pairs): none can be eliminated without fill; kept
+chordal (moment form): no clique decomposition of block 18 (n = 490; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/NH2-.1A1.STO6G.r14.dat-s: m = 1743, 21 SDP blocks (max n = 490), 122 LP variables, read 0.05s
+Schur routes: 2375 sparse-sparse, 15468 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   61 split free-variable pairs: using the self-dual embedding
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+   HSD: 61 free variables (split pairs) handled natively (saddle factorization)
+  0 +1.62021028e+03 +4.84882159e+01 4.13e+00 4.79e+01 9.41e-01 1.22e+00 0.000 0.000 0.000    0.28  kap/mu 1.0e+00
+  1 +1.79958203e+02 +1.02460545e+02 2.26e-01 2.62e+00 2.73e-01 5.51e-03 0.405 0.405 0.169    0.76  kap/mu 1.8e+01
+  2 +8.35817364e+01 +7.27165386e+01 3.48e-02 4.04e-01 6.91e-02 3.37e-03 0.462 0.462 0.160    1.24  kap/mu 9.4e+01
+  3 +6.62659285e+01 +6.43050168e+01 6.48e-03 7.51e-02 1.49e-02 1.23e-03 0.731 0.731 0.132    1.85  kap/mu 2.0e+02
+  4 +6.51545691e+01 +6.36074251e+01 5.16e-03 5.98e-02 1.19e-02 9.23e-04 0.294 0.294 0.146    2.33  kap/mu 1.9e+02
+  5 +6.32880681e+01 +6.27082808e+01 1.77e-03 2.05e-02 4.57e-03 3.65e-04 0.689 0.689 0.122    2.87  kap/mu 1.8e+02
+  6 +6.28099553e+01 +6.27036677e+01 2.56e-04 2.96e-03 8.40e-04 5.45e-05 0.959 0.959 0.113    3.55  kap/mu 5.4e+01
+  7 +6.27417679e+01 +6.27148291e+01 6.26e-05 7.26e-04 2.13e-04 1.35e-05 0.854 0.854 0.118    4.20  kap/mu 3.3e+01
+  8 +6.27194994e+01 +6.27108800e+01 1.95e-05 2.26e-04 6.82e-05 4.20e-06 0.796 0.796 0.136    4.75  kap/mu 1.4e+01
+  9 +6.27129666e+01 +6.27086835e+01 9.63e-06 1.12e-04 3.39e-05 2.08e-06 0.586 0.586 0.139    5.28  kap/mu 1.1e+01
+ 10 +6.27082100e+01 +6.27071705e+01 2.32e-06 2.69e-05 8.22e-06 5.04e-07 0.846 0.846 0.103    5.75  kap/mu 7.5e+00
+ 11 +6.27068654e+01 +6.27065745e+01 6.48e-07 7.51e-06 2.30e-06 1.40e-07 0.834 0.834 0.135    6.23  kap/mu 4.9e+00
+ 12 +6.27065669e+01 +6.27064176e+01 3.32e-07 3.85e-06 1.18e-06 7.16e-08 0.570 0.570 0.140    6.70  kap/mu 4.3e+00
+ 13 +6.27063424e+01 +6.27062980e+01 9.85e-08 1.14e-06 3.51e-07 2.09e-08 0.792 0.792 0.106    7.17  kap/mu 3.4e+00
+ 14 +6.27062875e+01 +6.27062661e+01 4.75e-08 5.52e-07 1.70e-07 9.66e-09 0.579 0.579 0.071    7.64  kap/mu 3.2e+00
+ 15 +6.27062686e+01 +6.27062541e+01 3.21e-08 3.73e-07 1.14e-07 5.98e-09 0.427 0.427 0.111    8.10  kap/mu 3.0e+00
+ 16 +6.27062633e+01 +6.27062504e+01 2.86e-08 3.33e-07 1.02e-07 5.03e-09 0.193 0.193 0.149    8.57  kap/mu 2.9e+00
+ 17 +6.27062431e+01 +6.27062355e+01 1.87e-08 1.99e-07 6.08e-08 1.88e-09 0.681 0.681 0.061    9.08  kap/mu 2.6e+00
+ 18 +6.27062307e+01 +6.27062259e+01 1.29e-08 1.17e-07 3.82e-08 7.55e-10 0.651 0.651 0.084    9.56  kap/mu 2.4e+00
+ 19 +6.27062129e+01 +6.27062127e+01 4.19e-09 2.52e-08 9.58e-10 1.41e-10 0.949 0.949 0.045   10.04  kap/mu 2.3e+00
+ 20 +6.27061937e+01 +6.27061968e+01 1.28e-08 2.65e-08 2.51e-08 4.97e-11 0.642 0.642 0.014   10.57  kap/mu 2.2e+00
+ 21 +6.27061104e+01 +6.27061037e+01 7.38e-08 2.63e-08 5.31e-08 1.25e-11 0.830 0.830 0.089   11.07  kap/mu 2.1e+00
+ 22 +6.27057993e+01 +6.27057864e+01 1.34e-07 2.70e-08 1.02e-07 4.89e-12 0.656 0.656 0.056   11.61  kap/mu 2.1e+00
+ 23 +6.27040805e+01 +6.27041227e+01 5.67e-07 2.80e-08 3.34e-07 1.12e-12 0.781 0.781 0.043   12.15  kap/mu 2.0e+00
+ 24 +6.27016283e+01 +6.27013230e+01 1.24e-06 2.80e-08 2.42e-06 5.54e-13 0.535 0.535 0.052   12.68  kap/mu 2.0e+00
+   (HSD: 20 centrality correctors accepted)
+   (HSD: 11 refinement passes)
+   (HSD: second-order passes kept in 2 iterations, worse than the first direction in 3)
+   returning best iterate (iteration 19)
+   double-double endgame skipped: too many constraints (m 1743, sum of the squared block orders 5.9e+05, 1 iterations within the budget; -ddmaxm 1200, -ddmaxn2 8e+07, -ddfactor 1)
+   square-root-metric polishing: score 3.32e-07 -> 6.95e-09 (solve residual 6.1e-04, step 1.00) accepted
+   (Schur regularized in 0 its; 0 Newton refinements; 10 PCG steps)
+   (Schur factor 0.039s, solves 0.010s in 3 calls)
+status: OPTIMAL   iterations: 24
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -6.2706212997e+01
+  primal obj <C,X> = 6.2706212997e+01   dual obj b'y = 6.2706212736e+01
+  DIMACS errors: 1.2e-09 0.0e+00 0.0e+00 5.6e-11 2.1e-09 -5.9e-09
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 4.27e-09 pinf 3.75e-09 dinf 0.00e+00 compl 6.95e-09)
+direction: HKM
+(solver setup 0.075s)
+time: total 13.546s (read 0.047, presolve+analysis 0.136) | schur 4.455  chol/solve 1.974  dense 3.888  step 1.902  postsolve 0.038  setup 0.075  other 1.077
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   1,743 equality constraints, 21 semidefinite blocks (largest of order 490), 61 free variables
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 24 iterations
+  Time:              13.55 s (presolve 0.14, solve and re-solves 13.41; reading the file 0.05 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 6.2706212997e+01, dual b'y = 6.2706212736e+01
+  DIMACS errors:     pinf 1.2e-09, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 5.6e-11, gap 2.1e-09, compl -5.9e-09
+Solved to DIMACS error 5.9e-09
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

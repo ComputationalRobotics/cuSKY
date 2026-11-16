@@ -1,0 +1,24 @@
+Command exited with non-zero status 10
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 1800 taskset -c 35,36,37,38,50,51,54 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/inc_1200.dat-s -threads 7 -v -timelimit 1800 -mixed 0"
+	User time (seconds): 425.61
+	System time (seconds): 3.90
+	Percent of CPU this job got: 424%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:41.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1679404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 42
+	Minor (reclaiming a frame) page faults: 352595
+	Voluntary context switches: 215717
+	Involuntary context switches: 824
+	Swaps: 0
+	File system inputs: 4848
+	File system outputs: 184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 10

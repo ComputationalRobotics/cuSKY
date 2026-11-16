@@ -1,0 +1,4 @@
+config S8D solver cusky tolerance [1e-8 (BRISK default)] instance neosfbr30e8 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neosfbr30e8.dat-s
+node holygpu8a12604.rc.fas.harvard.edu job 60971938 gpu GPU-1ed702f7-7861-573e-ccb6-b1ec7fa2a14a cores 0,1,2,3,4,5,6,7,8,9,10,11
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,4,5,6,7,8,9,10,11 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neosfbr30e8.dat-s -threads 12 -v -timelimit 3600 -mixed 0 
+start 1794816256.328172264 end 1794816319.979739110 wall 63.652 exit 0 loadavg_before 6.16 loadavg_after 6.95 gpumem_base_mib 0 gpumem_peak_mib 7855 leftover_killed 0

@@ -1,0 +1,25 @@
+19:29:29 e_moment_stable_17_0.5_2_2 r1: ref total 0.564s gpu total 0.921s gpu64 total 0.875s
+19:29:52 vibra4 r1: ref total 7.888s gpu total 7.078s gpu64 total 6.853s
+19:30:17 hand r1: ref total 6.739s gpu total 6.841s gpu64 total 6.864s
+19:30:22 taha1b r1: ref total 1.246s gpu total 1.339s gpu64 total 1.344s
+19:32:16 buck5 r1: ref total 36.199s gpu total 36.579s gpu64 total 36.808s
+19:33:09 BH2_2A1_STO-6GN7r14g1T2 r1: ref total 17.284s gpu total 17.274s gpu64 total 17.311s
+19:33:53 CH2_1A1_STO-6GN8r14g1T2 r1: ref total 14.139s gpu total 14.211s gpu64 total 14.020s
+19:34:48 NH2-.1A1.STO6G.r14 r1: ref total 17.435s gpu total 17.581s gpu64 total 17.779s
+19:35:35 tiger_texture r1: ref total 15.643s gpu total 14.440s gpu64 total 14.220s
+19:35:38 biggs r1: ref total 0.660s gpu total 0.775s gpu64 total 0.754s
+19:35:41 spar060-020-1_LS r1: ref total 0.498s gpu total 0.601s gpu64 total 0.628s
+19:36:32 G40_mb r1: ref total 14.388s gpu total 14.364s gpu64 total 14.400s
+19:37:15 rendl1_2000_1e-6 r1: ref total 11.400s gpu total 10.075s gpu64 total 11.267s
+19:38:30 foot r1: ref total 21.669s gpu total 21.563s gpu64 total 21.496s
+19:40:15 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: ref total 34.613s gpu total 34.188s gpu64 total 34.294s
+19:42:12 NH3_1-A1_STO-6GN10r16g1T2_5 r1: ref total 38.448s gpu total 37.918s gpu64 total 38.172s
+19:42:21 Bex2_1_5 r1: ref total 2.448s gpu total 2.531s gpu64 total 2.484s
+19:42:31 Bst_jcbpaf2 r1: ref total 2.617s gpu total 2.705s gpu64 total 2.678s
+19:42:52 neu2c r1: ref total 6.056s gpu total 6.650s gpu64 total 6.736s
+19:43:06 taha1a r1: ref total 3.977s gpu total 4.354s gpu64 total 4.330s
+19:43:13 e_moment_quadknap_17_100_0.5_2_2 r1: ref total 2.181s gpu total 1.761s gpu64 total 1.524s
+19:44:28 trto5 r1: ref total 27.008s gpu total 22.752s gpu64 total 22.873s
+19:47:16 vibra5 r1: ref total 57.302s gpu total 53.067s gpu64 total 53.042s
+19:48:32 swissroll r1: ref total 27.325s gpu total 23.109s gpu64 total 23.402s
+stage2_h200 runs: done 2026-11-11T19:48:32-05:00

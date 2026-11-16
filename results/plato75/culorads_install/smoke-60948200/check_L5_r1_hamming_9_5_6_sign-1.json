@@ -1,0 +1,23 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/hamming_9_5_6.mat",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 53761,
+  "psd_blocks": 1,
+  "psd_max": 512,
+  "psd_sum": 512,
+  "psd_sizes": "512",
+  "lp_size": 0,
+  "nnz_C": 77568,
+  "nnz_A": 54272,
+  "duplicates_coalesced": 130816,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 154624.0
+ },
+ "seconds_read": 1.1975069046020508,
+ "valid": false,
+ "reason": "ValueError: /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/smoke-60948200/L5/r1/hamming_9_5_6.out.mat: primal_lp has 1 entries, LP size 0",
+ "seconds_total": 1.332962989807129
+}

@@ -1,0 +1,64 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.22s)
+   (cost estimate 0.000s)
+chordal (moment form): support cliques <= 0: 1 block(s), 578 cliques (max 90), m = 33691, estimated cost 1.00e+300 per iteration (Schur factor -1.0e+00 flops; unconverted 6.14e+10)
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/sensor_1000.dat-s: m = 5549, 1 SDP blocks (max n = 982), 5546 LP variables, read 0.02s
+Schur routes: 1182 sparse-sparse, 0 row-product, 4367 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   self-dual embedding first (dense work 1.1e+10 <= Schur factor 5.7e+10)
+   block 1 (n = 982): sparse factor of Z, 30778 nonzeros (6.4% of n^2/2); X dense
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 +1.46645392e+04 +2.75610839e+01 5.43e+01 8.20e+01 9.96e-01 1.58e+00 0.000 0.000 0.000    0.50  kap/mu 1.0e+00
+  1 +1.20298541e+03 +1.65697655e+02 4.83e+00 7.30e+00 7.57e-01 1.30e-02 0.051 0.051 0.191    0.93  kap/mu 1.7e+02
+  2 +9.83099098e+02 +1.52120916e+02 3.92e+00 5.92e+00 7.31e-01 1.19e-02 0.062 0.062 0.100    2.19  kap/mu 2.1e+02
+  3 +5.58246370e+02 +9.08661100e+01 2.29e+00 3.46e+00 7.19e-01 1.08e-02 0.113 0.113 0.181    2.57  kap/mu 3.7e+02
+  4 +1.38001166e+02 +4.39005119e+01 5.78e-01 8.73e-01 5.14e-01 6.01e-03 0.527 0.527 0.157    3.27  kap/mu 1.3e+03
+  5 +5.98341470e+01 +2.38397440e+01 2.25e-01 3.40e-01 4.25e-01 2.79e-03 0.637 0.637 0.159    3.92  kap/mu 1.6e+03
+  6 +2.74802958e+01 +1.26027815e+01 8.75e-02 1.32e-01 3.62e-01 1.11e-03 0.693 0.693 0.131    4.35  kap/mu 1.5e+03
+  7 +2.08193084e+01 +9.87965208e+00 6.31e-02 9.53e-02 3.45e-01 7.85e-04 0.334 0.334 0.125    4.64  kap/mu 1.4e+03
+  8 +1.18828787e+01 +5.97926854e+00 3.14e-02 4.75e-02 3.13e-01 3.73e-04 0.623 0.623 0.157    5.11  kap/mu 1.1e+03
+  9 +8.09523060e+00 +4.33704244e+00 1.93e-02 2.92e-02 2.80e-01 2.20e-04 0.471 0.471 0.131    5.54  kap/mu 1.0e+03
+ 10 +5.13054120e+00 +3.12429643e+00 9.83e-03 1.49e-02 2.17e-01 1.08e-04 0.581 0.581 0.119    6.16  kap/mu 8.6e+02
+ 11 +3.30089210e+00 +2.52321428e+00 3.54e-03 5.35e-03 1.14e-01 3.73e-05 0.740 0.740 0.116    6.85  kap/mu 6.4e+02
+ 12 +2.65162475e+00 +2.38925666e+00 1.12e-03 1.69e-03 4.34e-02 1.14e-05 0.784 0.784 0.116    7.40  kap/mu 4.4e+02
+ 13 +2.46638543e+00 +2.35544615e+00 4.54e-04 6.86e-04 1.91e-02 4.59e-06 0.694 0.694 0.137    7.89  kap/mu 3.3e+02
+ 14 +2.35762199e+00 +2.33715553e+00 7.71e-05 1.17e-04 3.59e-03 7.73e-07 0.953 0.953 0.128    8.46  kap/mu 9.1e+01
+ 15 +2.33964224e+00 +2.33570990e+00 1.45e-05 2.20e-05 6.93e-04 1.45e-07 0.930 0.930 0.127    9.04  kap/mu 3.4e+01
+ 16 +2.33604571e+00 +2.33558017e+00 1.71e-06 2.58e-06 8.21e-05 1.70e-08 0.974 0.974 0.094    9.60  kap/mu 8.3e+00
+ 17 +2.33562950e+00 +2.33557858e+00 1.86e-07 2.82e-07 8.98e-06 1.86e-09 0.961 0.961 0.073   10.10  kap/mu 3.5e+00
+ 18 +2.33558433e+00 +2.33557886e+00 2.00e-08 3.03e-08 9.65e-07 2.00e-10 0.960 0.960 0.070   10.59  kap/mu 1.9e+00
+ 19 +2.33557918e+00 +2.33557890e+00 1.31e-09 1.56e-09 4.99e-08 1.03e-11 0.956 0.956 0.008   11.11  kap/mu 1.8e+00
+ 20 +2.33557892e+00 +2.33557890e+00 8.15e-11 9.69e-11 3.09e-09 6.38e-13 0.952 0.952 0.015   11.62  kap/mu 1.6e+00
+   (HSD: 29 centrality correctors accepted)
+   (HSD: 1 refinement passes)
+   (HSD: second-order passes kept in 0 iterations, worse than the first direction in 3)
+   (Schur regularized in 0 its; 0 Newton refinements; 128 PCG steps)
+   (16 Schur factorizations in single precision)
+   (Schur factor 1.751s, solves 0.849s in 128 calls)
+status: OPTIMAL   iterations: 20
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -2.3355789197e+00
+  primal obj <C,X> = 2.3355789197e+00   dual obj b'y = 2.3355789021e+00
+  DIMACS errors: 8.8e-12 0.0e+00 0.0e+00 1.0e-12 3.1e-09 4.1e-09
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 3.09e-09 pinf 8.15e-11 dinf 9.69e-11 compl 6.52e-09)
+direction: HKM
+(solver setup 0.075s)
+time: total 11.613s (read 0.022, presolve+analysis 0.385) | schur 0.515  chol/solve 2.601  dense 6.313  step 1.591  postsolve 0.020  setup 0.075  other 0.113
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   5,549 equality constraints, 1 semidefinite block (largest of order 982), 5,546 nonnegative variables
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 20 iterations
+  Time:              11.61 s (presolve 0.39, solve and re-solves 11.23; reading the file 0.02 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 2.3355789197e+00, dual b'y = 2.3355789021e+00
+  DIMACS errors:     pinf 8.8e-12, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 1.0e-12, gap 3.1e-09, compl 4.1e-09
+Solved to DIMACS error 4.1e-09
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

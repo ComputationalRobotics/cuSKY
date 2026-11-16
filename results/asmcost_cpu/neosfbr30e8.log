@@ -1,0 +1,46 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.20s)
+chordal (moment form): no clique decomposition of block 1 (n = 842; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+matrix-free interior-point method first: m = 25201 and few dense blocks (-mftry 0 turns this off)
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neosfbr30e8.dat-s: m = 25201, 1 SDP blocks (max n = 842), 0 LP variables, read 0.40s
+Schur routes: 2 sparse-sparse, 25170 row-product, 0 pattern row-product, 29 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+matrix-free IPM: m = 25201, 1 block(s), sum n^3 5.97e+08 (M v 2.39e+09 flops), 1591839 nonzeros; A A' not formed (0.00s); rho 10, rmax 4, kmax 8000
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma   cg(pred,corr) k     kbulk    time
+  0 +4.75406485e+07 +0.00000000e+00 3.23e+03 4.21e+02 1.00e+00 2.44e+04 0.091 1.000 0.710     5     5     0 1.0e+00      1.6
+  1 +4.37623184e+07 -1.17088680e+08 2.94e+03 4.62e-14 1.00e+00 3.14e+04 0.989 1.000 0.000    14    13   842 3.2e+00      4.0
+  2 +4.82779781e+05 -1.16780647e+08 3.20e+01 5.70e-12 1.00e+00 3.44e+02 0.931 1.000 0.001    23    27   842 3.3e+00      7.6
+  3 +4.12262316e+04 -9.11612464e+07 2.19e+00 1.43e-11 1.00e+00 2.58e+01 0.851 0.505 0.156    27    32   842 4.7e+00     11.5
+  4 +1.29429216e+04 -3.96054976e+07 3.28e-01 3.62e-12 1.00e+00 4.97e+00 0.813 0.894 0.038    17    14   842 1.1e+01     14.1
+matrix-free IPM: 5 iterations, 435 CG steps (43.5 per solve), 451 products M v (20.0s), preconditioner 3.1s (setup 1.4s), NT 1.4s, total 27.7s
+status: TIME LIMIT (max rel error 2.2e+00)   iterations: 5
+  likely cause: not identified
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -9.0093944035e+03
+  primal obj <C,X> = 9.0093944035e+03   dual obj b'y = -2.1774429714e+07
+  DIMACS errors: 2.2e+00 0.0e+00 0.0e+00 0.0e+00 1.0e+00 1.7e+00
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 1.00e+00 pinf 6.08e-02 dinf 1.98e-12 compl 1.00e+00)
+direction: NT
+(solver setup 0.000s)
+time: total 29.225s (read 0.404, presolve+analysis 0.501) | schur 20.015  chol/solve 3.060  dense 1.377  step 0.000  postsolve 0.061  setup 0.000  other 4.211
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   25,201 equality constraints, 1 semidefinite block (largest of order 842)
+  Preprocessing:     none applied
+  Solve:             matrix-free interior-point method (conjugate gradients), 5 iterations
+                     matrix-free interior-point method, tried first automatically (-mftry): its result is returned (28.6 s)
+                     stopped by the time limit (interrupted)
+  Time:              29.23 s (presolve 0.50, solve and re-solves 28.72; reading the file 0.40 s more)
+  Number of threads: 12 (forced by user)
+  Status:            TIME LIMIT (DIMACS error 2.2e+00)
+  Objective:         primal <C,X> = 9.0093944035e+03, dual b'y = -2.1774429714e+07
+  DIMACS errors:     pinf 2.2e+00, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 0.0e+00, gap 1.0e+00, compl 1.7e+00
+Solved to DIMACS error 2.2e+00
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

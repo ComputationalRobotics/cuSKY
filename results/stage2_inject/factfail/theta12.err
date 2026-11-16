@@ -1,0 +1,24 @@
+cuSKY: dense Schur complement m = 17979 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 2.59 GB allocated, 18.1 of 21.1 GB free
+cuSKY: upload m = 17979: 1.33 GB in 0.056 s (23.9 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 0.0e+00: info 17979 pmin -1.00e+00, load 0.005 s, potrf 0.314 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 17979 pmin -1.00e+00, load 0.005 s, potrf 0.300 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-10: info 17979 pmin -1.00e+00, load 0.005 s, potrf 0.301 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-08: info 0 pmin 1.00e+00, load 0.005 s, potrf 0.300 s
+cuSKY: upload m = 17979: 1.33 GB in 0.054 s (24.7 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-10: info 0 pmin 9.26e-01, load 0.005 s, potrf 0.300 s
+cuSKY: upload m = 17979: 1.33 GB in 0.054 s (24.7 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 0 pmin 8.33e-01, load 0.005 s, potrf 0.299 s
+cuSKY: upload m = 17979: 1.33 GB in 0.054 s (24.7 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 0 pmin 4.29e-01, load 0.005 s, potrf 0.300 s
+cuSKY: upload m = 17979: 1.33 GB in 0.054 s (24.7 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 0 pmin 5.55e-02, load 0.005 s, potrf 0.300 s
+cuSKY: upload m = 17979: 1.33 GB in 0.054 s (24.7 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 0 pmin 5.03e-03, load 0.005 s, potrf 0.300 s
+cuSKY: upload m = 17979: 1.33 GB in 0.054 s (24.7 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 0 pmin 4.66e-05, load 0.005 s, potrf 0.299 s
+cuSKY: upload m = 17979: 1.33 GB in 0.054 s (24.7 GB/s, page-locked), mirror 0.004 s
+cuSKY: FP64 Cholesky m = 17979 reg 4.0e-12: info 0 pmin 2.94e-07, load 0.005 s, potrf 0.300 s
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 17979, peak device memory in use 2.95 GB
+cuSKY summary: uploads 8 (10.64 GB, 0.432 s, 24.6 GB/s; page-locking 0.075 s), mirror 0.032 s
+cuSKY summary: FP64 Cholesky 11 (3 failed) 3.315 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.050 s
+cuSKY summary: solves 98 calls / 130 columns 0.862 s, products 190 calls / 190 columns 0.952 s, triangular 0 0.000 s

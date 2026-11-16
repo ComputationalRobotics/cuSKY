@@ -1,0 +1,4 @@
+config S6 solver cusky tolerance [1e-6 (-acc low)] instance NH4+.1A1.STO6GN.r18 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/NH4+.1A1.STO6GN.r18.dat-s
+node holygpu8a12604.rc.fas.harvard.edu job 60971938 gpu GPU-1ed702f7-7861-573e-ccb6-b1ec7fa2a14a cores 0,1,2,3,4,5,6,7,8,9,10,11
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,4,5,6,7,8,9,10,11 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/NH4+.1A1.STO6GN.r18.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -acc low 
+start 1794808653.692148778 end 1794808675.420292426 wall 21.728 exit 0 loadavg_before 12.64 loadavg_after 13.95 gpumem_base_mib 0 gpumem_peak_mib 5241 leftover_killed 0

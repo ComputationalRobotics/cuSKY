@@ -1,0 +1,19 @@
+== primal cand8, dual ref8 (02:35:09)
+  <C,X> 16.2562614468  b'y 16.2598181725  gap -3.557e-03 = <Z,X> -3.557e-03 (negative part of X -5.089e-02) + y'(A(X)-b) 2.794e-09  [identity residual 2.2e-09]
+  X: lmin -2.606e-08, 1367 negative eigenvalues summing to -3.034e-06, tr 1.3699e+03, lmax 1.3157e+03;  Z: lmin 4.750e-08 (eig rounding 2.9e-06), lmax 2.4099e+06, tr 1.2015e+07;  |y|_2 1.755e+03, |A(X)-b|_2 1.592e-12
+== primal ref8, dual cand8 (02:35:58)
+  <C,X> 16.2598497595  b'y 16.2562615342  gap 3.588e-03 = <Z,X> 3.588e-03 (negative part of X -1.935e+00) + y'(A(X)-b) -2.189e-09  [identity residual 5.4e-09]
+  X: lmin -2.101e-06, 1368 negative eigenvalues summing to -5.922e-04, tr 1.3700e+03, lmax 1.3160e+03;  Z: lmin 2.027e-07 (eig rounding 8.9e-07), lmax 7.3447e+05, tr 3.6626e+06;  |y|_2 5.354e+02, |A(X)-b|_2 4.093e-12
+== primal cand8, dual cand8 (02:36:37)
+  <C,X> 16.2562614468  b'y 16.2562615342  gap -8.741e-08 = <Z,X> -8.888e-08 (negative part of X -1.551e-02) + y'(A(X)-b) 8.514e-10  [identity residual 6.2e-10]
+  X: lmin -2.606e-08, 1367 negative eigenvalues summing to -3.034e-06, tr 1.3699e+03, lmax 1.3157e+03;  Z: lmin 2.027e-07 (eig rounding 8.9e-07), lmax 7.3447e+05, tr 3.6626e+06;  |y|_2 5.354e+02, |A(X)-b|_2 1.592e-12
+== primal cand6, dual ref8 (02:37:14)
+  <C,X> 16.2553841623  b'y 16.2598181725  gap -4.434e-03 = <Z,X> -4.434e-03 (negative part of X -2.788e-02) + y'(A(X)-b) -7.982e-10  [identity residual -7.5e-09]
+  X: lmin -1.138e-08, 1363 negative eigenvalues summing to -3.183e-07, tr 1.3699e+03, lmax 1.3156e+03;  Z: lmin 4.750e-08 (eig rounding 2.9e-06), lmax 2.4099e+06, tr 1.2015e+07;  |y|_2 1.755e+03, |A(X)-b|_2 4.548e-13
+== primal ref6, dual ref8 (02:37:49)
+  <C,X> 16.2587809446  b'y 16.2598181725  gap -1.037e-03 = <Z,X> -1.037e-03 (negative part of X -1.020e+00) + y'(A(X)-b) -7.982e-09  [identity residual 1.0e-08]
+  X: lmin -5.469e-07, 1359 negative eigenvalues summing to -5.633e-05, tr 1.3700e+03, lmax 1.3159e+03;  Z: lmin 4.750e-08 (eig rounding 2.9e-06), lmax 2.4099e+06, tr 1.2015e+07;  |y|_2 1.755e+03, |A(X)-b|_2 4.547e-12
+== primal ref8, dual ref8 (02:38:25)
+  <C,X> 16.2598497595  b'y 16.2598181725  gap 3.159e-05 = <Z,X> 3.158e-05 (negative part of X -6.347e+00) + y'(A(X)-b) -7.184e-09  [identity residual 1.7e-08]
+  X: lmin -2.101e-06, 1368 negative eigenvalues summing to -5.922e-04, tr 1.3700e+03, lmax 1.3160e+03;  Z: lmin 4.750e-08 (eig rounding 2.9e-06), lmax 2.4099e+06, tr 1.2015e+07;  |y|_2 1.755e+03, |A(X)-b|_2 4.093e-12
+done 02:39:01

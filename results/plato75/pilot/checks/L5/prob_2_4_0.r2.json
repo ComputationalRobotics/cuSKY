@@ -1,0 +1,82 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/prob_2_4_0.dat-s",
+ "problem_sha256": "a0a7903c998c7cc5597c6f95be7a46ff2819143c004ee54e04a23d796151596a",
+ "problem_summary": {
+  "m": 200,
+  "psd_blocks": 1,
+  "psd_max": 400,
+  "psd_sum": 400,
+  "psd_sizes": "400",
+  "lp_size": 0,
+  "nnz_C": 80200,
+  "nnz_A": 16040000,
+  "duplicates_coalesced": 0,
+  "b_max": 9156818.261951279,
+  "b_1": 497533225.721195,
+  "C_max": 2426184574.4505277,
+  "C_1": 45605112258107.83
+ },
+ "seconds_read": 15.923428773880005,
+ "solver_format": "culorads",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/pilot/L5/r2/prob_2_4_0/prob_2_4_0.out.mat",
+ "dual_sign": 1.0,
+ "factor_ranks": [
+  20
+ ],
+ "dual_scale": {
+  "rule": "saved dual / 10^k, k = re-optimization rounds in the log",
+  "factor": 10.0,
+  "by_saved": 2018178439879.0388,
+  "reopt_rounds": 1,
+  "log_pobj": 201818100000.0,
+  "log_dobj": 201817800000.0,
+  "log_time_limit": false,
+  "log": "/n/home00/yukuanwei/cuSKY/results/plato75/pilot/runs/L5/r2/prob_2_4_0.log",
+  "k": 1,
+  "alpha_by_saved_over_log_dobj": 10.000002179584946,
+  "consistent": true
+ },
+ "valid": true,
+ "CX": 201818073788.27213,
+ "by": 201817843987.9039,
+ "dimacs": [
+  2.6502050661254694e-08,
+  4.2418505830653636e-21,
+  0.0,
+  2.4100879934591397e-06,
+  5.693258654745317e-07,
+  5.734705209732065e-07
+ ],
+ "max_abs_dimacs": 2.4100879934591397e-06,
+ "dimacs_brisk_norm": [
+  4.877553396291546e-10,
+  7.806887467859142e-23,
+  0.0,
+  1.2821629036050432e-10,
+  5.693258654745317e-07,
+  5.734705209732065e-07
+ ],
+ "max_abs_dimacs_brisk_norm": 5.734705209732065e-07,
+ "lmin_X": -3.8841859125332184e-14,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 8.28302808755237e-12,
+ "lmax_abs_X": 93.25860552150051,
+ "lmin_Z": -5847.318315209077,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 5.244542719268533e-10,
+ "lmax_abs_Z": 5904.830159056603,
+ "XZ": 231473.3000511755,
+ "XZ_abs_sum": 9272631.243310787,
+ "rp_norm2": 0.2426744879761856,
+ "AX_rounding_scale": 0.00489346915591241,
+ "trace_X": 1049.4287448993537,
+ "y_norm2": 87315.57427172686,
+ "norms": {
+  "b_max": 9156818.261951279,
+  "b_1": 497533225.721195,
+  "C_max": 2426184574.4505277,
+  "C_1": 45605112258107.83
+ },
+ "seconds_check": 1.3436899185180664,
+ "seconds_total": 18.092910528182983
+}

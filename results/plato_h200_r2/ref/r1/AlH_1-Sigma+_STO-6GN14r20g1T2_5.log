@@ -1,0 +1,70 @@
+BRISK 1.6.5
+presolve: sign symmetry: 251 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (20 block(s) checked, 18 by the fast test, 0.01s)
+chordal (moment form): no clique decomposition of block 18 (n = 1450; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/AlH_1-Sigma+_STO-6GN14r20g1T2_5.dat-s: m = 7230, 22 SDP blocks (max n = 1450), 0 LP variables, read 0.38s
+Schur routes: 10190 sparse-sparse, 63466 row-product, 1739 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   self-dual embedding first (dense work 7.8e+10 <= Schur factor 1.3e+11)
+   block 22 (n = 230): sparse factor of Z, 230 nonzeros (0.9% of n^2/2); X dense
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 +1.05862570e+04 +1.90913095e+02 5.05e+00 8.13e+01 9.64e-01 1.21e+00 0.000 0.000 0.000    1.49  kap/mu 1.0e+00
+  1 +1.69862325e+03 +1.22687533e+03 3.67e-01 5.92e+00 1.61e-01 6.71e-01 0.530 0.530 0.159   18.99  kap/mu 3.2e+01
+  2 +7.58715593e+02 +5.90932110e+02 8.00e-02 1.29e+00 1.24e-01 9.01e-04 0.449 0.449 0.127   43.04  kap/mu 1.8e+01
+  3 +6.28328904e+02 +4.94204420e+02 6.30e-02 1.01e+00 1.19e-01 8.76e-04 0.034 0.034 0.189   61.37  kap/mu 1.9e+01
+  4 +4.06037046e+02 +3.45856184e+02 2.79e-02 4.50e-01 7.99e-02 6.99e-04 0.244 0.244 0.169   77.93  kap/mu 2.9e+01
+  5 +2.86414725e+02 +2.70208427e+02 7.61e-03 1.23e-01 2.91e-02 3.57e-04 0.567 0.567 0.137   96.61  kap/mu 6.4e+01
+  6 +2.55797379e+02 +2.51090276e+02 2.20e-03 3.54e-02 9.27e-03 1.38e-04 0.700 0.700 0.122  121.09  kap/mu 8.0e+01
+  7 +2.49556801e+02 +2.47737426e+02 8.38e-04 1.35e-02 3.65e-03 5.52e-05 0.706 0.706 0.152  137.59  kap/mu 6.8e+01
+  8 +2.46509711e+02 +2.46060653e+02 2.01e-04 3.24e-03 9.10e-04 1.34e-05 0.886 0.886 0.145  153.86  kap/mu 3.6e+01
+  9 +2.46030626e+02 +2.45830974e+02 8.86e-05 1.43e-03 4.05e-04 5.92e-06 0.643 0.643 0.132  177.80  kap/mu 2.6e+01
+ 10 +2.45816467e+02 +2.45745236e+02 3.12e-05 5.03e-04 1.45e-04 2.09e-06 0.770 0.770 0.159  193.25  kap/mu 1.1e+01
+ 11 +2.45743656e+02 +2.45714518e+02 1.27e-05 2.05e-04 5.92e-05 8.54e-07 0.686 0.686 0.139  209.82  kap/mu 8.8e+00
+ 12 +2.45712826e+02 +2.45699383e+02 5.88e-06 9.46e-05 2.73e-05 3.95e-07 0.629 0.629 0.145  225.52  kap/mu 7.2e+00
+ 13 +2.45692114e+02 +2.45688380e+02 1.63e-06 2.62e-05 7.58e-06 1.10e-07 0.823 0.823 0.124  240.11  kap/mu 4.9e+00
+ 14 +2.45685277e+02 +2.45684175e+02 5.08e-07 7.72e-06 2.24e-06 3.30e-08 0.805 0.805 0.129  257.03  kap/mu 3.5e+00
+ 15 +2.45683445e+02 +2.45682951e+02 2.28e-07 3.47e-06 1.00e-06 1.48e-08 0.642 0.642 0.142  275.03  kap/mu 3.0e+00
+ 16 +2.45682801e+02 +2.45682513e+02 1.32e-07 2.01e-06 5.84e-07 8.55e-09 0.497 0.497 0.147  290.33  kap/mu 2.7e+00
+ 17 +2.45682425e+02 +2.45682251e+02 8.00e-08 1.22e-06 3.53e-07 5.10e-09 0.446 0.446 0.098  313.68  kap/mu 2.6e+00
+ 18 +2.45682212e+02 +2.45682097e+02 5.31e-08 8.08e-07 2.34e-07 3.25e-09 0.388 0.388 0.062  335.79  kap/mu 2.6e+00
+ 19 +2.45682157e+02 +2.45682054e+02 4.76e-08 7.25e-07 2.10e-07 2.75e-09 0.171 0.171 0.101  362.29  kap/mu 2.5e+00
+ 20 +2.45682105e+02 +2.45682013e+02 4.22e-08 6.42e-07 1.86e-07 2.38e-09 0.154 0.154 0.143  396.32  kap/mu 2.4e+00
+ 21 +2.45682077e+02 +2.45681992e+02 3.91e-08 5.95e-07 1.73e-07 2.19e-09 0.096 0.096 0.158  431.98  kap/mu 2.4e+00
+ 22 +2.45681869e+02 +2.45681831e+02 1.72e-08 2.62e-07 7.60e-08 9.13e-10 0.636 0.636 0.082  468.04  kap/mu 2.1e+00
+ 23 +2.45681774e+02 +2.45681756e+02 8.55e-09 1.30e-07 3.77e-08 4.10e-10 0.599 0.599 0.080  494.77  kap/mu 2.0e+00
+ 24 +2.45681736e+02 +2.45681725e+02 5.35e-09 8.15e-08 2.36e-08 2.55e-10 0.424 0.424 0.106  518.64  kap/mu 1.8e+00
+ 25 +2.45681684e+02 +2.45681681e+02 1.22e-09 1.86e-08 5.40e-09 5.64e-11 0.802 0.802 0.029  551.53  kap/mu 1.6e+00
+ 26 +2.45681669e+02 +2.45681669e+02 7.82e-11 1.19e-09 3.45e-10 3.57e-12 0.946 0.946 0.009  576.73  kap/mu 1.5e+00
+   (HSD: 23 centrality correctors accepted)
+   (HSD: 4 refinement passes)
+   (HSD: second-order passes kept in 1 iterations, worse than the first direction in 3)
+   (Schur regularized in 0 its; 0 Newton refinements; 144 PCG steps)
+   (14 Schur factorizations in single precision)
+   (Schur factor 19.488s, solves 15.633s in 138 calls)
+status: OPTIMAL   iterations: 26
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -2.4568166926e+02
+  primal obj <C,X> = 2.4568166926e+02   dual obj b'y = 2.4568166909e+02
+  DIMACS errors: 1.7e-11 0.0e+00 0.0e+00 1.4e-12 3.5e-10 4.1e-10
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 3.45e-10 pinf 7.82e-11 dinf 1.19e-09 compl 2.43e-09)
+direction: HKM
+(solver setup 0.609s)
+time: total 577.217s (read 0.377, presolve+analysis 0.418) | schur 304.472  chol/solve 35.124  dense 165.155  step 55.481  postsolve 0.829  setup 0.609  other 15.129
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   7,230 equality constraints, 22 semidefinite blocks (largest of order 1450)
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 26 iterations
+  Time:              577.22 s (presolve 0.42, solve and re-solves 576.80; reading the file 0.38 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 2.4568166926e+02, dual b'y = 2.4568166909e+02
+  DIMACS errors:     pinf 1.7e-11, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 1.4e-12, gap 3.5e-10, compl 4.1e-10
+Solved to DIMACS error 4.1e-10
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

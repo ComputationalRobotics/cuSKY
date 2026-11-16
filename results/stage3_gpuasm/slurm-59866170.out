@@ -1,0 +1,26 @@
+NVIDIA A100-SXM4-40GB
+cores 18,24,25,26,27,28,29,30
+BH2_2A1_STO-6GN7r14g1T2: BH2_2A1_STO-6GN7r14g1T2 SAME status ref [OPTIMAL] new [OPTIMAL] | its 28 -> 28 | pobj rel diff 2.3e-08 dobj 2.1e-08 | DIMACS ref [2.2e-13 0.0e+00 0.0e+00 1.4e-11 3.0e-09 3.0e-09] new [8.9e-13 0.0e+00 0.0e+00 1.1e-11 2.3e-09 2.3e-09] | total 16.984 -> 8.567 s, chol/solve 0.186 -> 0.166 s
+cuSKY GPU assembly: 28 assemblies, uploads of X and Z^-1 0.033 s, kernels 1.324 s
+time: total 16.984s (read 0.044, presolve+analysis 0.117) | schur 9.732  chol/solve 0.186  dense 3.985  step 2.350  postsolve 0.039  setup 0
+time: total 8.567s (read 0.047, presolve+analysis 0.116) | schur 1.407  chol/solve 0.166  dense 3.959  step 2.356  postsolve 0.038  setup 0.
+CH2_1A1_STO-6GN8r14g1T2: CH2_1A1_STO-6GN8r14g1T2 SAME status ref [OPTIMAL] new [OPTIMAL] | its 23 -> 23 | pobj rel diff 2.2e-11 dobj 2.2e-11 | DIMACS ref [2.9e-13 0.0e+00 0.0e+00 1.9e-11 3.3e-09 3.3e-09] new [3.0e-13 0.0e+00 0.0e+00 1.9e-11 3.4e-09 3.4e-09] | total 13.932 -> 7.031 s, chol/solve 0.152 -> 0.135 s
+cuSKY GPU assembly: 23 assemblies, uploads of X and Z^-1 0.027 s, kernels 1.092 s
+time: total 13.932s (read 0.045, presolve+analysis 0.179) | schur 8.018  chol/solve 0.152  dense 3.239  step 1.813  postsolve 0.040  setup 0
+time: total 7.031s (read 0.044, presolve+analysis 0.115) | schur 1.161  chol/solve 0.135  dense 3.229  step 1.792  postsolve 0.039  setup 0.
+NH2-.1A1.STO6G.r14: NH2-.1A1.STO6G.r14 SAME status ref [OPTIMAL] new [OPTIMAL] | its 25 -> 25 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [1.3e-10 0.0e+00 0.0e+00 5.1e-11 2.8e-09 3.5e-09] new [1.3e-10 0.0e+00 0.0e+00 5.1e-11 2.8e-09 3.5e-09] | total 17.512 -> 17.446 s, chol/solve 1.071 -> 1.070 s
+time: total 17.512s (read 0.046, presolve+analysis 0.123) | schur 8.719  chol/solve 1.071  dense 3.672  step 2.061  postsolve 0.040  setup 0
+time: total 17.446s (read 0.045, presolve+analysis 0.124) | schur 8.696  chol/solve 1.070  dense 3.683  step 2.071  postsolve 0.040  setup 0
+NH3_1-A1_STO-6GN10r16g1T2_5: NH3_1-A1_STO-6GN10r16g1T2_5 SAME status ref [OPTIMAL] new [OPTIMAL] | its 17 -> 17 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [5.5e-12 0.0e+00 0.0e+00 1.0e-12 1.2e-10 1.4e-10] new [5.5e-12 0.0e+00 0.0e+00 1.0e-12 1.2e-10 1.4e-10] | total 37.505 -> 15.999 s, chol/solve 0.227 -> 0.198 s
+cuSKY GPU assembly: 17 assemblies, uploads of X and Z^-1 0.043 s, kernels 2.867 s
+time: total 37.505s (read 0.086, presolve+analysis 0.273) | schur 24.504  chol/solve 0.227  dense 8.557  step 3.210  postsolve 0.047  setup 
+time: total 15.999s (read 0.085, presolve+analysis 0.276) | schur 2.985  chol/solve 0.198  dense 8.587  step 3.177  postsolve 0.051  setup 0
+H3O+_1-A1_STO-6GN10r16g1T2_5: H3O+_1-A1_STO-6GN10r16g1T2_5 SAME status ref [OPTIMAL] new [OPTIMAL] | its 15 -> 15 | pobj rel diff 3.0e-10 dobj 3.3e-10 | DIMACS ref [7.9e-11 0.0e+00 0.0e+00 1.1e-11 1.6e-09 1.9e-09] new [8.4e-11 0.0e+00 0.0e+00 1.1e-11 1.6e-09 1.9e-09] | total 33.796 -> 14.867 s, chol/solve 0.208 -> 0.177 s
+cuSKY GPU assembly: 15 assemblies, uploads of X and Z^-1 0.039 s, kernels 2.532 s
+time: total 33.796s (read 0.083, presolve+analysis 0.278) | schur 21.571  chol/solve 0.208  dense 7.312  step 3.505  postsolve 0.138  setup 
+time: total 14.867s (read 0.091, presolve+analysis 0.288) | schur 2.637  chol/solve 0.177  dense 7.249  step 3.597  postsolve 0.139  setup 0
+AlH_1-Sigma+_STO-6GN14r20g1T2_5: AlH_1-Sigma+_STO-6GN14r20g1T2_5 SAME status ref [OPTIMAL] new [OPTIMAL] | its 26 -> 26 | pobj rel diff 1.6e-09 dobj 1.3e-09 | DIMACS ref [4.3e-11 0.0e+00 0.0e+00 4.4e-12 9.0e-10 1.1e-09] new [4.9e-11 0.0e+00 0.0e+00 4.4e-12 1.0e-09 1.2e-09] | total 555.119 -> 174.741 s, chol/solve 1.921 -> 1.667 s
+cuSKY GPU assembly: 26 assemblies, uploads of X and Z^-1 0.255 s, kernels 44.000 s
+time: total 555.119s (read 0.288, presolve+analysis 0.273) | schur 424.766  chol/solve 1.921  dense 110.835  step 10.778  postsolve 0.862  s
+time: total 174.741s (read 0.302, presolve+analysis 0.289) | schur 44.802  chol/solve 1.667  dense 110.701  step 10.708  postsolve 0.871  se
+ALLDONE

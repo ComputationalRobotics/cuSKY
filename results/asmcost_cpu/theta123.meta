@@ -1,0 +1,6 @@
+node holy8a24101.rc.fas.harvard.edu job 60146022 start 2026-11-12T19:45:32-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/theta123.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/brisk-ref-b6 sha256 f779912cce3e15e8c2178c8a9e3893242acc65139c69471ba24ce1d244d0ba10
+flags [-threads 12 -v -timelimit 90  ] cores [all of the job] OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
+BRISK_HSDASMDBG=1 
+
+exit 10 end 2026-11-12T19:46:07-05:00

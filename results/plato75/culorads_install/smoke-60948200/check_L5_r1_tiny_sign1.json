@@ -1,0 +1,23 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/culorads/cuLoRADS-1.1.0-linux-x86_64/examples/tiny.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 2,
+  "psd_blocks": 1,
+  "psd_max": 2,
+  "psd_sum": 2,
+  "psd_sizes": "2",
+  "lp_size": 0,
+  "nnz_C": 1,
+  "nnz_A": 2,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 2.0,
+  "C_max": 1.0,
+  "C_1": 2.0
+ },
+ "seconds_read": 0.00080108642578125,
+ "valid": false,
+ "reason": "ValueError: /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/smoke-60948200/L5/r1/tiny.out.mat: primal_lp has 1 entries, LP size 0",
+ "seconds_total": 0.1816263198852539
+}

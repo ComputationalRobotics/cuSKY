@@ -1,0 +1,39 @@
+{
+ "dat": "/n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/diamond_patch.dat-s",
+ "primal": "/n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol_final/cand8/diamond_patch",
+ "dual": "/n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol_final/ref8/diamond_patch",
+ "m": 5478,
+ "blocks": [
+  5477
+ ],
+ "CX_primal": 16.256261446821778,
+ "by_dual": 16.259818172472457,
+ "gap": -0.0035567256506787714,
+ "term_y_residual": 2.79359492231899e-09,
+ "norm_b1": 1.0,
+ "norm_y2": 1755.3318184408486,
+ "norm_yinf": 1755.1944563057584,
+ "norm_rp2": 1.5916180434228484e-12,
+ "blocks_detail": [
+  {
+   "block": 1,
+   "n": 5477,
+   "kind": "sdp",
+   "lmin_X": -2.6060979676762746e-08,
+   "lmax_X": 1315.6788453188524,
+   "tr_X": 1369.8902140736689,
+   "n_negative_X": 1367,
+   "sum_negative_X": -3.033810356213661e-06,
+   "lmin_Z": 4.7499962012189786e-08,
+   "lmax_Z": 2409865.9798488943,
+   "tr_Z": 12015125.564461585,
+   "ZX": -0.003556730646721462,
+   "ZX_negative_part": -0.05088692680211323,
+   "eig_rounding_Z": 2.930730318791407e-06
+  }
+ ],
+ "term_ZX": -0.003556730646721462,
+ "identity_residual": 2.2024477684332022e-09,
+ "relative_gap": -0.00010611997856190996,
+ "seconds": 37.28128981590271
+}

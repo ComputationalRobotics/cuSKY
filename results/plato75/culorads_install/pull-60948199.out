@@ -1,0 +1,48 @@
+2026-11-15T20:50:08-05:00
+holy8a24101.rc.fas.harvard.edu
+singularity-ce version 4.5.1-1.el8
+index digest (tag 22.04): docker-content-digest: sha256:9abcaffc92a5279fff3a6a41635c0800ea33e528425fb389658806476e7defde
+linux/amd64 manifest digest: sha256:45e9ddc6895604674618a409ca9f73d301da8fdb75fe330e8e9a27b3b219e4ad
+pull: docker://ubuntu@sha256:45e9ddc6895604674618a409ca9f73d301da8fdb75fe330e8e9a27b3b219e4ad
+INFO:    Converting OCI blobs to SIF format
+INFO:    Starting build...
+INFO:    Fetching OCI image...
+INFO:    Extracting OCI image...
+2026/11/15 20:50:10  warn xattr{etc/gshadow} ignoring ENOTSUP on setxattr "user.rootlesscontainers"
+2026/11/15 20:50:10  warn xattr{/n/netscratch/hankyang_lab/Lab/yukuanwei/culorads/container/tmp/build-temp-1766808214/rootfs/etc/gshadow} destination filesystem does not support xattrs, further warnings will be suppressed
+INFO:    Inserting Singularity configuration...
+INFO:    Creating SIF file...
+pull exit 0
+5a79dae308b9bb285d85547fff1dba320b0f03dcd89ca96776b86b2c16bfafe1  /n/netscratch/hankyang_lab/Lab/yukuanwei/culorads/container/ubuntu-22.04.sif
+org.label-schema.build-arch: amd64
+org.label-schema.build-date: Sunday_15_November_2026_20:50:57_EST
+org.label-schema.schema-version: 1.0
+org.label-schema.usage.singularity.deffile.bootstrap: docker
+org.label-schema.usage.singularity.deffile.from: ubuntu@sha256:45e9ddc6895604674618a409ca9f73d301da8fdb75fe330e8e9a27b3b219e4ad
+org.label-schema.usage.singularity.version: 4.5.1-1.el8
+org.opencontainers.image.version: 22.04
+bootstrap: docker
+from: ubuntu@sha256:45e9ddc6895604674618a409ca9f73d301da8fdb75fe330e8e9a27b3b219e4ad
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+ldd (Ubuntu GLIBC 2.35-0ubuntu3.15) 2.35
+total 29488
+drwxr-sr-x. 2 yukuanwei hankyang_lab     4096 Nov 15 20:51 .
+drwxr-sr-x. 2 yukuanwei hankyang_lab     4096 Nov 15 20:50 ..
+drwxr-sr-x. 2 yukuanwei hankyang_lab     4096 Nov 15 20:50 cache
+-rw-r--r--. 1 yukuanwei hankyang_lab      564 Nov 15 20:50 index-headers.txt
+-rw-r--r--. 1 yukuanwei hankyang_lab     6688 Nov 15 20:50 index.json
+drwxr-sr-x. 2 yukuanwei hankyang_lab     4096 Nov 15 20:51 tmp
+-rwxr-xr-x. 1 yukuanwei hankyang_lab 30187520 Nov 15 20:51 ubuntu-22.04.sif
+-rw-r--r--. 1 yukuanwei hankyang_lab      143 Nov 15 20:51 ubuntu-22.04.sif.sha256
+-rw-r--r--. 1 yukuanwei hankyang_lab      129 Nov 15 20:51 ubuntu-22.04.sif.source

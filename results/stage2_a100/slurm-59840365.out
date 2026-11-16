@@ -1,0 +1,38 @@
+unit: unit: 0 failure(s)
+stage2_h200 check: done 2026-11-11T18:29:15-05:00
+18:29:30 rose15 r1: ref total 4.910s gpu total 2.553s gpu64 total 1.836s
+18:29:48 yalsdp r1: ref total 5.589s gpu total 5.169s gpu64 total 4.283s
+18:30:13 1dc.1024 r1: ref total 8.472s gpu total 6.366s gpu64 total 5.959s
+18:30:48 neosfbr25 r1: ref total 13.567s gpu total 9.137s gpu64 total 8.201s
+18:31:24 reimer5 r1: ref total 12.614s gpu total 9.475s gpu64 total 10.889s
+18:32:02 sensor_1000 r1: ref total 13.707s gpu total 11.616s gpu64 total 11.253s
+18:32:57 taha1c r1: ref total 17.384s gpu total 16.929s gpu64 total 15.795s
+18:33:49 fap09 r1: ref total 31.335s gpu total 9.681s gpu64 total 9.758s
+18:35:07 swissroll r1: ref total 28.088s gpu total 22.757s gpu64 total 23.866s
+18:36:22 theta12 r1: ref total 7.7s gpu total 7.0s gpu64 total 7.6s
+18:39:44 inc_1200 r1: ref total 70.176s gpu total 60.389s gpu64 total 68.053s
+18:45:11 theta102 r1: ref total 21.4s gpu total 21.0s gpu64 total 21.6s
+18:53:12 neosfbr30e8 r1: ref total 35.2s gpu total 35.8s gpu64 total 36.1s
+18:53:23 rose15 r2: ref total 4.909s gpu total 2.567s gpu64 total 1.800s
+18:53:41 yalsdp r2: ref total 5.649s gpu total 5.218s gpu64 total 4.295s
+18:54:03 1dc.1024 r2: ref total 7.993s gpu total 6.213s gpu64 total 6.033s
+18:54:37 neosfbr25 r2: ref total 13.370s gpu total 9.003s gpu64 total 8.390s
+18:55:13 reimer5 r2: ref total 12.612s gpu total 9.614s gpu64 total 10.741s
+18:55:53 sensor_1000 r2: ref total 13.949s gpu total 12.397s gpu64 total 11.746s
+18:56:45 taha1c r2: ref total 17.379s gpu total 16.251s gpu64 total 16.374s
+18:57:35 fap09 r2: ref total 29.050s gpu total 9.816s gpu64 total 9.384s
+18:58:52 swissroll r2: ref total 28.156s gpu total 22.135s gpu64 total 23.779s
+19:00:06 theta12 r2: ref total 7.7s gpu total 7.0s gpu64 total 7.4s
+19:03:28 inc_1200 r2: ref total 70.761s gpu total 60.584s gpu64 total 67.168s
+19:03:41 rose15 r3: ref total 5.123s gpu total 2.570s gpu64 total 1.818s
+19:04:00 yalsdp r3: ref total 5.742s gpu total 5.120s gpu64 total 4.294s
+19:04:24 1dc.1024 r3: ref total 8.258s gpu total 6.359s gpu64 total 5.984s
+19:04:58 neosfbr25 r3: ref total 13.782s gpu total 9.122s gpu64 total 7.954s
+19:05:32 reimer5 r3: ref total 11.667s gpu total 9.528s gpu64 total 10.811s
+19:06:11 sensor_1000 r3: ref total 13.879s gpu total 11.854s gpu64 total 11.232s
+19:07:03 taha1c r3: ref total 17.399s gpu total 16.853s gpu64 total 15.894s
+19:07:54 fap09 r3: ref total 29.307s gpu total 9.705s gpu64 total 9.769s
+19:09:11 swissroll r3: ref total 27.999s gpu total 22.331s gpu64 total 24.133s
+19:10:24 theta12 r3: ref total 6.9s gpu total 6.9s gpu64 total 7.7s
+19:13:47 inc_1200 r3: ref total 71.100s gpu total 60.659s gpu64 total 68.006s
+stage2_h200 runs: done 2026-11-11T19:13:47-05:00

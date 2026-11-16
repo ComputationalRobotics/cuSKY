@@ -1,0 +1,6 @@
+node holygpu7c26201.rc.fas.harvard.edu job 60135340 start 2026-11-12T18:56:14-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/hamming_9_5_6.mat
+binary /n/home00/yukuanwei/cuSKY/bin/cusky-b18 sha256 cbccd483f805c124e2175abd25ee719a97023276479f224456c3e21b9c78777b
+flags [-threads 8 -v -timelimit 1800  ] cores [3,4,5,6,7,8,9,10] OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=MIG-3c94797f-047b-5405-bdc3-78760019b6d2 CUSKY_VERBOSE=1 
+0, NVIDIA A100-SXM4-40GB, 203 MiB, 40960 MiB;
+exit 0 end 2026-11-12T18:56:17-05:00

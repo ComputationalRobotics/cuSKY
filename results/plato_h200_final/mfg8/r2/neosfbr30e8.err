@@ -1,0 +1,7 @@
+brisk: note: 4 line(s) of text after the last entry of /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neosfbr30e8.dat-s ignored
+brisk: note: 4 line(s) of text after the last entry of /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/neosfbr30e8.dat-s ignored
+cuSKY: dense Schur complement m = 25201 on NVIDIA H200 (device 0): 5.09 GB allocated, 144.1 of 150.1 GB free
+cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 25201, peak device memory in use 8.24 GB
+cuSKY summary: uploads 0 (0.00 GB, 0.000 s, 0.0 GB/s; page-locking 0.000 s), device assemblies 11, mirror (and host copies) 0.017 s
+cuSKY summary: FP64 Cholesky 11 (0 failed) 1.628 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.020 s
+cuSKY summary: solves 58 calls / 81 columns 0.439 s, products 83 calls / 83 columns 0.200 s, triangular 0 0.000 s

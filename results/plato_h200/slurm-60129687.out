@@ -1,0 +1,157 @@
+plato_h200: start 2026-11-12T18:37:09-05:00 on holygpu8a12402.rc.fas.harvard.edu, GPU 00000000:4E:00.0
+phase A variant: ref|REFTAG||
+phase A variant: s2|S2TAG||
+19:04:19 A theta123: ref time: total 1522.642s   s2 time: total 92.967s  
+19:26:06 A biomedP: ref time: total 594.755s   s2 time: total 654.770s  
+19:36:59 A AlH_1-Sigma+_STO-6GN14r20g1T2_5: ref time: total 325.762s   s2 time: total 321.224s  
+19:45:59 A diamond_patch: ref time: total 261.940s   s2 time: total 262.844s  
+19:54:00 A G60_mb: ref time: total 199.571s   s2 time: total 199.339s  
+20:02:00 A G60mc: ref time: total 199.048s   s2 time: total 199.519s  
+20:06:26 A neosfbr30e8: ref time: total 156.714s   s2 time: total 105.686s  
+20:09:49 A theta102: ref time: total 166.426s   s2 time: total 35.700s  
+20:13:15 A NH4+.1A1.STO6GN.r18: ref time: total 100.880s   s2 time: total 101.273s  
+20:16:47 A shmup5: ref time: total 97.128s   s2 time: total 97.839s  
+20:18:42 A inc_1200: ref time: total 55.500s   s2 time: total 57.400s  
+20:20:16 A vibra5: ref time: total 47.011s   s2 time: total 42.563s  
+20:21:26 A buck5: ref time: total 31.956s   s2 time: total 33.737s  
+20:22:21 A NH3_1-A1_STO-6GN10r16g1T2_5: ref time: total 26.294s   s2 time: total 26.221s  
+20:23:03 A theta12: ref time: total 27.002s   s2 time: total 13.427s  
+20:23:53 A H3O+_1-A1_STO-6GN10r16g1T2_5: ref time: total 23.948s   s2 time: total 23.907s  
+20:24:46 A swissroll: ref time: total 24.946s   s2 time: total 25.519s  
+20:25:16 A fap09: ref time: total 23.741s   s2 time: total 5.802s  
+20:26:00 A trto5: ref time: total 22.222s   s2 time: total 18.697s  
+20:26:50 A foot: ref time: total 19.305s   s2 time: total 19.764s  
+20:27:24 A tiger_texture: ref time: total 15.612s   s2 time: total 15.996s  
+20:28:03 A G40_mb: ref time: total 15.826s   s2 time: total 16.416s  
+20:28:34 A taha1c: ref time: total 13.893s   s2 time: total 14.059s  
+20:29:02 A NH2-.1A1.STO6G.r14: ref time: total 12.509s   s2 time: total 13.488s  
+20:29:28 A BH2_2A1_STO-6GN7r14g1T2: ref time: total 12.214s   s2 time: total 12.787s  
+20:29:52 A sensor_1000: ref time: total 11.613s   s2 time: total 10.413s  
+20:30:17 A broyden25: ref time: total 11.727s   s2 time: total 11.776s  
+20:30:56 A G48_mb: ref time: total 12.314s   s2 time: total 12.343s  
+20:31:23 A shmup4: ref time: total 11.319s   s2 time: total 11.324s  
+20:31:45 A CH2_1A1_STO-6GN8r14g1T2: ref time: total 9.897s   s2 time: total 10.547s  
+20:32:06 A reimer5: ref time: total 9.951s   s2 time: total 8.679s  
+20:32:26 A neosfbr25: ref time: total 10.133s   s2 time: total 7.510s  
+20:32:52 A 1tc.2048: ref time: total 10.371s   s2 time: total 10.199s  
+20:33:26 A rendl1_2000_1e-6: ref time: total 10.025s   s2 time: total 13.650s  
+20:33:47 A 1et.2048: ref time: total 7.699s   s2 time: total 7.768s  
+20:34:07 A hand: ref time: total 7.355s   s2 time: total 8.183s  
+20:34:20 A 1dc.1024: ref time: total 5.915s   s2 time: total 4.919s  
+20:34:35 A vibra4: ref time: total 6.760s   s2 time: total 6.334s  
+20:34:47 A neu2c: ref time: total 5.471s   s2 time: total 5.570s  
+20:35:00 A 1zc.1024: ref time: total 5.349s   s2 time: total 5.340s  
+20:35:12 A cancer_100: ref time: total 5.350s   s2 time: total 5.344s  
+20:35:22 A yalsdp: ref time: total 3.965s   s2 time: total 4.161s  
+20:35:31 A taha1a: ref time: total 3.657s   s2 time: total 4.189s  
+20:35:40 A mater-6: ref time: total 3.678s   s2 time: total 3.742s  
+20:35:47 A rose15: ref time: total 3.613s   s2 time: total 2.211s  
+20:35:55 A rabmo: ref time: total 3.475s   s2 time: total 3.422s  
+20:36:02 A chs_5000: ref time: total 2.927s   s2 time: total 3.002s  
+20:36:09 A Bst_jcbpaf2: ref time: total 2.226s   s2 time: total 2.909s  
+20:36:14 A trto4: ref time: total 2.327s   s2 time: total 2.295s  
+20:36:21 A Bex2_1_5: ref time: total 2.055s   s2 time: total 2.804s  
+20:36:26 A hamming_9_5_6: ref time: total 2.041s   s2 time: total 2.052s  
+20:36:31 A e_moment_quadknap_17_100_0.5_2_2: ref time: total 1.808s   s2 time: total 2.157s  
+20:36:35 A taha1b: ref time: total 1.211s   s2 time: total 1.966s  
+20:36:37 A hamming_8_3_4: ref time: total 0.751s   s2 time: total 0.748s  
+20:36:40 A biggs: ref time: total 0.635s   s2 time: total 1.285s  
+20:36:43 A e_moment_stable_17_0.5_2_2: ref time: total 0.629s   s2 time: total 1.399s  
+20:36:45 A spar060-020-1_LS: ref time: total 0.488s   s2 time: total 1.193s  
+20:36:47 A ros_2000: ref time: total 0.442s   s2 time: total 0.472s  
+20:36:48 A neu1: ref time: total 0.182s   s2 time: total 0.184s  
+20:36:49 A neu2g: ref time: total 0.156s   s2 time: total 0.158s  
+20:36:50 A neu2: ref time: total 0.164s   s2 time: total 0.179s  
+20:36:51 A neu1g: ref time: total 0.145s   s2 time: total 0.149s  
+20:36:52 A neu3g: ref time: total 0.061s   s2 time: total 0.064s  
+20:36:53 A cphil12: ref time: total 0.057s   s2 time: total 0.058s  
+20:36:54 A neu3: ref time: total 0.043s   s2 time: total 0.045s  
+20:36:54 A cnhil10: ref time: total 0.037s   s2 time: total 0.059s  
+20:37:09 A torusg3-15: ref    s2   
+20:37:53 A p_auss2_3.0: ref    s2   
+20:38:25 A ice_2.0: ref    s2   
+20:38:34 A checker_1.5: ref    s2   
+20:38:49 A G59mc: ref    s2   
+20:39:02 A G55mc: ref    s2   
+20:39:07 A G48mc: ref    s2   
+phase B variant: best|TAG|CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024|-mixed 0 (TAG=b22)
+20:40:20 B theta123: best time: total 70.007s  
+20:43:26 B biomedP: best time: total 154.222s  
+20:44:14 B AlH_1-Sigma+_STO-6GN14r20g1T2_5: best time: total 45.126s  
+20:47:34 B diamond_patch: best time: total 191.851s  
+20:49:21 B G60_mb: best time: total 66.747s  
+20:51:08 B G60mc: best time: total 66.561s  
+20:52:14 B neosfbr30e8: best time: total 64.115s  
+20:52:52 B theta102: best time: total 36.451s  
+20:53:33 B NH4+.1A1.STO6GN.r18: best time: total 39.205s  
+20:55:13 B shmup5: best time: total 91.503s  
+20:55:43 B inc_1200: best time: total 28.315s  
+20:56:18 B vibra5: best time: total 32.810s  
+20:56:55 B buck5: best time: total 34.734s  
+20:57:10 B NH3_1-A1_STO-6GN10r16g1T2_5: best time: total 14.251s  
+20:57:25 B theta12: best time: total 13.539s  
+20:57:39 B H3O+_1-A1_STO-6GN10r16g1T2_5: best time: total 13.370s  
+20:58:07 B swissroll: best time: total 26.320s  
+20:58:13 B fap09: best time: total 5.580s  
+20:58:30 B trto5: best time: total 14.980s  
+20:58:49 B foot: best time: total 14.319s  
+20:59:02 B tiger_texture: best time: total 11.607s  
+20:59:13 B G40_mb: best time: total 7.136s  
+20:59:28 B taha1c: best time: total 13.683s  
+20:59:43 B NH2-.1A1.STO6G.r14: best time: total 13.367s  
+20:59:56 B BH2_2A1_STO-6GN7r14g1T2: best time: total 12.679s  
+21:00:07 B sensor_1000: best time: total 10.050s  
+21:00:20 B broyden25: best time: total 11.757s  
+21:00:41 B G48_mb: best time: total 13.357s  
+21:00:56 B shmup4: best time: total 12.394s  
+21:01:07 B CH2_1A1_STO-6GN8r14g1T2: best time: total 10.468s  
+21:01:15 B reimer5: best time: total 7.158s  
+21:01:23 B neosfbr25: best time: total 6.538s  
+21:01:36 B 1tc.2048: best time: total 10.124s  
+21:01:47 B rendl1_2000_1e-6: best time: total 5.672s  
+21:01:59 B 1et.2048: best time: total 8.905s  
+21:02:05 B hand: best time: total 4.005s  
+21:02:11 B 1dc.1024: best time: total 4.563s  
+21:02:18 B vibra4: best time: total 6.169s  
+21:02:24 B neu2c: best time: total 5.351s  
+21:02:31 B 1zc.1024: best time: total 5.687s  
+21:02:37 B cancer_100: best time: total 5.326s  
+21:02:42 B yalsdp: best time: total 3.639s  
+21:02:47 B taha1a: best time: total 4.046s  
+21:02:51 B mater-6: best time: total 3.709s  
+21:02:54 B rose15: best time: total 2.231s  
+21:02:57 B rabmo: best time: total 2.839s  
+21:03:01 B chs_5000: best time: total 2.963s  
+21:03:05 B Bst_jcbpaf2: best time: total 2.944s  
+21:03:08 B trto4: best time: total 2.333s  
+21:03:11 B Bex2_1_5: best time: total 2.758s  
+21:03:14 B hamming_9_5_6: best time: total 2.043s  
+21:03:17 B e_moment_quadknap_17_100_0.5_2_2: best time: total 1.904s  
+21:03:19 B taha1b: best time: total 1.749s  
+21:03:20 B hamming_8_3_4: best time: total 0.751s  
+21:03:22 B biggs: best time: total 1.317s  
+21:03:24 B e_moment_stable_17_0.5_2_2: best time: total 1.390s  
+21:03:25 B spar060-020-1_LS: best time: total 0.995s  
+21:03:26 B ros_2000: best time: total 0.476s  
+21:03:27 B neu1: best time: total 0.185s  
+21:03:27 B neu2g: best time: total 0.157s  
+21:03:28 B neu2: best time: total 0.165s  
+21:03:29 B neu1g: best time: total 0.148s  
+21:03:29 B neu3g: best time: total 0.095s  
+21:03:29 B cphil12: best time: total 0.059s  
+21:03:30 B neu3: best time: total 0.049s  
+21:03:31 B cnhil10: best time: total 0.038s  
+21:03:38 B torusg3-15: best   
+21:04:00 B p_auss2_3.0: best   
+21:04:16 B ice_2.0: best   
+21:04:20 B checker_1.5: best   
+21:04:27 B G59mc: best   
+21:04:34 B G55mc: best   
+21:04:36 B G48mc: best   
+21:32:04 repeats r2 done
+21:59:03 repeats r3 done
+21:59:08 policy theta12: time: total 4.581s
+21:59:21 policy theta102: time: total 11.885s
+22:00:14 policy theta123: time: total 51.601s
+22:00:35 policy neosfbr30e8: time: total 19.601s
+plato_h200: done 2026-11-12T22:00:35-05:00

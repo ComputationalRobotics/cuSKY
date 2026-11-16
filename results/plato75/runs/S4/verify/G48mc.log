@@ -1,0 +1,19 @@
+BRISK 1.6.5
+every constraint fixes a diagonal entry (n = 3000): the Burer-Monteiro method first (-bm 0 turns this off)
+BRISK 1.6.5 Burer-Monteiro (-bm)
+Number of threads: 12 (forced by user)
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48mc.dat-s: m = 3000, 1 SDP blocks, 0 LP blocks, read 0.00s
+bm: fixed diagonal, n = 3000, m = 3000, rank 19
+bm: fixed diagonal, n = 3000, rank 19, 2 colours
+bm:     26 sweeps    0 TR  rank  19  obj -1.1994247953e+04  lambda_min(Z) -1.92e-03  |ZR| 3.2e+00  err2 1.6e-07  0.04s
+bm:     26 sweeps    1 TR  rank  19  obj -1.1998717743e+04  lambda_min(Z) -4.27e-04  |ZR| 2.7e-01  err2 3.6e-08  0.06s
+bm: the bound checked: Z + 4.67e-04 I factors
+bm: time in the sweeps 0.00s, the trust region 0.00s, Lanczos 0.04s, the bound's factorizations 0.02s; 0 escapes
+status: OPTIMAL (max rel error 3.6e-08)   rank 19
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 1.1998717743e+04
+primal objective -1.199871774259e+04  dual objective -1.199871774259e+04
+errors: primal 3.3e-18  dual (lambda_min) 3.6e-08  gap 0.0e+00
+  DIMACS errors: 3.3e-18 0.0e+00 0.0e+00 3.6e-08 0.0e+00 0.0e+00
+certified lower bound -1.200012012978e+04 (Z + 4.67e-04 I factored): gap to the objective 5.8e-05
+  Time:              0.08 s (reading 0.00 s)
+cuSKY profile: schol_factor                    1 calls      0.001 s

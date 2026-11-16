@@ -1,0 +1,23 @@
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 3600 taskset -c 0,1,16,17,18,24,25,26 /n/home00/yukuanwei/cuSKY/bin/cusky-b6 /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/rendl1_2000_1e-6.dat-s -threads 8 -v -timelimit 3600 -x /n/home00/yukuanwei/cuSKY/results/stage2_a100_smallm/gpu/r1/rendl1_2000_1e-6.X -y /n/home00/yukuanwei/cuSKY/results/stage2_a100_smallm/gpu/r1/rendl1_2000_1e-6.y -z /n/home00/yukuanwei/cuSKY/results/stage2_a100_smallm/gpu/r1/rendl1_2000_1e-6.Z"
+	User time (seconds): 66.73
+	System time (seconds): 1.15
+	Percent of CPU this job got: 438%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1512892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 114589
+	Voluntary context switches: 16174
+	Involuntary context switches: 262
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 240384
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

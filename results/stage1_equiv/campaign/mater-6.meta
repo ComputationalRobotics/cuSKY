@@ -1,0 +1,6 @@
+node holy8a24301.rc.fas.harvard.edu job 59832802 start 2026-11-11T18:03:10-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/mater-6.dat-s
+binary /n/home00/yukuanwei/cuadmm-experiments/2026-11-10_brisk_mfipm/bin/brisk-1.6.5 sha256 2238cbc9d44a03571c7c4fe944502f15ee249f0f681c9f487cdae40c086793bc
+flags [-threads 12 -v -timelimit 1800  ] cores [13,14,15,24,25,26,27,28,29,30,34,35] OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
+
+
+exit 0 end 2026-11-11T18:03:15-05:00

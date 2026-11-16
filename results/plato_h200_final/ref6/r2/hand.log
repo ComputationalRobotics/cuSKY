@@ -1,0 +1,55 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+presolve: facial reduction removed 1 constraint(s), 1 cone dimension(s), depth 1; 0 unused index(es)
+presolve: facial reduction: the per-iteration cost model gives 1.00x for the problem as read
+chordal (moment form): no clique decomposition of block 1 (n = 1295; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/hand.dat-s: m = 1296, 1 SDP blocks (max n = 1295), 0 LP variables, read 0.34s
+Schur routes: 1295 sparse-sparse, 0 row-product, 0 pattern row-product, 1 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 +1.27744731e+03 +1.27744731e+03 3.97e-12 3.96e+01 6.54e-12 1.41e+03 0.000 0.000 0.000   0.16
+  1 +1.28854923e+03 +2.52992505e+03 2.99e-12 2.36e+00 3.25e-01 8.48e+01 0.301 0.940 0.001   0.56
+  2 +1.59410236e+03 +1.72334196e+04 1.14e-13 4.08e-01 8.31e-01 2.66e+01 0.963 0.827 0.170   0.92
+  3 +4.44753790e+03 +3.59717525e+04 7.07e-14 3.68e-02 7.80e-01 2.56e+01 0.407 0.910 0.849   1.29
+  4 +1.04483596e+04 +3.24919095e+04 1.69e-14 2.58e-03 5.13e-01 1.71e+01 0.841 0.930 0.622   1.65
+  5 +1.48629986e+04 +2.99955448e+04 1.48e-14 1.68e-04 3.37e-01 1.17e+01 0.738 0.935 0.604   2.02
+  6 +1.83439146e+04 +2.71658936e+04 1.95e-14 9.91e-06 1.94e-01 6.81e+00 0.876 0.941 0.538   2.38
+  7 +2.08807814e+04 +2.55648754e+04 2.44e-14 5.84e-07 1.01e-01 3.62e+00 0.941 0.941 0.502   2.74
+  8 +2.27890391e+04 +2.49249502e+04 2.19e-14 2.93e-08 4.48e-02 1.65e+00 0.950 0.950 0.427   3.10
+  9 +2.42736937e+04 +2.47650290e+04 6.70e-14 1.13e-09 1.00e-02 3.79e-01 0.961 0.961 0.199   3.45
+ 10 +2.45677226e+04 +2.47497541e+04 1.33e-12 5.05e-11 3.69e-03 1.41e-01 0.935 0.955 0.328   3.81
+ 11 +2.47367909e+04 +2.47478481e+04 2.53e-11 1.48e-12 2.23e-04 8.54e-03 0.955 0.971 0.017   4.16
+ 12 +2.47465725e+04 +2.47477833e+04 5.01e-12 4.59e-14 2.45e-05 9.35e-04 0.969 0.969 0.081   4.52
+ 13 +2.47477213e+04 +2.47477792e+04 5.16e-12 4.59e-14 1.17e-06 4.47e-05 0.959 0.979 0.007   4.81
+ 14 +2.47477727e+04 +2.47477791e+04 1.66e-13 4.59e-14 1.30e-07 4.96e-06 0.969 0.969 0.082   5.12
+   (Schur regularized in 0 its; 0 Newton refinements; 27 PCG steps)
+   (13 Schur factorizations in single precision)
+   (Schur factor 0.170s, solves 0.029s in 30 calls)
+status: OPTIMAL   iterations: 14
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 2.4747772677e+04
+  primal obj <C,X> = -2.4747772677e+04   dual obj b'y = -2.4747779098e+04
+  DIMACS errors: 5.3e-15 1.0e-12 0.0e+00 2.0e-13 1.3e-07 1.3e-07
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 1.30e-07 pinf 1.66e-13 dinf 4.59e-14 compl 1.30e-07)
+  postsolve: 1 constraint(s) removed by presolve, 1 dual(s) recovered, 0 not (0.542s)
+direction: HKM
+(solver setup 0.129s)
+time: total 6.810s (read 0.336, presolve+analysis 1.138) | schur 0.119  chol/solve 0.186  dense 3.834  step 0.849  postsolve 0.542  setup 0.129  other 0.012
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   1,297 equality constraints, 1 semidefinite block (largest of order 1296)
+  Preprocessing:     facial reduction: 1 constraint removed
+  Solve:             interior-point method: infeasible start, HKM direction, 14 iterations
+  Time:              6.81 s (presolve 1.14, solve and re-solves 5.67; reading the file 0.34 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = -2.4747772677e+04, dual b'y = -2.4747779098e+04
+  DIMACS errors:     pinf 5.3e-15, X>=0 1.0e-12, dinf 0.0e+00, Z>=0 2.0e-13, gap 1.3e-07, compl 1.3e-07
+Solved to DIMACS error 1.3e-07
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

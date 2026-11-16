@@ -1,0 +1,6 @@
+node holy8a24301.rc.fas.harvard.edu job 59832802 start 2026-11-11T18:03:16-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/yalsdp.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/brisk-ref sha256 f779912cce3e15e8c2178c8a9e3893242acc65139c69471ba24ce1d244d0ba10
+flags [-threads 12 -v -timelimit 1800  ] cores [36,37,47,48,49,50,51,52,53,55,56,57] OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
+
+
+exit 0 end 2026-11-11T18:03:21-05:00

@@ -1,0 +1,10 @@
+n  5477  atomics not allowed      7.79 ms   42.17 TF/s
+n  5477  atomics allowed          7.79 ms   42.18 TF/s
+n  5504  atomics not allowed      5.26 ms   63.42 TF/s
+n  5504  atomics allowed          5.26 ms   63.42 TF/s
+n  6513  atomics not allowed     12.70 ms   43.51 TF/s
+n  6513  atomics allowed         12.71 ms   43.46 TF/s
+n  6528  atomics not allowed      8.59 ms   64.75 TF/s
+n  6528  atomics allowed          8.59 ms   64.77 TF/s
+n  4096  atomics not allowed      2.17 ms   63.21 TF/s
+n  4096  atomics allowed          2.17 ms   63.20 TF/s

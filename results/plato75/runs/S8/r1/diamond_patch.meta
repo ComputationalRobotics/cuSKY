@@ -1,0 +1,4 @@
+config S8 solver cusky tolerance [1e-8 (BRISK default)] instance diamond_patch input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/diamond_patch.dat-s
+node holygpu8a12601.rc.fas.harvard.edu job 60971936 gpu GPU-fcbf8eea-08ae-1032-eecc-a29993fc0e62 cores 64,65,66,67,68,69,70,71,72,73,74,75
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 64,65,66,67,68,69,70,71,72,73,74,75 /n/home00/yukuanwei/cuSKY/bin/cusky-b33 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/diamond_patch.dat-s -threads 12 -v -timelimit 3600 -mixed 0 
+start 1794798769.838962980 end 1794798849.302744297 wall 79.464 exit 10 loadavg_before 4.28 loadavg_after 9.33 gpumem_base_mib 0 gpumem_peak_mib 5457 leftover_killed 0

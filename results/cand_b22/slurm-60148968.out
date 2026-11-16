@@ -1,0 +1,17 @@
+GPU 0: NVIDIA A100-SXM4-40GB (UUID: GPU-ef9b0f28-5557-abaf-44e4-0c4fef7b1795)
+  MIG 3g.20gb     Device  0: (UUID: MIG-b43985b9-b966-5ee1-b596-5e4440ba80a5)
+Model name:          Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+b22 G60_mb         SAME status ref [OPTIMAL] new [OPTIMAL] | its 16 -> 16 | pobj rel diff 1.0e-10 dobj 0.0e+00 | DIMACS ref [2.4e-14 1.0e-12 0.0e+00 9.4e-12 2.3e-09 2.2e-09] new [4.0e-13 0.0e+00 0.0e+00 9.3e-12 2.4e-09 2.5e-09] | tota
+time: total 81.156s (read 6.620, presolve+analysis 22.845) | schur 5.107  chol/solve 0.595  dense 29.310  step 11.179  postsolve 7.990  setup 3.412  other 0.718
+b21 G60_mb         SAME status ref [OPTIMAL] new [OPTIMAL] | its 16 -> 16 | pobj rel diff 1.0e-10 dobj 0.0e+00 | DIMACS ref [2.4e-14 1.0e-12 0.0e+00 9.4e-12 2.3e-09 2.2e-09] new [4.0e-13 0.0e+00 0.0e+00 9.3e-12 2.4e-09 2.5e-09] | tota
+time: total 81.609s (read 6.696, presolve+analysis 23.265) | schur 5.102  chol/solve 0.592  dense 29.209  step 11.194  postsolve 8.121  setup 3.381  other 0.745
+b22 biomedP        DIFF status ref [SOLVED TO REDUCED ACCURACY] new [OPTIMAL] | its 26 -> 41 | pobj rel diff 5.4e-10 dobj 2.0e-08 | DIMACS ref [1.3e-11 1.0e-12 0.0e+00 6.3e-16 1.1e-08 1.1e-08] new [5.3e-11 1.0e-12 0.0e+00 1.0e-12 8.3e
+time: total 203.807s (read 3.982, presolve+analysis 22.819) | schur 10.686  chol/solve 1.516  dense 79.406  step 18.104  postsolve 12.203  setup 3.487  other 55.585
+syev_values 4 calls 4.132 s (transfers 0.059 s, 356.6 GF/s)
+b21 biomedP        DIFF status ref [SOLVED TO REDUCED ACCURACY] new [OPTIMAL] | its 26 -> 41 | pobj rel diff 5.4e-10 dobj 2.0e-08 | DIMACS ref [1.3e-11 1.0e-12 0.0e+00 6.3e-16 1.1e-08 1.1e-08] new [5.3e-11 1.0e-12 0.0e+00 1.0e-12 8.3e
+time: total 296.571s (read 3.961, presolve+analysis 22.731) | schur 10.678  chol/solve 1.516  dense 79.348  step 18.100  postsolve 12.390  setup 3.466  other 148.340
+b22 diamond_patch  DIFF status ref [NUMERICAL DIFFICULTIES] new [SOLVED TO REDUCED ACCURACY] | its 70 -> 72 | pobj rel diff 2.2e-05 dobj 2.4e-05 | DIMACS ref [1.6e-12 1.3e-06 0.0e+00 0.0e+00 9.4e-07 9.4e-07] new [2.3e-13 7.5e-07 0.0e+
+time: total 239.014s (read 0.017, presolve+analysis 1.262) | schur 39.916  chol/solve 1.490  dense 81.322  step 19.981  postsolve 1.287  setup 1.092  other 92.663
+b21 diamond_patch  DIFF status ref [NUMERICAL DIFFICULTIES] new [SOLVED TO REDUCED ACCURACY] | its 70 -> 72 | pobj rel diff 2.2e-05 dobj 2.4e-05 | DIMACS ref [1.6e-12 1.3e-06 0.0e+00 0.0e+00 9.4e-07 9.4e-07] new [2.3e-13 7.5e-07 0.0e+
+time: total 239.760s (read 0.016, presolve+analysis 1.264) | schur 40.028  chol/solve 1.486  dense 81.444  step 20.194  postsolve 1.297  setup 1.093  other 92.955
+ALLDONE

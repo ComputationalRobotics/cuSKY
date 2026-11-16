@@ -1,0 +1,11 @@
+NVIDIA A100-SXM4-40GB, 00000000:4B:00.0, 40960 MiB
+/n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/diamond_patch.dat-s: m = 5478, blocks 1, sizes [5477]
+  block 1: n = 5477, constraints 5478, entries (stored) total 30120, per constraint min/med/p90/max 1/2/2/19167; distinct rows min/med/p90/max 1/2/2/5477; union pattern (both triangles) 32857 = 0.11% of n^2; sum over constraints of rows 16430
+    union-pattern route: 5.398e+08 multiply-adds; needed entries only: 7.498e+08
+shmup5 exit 0
+time: total 115.538s (read 0.046, presolve+analysis 2.995) | schur 12.791  chol/solve 0.810  dense 30.557  step 20.303  postsolve 4.632  setup 0.457  other 42.992
+   [loop phases: Zi 0.823 residuals 7.471 predictor 2.480 pred steps X 0.897 pred steps Z 0.315 corrector rhs 1.522 corrector dX 2.933 refine 3.538 corr steps X 1.649 corr steps Z 0.510 try X 1.175 try Z 0.284; sparse products: F R 4.887, solves 23.517]
+diamond_patch exit 10
+time: total 258.858s (read 0.016, presolve+analysis 1.263) | schur 40.602  chol/solve 1.504  dense 95.768  step 20.463  postsolve 1.284  setup 1.093  other 96.881
+   [loop phases: Zi 2.856 residuals 7.933 predictor 7.382 pred steps X 1.361 pred steps Z 0.382 corrector rhs 1.563 corrector dX 8.345 refine 4.602 corr steps X 1.594 corr steps Z 0.505 try X 1.468 try Z 0.256; sparse products: F R 25.605, solves 73.010]
+ALLDONE

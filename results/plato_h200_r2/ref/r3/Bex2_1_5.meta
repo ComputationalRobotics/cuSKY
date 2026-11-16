@@ -1,0 +1,6 @@
+node holygpu8a12203.rc.fas.harvard.edu job 60298339 start 2026-11-13T18:16:52-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/Bex2_1_5.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/brisk-ref-b6 sha256 f779912cce3e15e8c2178c8a9e3893242acc65139c69471ba24ce1d244d0ba10
+flags [-threads 12 -v -timelimit 3600  ] cores [64,65,66,67,68,69,70,71,72,73,74,75] OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
+CUDA_VISIBLE_DEVICES=0 CUSKY_VERBOSE=1 
+0, NVIDIA H200, 0 MiB, 143771 MiB;
+exit 0 end 2026-11-13T18:16:54-05:00

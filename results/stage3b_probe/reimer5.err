@@ -1,0 +1,5 @@
+cuSKY: dense Schur complement m = 6187 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 0.31 GB allocated, 20.4 of 21.1 GB free
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 6187, peak device memory in use 2.14 GB
+cuSKY summary: uploads 13 (2.15 GB, 0.088 s, 24.6 GB/s; page-locking 0.009 s), device assemblies 0, mirror (and host copies) 0.007 s
+cuSKY summary: FP64 Cholesky 8 (1 failed) 0.136 s, FP32 Cholesky 6 (0 failed) 0.103 s, loads 0.007 s
+cuSKY summary: solves 148 calls / 207 columns 0.393 s, products 279 calls / 279 columns 0.178 s, triangular 0 0.000 s

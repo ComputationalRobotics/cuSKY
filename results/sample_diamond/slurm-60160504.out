@@ -1,0 +1,72 @@
+time: total 383.847s (read 0.016, presolve+analysis 1.266) | schur 60.746  chol/solve 2.027  dense 138.715  step 35.041  postsolve 1.844  setup 2.680  other 141.528
+samples: 230
+230 samples
+main thread, innermost BRISK frame (share of samples):
+   21.7%  do_wait
+   16.5%  sr_chunk32
+    9.1%  schur_sdp_id._omp_fn
+    5.7%  do_spin
+    4.3%  polish_xmetric [dgemm_kernel_SKYLAKEX]
+    3.5%  sr_top_solve [dgemm_kernel_SKYLAKEX]
+    3.5%  prod_zsp._omp_fn
+    3.0%  brisk_dtrsv1 [dgemv_kernel_4x4.isra]
+    2.6%  hsd_run._omp_fn
+    2.2%  Aop_ZR0X
+    2.2%  schol_solve_rows._omp_fn
+    1.7%  rect_mv2
+    1.7%  hsd_run
+    1.7%  brisk_dtrsv1 [dgemv_kernel_4x4]
+    1.3%  sr_chunk32 [dgemm_small_kernel_nn_SKYLAKEX]
+    1.3%  symmetrize._omp_fn
+    1.3%  cuStreamSynchronize
+    0.9%  sr_ichunk32
+    0.9%  pcopy._omp_fn
+    0.9%  brisk_solve_body
+    0.9%  schol_lsolve
+    0.9%  schol_ltsolve
+    0.9%  sr_top_solve [dtrsm_kernel_RN_SKYLAKEX]
+    0.9%  pzero._omp_fn
+    0.9%  sr_chunk32 [dgemm_kernel_SKYLAKEX]
+main thread, chains:
+   18.3%  sr_chunk32 < schol_solve_rows._omp_fn < schol_solve_rows < prod_zsp
+   10.9%  do_wait < schur_sdp_id._omp_fn < schur_sdp_id < schur_assemble_all
+    6.5%  do_wait < schur_sdp_id._omp_fn < schur_sdp_id < brisk_solve_body
+    4.8%  schur_sdp_id._omp_fn < schur_sdp_id < schur_assemble_all < hsd_run
+    4.8%  polish_xmetric < brisk_solve_body < brisk_solve_thr < brisk_solve
+    4.3%  schur_sdp_id._omp_fn < schur_sdp_id < brisk_solve_body < brisk_solve_thr
+    4.3%  sr_top_solve < schol_solve_rows._omp_fn < schol_solve_rows < prod_zsp
+    3.9%  brisk_dtrsv1 < sdp_maxstep_lam.constprop < maxstep.constprop < hsd_run
+    3.5%  prod_zsp._omp_fn < prod_zsp < prod_pat < hsd_run
+    2.6%  do_wait < prod_zsp < prod_pat < hsd_run
+    2.6%  hsd_run._omp_fn < hsd_run < brisk_solve_body < brisk_solve_thr
+    2.2%  Aop_ZR0X < brisk_solve_body < brisk_solve_thr < brisk_solve
+    1.7%  rect_mv2 < par_symv._omp_fn < par_symv.constprop < sdp_maxstep_lam.constprop
+    1.7%  schol_solve_rows._omp_fn < schol_solve_rows < prod_zsp < prod_pat
+    1.7%  hsd_run < brisk_solve_body < brisk_solve_thr < brisk_solve
+    1.7%  do_spin < do_wait < prod_zsp < prod_pat
+    1.7%  do_spin < do_wait < brisk_dtrsv1 < sdp_maxstep_lam.constprop
+    1.3%  sr_ichunk32 < schol_inverse._omp_fn < schol_inverse < hsd_run
+    0.9%  do_wait < prod_zsp2 < brisk_solve_body < brisk_solve_thr
+    0.9%  brisk_dtrsv1 < sdp_maxstep_lam.constprop < maxstep.constprop < brisk_solve_body
+    0.9%  sr_chunk32 < schol_solve_rows._omp_fn < schol_solve_rows < prod_zsp2
+    0.9%  do_spin < do_wait < schol_solve_rows._omp_fn < schol_solve_rows
+    0.9%  brisk_solve_body < brisk_solve_thr < brisk_solve < run_pipeline_core
+    0.9%  schol_lsolve < sdp_maxstep_lam.constprop < maxstep.constprop < hsd_run
+    0.9%  do_spin < do_wait < par_symv._omp_fn < par_symv.constprop
+worker threads, innermost frame (share of worker samples):
+   33.3%  poll
+   23.9%  do_wait
+   11.1%  sr_chunk32
+    7.6%  do_spin
+    6.4%  schur_sdp_id._omp_fn
+    3.1%  prod_zsp._omp_fn
+    2.5%  sr_top_solve [dgemm_kernel_SKYLAKEX]
+    2.1%  schol_solve_rows._omp_fn
+    1.7%  hsd_run._omp_fn
+    0.9%  sr_ichunk32
+    0.9%  symmetrize._omp_fn
+    0.8%  cpu_relax
+    0.6%  rect_mv2
+    0.6%  pcopy._omp_fn
+    0.6%  pzero._omp_fn
+ALLDONE

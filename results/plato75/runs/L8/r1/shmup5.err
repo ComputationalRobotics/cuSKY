@@ -1,0 +1,20 @@
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (2.14e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (2.39e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Lanczos eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (9.74e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/lanczos.jl:142
+┌ Warning: Lanczos eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (6.15e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/lanczos.jl:142

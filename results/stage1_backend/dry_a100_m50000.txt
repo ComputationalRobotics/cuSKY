@@ -1,0 +1,24 @@
+srun: job 59850707 queued and waiting for resources
+srun: job 59850707 has been allocated resources
+NVIDIA A100-SXM4-40GB, 40960 MiB
+cuSKY: dense Schur complement m = 50000 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 20.02 GB allocated, 0.7 of 21.1 GB free
+cuSKY: no device room for the FP32 factor (m = 50000, 10.0 GB; 0.7 GB free): FP64 only
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 50000, peak device memory in use 20.41 GB
+cuSKY summary: uploads 2 (20.20 GB, 0.805 s, 25.1 GB/s; page-locking 1.482 s), mirror 0.060 s
+cuSKY summary: FP64 Cholesky 2 (0 failed) 11.614 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.068 s
+cuSKY summary: solves 5 calls / 5 columns 0.161 s, products 7 calls / 7 columns 0.258 s, triangular 0 0.000 s
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 50000, peak device memory in use 20.41 GB
+cuSKY summary: uploads 2 (20.20 GB, 0.805 s, 25.1 GB/s; page-locking 1.482 s), mirror 0.060 s
+cuSKY summary: FP64 Cholesky 2 (0 failed) 11.614 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.068 s
+cuSKY summary: solves 5 calls / 5 columns 0.161 s, products 7 calls / 7 columns 0.258 s, triangular 0 0.000 s
+== largest-memory dry run, m = 50000 (dense M 20.00 GB)
+   device: 20.77 GB free of 21.07 GB before
+  ok   create (0.03 s)
+  ok   FP64 Cholesky reg 0: info 0, pmin 1.05e-02, 5.84 s
+  ok   solve + residual with the unshifted M + PCG: rel residual 7.29e-13, 1 steps, 0.18 s
+  ok   retry at reg m u = 1.1e-11: info 0, 5.84 s; PCG to 9.54e-13 in 1 steps, 0.18 s
+   FP32 Cholesky: info -1, pmin -1.00e+00, 0.00 s; PCG to -1.00e+00 in -1 steps, 0.00 s
+   timings: host generation 2.2 s, create 0.03 s, upload #1 (with page-locking) 1.92 s, upload #2 0.43 s
+            one product 0.0366 s, one solve 0.0319 s
+   device memory in use: after create 20.07 GB, after the FP64 factor 20.11 GB, with the FP32 array 20.11 GB (of 21.07 GB)
+dry: 0 failure(s)

@@ -1,0 +1,24 @@
+Command exited with non-zero status 10
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 3600 taskset -c 64,65,66,67,68,69,70,71,72,73,74,75 /n/home00/yukuanwei/cuSKY/bin/cusky-b31 /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/diamond_patch.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -x /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol_r2/best2s/diamond_patch.X -y /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol_r2/best2s/diamond_patch.y -z /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_plato_sol_r2/best2s/diamond_patch.Z"
+	User time (seconds): 455.73
+	System time (seconds): 5.28
+	Percent of CPU this job got: 569%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:20.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8488784
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 13
+	Minor (reclaiming a frame) page faults: 297561
+	Voluntary context switches: 29078
+	Involuntary context switches: 824
+	Swaps: 0
+	File system inputs: 280
+	File system outputs: 1015904
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 10

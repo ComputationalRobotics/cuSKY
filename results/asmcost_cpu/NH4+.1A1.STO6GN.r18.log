@@ -1,0 +1,54 @@
+BRISK 1.6.5
+presolve: sign symmetry: 21 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (19 block(s) checked, 18 by the fast test, 0.01s)
+presolve: 95 free variable(s) (split pairs): none can be eliminated without fill; kept
+chordal (moment form): no clique decomposition of block 18 (n = 1053; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/NH4+.1A1.STO6GN.r18.dat-s: m = 4743, 21 SDP blocks (max n = 1053), 190 LP variables, read 0.23s
+Schur routes: 6432 sparse-sparse, 41835 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   95 split free-variable pairs: using the self-dual embedding
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+   HSD: 95 free variables (split pairs) handled natively (saddle factorization)
+  0 +2.84831501e+03 +4.93129465e+01 4.68e+00 6.78e+01 9.66e-01 1.18e+00 0.000 0.000 0.000    1.17  kap/mu 1.0e+00
+  1 +2.85911322e+02 +1.33614235e+02 3.44e-01 4.99e+00 3.62e-01 7.33e-03 0.158 0.158 0.180    4.95  kap/mu 4.6e+01
+  2 +1.18241186e+02 +8.63630085e+01 5.73e-02 8.30e-01 1.55e-01 5.05e-03 0.367 0.367 0.154    8.72  kap/mu 8.6e+01
+  3 +1.03121279e+02 +8.16238343e+01 4.01e-02 5.81e-01 1.16e-01 4.18e-03 0.208 0.208 0.174   12.45  kap/mu 1.2e+02
+  4 +8.04633895e+01 +7.41100972e+01 1.22e-02 1.77e-01 4.08e-02 2.33e-03 0.522 0.522 0.150   15.75  kap/mu 2.6e+02
+  5 +7.38950630e+01 +7.24147171e+01 2.84e-03 4.11e-02 1.00e-02 5.19e-06 0.791 0.791 0.117   20.34  kap/mu 3.3e+02
+  6 +7.31207906e+01 +7.26614102e+01 8.16e-04 1.18e-02 3.13e-03 1.56e-06 0.825 0.825 0.151   23.75  kap/mu 2.4e+02
+  7 +7.28624280e+01 +7.27848696e+01 1.27e-04 1.83e-03 5.29e-04 2.46e-07 0.929 0.929 0.094   28.71  kap/mu 1.1e+02
+   (HSD: 6 centrality correctors accepted)
+   (HSD: second-order passes kept in 2 iterations, worse than the first direction in 1)
+   (Schur factor 0.000s, solves 0.000s in 0 calls)
+status: TIME LIMIT (max rel error 6.2e-04)   iterations: 7
+  likely cause: X is large (trace 2.8e+03), so the small violation 2e-03 of Z >= 0 can move the objective by about 9e-02, although the two objective values agree to 5e-04
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -7.2862427967e+01
+  primal obj <C,X> = 7.2862427967e+01   dual obj b'y = 7.2784869561e+01
+  DIMACS errors: 2.0e-05 0.0e+00 0.0e+00 2.0e-06 5.3e-04 6.2e-04
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 5.29e-04 pinf 1.27e-04 dinf 1.83e-03 compl 1.34e-03)
+direction: HKM
+(solver setup 0.665s)
+time: total 28.830s (read 0.235, presolve+analysis 0.214) | schur 13.427  chol/solve 1.767  dense 9.172  step 2.586  postsolve 0.332  setup 0.665  other 0.667
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   4,743 equality constraints, 21 semidefinite blocks (largest of order 1053), 95 free variables
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 7 iterations
+                     stopped by the time limit
+  Time:              28.83 s (presolve 0.21, solve and re-solves 28.62; reading the file 0.23 s more)
+  Number of threads: 12 (forced by user)
+  Status:            TIME LIMIT (DIMACS error 6.2e-04)
+                     likely cause: X is large (trace 2.8e+03), so the small violation 2e-03 of Z >=
+                     0 can move the objective by about 9e-02, although the two objective values
+                     agree to 5e-04
+  Objective:         primal <C,X> = 7.2862427967e+01, dual b'y = 7.2784869561e+01
+  DIMACS errors:     pinf 2.0e-05, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 2.0e-06, gap 5.3e-04, compl 6.2e-04
+Solved to DIMACS error 6.2e-04
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

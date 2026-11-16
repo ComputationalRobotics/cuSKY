@@ -1,0 +1,37 @@
+core groups: [53,54,55,56,57,58,59,60,61,62,63,64] [65,66,67,68,69,70,71,72,73,74,75,76] [77,78,79,80,81,82,83,84,85,86,87,88]
+biomedP ref vs sort: identical (68 lines after removing times)
+biomedP ref vs qsort: identical (68 lines after removing times)
+   ref: time: total 596.989s (read 4.393, presolve+analysis 23.269) | schur 8.235  chol/ | 
+   sort: time: total 574.647s (read 4.432, presolve+analysis 10.130) | schur 7.322  chol/ | cuSKY profile: facial_reduction                1 calls      5.021 s
+   qsort: time: total 587.172s (read 4.445, presolve+analysis 23.309) | schur 7.301  chol/ | cuSKY profile: facial_reduction                1 calls     18.155 s
+shmup5 ref vs sort: identical (184 lines after removing times)
+shmup5 ref vs qsort: identical (184 lines after removing times)
+   ref: time: total 129.027s (read 0.068, presolve+analysis 3.413) | schur 8.131  chol/s | 
+   sort: time: total 101.015s (read 0.037, presolve+analysis 3.383) | schur 8.234  chol/s | cuSKY profile: facial_reduction                1 calls      0.000 s
+   qsort: time: total 101.265s (read 0.036, presolve+analysis 3.399) | schur 8.387  chol/s | cuSKY profile: facial_reduction                1 calls      0.000 s
+rose15 ref vs sort: identical (75 lines after removing times)
+rose15 ref vs qsort: identical (75 lines after removing times)
+   ref: time: total 5.875s (read 0.008, presolve+analysis 0.028) | schur 0.149  chol/sol | 
+   sort: time: total 4.051s (read 0.004, presolve+analysis 0.016) | schur 0.124  chol/sol | cuSKY profile: facial_reduction                1 calls      0.004 s
+   qsort: time: total 4.034s (read 0.004, presolve+analysis 0.016) | schur 0.127  chol/sol | cuSKY profile: facial_reduction                1 calls      0.004 s
+hand ref vs sort: identical (52 lines after removing times)
+hand ref vs qsort: identical (52 lines after removing times)
+   ref: time: total 12.108s (read 0.370, presolve+analysis 1.163) | schur 0.134  chol/so | 
+   sort: time: total 6.668s (read 0.372, presolve+analysis 0.500) | schur 0.126  chol/sol | cuSKY profile: facial_reduction                1 calls      0.264 s
+   qsort: time: total 7.309s (read 0.369, presolve+analysis 1.153) | schur 0.125  chol/sol | cuSKY profile: facial_reduction                1 calls      0.915 s
+neu2c ref vs sort: identical (64 lines after removing times)
+neu2c ref vs qsort: identical (64 lines after removing times)
+   ref: time: total 5.961s (read 0.052, presolve+analysis 0.128) | schur 0.937  chol/sol | 
+   sort: time: total 5.565s (read 0.053, presolve+analysis 0.080) | schur 0.784  chol/sol | cuSKY profile: facial_reduction                1 calls      0.002 s
+   qsort: time: total 5.560s (read 0.053, presolve+analysis 0.079) | schur 0.781  chol/sol | cuSKY profile: facial_reduction                1 calls      0.001 s
+yalsdp ref vs sort: identical (49 lines after removing times)
+yalsdp ref vs qsort: identical (49 lines after removing times)
+   ref: time: total 4.584s (read 0.347, presolve+analysis 0.257) | schur 0.220  chol/sol | 
+   sort: time: total 4.510s (read 0.352, presolve+analysis 0.235) | schur 0.190  chol/sol | cuSKY profile: facial_reduction                1 calls      0.010 s
+   qsort: time: total 4.517s (read 0.353, presolve+analysis 0.232) | schur 0.190  chol/sol | cuSKY profile: facial_reduction                1 calls      0.010 s
+mater-6 ref vs sort: identical (58 lines after removing times)
+mater-6 ref vs qsort: identical (58 lines after removing times)
+   ref: time: total 5.352s (read 0.261, presolve+analysis 0.725) | schur 0.272  chol/sol | 
+   sort: time: total 4.163s (read 0.260, presolve+analysis 0.690) | schur 0.213  chol/sol | cuSKY profile: facial_reduction                1 calls      0.010 s
+   qsort: time: total 4.058s (read 0.259, presolve+analysis 0.691) | schur 0.211  chol/sol | cuSKY profile: facial_reduction                1 calls      0.010 s
+ALLDONE

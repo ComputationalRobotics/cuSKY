@@ -1,0 +1,8 @@
+== cand6
+den 6.897363e+02  sum |X_q Z_q| 2.234e+12  (|C.X| 3.444e+02)
+err6 sequential (BRISK's order) +1.416e-06   pairwise (numpy, the checker) +3.755e-07   correctly rounded +3.976e-07
+err6 in the log +1.400e-06
+== ref6
+den 6.897363e+02  sum |X_q Z_q| 2.235e+12  (|C.X| 3.444e+02)
+err6 sequential (BRISK's order) +1.947e-06   pairwise (numpy, the checker) +6.696e-07   correctly rounded +6.563e-07
+err6 in the log +1.800e-06

@@ -1,0 +1,4 @@
+taskset: failed to set pid 2419200's affinity: Invalid argument
+grep: /n/home00/yukuanwei/cuSKY/results/sample_alh/stacks.txt: No such file or directory
+samples: 
+ALLDONE

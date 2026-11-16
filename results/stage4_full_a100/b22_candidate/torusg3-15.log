@@ -1,0 +1,25 @@
+BRISK 1.6.5
+SeDuMi problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/torusg3-15.mat: m = 3375, n = 11390625; K.f = 0, K.l = 0, K.q: 0, K.r: 0 (largest 0), K.s: 1 (largest 3375)
+every constraint fixes a diagonal entry (n = 3375): the Burer-Monteiro method first (-bm 0 turns this off)
+BRISK 1.6.5 Burer-Monteiro (-bm)
+Number of threads: 8 (forced by user)
+problem (problem in memory): m = 3375, 1 SDP blocks, 0 LP blocks, read 0.00s
+bm: fixed diagonal, n = 3375, m = 3375, rank 19
+bm: fixed diagonal, n = 3375, rank 19, 4 colours
+bm:     27 sweeps    0 TR  rank  19  obj -3.1327373215e+08  lambda_min(Z) -1.66e+02  |ZR| 1.1e+05  err2 2.9e-07  0.09s
+bm:     27 sweeps    4 TR  rank  19  obj -3.1345037027e+08  lambda_min(Z) -2.06e+01  |ZR| 4.0e+03  err2 3.6e-08  0.18s
+bm:     27 sweeps    8 TR  rank  19  obj -3.1345678486e+08  lambda_min(Z) 7.28e-02  |ZR| 3.1e+02  err2 0.0e+00  0.29s
+bm: the bound checked: Z + 1.52e+00 I factors
+bm:     27 sweeps   12 TR  rank  19  obj -3.1345684403e+08  lambda_min(Z) 8.39e-03  |ZR| 1.5e+01  err2 0.0e+00  0.84s
+bm: the bound checked: Z + 3.08e-02 I factors
+bm:     27 sweeps   16 TR  rank  19  obj -3.1345684452e+08  lambda_min(Z) 1.67e-04  |ZR| 2.1e-01  err2 0.0e+00  1.03s
+bm: the bound checked: Z + 7.27e-04 I factors
+bm: time in the sweeps 0.01s, the trust region 0.22s, Lanczos 0.35s, the bound's factorizations 0.48s; 0 escapes
+status: OPTIMAL (max rel error 1.1e-12)   rank 19
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 3.1345684452e+08
+primal objective -3.134568445152e+08  dual objective -3.134568445152e+08
+errors: primal 2.8e-18  dual (lambda_min) 1.1e-12  gap 0.0e+00
+  DIMACS errors: 2.8e-18 0.0e+00 0.0e+00 1.1e-12 0.0e+00 0.0e+00
+certified lower bound -3.134568469691e+08 (Z + 7.27e-04 I factored): gap to the objective 3.9e-09
+  Time:              1.07 s (reading 0.00 s)
+SeDuMi form: c'x = -3.134568445152e+08   b'y = -3.134568445152e+08

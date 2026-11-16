@@ -1,0 +1,19 @@
+NVIDIA A100-SXM4-40GB, 00000000:E3:00.0
+=== b30 12:17:26
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 1.2e-07)   iterations: 70
+time: total 118.453s (read 0.016, presolve+analysis 1.269) | schur 5.370  chol/solve 1.148  dense 39.164  step 14.857  postsolve 1.198  setup 1.109  other 54.339
+=== b31 12:19:25
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 1.2e-07)   iterations: 70
+time: total 110.767s (read 0.016, presolve+analysis 1.263) | schur 5.366  chol/solve 1.148  dense 38.929  step 14.850  postsolve 1.194  setup 1.107  other 46.910
+=== b30 12:21:16
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 1.2e-07)   iterations: 70
+time: total 118.197s (read 0.017, presolve+analysis 1.264) | schur 5.367  chol/solve 1.149  dense 38.967  step 14.871  postsolve 1.195  setup 1.119  other 54.264
+=== b31 12:23:15
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 1.2e-07)   iterations: 70
+time: total 110.879s (read 0.016, presolve+analysis 1.263) | schur 5.355  chol/solve 1.148  dense 38.901  step 14.835  postsolve 1.196  setup 1.105  other 47.074
+identical (124 lines after removing times)
+ALLDONE

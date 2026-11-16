@@ -1,0 +1,6 @@
+{
+ "prob_2_4_0": {"input": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/prob_2_4/prob_2_4_0/prob.dat-s", "status": "verified",
+   "note": "regenerated with PLATO's unmodified prob_2_4_0.m in MATLAB R2015b (fresh session) + the script's writesdpa line; BRISK 1.6.5's iteration table identical to PLATO's log in every printed digit; objective 2.0181806052e+11 / 2.0181806068e+11 (results/plato75/generated/README.md)"},
+ "prob_2_4_1": {"input": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/prob_2_4/prob_2_4_1/prob.dat-s", "status": "verified",
+   "note": "regenerated with PLATO's unmodified prob_2_4_1.m in MATLAB R2015b (fresh session); BRISK 1.6.5's iteration table identical to PLATO's log in every printed digit; objective 3.2258150452e+11 / 3.2258150492e+11 (results/plato75/generated/README.md)"}
+}

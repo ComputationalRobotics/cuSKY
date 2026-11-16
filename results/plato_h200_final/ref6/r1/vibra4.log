@@ -1,0 +1,91 @@
+BRISK 1.6.5
+presolve: sign symmetry: 2 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: budget 0.43 s until the Schur pattern's analysis is needed (expected solve ~12.7 s by the cheap estimate)
+   symmetry search: refinement 3285 classes (2228 among the 2545 indices), 0.01s
+   symmetry search: no automorphism group can give a gain of 1.5 (the constraint classes, the index classes per block, seen during the refinement): no search
+   symmetry search: 0 nodes, 0 generator(s), 2545 index orbits, 0.01s
+   symmetry search: refinement 3233 classes (2202 among the 2545 indices), 0.01s
+   symmetry search: no automorphism group can give a gain of 1.5 (the constraint classes, the index classes per block, seen during the refinement): no search
+   symmetry search: 0 nodes, 0 generator(s), 2545 index orbits, 0.01s
+   symmetry search on |data|: 0 generator(s), 0 lift to signed automorphisms (0 with signs), 0 do not (0.00s)
+presolve: symmetry search found no automorphism
+   algebra symmetry: none (2 block(s) checked, 0 by the fast test, 0.16s)
+   (cost estimate 0.051s)
+chordal (moment form): support cliques <= 0: 2 block(s), 827 cliques (max 34), m = 21392, estimated cost 1.00e+300 per iteration (Schur factor -1.0e+00 flops; unconverted 3.04e+09)
+BRISK 1.6.5 interior-point SDP solver
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/vibra4.dat-s: m = 1200, 2 SDP blocks (max n = 673), 1200 LP variables, read 0.01s
+Schur routes: 542 sparse-sparse, 0 row-product, 1858 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   block 1 (n = 672): sparse factor of Z, 11126 nonzeros (4.9% of n^2/2); X dense
+   block 2 (n = 673): sparse factor of Z, 11126 nonzeros (4.9% of n^2/2); X dense
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 -5.08973939e-01 +1.39580854e-05 1.15e+02 4.60e+01 3.37e-01 2.34e+00 0.000 0.000 0.000   0.05
+  1 +3.83557012e-01 +2.67943345e+01 2.13e+01 8.56e+00 9.37e-01 5.13e-01 0.815 0.814 0.202   0.11
+  2 +2.10449499e+00 +4.61490422e+01 1.38e+01 3.34e+00 8.94e-01 3.56e-01 0.354 0.610 0.559   0.18
+  3 +3.18534879e+00 +6.48923442e+01 1.07e+01 1.67e+00 8.93e-01 3.25e-01 0.222 0.501 0.727   0.23
+  4 +5.93029403e+00 +8.59468718e+01 9.22e+00 8.87e-01 8.62e-01 3.40e-01 0.139 0.468 0.764   0.28
+  5 +1.32053844e+01 +1.10407365e+02 7.78e+00 5.36e-01 7.80e-01 3.61e-01 0.156 0.396 0.864   0.33
+  6 +3.42473257e+01 +1.45387789e+02 6.94e+00 3.16e-01 6.15e-01 4.22e-01 0.108 0.410 0.893   0.38
+  7 +9.36765195e+01 +2.16498488e+02 6.15e+00 1.49e-01 3.95e-01 5.60e-01 0.114 0.528 0.931   0.43
+  8 +1.85698235e+02 +3.97469935e+02 5.12e+00 2.35e-02 3.63e-01 8.78e-01 0.168 0.842 0.931   0.50
+  9 +3.83566918e+01 +4.21354964e+02 1.87e+00 1.10e-02 8.31e-01 4.56e-01 0.636 0.531 0.429   0.55
+ 10 +2.50064284e+01 +4.17451423e+02 3.72e-01 1.03e-02 8.85e-01 2.25e-01 0.801 0.069 0.455   0.60
+ 11 +4.23395003e+01 +3.52149312e+02 2.53e-01 5.38e-03 7.83e-01 1.69e-01 0.319 0.477 0.567   0.65
+ 12 +5.09044677e+01 +3.51961769e+02 2.04e-01 4.03e-03 7.45e-01 1.59e-01 0.195 0.251 0.817   0.69
+ 13 +5.43032625e+01 +3.59483121e+02 1.80e-01 3.57e-04 7.36e-01 1.48e-01 0.116 0.912 0.864   0.74
+ 14 +6.82950718e+01 +3.29399860e+02 1.03e-01 1.73e-04 6.55e-01 1.18e-01 0.426 0.516 0.649   0.78
+ 15 +7.11522807e+01 +3.38052257e+02 9.28e-02 1.55e-05 6.51e-01 1.18e-01 0.101 0.910 0.881   0.85
+ 16 +8.22004045e+01 +2.59354679e+02 5.71e-02 2.58e-06 5.17e-01 7.61e-02 0.384 0.834 0.513   0.90
+ 17 +9.57980748e+01 +2.45262392e+02 2.73e-02 2.14e-07 4.37e-01 6.17e-02 0.522 0.917 0.732   0.94
+ 18 +1.11226823e+02 +2.06136556e+02 1.22e-02 1.41e-08 2.98e-01 3.84e-02 0.554 0.934 0.519   0.99
+ 19 +1.20885689e+02 +1.97062149e+02 6.04e-03 1.21e-09 2.39e-01 3.05e-02 0.503 0.915 0.678   1.04
+ 20 +1.31940417e+02 +1.84772227e+02 2.61e-03 8.65e-11 1.66e-01 2.10e-02 0.568 0.928 0.563   1.08
+ 21 +1.41166749e+02 +1.79909439e+02 9.29e-04 6.86e-12 1.20e-01 1.53e-02 0.644 0.921 0.623   1.13
+ 22 +1.49965338e+02 +1.74365147e+02 2.24e-04 4.95e-13 7.50e-02 9.61e-03 0.759 0.932 0.545   1.17
+ 23 +1.54883933e+02 +1.70927250e+02 6.18e-05 1.68e-13 4.91e-02 6.31e-03 0.724 0.928 0.569   1.25
+ 24 +1.58072232e+02 +1.68782621e+02 1.72e-05 1.76e-13 3.27e-02 4.21e-03 0.722 0.928 0.580   1.30
+ 25 +1.60404234e+02 +1.67762845e+02 3.57e-06 1.80e-13 2.24e-02 2.89e-03 0.793 0.924 0.622   1.33
+ 26 +1.62248259e+02 +1.66906765e+02 7.00e-07 1.83e-13 1.41e-02 1.83e-03 0.804 0.933 0.563   1.38
+ 27 +1.63204596e+02 +1.66558993e+02 1.67e-07 1.92e-13 1.01e-02 1.32e-03 0.761 0.923 0.649   1.42
+ 28 +1.64089149e+02 +1.66163923e+02 3.86e-08 1.88e-13 6.26e-03 8.15e-04 0.769 0.937 0.531   1.46
+ 29 +1.64491542e+02 +1.66043786e+02 1.04e-08 1.99e-13 4.68e-03 6.10e-04 0.732 0.921 0.672   1.50
+ 30 +1.64945982e+02 +1.65806115e+02 3.21e-09 2.01e-13 2.59e-03 3.38e-04 0.690 0.952 0.415   1.55
+ 31 +1.65086362e+02 +1.65797909e+02 1.05e-09 2.01e-13 2.14e-03 2.80e-04 0.672 0.913 0.747   1.59
+ 32 +1.65320571e+02 +1.65704384e+02 1.94e-10 2.14e-13 1.16e-03 1.51e-04 0.814 0.947 0.457   1.63
+ 33 +1.65403617e+02 +1.65684609e+02 3.61e-11 2.17e-13 8.46e-04 1.10e-04 0.815 0.920 0.679   1.68
+ 34 +1.65504988e+02 +1.65641321e+02 1.86e-11 2.17e-13 4.10e-04 5.36e-05 0.815 0.953 0.396   1.72
+ 35 +1.65532660e+02 +1.65637804e+02 1.19e-11 2.22e-13 3.17e-04 4.13e-05 0.828 0.917 0.727   1.79
+ 36 +1.65576571e+02 +1.65622468e+02 9.52e-11 2.30e-13 1.38e-04 1.80e-05 0.906 0.953 0.386   1.84
+ 37 +1.65587599e+02 +1.65620039e+02 7.06e-11 2.27e-13 9.77e-05 1.27e-05 0.918 0.921 0.681   1.89
+ 38 +1.65603297e+02 +1.65615287e+02 1.14e-09 2.33e-13 3.61e-05 4.71e-06 0.909 0.956 0.314   1.94
+ 39 +1.65606015e+02 +1.65614789e+02 1.37e-09 2.40e-13 2.64e-05 3.45e-06 0.919 0.919 0.708   1.99
+ 40 +1.65611072e+02 +1.65613696e+02 7.00e-11 2.47e-13 7.90e-06 1.03e-06 0.958 0.958 0.268   2.04
+ 41 +1.65612100e+02 +1.65613489e+02 2.13e-10 2.41e-13 4.18e-06 5.46e-07 0.942 0.942 0.500   2.10
+ 42 +1.65613050e+02 +1.65613328e+02 1.21e-09 2.43e-13 8.37e-07 1.09e-07 0.963 0.927 0.165   2.16
+   (Schur regularized in 0 its; 21 Newton refinements; 133 PCG steps)
+   (37 Schur factorizations in single precision)
+   (Schur factor 0.391s, solves 0.189s in 105 calls)
+status: OPTIMAL   iterations: 42
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 1.6561304995e+02
+  primal obj <C,X> = -1.6561304995e+02   dual obj b'y = -1.6561332804e+02
+  DIMACS errors: 3.6e-11 0.0e+00 0.0e+00 0.0e+00 8.4e-07 8.4e-07
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 8.37e-07 pinf 1.21e-09 dinf 2.43e-13 compl 8.37e-07)
+direction: HKM
+(solver setup 0.049s)
+time: total 2.488s (read 0.006, presolve+analysis 0.302) | schur 0.258  chol/solve 0.580  dense 0.506  step 0.714  postsolve 0.020  setup 0.049  other 0.058
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   1,200 equality constraints, 2 semidefinite blocks (largest of order 673), 1,200 nonnegative variables
+  Preprocessing:     none applied
+  Solve:             interior-point method: infeasible start, HKM direction, 42 iterations
+  Time:              2.49 s (presolve 0.30, solve and re-solves 2.19; reading the file 0.01 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = -1.6561304995e+02, dual b'y = -1.6561332804e+02
+  DIMACS errors:     pinf 3.6e-11, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 0.0e+00, gap 8.4e-07, compl 8.4e-07
+Solved to DIMACS error 8.4e-07
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

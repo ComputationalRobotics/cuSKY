@@ -1,0 +1,84 @@
+== foot: time: total 50.495s (read 0.974, presolve+analysis 3.509) | schur 0.518  chol/solve 4.518  dense 9.673  step 22.445  postsolve 6.304  setup 3.195  other 0.333
+cuSKY profile: brisk_solve                     1 calls     40.663 s
+cuSKY profile: brisk_solve_impl                1 calls     40.663 s
+cuSKY profile: schur_solve                    37 calls      6.499 s
+cuSKY profile: postsolve                       1 calls      6.304 s
+cuSKY profile: ps_lammin_tol                  12 calls      4.067 s
+cuSKY profile: ps_lammin                       4 calls      3.633 s
+cuSKY profile: facial_reduction                1 calls      2.842 s
+cuSKY profile: schur_factor                   17 calls      0.361 s
+cuSKY profile: remove_dependent_rows           1 calls      0.113 s
+cuSKY profile: lifted_faces                    1 calls      0.025 s
+cuSKY profile: clique_faces                    1 calls      0.000 s
+== tiger_texture: time: total 32.990s (read 0.006, presolve+analysis 1.841) | schur 0.286  chol/solve 2.669  dense 0.825  step 14.190  postsolve 6.257  setup 0.256  other 6.666
+cuSKY profile: brisk_solve                     1 calls     24.891 s
+cuSKY profile: brisk_solve_impl                1 calls     24.891 s
+cuSKY profile: postsolve                       1 calls      6.257 s
+cuSKY profile: aug_endgame                     1 calls      4.063 s
+cuSKY profile: schur_solve                    82 calls      2.443 s
+cuSKY profile: polish_xmetric                  2 calls      1.685 s
+cuSKY profile: facial_reduction                1 calls      1.673 s
+cuSKY profile: sqrt_restore                    1 calls      1.417 s
+cuSKY profile: ps_lammin_tol                  21 calls      1.141 s
+cuSKY profile: schur_factor                   35 calls      0.571 s
+cuSKY profile: ps_lammin                       1 calls      0.492 s
+cuSKY profile: measure_candidate               5 calls      0.184 s
+cuSKY profile: cand_lammin                    10 calls      0.143 s
+cuSKY profile: polish_solution                 2 calls      0.080 s
+== shmup5: time: total 118.970s (read 0.036, presolve+analysis 3.276) | schur 8.003  chol/solve 0.864  dense 25.536  step 32.197  postsolve 5.824  setup 0.634  other 42.636
+cuSKY profile: brisk_solve                     2 calls    178.662 s
+cuSKY profile: brisk_solve_impl                2 calls    178.662 s
+cuSKY profile: hsd_run                         1 calls     73.438 s
+cuSKY profile: ps_lammin_tol                  20 calls      7.073 s
+cuSKY profile: ps_lammin                      10 calls      6.386 s
+cuSKY profile: ps_measure_xc                   1 calls      4.184 s
+cuSKY profile: postsolve                       1 calls      1.640 s
+cuSKY profile: probe_polish                    1 calls      1.619 s
+cuSKY profile: measure_candidate               1 calls      1.569 s
+cuSKY profile: cand_lammin                     8 calls      1.503 s
+cuSKY profile: schur_factor                  120 calls      1.032 s
+cuSKY profile: schur_solve                   154 calls      0.138 s
+cuSKY profile: remove_dependent_rows           1 calls      0.004 s
+cuSKY profile: facial_reduction                1 calls      0.000 s
+== G60_mb: time: total 205.805s (read 6.873, presolve+analysis 23.740) | schur 5.571  chol/solve 2.909  dense 139.879  step 17.310  postsolve 11.816  setup 3.829  other 0.751
+cuSKY profile: brisk_solve                     1 calls    170.041 s
+cuSKY profile: brisk_solve_impl                1 calls    170.041 s
+cuSKY profile: facial_reduction                1 calls     17.795 s
+cuSKY profile: postsolve                       1 calls     11.816 s
+cuSKY profile: ps_lammin_tol                   4 calls      5.824 s
+cuSKY profile: schur_factor                   17 calls      2.479 s
+cuSKY profile: remove_dependent_rows           1 calls      1.213 s
+cuSKY profile: schur_solve                    35 calls      0.607 s
+cuSKY profile: lifted_faces                    1 calls      0.252 s
+cuSKY profile: clique_faces                    1 calls      0.000 s
+== diamond_patch: time: total 291.244s (read 0.018, presolve+analysis 1.340) | schur 30.768  chol/solve 10.827  dense 62.618  step 28.596  postsolve 2.349  setup 1.369  other 153.377
+cuSKY profile: brisk_solve                     2 calls    509.591 s
+cuSKY profile: brisk_solve_impl                2 calls    509.591 s
+cuSKY profile: hsd_run                         1 calls    140.986 s
+cuSKY profile: polish_xmetric                  2 calls     79.735 s
+cuSKY profile: sqrt_restore                    1 calls     72.200 s
+cuSKY profile: schur_factor                   73 calls      7.929 s
+cuSKY profile: postsolve                       2 calls      3.209 s
+cuSKY profile: ps_lammin_tol                   4 calls      2.817 s
+cuSKY profile: schur_solve                   105 calls      1.251 s
+cuSKY profile: polish_solution                 1 calls      0.596 s
+cuSKY profile: measure_candidate               1 calls      0.505 s
+cuSKY profile: cand_lammin                     2 calls      0.401 s
+cuSKY profile: facial_reduction                1 calls      0.017 s
+cuSKY profile: remove_dependent_rows           1 calls      0.002 s
+== biomedP: time: total 608.727s (read 4.584, presolve+analysis 24.164) | schur 8.075  chol/solve 5.040  dense 204.438  step 20.908  postsolve 37.014  setup 5.100  other 303.988
+cuSKY profile: brisk_solve                     1 calls    530.477 s
+cuSKY profile: brisk_solve_impl                1 calls    530.477 s
+cuSKY profile: aug_endgame                     1 calls    271.007 s
+cuSKY profile: postsolve                       2 calls     53.839 s
+cuSKY profile: facial_reduction                1 calls     18.690 s
+cuSKY profile: ps_lammin_tol                  15 calls     12.422 s
+cuSKY profile: polish_xmetric                  1 calls     11.761 s
+cuSKY profile: schur_factor                   29 calls      4.696 s
+cuSKY profile: measure_candidate               2 calls      2.381 s
+cuSKY profile: polish_solution                 1 calls      2.175 s
+cuSKY profile: schur_solve                    70 calls      2.001 s
+cuSKY profile: cand_lammin                     3 calls      1.382 s
+cuSKY profile: remove_dependent_rows           1 calls      1.135 s
+cuSKY profile: lifted_faces                    1 calls      0.233 s
+ALLDONE

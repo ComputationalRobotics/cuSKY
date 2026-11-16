@@ -1,0 +1,5 @@
+{"m": 90020, "dense_gb": 64.829, "device_total_gb": 150.102, "free_before_gb": 149.548,
+ "in_use_after_create_gb": 65.257, "in_use_after_fp64_factor_gb": 65.385, "in_use_with_fp32_gb": 97.803,
+ "t_create": 0.031, "t_upload_first": 11.221, "t_upload": 0.605, "t_factor_fp64": 5.430, "t_factor_retry": 5.399, "t_factor_fp32": 5.087,
+ "t_product": 0.0287, "t_solve": 0.0219, "refine1": {"rel": 1.319e-12, "steps": 1, "t": 0.137}, "refine_retry": {"rel": 1.764e-12, "steps": 1, "t": 0.133},
+ "fp32": {"info": 0, "rel": 2.441e-12, "steps": 3, "t": 0.211}, "failures": 0}

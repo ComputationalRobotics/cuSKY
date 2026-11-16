@@ -1,0 +1,40 @@
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (1.67e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (2.04e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (5.02e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (8.76e-03)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (3.87e-02)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (2.68e-01)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (4.21e-01)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172
+┌ Warning: Arnoldi eigsolve stopped without convergence after 500 iterations:
+│ * 0 eigenvalues converged
+│ * norm of residuals = (1.31e+00)
+│ * number of operations = 6018
+└ @ KrylovKit /opt/cuLoRADS/buildroot/.julia-depot/packages/KrylovKit/bEE7W/src/eigsolve/arnoldi.jl:172

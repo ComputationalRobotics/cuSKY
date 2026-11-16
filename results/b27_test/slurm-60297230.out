@@ -1,0 +1,70 @@
+NVIDIA A100-SXM4-40GB, 00000000:E3:00.0, 40960 MiB
+=== probe diamond_patch (b27: CUSKY_ZSP=1 CUSKY_DENSE_LZ=0 CUSKY_GPUASM_LARGEDIV=1 CUSKY_ASM_PROBE=1,2,10,25 CUSKY_ASM_TIMING=1 CUSKY_VERBOSE=1 ) 11:25:25
+exit 124
+   [cuSKY asm probe 1, iteration 0: m 5478, 1 blocks; BRISK CPU assembly 2.165 s; GPU 0.644 s (X, Z^-1 uploads 0.050 s, kernels 0.594 s; constraint data once 0.001 s); max |dM_ij|/sqrt(M_ii M_jj) 1.98e-15 (0 entries above 1e-6), max |dM| 5.33e-15, max |M| 2.75e+00]
+   [cuSKY asm probe 2, iteration 1: m 5478, 1 blocks; BRISK CPU assembly 2.139 s; GPU 0.620 s (X, Z^-1 uploads 0.049 s, kernels 0.571 s; constraint data once 0.001 s); max |dM_ij|/sqrt(M_ii M_jj) 5.45e-16 (0 entries above 1e-6), max |dM| 5.55e-16, max |M| 1.47e+00]
+   [cuSKY asm probe 10, iteration 9: m 5478, 1 blocks; BRISK CPU assembly 1.676 s; GPU 0.643 s (X, Z^-1 uploads 0.050 s, kernels 0.593 s; constraint data once 0.001 s); max |dM_ij|/sqrt(M_ii M_jj) 2.53e-13 (0 entries above 1e-6), max |dM| 3.78e-16, max |M| 2.89e-01]
+   [cuSKY asm probe 25, iteration 24: m 5478, 1 blocks; BRISK CPU assembly 1.577 s; GPU 0.617 s (X, Z^-1 uploads 0.047 s, kernels 0.570 s; constraint data once 0.001 s); max |dM_ij|/sqrt(M_ii M_jj) 1.47e-07 (0 entries above 1e-6), max |dM| 9.49e-14, max |M| 1.30e+02]
+   [cuSKY GPU assembly: block 0 (n 5477): 5478 sparse constraints, 49286 entries, 16430 rows in all; light (rows <= 16) 5477, heavy 1 (rows 5477 to 5477) in 1 batches of 1]
+   [cuSKY GPU assembly: BRISK's estimate 3.51e+10 flops an assembly, threshold 5.00e+10 (a block of order >= CUSKY_GPUASM_LARGEN): BRISK's CPU assembly]
+   [cuSKY GPU assembly: block 0 (n 5477): 5478 sparse constraints, 49286 entries, 16430 rows in all; light (rows <= 16) 5477, heavy 1 (rows 5477 to 5477) in 1 batches of 1]
+   [cuSKY asm timing: block 0: rows + light 1.27 ms, heavy 64.17 ms (1 batches), dense 0.00 ms]
+   [cuSKY asm timing: block 0: rows + light 1.26 ms, heavy 63.99 ms (1 batches), dense 0.00 ms]
+   [cuSKY asm timing: block 0: rows + light 1.27 ms, heavy 63.82 ms (1 batches), dense 0.00 ms]
+   [cuSKY asm timing: block 0: rows + light 1.26 ms, heavy 63.81 ms (1 batches), dense 0.00 ms]
+=== new diamond_patch (b27: CUSKY_ZSP=1 ) 11:28:45
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 1.2e-07)   iterations: 70
+time: total 154.509s (read 0.016, presolve+analysis 1.265) | schur 25.994  chol/solve 1.199  dense 39.145  step 15.059  postsolve 1.214  setup 1.118  other 69.516
+cuSKY GPU assembly: 70 assemblies, uploads of X and Z^-1 3.546 s, kernels 40.703 s
+cuSKY dense offload: symm 4 calls 0.314 s (transfers 0.130 s, 4188.6 GF/s); trmm 2 calls 0.127 s (transfers 0.064 s, 2578.6 GF/s); potrf 157 calls 5.818 s (transfers 3.855 s, 1478.0 GF/s); potri_full 1 calls 0.079 s (transfers 0.024 s, 1392.3 GF/s); syevd 1 calls 1.010 s (transfers 0.039 s, 1463.3 GF/s); lanczos 255 calls 10.202 s (transfers 6.479 s, 21.0 GF/s); sparse-Z inverse upload 72 calls 0.823 s (transfers 0.823 s, 0.0 GF/s); sparse-Z products 379 calls 27.894 s (transfers 8.928 s, 4490.2 GF/s); syrk 1 calls 0.073 s (transfers 0.049 s, 2250.4 GF/s); total 46.340 s
+=== old diamond_patch (b24: CUSKY_DENSE_LZ=0 ) 11:31:21
+exit 10
+status: SOLVED TO REDUCED ACCURACY (max rel error 7.5e-07)   iterations: 72
+time: total 340.944s (read 0.018, presolve+analysis 1.265) | schur 88.171  chol/solve 1.487  dense 96.702  step 20.788  postsolve 1.301  setup 1.122  other 130.108
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY dense offload: symm 2 calls 0.158 s (transfers 0.065 s, 4172.5 GF/s); trmm 2 calls 0.136 s (transfers 0.075 s, 2413.4 GF/s); potrf 142 calls 5.239 s (transfers 3.461 s, 1484.4 GF/s); syevd 1 calls 0.780 s (transfers 0.024 s, 1895.9 GF/s); total 6.313 s
+=== new biomedP (b27: CUSKY_ZSP=1 ) 11:37:02
+exit 0
+status: OPTIMAL   iterations: 31
+time: total 167.699s (read 4.134, presolve+analysis 10.280) | schur 7.715  chol/solve 1.055  dense 56.876  step 11.012  postsolve 8.016  setup 4.104  other 68.641
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY dense offload: gemm 49 calls 6.003 s (transfers 2.342 s, 4510.6 GF/s); symm 54 calls 6.609 s (transfers 2.500 s, 4515.0 GF/s); trmm 2 calls 0.184 s (transfers 0.092 s, 2995.1 GF/s); potrf 143 calls 7.065 s (transfers 4.343 s, 1864.2 GF/s); potri_full 33 calls 3.467 s (transfers 1.012 s, 1753.2 GF/s); syevd 4 calls 4.648 s (transfers 0.135 s, 2139.7 GF/s); prod3 126 calls 26.536 s (transfers 7.715 s, 5247.4 GF/s); syev_values 4 calls 4.109 s (transfers 0.066 s, 358.6 GF/s); lanczos 124 calls 5.938 s (transfers 3.853 s, 22.8 GF/s); syrk 3 calls 0.246 s (transfers 0.131 s, 3365.9 GF/s); total 64.805 s
+=== old biomedP (b24: CUSKY_DENSE_LZ=0 ) 11:39:59
+exit 0
+status: OPTIMAL   iterations: 41
+time: total 217.723s (read 4.149, presolve+analysis 23.818) | schur 10.773  chol/solve 1.536  dense 82.008  step 19.062  postsolve 12.693  setup 4.183  other 63.649
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY dense offload: gemm 49 calls 5.976 s (transfers 2.307 s, 4530.9 GF/s); symm 50 calls 6.097 s (transfers 2.291 s, 4531.4 GF/s); trmm 2 calls 0.184 s (transfers 0.091 s, 3001.4 GF/s); potrf 140 calls 6.922 s (transfers 4.249 s, 1862.8 GF/s); potri_full 42 calls 4.409 s (transfers 1.283 s, 1754.5 GF/s); syevd 1 calls 1.184 s (transfers 0.038 s, 2100.8 GF/s); prod3 171 calls 36.017 s (transfers 10.457 s, 5246.8 GF/s); syev_values 4 calls 4.149 s (transfers 0.062 s, 355.2 GF/s); total 64.936 s
+=== new shmup5 (b27: CUSKY_ZSP=1 ) 11:43:45
+exit 0
+status: OPTIMAL   iterations: 125
+time: total 105.372s (read 0.045, presolve+analysis 2.999) | schur 12.907  chol/solve 0.823  dense 22.052  step 20.708  postsolve 1.203  setup 0.480  other 44.200
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY dense offload: potrf 866 calls 4.594 s (transfers 3.604 s, 450.3 GF/s); lanczos 1656 calls 15.565 s (transfers 7.099 s, 13.7 GF/s); sparse-Z inverse upload 508 calls 0.908 s (transfers 0.908 s, 0.0 GF/s); sparse-Z products 2580 calls 16.207 s (transfers 9.952 s, 2067.5 GF/s); total 37.274 s
+=== old shmup5 (b24: CUSKY_DENSE_LZ=0 ) 11:45:31
+exit 0
+status: OPTIMAL   iterations: 120
+time: total 116.780s (read 0.033, presolve+analysis 3.014) | schur 12.881  chol/solve 0.815  dense 31.068  step 20.439  postsolve 4.757  setup 0.464  other 43.343
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY dense offload: potrf 808 calls 4.117 s (transfers 3.227 s, 435.8 GF/s); total 4.117 s
+=== pol0 theta12 (b27: CUSKY_ZSP=1 ) 11:47:28
+exit 0
+status: OPTIMAL   iterations: 8
+time: total 18.043s (read 0.027, presolve+analysis 0.085) | schur 3.896  chol/solve 3.866  dense 1.316  step 0.437  postsolve 0.015  setup 0.276  other 8.152
+matrix-free interior-point method first: m = 17979 and few dense blocks (-mftry 0 turns this off)
+matrix-free IPM: m = 17979, 1 block(s), sum n^3 2.16e+08 (M v 8.64e+08 flops), 18578 nonzeros; A A' not formed (0.00s); rho 10, rmax 4, kmax 8000
+matrix-free IPM: 75 CG steps a solve at iteration 7 after 25 (cap 373): growing, the interior-point method with the factored Schur complement is cheaper
+matrix-free IPM: 7 iterations, 233 CG steps (16.6 per solve), 256 products M v (3.3s), preconditioner 2.1s (setup 0.7s), NT 0.7s, total 7.8s
+matrix-free interior-point method first: 2.1e-02 after 7.9 s, continuing with the interior-point method with the factored Schur complement
+  Solve 1:           matrix-free interior-point method (7.9 s, ended at 2.1e-02)
+   [cuSKY GPU assembly: BRISK's estimate 1.32e+10 flops an assembly, threshold 5.00e+10: BRISK's CPU assembly]
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+=== pol1 theta12 (b27: CUSKY_ZSP=1 CUSKY_MFTRY_GPU=1 ) 11:47:47
+exit 0
+status: OPTIMAL   iterations: 8
+time: total 10.125s (read 0.025, presolve+analysis 0.321) | schur 3.895  chol/solve 3.882  dense 1.331  step 0.445  postsolve 0.014  setup 0.040  other 0.196
+cuSKY: no matrix-free first attempt (CUSKY_MFTRY_GPU): the dense Schur complement (m = 17979) is factored on the GPU; BRISK's rule with the factorization at 1e+13 flop/s: 0.914 against the attempt's 189 and the floor 5
+   [cuSKY GPU assembly: BRISK's estimate 1.32e+10 flops an assembly, threshold 5.00e+10: BRISK's CPU assembly]
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+ALLDONE

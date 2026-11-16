@@ -1,0 +1,67 @@
+NVIDIA A100-SXM4-40GB, 40960 MiB
+cores 40,41,42,43,48,49,50,51
+neosfbr25: neosfbr25      SAME status ref [OPTIMAL] new [OPTIMAL] | its 12 -> 12 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [8.8e-10 0.0e+00 0.0e+00 1.0e-12 6.2e-11 2.4e-10] new [8.8e-10 0.0e+00 0.0e+00 1.0e-12 6.2e-11 2.4e-10] | total 9.399 -> 9.270 s, chol/solve 2.288 -> 2.092 s
+   [cuSKY GPU assembly: block 1 (n 240) has a special route, not in the prototype]
+   [cuSKY GPU assembly: block 1 (n 240) has a special route, not in the prototype]
+   [cuSKY GPU assembly: block 1 (n 240) has a special route, not in the prototype]
+time: total 9.399s (read 0.151, presolve+analysis 1.040) | schur 3.674  chol/solve 2.288  dense 1.325  step 0.431  postsolve 0.032  setup 0.436  other 0.174
+time: total 9.270s (read 0.150, presolve+analysis 1.051) | schur 3.674  chol/solve 2.092  dense 1.328  step 0.417  postsolve 0.033  setup 0.498  other 0.177
+fap09: fap09          SAME status ref [OPTIMAL] new [OPTIMAL] | its 17 -> 17 | pobj rel diff 2.7e-09 dobj 3.8e-09 | DIMACS ref [6.5e-19 1.0e-12 0.0e+00 1.0e-12 8.6e-10 8.6e-10] new [6.5e-19 1.0e-12 0.0e+00 1.0e-12 3.9e-09 3.9e-09] | total 9.586 -> 8.843 s, chol/solve 5.148 -> 4.419 s
+   [cuSKY GPU assembly: LP block 1 (n 28050): 28050 pairs, grouped in 0.001 s]
+   [cuSKY GPU assembly: LP block 2 (n 1): 1 pairs, grouped in 0.000 s]
+cuSKY GPU assembly: 17 assemblies, uploads of X and Z^-1 0.003 s, kernels 0.237 s
+time: total 9.586s (read 0.057, presolve+analysis 1.331) | schur 2.081  chol/solve 5.148  dense 0.499  step 0.126  postsolve 0.004  setup 0.238  other 0.158
+time: total 8.843s (read 0.044, presolve+analysis 1.335) | schur 1.724  chol/solve 4.419  dense 0.485  step 0.128  postsolve 0.004  setup 0.249  other 0.500
+reimer5: reimer5        SAME status ref [OPTIMAL] new [OPTIMAL] | its 13 -> 14 | pobj rel diff 1.8e-09 dobj 1.8e-09 | DIMACS ref [5.1e-13 1.0e-12 0.0e+00 1.0e-12 -3.9e-11 -3.9e-11] new [5.2e-13 0.0e+00 0.0e+00 1.1e-12 -1.1e-11 -1.1e-11] | total 9.726 -> 8.154 s, chol/solve 0.968 -> 1.019 s
+   [cuSKY GPU assembly: LP block 1 (n 102144): 2144964 pairs, grouped in 0.164 s]
+cuSKY GPU assembly: 14 assemblies, uploads of X and Z^-1 0.009 s, kernels 1.310 s
+time: total 9.726s (read 0.300, presolve+analysis 2.527) | schur 3.169  chol/solve 0.968  dense 1.602  step 0.560  postsolve 0.016  setup 0.672  other 0.213
+time: total 8.154s (read 0.252, presolve+analysis 2.544) | schur 1.732  chol/solve 1.019  dense 1.548  step 0.495  postsolve 0.021  setup 0.614  other 0.181
+NH2-.1A1.STO6G.r14: NH2-.1A1.STO6G.r14 SAME status ref [OPTIMAL] new [OPTIMAL] | its 25 -> 25 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [1.3e-10 0.0e+00 0.0e+00 5.1e-11 2.8e-09 3.5e-09] new [1.3e-10 0.0e+00 0.0e+00 5.1e-11 2.8e-09 3.5e-09] | total 17.448 -> 17.402 s, chol/solve 0.991 -> 1.039 s
+   [cuSKY GPU assembly: not used here: free variables]
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+time: total 17.448s (read 0.046, presolve+analysis 0.123) | schur 8.700  chol/solve 0.991  dense 3.700  step 2.110  postsolve 0.040  setup 0.261  other 1.524
+time: total 17.402s (read 0.045, presolve+analysis 0.125) | schur 8.704  chol/solve 1.039  dense 3.681  step 2.048  postsolve 0.038  setup 0.263  other 1.504
+trto5: trto5          DIFF status ref [OPTIMAL] new [SOLVED TO REDUCED ACCURACY] | its 99 -> 48 | pobj rel diff 4.8e-08 dobj 9.3e-08 | DIMACS ref [4.5e-13 4.4e-11 0.0e+00 1.0e-09 -5.6e-11 -5.6e-11] new [1.4e-10 1.0e-12 0.0e+00 0.0e+00 2.2e-08 2.2e-08] | total 22.987 -> 14.980 s, chol/solve 0.805 -> 0.423 s
+   [cuSKY GPU assembly: LP block 1 (n 3280): 3280 pairs, grouped in 0.000 s]
+cuSKY GPU assembly: 48 assemblies, uploads of X and Z^-1 0.236 s, kernels 0.369 s
+time: total 22.987s (read 0.008, presolve+analysis 0.842) | schur 2.427  chol/solve 0.805  dense 3.721  step 3.057  postsolve 0.259  setup 0.118  other 11.758
+time: total 14.980s (read 0.009, presolve+analysis 0.841) | schur 0.819  chol/solve 0.423  dense 2.706  step 1.315  postsolve 0.074  setup 0.368  other 8.434
+buck5: buck5          SAME status ref [OPTIMAL] new [OPTIMAL] | its 114 -> 59 | pobj rel diff 3.5e-07 dobj 3.6e-07 | DIMACS ref [2.3e-14 4.5e-12 0.0e+00 1.0e-09 -7.6e-10 -7.6e-10] new [1.3e-10 0.0e+00 0.0e+00 0.0e+00 8.2e-09 8.2e-09] | total 36.541 -> 14.613 s, chol/solve 0.381 -> 0.218 s
+   [cuSKY GPU assembly: LP block 4 (n 1680): 1680 pairs, grouped in 0.000 s]
+cuSKY GPU assembly: 59 assemblies, uploads of X and Z^-1 0.282 s, kernels 0.461 s
+time: total 36.541s (read 0.036, presolve+analysis 4.486) | schur 2.442  chol/solve 0.381  dense 4.297  step 10.388  postsolve 0.861  setup 0.194  other 13.492
+time: total 14.613s (read 0.014, presolve+analysis 4.478) | schur 0.827  chol/solve 0.218  dense 3.519  step 3.823  postsolve 0.179  setup 0.495  other 1.074
+vibra5: vibra5         SAME status ref [OPTIMAL] new [OPTIMAL] | its 106 -> 113 | pobj rel diff 1.1e-05 dobj 1.1e-05 | DIMACS ref [2.8e-13 1.0e-12 0.0e+00 1.0e-08 -9.0e-10 -9.0e-10] new [3.4e-13 1.0e-12 0.0e+00 1.0e-10 7.4e-11 7.0e-11] | total 54.033 -> 37.223 s, chol/solve 0.844 -> 0.547 s
+   [cuSKY GPU assembly: LP block 2 (n 3280): 3280 pairs, grouped in 0.000 s]
+   [cuSKY GPU assembly: LP block 2 (n 3280): 3280 pairs, grouped in 0.000 s]
+cuSKY GPU assembly: 113 assemblies, uploads of X and Z^-1 1.209 s, kernels 1.819 s
+time: total 54.033s (read 0.014, presolve+analysis 0.817) | schur 5.331  chol/solve 0.844  dense 10.295  step 8.744  postsolve 0.118  setup 0.233  other 27.650
+time: total 37.223s (read 0.015, presolve+analysis 0.818) | schur 1.779  chol/solve 0.547  dense 10.053  step 8.753  postsolve 0.091  setup 0.233  other 14.949
+inc_1200: inc_1200       SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 28 -> 37 | pobj rel diff 3.8e-06 dobj 4.5e-06 | DIMACS ref [1.3e-12 7.7e-09 0.0e+00 1.0e-12 -1.4e-08 -1.4e-08] new [5.6e-13 4.7e-09 0.0e+00 1.0e-12 -2.4e-07 -2.4e-07] | total 50.156 -> 63.670 s, chol/solve 1.467 -> 3.053 s
+   [cuSKY GPU assembly: LP block 1 (n 5174): 5174 pairs, grouped in 0.000 s]
+cuSKY GPU assembly: 37 assemblies, uploads of X and Z^-1 0.087 s, kernels 0.262 s
+time: total 50.156s (read 0.241, presolve+analysis 1.463) | schur 3.793  chol/solve 1.467  dense 31.306  step 4.131  postsolve 0.695  setup 0.814  other 6.487
+time: total 63.670s (read 0.193, presolve+analysis 1.449) | schur 0.793  chol/solve 3.053  dense 42.118  step 5.502  postsolve 0.699  setup 0.768  other 9.287
+NH4+.1A1.STO6GN.r18: NH4+.1A1.STO6GN.r18 SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 26 -> 26 | pobj rel diff 0.0e+00 dobj 0.0e+00 | DIMACS ref [6.3e-11 0.0e+00 0.0e+00 5.9e-11 1.9e-08 1.9e-08] new [6.3e-11 0.0e+00 0.0e+00 5.9e-11 1.9e-08 1.9e-08] | total 188.589 -> 188.168 s, chol/solve 8.625 -> 8.635 s
+   [cuSKY GPU assembly: not used here: free variables]
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+time: total 188.589s (read 0.153, presolve+analysis 0.176) | schur 131.233  chol/solve 8.625  dense 25.343  step 6.164  postsolve 0.479  setup 0.591  other 15.9
+time: total 188.168s (read 0.154, presolve+analysis 0.176) | schur 131.277  chol/solve 8.635  dense 25.396  step 5.700  postsolve 0.466  setup 0.546  other 15.9
+neosfbr30e8: neosfbr30e8    SAME status ref [OPTIMAL] new [OPTIMAL] | its 11 -> 11 | pobj rel diff 1.8e-09 dobj 1.5e-09 | DIMACS ref [5.9e-13 1.6e-10 0.0e+00 1.0e-12 3.7e-10 3.7e-10] new [8.2e-13 1.2e-10 0.0e+00 1.0e-12 2.0e-09 2.0e-09] | total 140.261 -> 130.738 s, chol/solve 22.810 -> 22.315 s
+cuSKY GPU assembly: 11 assemblies, uploads of X and Z^-1 0.014 s, kernels 52.446 s
+time: total 140.261s (read 0.387, presolve+analysis 0.707) | schur 65.403  chol/solve 22.810  dense 8.286  step 1.188  postsolve 0.089  setup 1.989  other 39.78
+time: total 130.738s (read 0.385, presolve+analysis 0.711) | schur 56.005  chol/solve 22.315  dense 8.203  step 1.263  postsolve 0.092  setup 1.917  other 40.23
+G60_mb: G60_mb         SAME status ref [OPTIMAL] new [OPTIMAL] | its 16 -> 16 | pobj rel diff 5.2e-11 dobj 0.0e+00 | DIMACS ref [2.1e-14 1.0e-12 0.0e+00 9.3e-12 2.3e-09 2.3e-09] new [5.5e-14 0.0e+00 0.0e+00 9.3e-12 2.3e-09 2.3e-09] | total 242.798 -> 239.614 s, chol/solve 0.751 -> 0.723 s
+cuSKY GPU assembly: 16 assemblies, uploads of X and Z^-1 1.327 s, kernels 0.229 s
+time: total 242.798s (read 7.358, presolve+analysis 26.283) | schur 5.460  chol/solve 0.751  dense 170.336  step 18.829  postsolve 14.673  setup 4.694  other 1.
+time: total 239.614s (read 7.432, presolve+analysis 26.635) | schur 1.926  chol/solve 0.723  dense 170.360  step 18.961  postsolve 14.721  setup 4.561  other 1.
+diamond_patch: diamond_patch  DIFF status ref [SOLVED TO REDUCED ACCURACY] new [?] | its 75 -> ? | pobj rel diff nan dobj nan | DIMACS ref [4.5e-13 1.0e-06 0.0e+00 0.0e+00 2.2e-08 2.2e-08] new [?] | total 434.357 -> ? s, chol/solve 2.225 -> ? s
+   [cuSKY GPU assembly: block 0: no device room for its data]
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+time: total 434.357s (read 0.017, presolve+analysis 1.261) | schur 97.224  chol/solve 2.225  dense 87.935  step 32.331  postsolve 2.551  setup 1.490  other 209.
+biomedP: biomedP        SAME status ref [SOLVED TO REDUCED ACCURACY] new [SOLVED TO REDUCED ACCURACY] | its 29 -> 34 | pobj rel diff 1.2e-09 dobj 0.0e+00 | DIMACS ref [3.0e-11 1.0e-12 0.0e+00 6.3e-16 1.0e-08 1.0e-08] new [7.0e-11 1.0e-12 0.0e+00 6.3e-16 1.1e-08 1.1e-08] | total 708.382 -> 718.692 s, chol/solve 1.221 -> 1.107 s
+cuSKY GPU assembly: 34 assemblies, uploads of X and Z^-1 2.206 s, kernels 0.404 s
+time: total 708.382s (read 4.144, presolve+analysis 25.724) | schur 8.550  chol/solve 1.221  dense 262.277  step 25.486  postsolve 39.576  setup 4.455  other 34
+time: total 718.692s (read 3.982, presolve+analysis 25.458) | schur 3.061  chol/solve 1.107  dense 293.891  step 27.573  postsolve 40.456  setup 4.474  other 32
+ALLDONE

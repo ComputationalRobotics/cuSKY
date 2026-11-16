@@ -1,0 +1,31 @@
+BRISK 1.6.5
+Problem:  200 equality constraints, 1 semidefinite block (largest of order 400)
+Presolve: symmetry: none; chordal decomposition: none; facial reduction: none; low-rank data: none
+Number of threads: 12 (forced by user)
+Method: interior-point method, self-dual embedding, HKM direction
+ ITE  PRIMAL OBJ        DUAL OBJ           PFEAS    DFEAS    GAP      MU       STEP   TIME
+   0  -4.55140666e+12  +2.01818057e+11   1.9e+01  2.0e+01  1.0e+00  1.1e+00  0.000  11.66
+   1  -1.22427569e+11  +2.71137060e+11   1.3e+00  1.4e+00  1.0e+00  7.6e-02  1.000  12.34
+   2  +1.95807369e+11  +2.03070789e+11   2.4e-02  2.5e-02  1.8e-02  1.4e-03  1.000  12.93
+   3  +2.01758081e+11  +2.01830704e+11   2.4e-04  2.5e-04  1.8e-04  1.4e-05  0.991  13.53
+   4  +2.01817563e+11  +2.01818304e+11   2.9e-06  3.1e-06  1.8e-06  1.7e-07  0.989  13.97
+   5  +2.01818175e+11  +2.01818183e+11   1.5e-07  1.6e-07  2.1e-08  1.3e-08  0.980  14.45
+   6  +2.01818071e+11  +2.01818077e+11   1.4e-08  1.5e-08  1.4e-08  6.6e-09  0.840  14.87
+   7  +2.01818060e+11  +2.01818061e+11   2.1e-09  2.2e-09  1.7e-09  1.1e-11  0.828  15.45
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   200 equality constraints, 1 semidefinite block (largest of order 400)
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 7 iterations
+  Time:              9.42 s (presolve 4.32 s, solve 5.10 s)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 2.0181806052e+11, dual b'y = 2.0181806068e+11
+  DIMACS errors:     pinf 2.6e-13, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 1.0e-12, gap -4.0e-10,
+                     compl -4.0e-10
+Solved to DIMACS error 4.0e-10
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)

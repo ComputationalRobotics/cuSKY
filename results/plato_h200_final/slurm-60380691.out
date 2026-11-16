@@ -1,0 +1,214 @@
+plato_h200_final: start 2026-11-13T20:23:49-05:00 on holygpu8a12603.rc.fas.harvard.edu, GPU 00000000:DD:00.0
+21:10:14 r1 theta123: ref8 1482.255 cand8 67.808 ref6 1126.025 cand6 86.939  load 18.64
+21:27:54 r1 biomedP: ref8 587.888 cand8 95.625 ref6 199.223 cand6 53.267  load 14.85
+21:38:20 r1 AlH_1-Sigma+_STO-6GN14r20g1T2_5: ref8 324.843 cand8 42.403 ref6 218.213 cand6 30.709  load 35.07
+21:48:52 r1 diamond_patch: ref8 260.575 cand8 73.837 ref6 194.232 cand6 72.341  load 12.37
+21:59:30 r1 G60_mb: ref8 199.335 cand8 53.307 ref6 179.525 cand6 44.141  load 7.98
+22:10:08 r1 G60mc: ref8 198.947 cand8 53.104 ref6 179.643 cand6 44.033  load 6.19
+22:17:17 r1 neosfbr30e8: ref8 157.057 cand8 62.350 ref6 143.224 cand6 59.486  load 8.97
+22:23:20 r1 theta102: ref8 165.843 cand8 35.583 ref6 129.562 cand6 28.855  load 14.64
+22:27:18 r1 NH4+.1A1.STO6GN.r18: ref8 101.327 cand8 36.377 ref6 71.435 cand6 22.053  load 12.47
+22:31:42 r1 shmup5: ref8 97.852 cand8 70.577 ref6 33.543 cand6 28.663  load 8.55
+22:34:09 r1 inc_1200: ref8 55.633 cand8 25.660 ref6 41.527 cand6 18.080  load 9.53
+22:36:31 r1 vibra5: ref8 47.170 cand8 27.121 ref6 34.867 cand6 24.302  load 11.19
+22:38:28 r1 buck5: ref8 32.031 cand8 32.491 ref6 22.273 cand6 21.985  load 12.41
+22:39:46 r1 NH3_1-A1_STO-6GN10r16g1T2_5: ref8 26.444 cand8 14.077 ref6 21.340 cand6 11.471  load 14.75
+22:41:20 r1 theta12: ref8 27.133 cand8 13.047 ref6 32.487 cand6 18.642  load 11.34
+22:42:36 r1 H3O+_1-A1_STO-6GN10r16g1T2_5: ref8 23.927 cand8 13.467 ref6 22.111 cand6 12.002  load 12.16
+22:44:22 r1 swissroll: ref8 24.993 cand8 25.895 ref6 25.157 cand6 25.802  load 11.82
+22:45:18 r1 fap09: ref8 23.802 cand8 5.535 ref6 19.412 cand6 5.117  load 14.10
+22:46:13 r1 trto5: ref8 22.390 cand8 12.762 ref6 6.836 cand6 6.785  load 12.40
+22:47:27 r1 foot: ref8 19.318 cand8 12.683 ref6 13.766 cand6 7.318  load 10.10
+22:48:16 r1 tiger_texture: ref8 15.536 cand8 10.441 ref6 9.719 cand6 8.228  load 9.00
+22:49:13 r1 G40_mb: ref8 15.720 cand8 5.755 ref6 14.395 cand6 5.430  load 7.23
+22:50:08 r1 taha1c: ref8 13.751 cand8 13.544 ref6 10.983 cand6 11.531  load 11.38
+22:50:49 r1 NH2-.1A1.STO6G.r14: ref8 12.342 cand8 12.340 ref6 6.790 cand6 6.804  load 12.48
+22:51:32 r1 BH2_2A1_STO-6GN7r14g1T2: ref8 12.084 cand8 12.133 ref6 8.432 cand6 8.468  load 12.33
+22:52:18 r1 sensor_1000: ref8 11.688 cand8 10.388 ref6 10.649 cand6 9.738  load 12.71
+22:53:05 r1 broyden25: ref8 11.583 cand8 11.556 ref6 11.021 cand6 10.996  load 12.12
+22:54:19 r1 G48_mb: ref8 12.168 cand8 9.612 ref6 12.104 cand6 9.706  load 7.34
+22:55:02 r1 shmup4: ref8 11.374 cand8 10.784 ref6 6.960 cand6 6.494  load 8.56
+22:55:39 r1 CH2_1A1_STO-6GN8r14g1T2: ref8 9.757 cand8 9.825 ref6 7.120 cand6 7.078  load 11.38
+22:56:15 r1 reimer5: ref8 9.999 cand8 6.912 ref6 9.294 cand6 6.676  load 12.01
+22:56:49 r1 neosfbr25: ref8 9.989 cand8 6.461 ref6 7.919 cand6 5.621  load 12.82
+22:57:42 r1 1tc.2048: ref8 10.252 cand8 9.894 ref6 9.888 cand6 10.116  load 10.11
+22:58:27 r1 rendl1_2000_1e-6: ref8 9.960 cand8 5.218 ref6 6.999 cand6 4.281  load 11.12
+22:59:11 r1 1et.2048: ref8 7.755 cand8 7.673 ref6 8.324 cand6 8.288  load 10.06
+22:59:40 r1 hand: ref8 7.356 cand8 3.461 ref6 6.974 cand6 3.369  load 11.22
+23:00:05 r1 1dc.1024: ref8 5.895 cand8 4.785 ref6 5.346 cand6 4.484  load 13.15
+23:00:27 r1 vibra4: ref8 6.758 cand8 6.940 ref6 2.488 cand6 2.566  load 14.58
+23:00:49 r1 neu2c: ref8 5.619 cand8 5.524 ref6 4.500 cand6 4.767  load 15.04
+23:01:14 r1 1zc.1024: ref8 5.207 cand8 5.283 ref6 4.900 cand6 5.126  load 12.44
+23:01:36 r1 cancer_100: ref8 5.340 cand8 4.426 ref6 5.277 cand6 4.351  load 13.27
+23:01:54 r1 yalsdp: ref8 3.891 cand8 3.489 ref6 3.859 cand6 3.507  load 12.35
+23:02:12 r1 taha1a: ref8 3.688 cand8 4.208 ref6 2.991 cand6 3.637  load 13.69
+23:02:31 r1 mater-6: ref8 3.674 cand8 3.582 ref6 3.307 cand6 3.321  load 13.40
+23:02:42 r1 rose15: ref8 3.557 cand8 2.177 ref6 1.620 cand6 1.605  load 13.91
+23:02:56 r1 rabmo: ref8 3.495 cand8 3.023 ref6 2.947 cand6 2.781  load 14.05
+23:03:11 r1 chs_5000: ref8 2.999 cand8 3.029 ref6 2.792 cand6 2.799  load 15.00
+23:03:23 r1 Bst_jcbpaf2: ref8 2.203 cand8 2.942 ref6 1.973 cand6 2.519  load 15.95
+23:03:33 r1 trto4: ref8 2.388 cand8 2.274 ref6 1.583 cand6 1.525  load 15.69
+23:03:45 r1 Bex2_1_5: ref8 2.043 cand8 2.900 ref6 1.927 cand6 2.585  load 15.77
+23:03:56 r1 hamming_9_5_6: ref8 2.059 cand8 2.050 ref6 2.041 cand6 2.049  load 15.11
+23:04:04 r1 e_moment_quadknap_17_100_0.5_2_2: ref8 1.859 cand8 1.879 ref6 1.435 cand6 1.676  load 16.40
+23:04:11 r1 taha1b: ref8 1.209 cand8 1.211 ref6 0.991 cand6 0.987  load 16.12
+23:04:15 r1 hamming_8_3_4: ref8 0.765 cand8 0.753 ref6 0.752 cand6 0.749  load 15.55
+23:04:19 r1 biggs: ref8 0.624 cand8 0.619 ref6 0.594 cand6 0.592  load 15.83
+23:04:23 r1 e_moment_stable_17_0.5_2_2: ref8 0.643 cand8 0.693 ref6 0.605 cand6 0.593  load 16.72
+23:04:26 r1 spar060-020-1_LS: ref8 0.484 cand8 0.486 ref6 0.439 cand6 0.440  load 16.72
+23:04:29 r1 ros_2000: ref8 0.437 cand8 0.446 ref6 0.399 cand6 0.409  load 17.15
+23:04:32 r1 neu1: ref8 0.181 cand8 0.182 ref6 0.164 cand6 0.166  load 16.65
+23:04:34 r1 neu2g: ref8 0.160 cand8 0.157 ref6 0.150 cand6 0.153  load 16.65
+23:04:36 r1 neu2: ref8 0.163 cand8 0.170 ref6 0.163 cand6 0.165  load 16.65
+23:04:38 r1 neu1g: ref8 0.144 cand8 0.146 ref6 0.139 cand6 0.142  load 16.12
+23:04:39 r1 neu3g: ref8 0.061 cand8 0.064 ref6 0.060 cand6 0.062  load 16.12
+23:04:41 r1 cphil12: ref8 0.087 cand8 0.057 ref6 0.053 cand6 0.055  load 16.12
+23:04:43 r1 neu3: ref8 0.041 cand8 0.044 ref6 0.042 cand6 0.044  load 16.43
+23:04:44 r1 cnhil10: ref8 0.037 cand8 0.039 ref6 0.029 cand6 0.031  load 16.43
+23:05:14 r1 torusg3-15: ref8  cand8  ref6  cand6   load 14.61
+23:06:39 r1 p_auss2_3.0: ref8  cand8  ref6  cand6   load 13.17
+23:07:41 r1 ice_2.0: ref8  cand8  ref6  cand6   load 14.05
+23:07:57 r1 checker_1.5: ref8  cand8  ref6  cand6   load 13.48
+23:08:26 r1 G59mc: ref8  cand8  ref6  cand6   load 12.00
+23:08:51 r1 G55mc: ref8  cand8  ref6  cand6   load 12.20
+23:09:01 r1 G48mc: ref8  cand8  ref6  cand6   load 12.04
+23:09:01 pass 1 done (165 min)
+23:58:22 r2 theta123: ref8 1491.015 cand8 69.114 ref6 1136.051 cand6 84.161  load 11.91
+00:14:29 r2 biomedP: ref8 583.037 cand8 95.006 ref6 198.318 cand6 52.706  load 10.52
+00:24:46 r2 AlH_1-Sigma+_STO-6GN14r20g1T2_5: ref8 322.706 cand8 42.338 ref6 217.160 cand6 30.397  load 13.92
+00:34:49 r2 diamond_patch: ref8 259.623 cand8 74.078 ref6 195.055 cand6 72.319  load 11.77
+00:43:45 r2 G60_mb: ref8 199.161 cand8 53.351 ref6 179.583 cand6 44.014  load 12.17
+00:52:43 r2 G60mc: ref8 198.870 cand8 53.213 ref6 181.187 cand6 43.880  load 9.51
+00:59:52 r2 neosfbr30e8: ref8 157.387 cand8 62.165 ref6 144.075 cand6 59.909  load 11.71
+01:05:55 r2 theta102: ref8 165.989 cand8 35.938 ref6 130.077 cand6 28.403  load 14.03
+01:09:46 r2 NH4+.1A1.STO6GN.r18: ref8 100.635 cand8 35.448 ref6 70.802 cand6 21.239  load 12.14
+01:13:40 r2 shmup5: ref8 97.759 cand8 71.016 ref6 33.639 cand6 28.378  load 12.48
+01:16:04 r2 inc_1200: ref8 56.052 cand8 25.891 ref6 41.602 cand6 17.897  load 12.61
+01:18:19 r2 vibra5: ref8 47.137 cand8 26.912 ref6 34.566 cand6 24.249  load 11.52
+01:20:09 r2 buck5: ref8 32.186 cand8 32.056 ref6 22.078 cand6 21.397  load 8.32
+01:21:24 r2 NH3_1-A1_STO-6GN10r16g1T2_5: ref8 26.351 cand8 13.862 ref6 21.366 cand6 11.369  load 12.54
+01:22:58 r2 theta12: ref8 27.283 cand8 12.926 ref6 32.622 cand6 18.539  load 10.04
+01:24:11 r2 H3O+_1-A1_STO-6GN10r16g1T2_5: ref8 24.144 cand8 13.114 ref6 21.958 cand6 11.864  load 10.92
+01:25:55 r2 swissroll: ref8 25.082 cand8 25.684 ref6 25.311 cand6 25.723  load 11.89
+01:26:51 r2 fap09: ref8 23.783 cand8 5.335 ref6 19.412 cand6 4.885  load 12.71
+01:27:41 r2 trto5: ref8 22.416 cand8 12.688 ref6 6.879 cand6 6.550  load 12.98
+01:28:44 r2 foot: ref8 19.317 cand8 12.532 ref6 13.698 cand6 7.063  load 8.81
+01:29:29 r2 tiger_texture: ref8 15.459 cand8 10.278 ref6 9.717 cand6 8.254  load 6.96
+01:30:16 r2 G40_mb: ref8 15.824 cand8 5.648 ref6 14.314 cand6 5.276  load 7.33
+01:31:09 r2 taha1c: ref8 13.729 cand8 13.493 ref6 11.048 cand6 11.342  load 11.10
+01:31:49 r2 NH2-.1A1.STO6G.r14: ref8 12.435 cand8 12.510 ref6 6.940 cand6 6.813  load 11.79
+01:32:32 r2 BH2_2A1_STO-6GN7r14g1T2: ref8 12.054 cand8 12.126 ref6 8.474 cand6 8.466  load 12.11
+01:33:15 r2 sensor_1000: ref8 11.504 cand8 9.821 ref6 10.637 cand6 9.272  load 12.13
+01:34:02 r2 broyden25: ref8 11.625 cand8 11.538 ref6 10.984 cand6 10.994  load 10.87
+01:34:57 r2 G48_mb: ref8 12.107 cand8 9.571 ref6 12.132 cand6 9.675  load 5.26
+01:35:33 r2 shmup4: ref8 11.034 cand8 10.671 ref6 6.939 cand6 6.483  load 5.31
+01:36:08 r2 CH2_1A1_STO-6GN8r14g1T2: ref8 9.737 cand8 9.774 ref6 6.965 cand6 7.007  load 6.69
+01:36:43 r2 reimer5: ref8 9.911 cand8 6.286 ref6 9.255 cand6 5.986  load 6.35
+01:37:15 r2 neosfbr25: ref8 9.947 cand8 5.932 ref6 7.894 cand6 5.096  load 7.73
+01:37:58 r2 1tc.2048: ref8 10.276 cand8 9.311 ref6 9.892 cand6 9.378  load 7.25
+01:38:33 r2 rendl1_2000_1e-6: ref8 9.949 cand8 4.736 ref6 6.899 cand6 3.646  load 6.32
+01:39:09 r2 1et.2048: ref8 7.705 cand8 7.696 ref6 8.206 cand6 8.294  load 3.89
+01:39:33 r2 hand: ref8 7.168 cand8 2.826 ref6 6.810 cand6 2.739  load 4.71
+01:39:55 r2 1dc.1024: ref8 5.847 cand8 4.183 ref6 5.231 cand6 3.955  load 5.82
+01:40:15 r2 vibra4: ref8 6.615 cand8 6.778 ref6 2.348 cand6 2.472  load 7.04
+01:40:36 r2 neu2c: ref8 5.360 cand8 4.971 ref6 4.476 cand6 4.305  load 7.57
+01:40:58 r2 1zc.1024: ref8 5.254 cand8 4.788 ref6 4.960 cand6 4.583  load 6.45
+01:41:18 r2 cancer_100: ref8 5.345 cand8 4.419 ref6 5.248 cand6 4.370  load 4.93
+01:41:35 r2 yalsdp: ref8 3.829 cand8 2.997 ref6 3.798 cand6 3.005  load 4.13
+01:41:50 r2 taha1a: ref8 3.594 cand8 3.674 ref6 2.917 cand6 3.083  load 3.44
+01:42:07 r2 mater-6: ref8 3.568 cand8 3.593 ref6 3.129 cand6 3.243  load 4.45
+01:42:16 r2 rose15: ref8 3.559 cand8 1.665 ref6 1.623 cand6 1.071  load 5.61
+01:42:29 r2 rabmo: ref8 3.436 cand8 2.502 ref6 2.935 cand6 2.289  load 6.22
+01:42:42 r2 chs_5000: ref8 2.904 cand8 2.945 ref6 2.591 cand6 2.714  load 6.30
+01:42:53 r2 Bst_jcbpaf2: ref8 2.178 cand8 2.417 ref6 1.960 cand6 2.163  load 7.17
+01:43:02 r2 trto4: ref8 2.273 cand8 2.243 ref6 1.545 cand6 1.516  load 7.11
+01:43:12 r2 Bex2_1_5: ref8 2.029 cand8 2.180 ref6 1.883 cand6 2.078  load 7.87
+01:43:22 r2 hamming_9_5_6: ref8 2.038 cand8 2.048 ref6 2.043 cand6 2.045  load 6.81
+01:43:29 r2 e_moment_quadknap_17_100_0.5_2_2: ref8 1.790 cand8 1.357 ref6 1.437 cand6 1.144  load 7.61
+01:43:35 r2 taha1b: ref8 1.202 cand8 1.206 ref6 0.977 cand6 0.977  load 7.48
+01:43:39 r2 hamming_8_3_4: ref8 0.744 cand8 0.746 ref6 0.742 cand6 0.744  load 6.96
+01:43:42 r2 biggs: ref8 0.612 cand8 0.618 ref6 0.582 cand6 0.586  load 6.96
+01:43:46 r2 e_moment_stable_17_0.5_2_2: ref8 0.613 cand8 0.619 ref6 0.587 cand6 0.583  load 7.20
+01:43:49 r2 spar060-020-1_LS: ref8 0.483 cand8 0.484 ref6 0.435 cand6 0.445  load 6.95
+01:43:52 r2 ros_2000: ref8 0.441 cand8 0.448 ref6 0.386 cand6 0.409  load 6.95
+01:43:54 r2 neu1: ref8 0.180 cand8 0.184 ref6 0.164 cand6 0.165  load 6.47
+01:43:56 r2 neu2g: ref8 0.155 cand8 0.157 ref6 0.151 cand6 0.153  load 6.47
+01:43:58 r2 neu2: ref8 0.163 cand8 0.166 ref6 0.162 cand6 0.166  load 6.47
+01:43:59 r2 neu1g: ref8 0.144 cand8 0.146 ref6 0.139 cand6 0.141  load 6.91
+01:44:01 r2 neu3g: ref8 0.061 cand8 0.064 ref6 0.059 cand6 0.063  load 6.91
+01:44:02 r2 cphil12: ref8 0.056 cand8 0.058 ref6 0.053 cand6 0.055  load 6.91
+01:44:04 r2 neu3: ref8 0.042 cand8 0.044 ref6 0.041 cand6 0.044  load 6.76
+01:44:05 r2 cnhil10: ref8 0.036 cand8 0.038 ref6 0.029 cand6 0.031  load 6.76
+01:44:11 r2 torusg3-15: ref8  cand8  ref6  cand6   load 6.30
+01:44:26 r2 p_auss2_3.0: ref8  cand8  ref6  cand6   load 7.56
+01:44:32 r2 ice_2.0: ref8  cand8  ref6  cand6   load 8.00
+01:44:35 r2 checker_1.5: ref8  cand8  ref6  cand6   load 7.68
+01:44:41 r2 G59mc: ref8  cand8  ref6  cand6   load 8.10
+01:44:44 r2 G55mc: ref8  cand8  ref6  cand6   load 7.61
+01:44:46 r2 G48mc: ref8  cand8  ref6  cand6   load 7.61
+01:47:28 pass 2 done (323 min)
+01:49:49 r3 inc_1200: ref8 55.214 cand8 24.869 ref6 40.970 cand6 17.415  load 5.01
+01:52:03 r3 vibra5: ref8 47.116 cand8 26.494 ref6 34.557 cand6 23.741  load 9.88
+01:53:52 r3 buck5: ref8 32.070 cand8 31.650 ref6 22.026 cand6 21.578  load 13.25
+01:55:08 r3 NH3_1-A1_STO-6GN10r16g1T2_5: ref8 26.462 cand8 14.246 ref6 21.437 cand6 11.562  load 24.95
+01:56:43 r3 theta12: ref8 27.298 cand8 13.238 ref6 32.869 cand6 18.826  load 42.48
+01:57:57 r3 H3O+_1-A1_STO-6GN10r16g1T2_5: ref8 24.092 cand8 13.419 ref6 22.171 cand6 12.275  load 46.12
+01:59:43 r3 swissroll: ref8 25.404 cand8 26.168 ref6 25.290 cand6 26.236  load 47.65
+02:00:39 r3 fap09: ref8 23.883 cand8 5.513 ref6 19.511 cand6 5.071  load 47.29
+02:01:30 r3 trto5: ref8 22.519 cand8 12.886 ref6 6.947 cand6 6.670  load 45.30
+02:02:33 r3 foot: ref8 19.496 cand8 12.682 ref6 13.772 cand6 7.203  load 37.77
+02:03:19 r3 tiger_texture: ref8 15.663 cand8 10.564 ref6 9.753 cand6 8.443  load 33.31
+02:04:07 r3 G40_mb: ref8 15.784 cand8 5.804 ref6 14.433 cand6 5.481  load 35.51
+02:05:00 r3 taha1c: ref8 13.916 cand8 13.776 ref6 11.083 cand6 11.619  load 37.25
+02:05:41 r3 NH2-.1A1.STO6G.r14: ref8 12.398 cand8 12.377 ref6 7.059 cand6 6.778  load 30.60
+02:06:23 r3 BH2_2A1_STO-6GN7r14g1T2: ref8 12.087 cand8 12.063 ref6 8.526 cand6 8.496  load 31.66
+02:07:07 r3 sensor_1000: ref8 11.490 cand8 10.294 ref6 10.674 cand6 9.637  load 27.66
+02:07:54 r3 broyden25: ref8 11.636 cand8 11.665 ref6 11.049 cand6 11.032  load 24.27
+02:08:50 r3 G48_mb: ref8 12.288 cand8 9.836 ref6 12.279 cand6 9.613  load 18.56
+02:09:28 r3 shmup4: ref8 11.183 cand8 10.728 ref6 7.025 cand6 6.557  load 19.56
+02:10:03 r3 CH2_1A1_STO-6GN8r14g1T2: ref8 9.783 cand8 9.845 ref6 7.024 cand6 7.010  load 21.07
+02:10:39 r3 reimer5: ref8 9.946 cand8 6.810 ref6 9.368 cand6 6.536  load 23.25
+02:11:12 r3 neosfbr25: ref8 10.032 cand8 6.417 ref6 7.943 cand6 5.644  load 33.97
+02:11:57 r3 1tc.2048: ref8 10.355 cand8 9.978 ref6 10.025 cand6 9.888  load 27.69
+02:12:33 r3 rendl1_2000_1e-6: ref8 10.018 cand8 5.245 ref6 6.919 cand6 4.167  load 25.85
+02:13:10 r3 1et.2048: ref8 7.585 cand8 7.679 ref6 8.220 cand6 8.343  load 22.65
+02:13:35 r3 hand: ref8 7.243 cand8 3.287 ref6 6.852 cand6 3.257  load 21.16
+02:13:58 r3 1dc.1024: ref8 5.858 cand8 4.672 ref6 5.251 cand6 4.457  load 19.02
+02:14:18 r3 vibra4: ref8 6.812 cand8 6.842 ref6 2.377 cand6 2.493  load 19.21
+02:14:40 r3 neu2c: ref8 5.401 cand8 5.414 ref6 4.495 cand6 4.752  load 17.14
+02:15:03 r3 1zc.1024: ref8 5.258 cand8 5.269 ref6 4.899 cand6 5.022  load 14.48
+02:15:24 r3 cancer_100: ref8 5.338 cand8 4.414 ref6 5.270 cand6 4.341  load 11.86
+02:15:42 r3 yalsdp: ref8 4.012 cand8 3.542 ref6 3.819 cand6 3.476  load 11.47
+02:15:58 r3 taha1a: ref8 3.614 cand8 4.111 ref6 2.923 cand6 3.494  load 9.82
+02:16:14 r3 mater-6: ref8 3.712 cand8 3.568 ref6 3.210 cand6 3.236  load 9.93
+02:16:25 r3 rose15: ref8 3.546 cand8 2.154 ref6 1.626 cand6 1.551  load 9.09
+02:16:39 r3 rabmo: ref8 3.467 cand8 2.973 ref6 2.965 cand6 2.751  load 11.38
+02:16:52 r3 chs_5000: ref8 2.916 cand8 2.924 ref6 2.749 cand6 2.612  load 11.93
+02:17:04 r3 Bst_jcbpaf2: ref8 2.176 cand8 2.885 ref6 1.971 cand6 2.624  load 13.09
+02:17:13 r3 trto4: ref8 2.295 cand8 2.242 ref6 1.544 cand6 1.514  load 12.36
+02:17:24 r3 Bex2_1_5: ref8 2.030 cand8 2.671 ref6 1.894 cand6 2.560  load 11.41
+02:17:34 r3 hamming_9_5_6: ref8 2.022 cand8 2.029 ref6 2.033 cand6 2.050  load 10.82
+02:17:42 r3 e_moment_quadknap_17_100_0.5_2_2: ref8 1.792 cand8 1.824 ref6 1.448 cand6 1.609  load 10.80
+02:17:48 r3 taha1b: ref8 1.219 cand8 1.215 ref6 0.974 cand6 0.988  load 10.97
+02:17:52 r3 hamming_8_3_4: ref8 0.754 cand8 0.750 ref6 0.747 cand6 0.747  load 10.50
+02:17:56 r3 biggs: ref8 0.620 cand8 0.632 ref6 0.582 cand6 0.600  load 10.86
+02:18:00 r3 e_moment_stable_17_0.5_2_2: ref8 0.624 cand8 0.644 ref6 0.596 cand6 0.597  load 10.39
+02:18:03 r3 spar060-020-1_LS: ref8 0.493 cand8 0.494 ref6 0.442 cand6 0.442  load 10.39
+02:18:06 r3 ros_2000: ref8 0.439 cand8 0.470 ref6 0.399 cand6 0.408  load 10.92
+02:18:08 r3 neu1: ref8 0.182 cand8 0.184 ref6 0.165 cand6 0.166  load 10.92
+02:18:09 r3 neu2g: ref8 0.156 cand8 0.157 ref6 0.151 cand6 0.153  load 10.60
+02:18:12 r3 neu2: ref8 0.163 cand8 0.165 ref6 0.163 cand6 0.352  load 10.60
+02:18:13 r3 neu1g: ref8 0.145 cand8 0.201 ref6 0.139 cand6 0.141  load 10.60
+02:18:15 r3 neu3g: ref8 0.061 cand8 0.063 ref6 0.060 cand6 0.062  load 11.04
+02:18:16 r3 cphil12: ref8 0.056 cand8 0.059 ref6 0.054 cand6 0.055  load 11.04
+02:18:18 r3 neu3: ref8 0.042 cand8 0.044 ref6 0.042 cand6 0.053  load 11.04
+02:18:19 r3 cnhil10: ref8 0.037 cand8 0.039 ref6 0.029 cand6 0.031  load 10.87
+02:18:26 r3 torusg3-15: ref8  cand8  ref6  cand6   load 11.68
+02:18:41 r3 p_auss2_3.0: ref8  cand8  ref6  cand6   load 12.49
+02:18:47 r3 ice_2.0: ref8  cand8  ref6  cand6   load 12.69
+02:18:49 r3 checker_1.5: ref8  cand8  ref6  cand6   load 12.39
+02:18:55 r3 G59mc: ref8  cand8  ref6  cand6   load 12.60
+02:18:59 r3 G55mc: ref8  cand8  ref6  cand6   load 12.60
+02:19:00 r3 G48mc: ref8  cand8  ref6  cand6   load 12.23
+02:21:46 pass 3 done (357 min)
+plato_h200_final: done 2026-11-14T02:21:46-05:00

@@ -1,0 +1,6 @@
+node holy8a24102.rc.fas.harvard.edu job 60133357 start 2026-11-12T18:49:17-05:00 input /n/netscratch/hankyang_lab/Lab/yukuanwei/mittelmann_sparse_sdp/sdpa/hamming_9_5_6.dat-s
+binary /n/home00/yukuanwei/cuSKY/bin/brisk-ref-b6 sha256 f779912cce3e15e8c2178c8a9e3893242acc65139c69471ba24ce1d244d0ba10
+flags [-threads 8 -v -timelimit 1800  ] cores [all of the job] OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
+CUSKY_GPU=0 
+
+exit 0 end 2026-11-12T18:49:19-05:00
