@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: >-
+  If you use cuSKY in your work, please cite the software as below and also cite BRISK, on which it is
+  built. There is no cuSKY publication or release yet.
+title: "cuSKY: a GPU-accelerated semidefinite programming solver"
+type: software
+authors:
+  - given-names: Yukuan
+    family-names: Wei
+    affiliation: "Harvard Computational Robotics Group, Harvard John A. Paulson School of Engineering and Applied Sciences"
+  - given-names: Shucheng
+    family-names: Kang
+    affiliation: "Harvard Computational Robotics Group, Harvard John A. Paulson School of Engineering and Applied Sciences"
+  - given-names: Haoran
+    family-names: Sun
+    affiliation: "Harvard Computational Robotics Group, Harvard John A. Paulson School of Engineering and Applied Sciences"
+  - given-names: Heng
+    family-names: Yang
+    affiliation: "Harvard Computational Robotics Group, Harvard John A. Paulson School of Engineering and Applied Sciences"
+repository-code: "https://github.com/yukuan-wei/cuSKY"
+license: Apache-2.0
+keywords:
+  - semidefinite programming
+  - interior-point method
+  - conic optimization
+  - GPU
+  - CUDA
+references:
+  - type: software
+    title: "BRISK: an interior-point solver for conic programming"
+    authors:
+      - family-names: Korda
+        given-names: Milan
+        affiliation: "LAAS-CNRS, Toulouse"
+    version: "1.6.5"
+    url: "https://homepages.laas.fr/mkorda/brisk/"
+    repository-code: "https://github.com/MilanKorda/brisk"
+    license: Apache-2.0

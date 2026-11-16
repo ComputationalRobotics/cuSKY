@@ -1,0 +1,58 @@
+# cuSKY .gitignore
+# What stays out of the repository, and why (see docs/THIRD_PARTY.md and results/plato75/README.md).
+
+# --- build products (bin/ and build/ are produced by build.sh on a compute node)
+/bin/
+/build/
+*.o
+*.a
+*.so
+*.d
+*.pyc
+__pycache__/
+
+# --- the hooked BRISK tree: generated from third_party/brisk-1.6.5 by tools/prepare_sources.sh
+/brisk/
+
+# --- the BRISK release tarball (the extracted, unmodified tree is third_party/brisk-1.6.5/;
+#     download: https://github.com/MilanKorda/brisk, tag 1.6.5)
+/third_party/*.tar.gz
+
+# --- earlier versions of edited sources, kept on the cluster only (gpu/*.cu.b31, tools/*.py.b32, ...)
+*.b[0-9]
+*.b[0-9][0-9]
+*.next
+
+# --- solution dumps (X, Z, y as text: up to 100 MB each) and solver outputs; kept on the cluster
+/results/**/*.X
+/results/**/*.Z
+/results/**/*.y
+/results/**/*.out.mat
+
+# --- PLATO's page, logs and generator scripts, cuLoRADS's release metadata: third-party material, not
+#     redistributed; results/plato75/SOURCES.md lists their URLs and SHA-256 sums
+/results/plato75/source/
+
+# --- the incremental checks written during the campaign (identical to checks_final/ to a relative 1e-9,
+#     bench/plato75/compare_checks.py) and the checks superseded by the final dual-scale rule; kept on the cluster
+/results/plato75/checks/
+*.superseded-*
+
+# --- benchmark inputs and third-party binaries are never committed (download instructions: docs/BENCHMARK_PLATO75.md)
+/*.dat-s
+/results/**/*.dat-s
+/bench/**/*.dat-s
+*.sif
+*.tar.zst
+
+# --- editor, OS and local environment files; credentials never belong here
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*

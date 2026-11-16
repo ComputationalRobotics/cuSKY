@@ -1,0 +1,39 @@
+cuSKY: a GPU-accelerated semidefinite programming solver
+Copyright 2026 Yukuan Wei, Shucheng Kang, Haoran Sun and Heng Yang
+Harvard Computational Robotics Group, Harvard John A. Paulson School of Engineering and Applied Sciences
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+
+BRISK
+-----
+cuSKY is built on BRISK 1.6.5, an interior-point solver for conic programming by Milan Korda
+(LAAS-CNRS, Toulouse), https://github.com/MilanKorda/brisk, licensed under the Apache License,
+Version 2.0. The unmodified BRISK 1.6.5 release is included in third_party/brisk-1.6.5/ with its
+LICENSE, README.md and CITATION.cff.
+
+cuSKY changes BRISK only at build time. tools/prepare_sources.sh copies the release to brisk/ and
+applies the hook scripts tools/apply_*_hooks.py. These are exact-text edits that add calls into
+cuSKY's GPU layer (gpu/), timers and options, and fail if the upstream text differs. The BRISK
+files they modify are:
+
+    ddend.c, main.c, mfipm.c, postsolve.c, presolve.c, solver.c, sparsechol.c
+
+No modified BRISK file is included in this repository. The modified tree brisk/ is generated
+locally and is not tracked.
+
+
+AMD
+---
+BRISK includes the AMD ordering:
+
+    AMD, Copyright (c), 1996-2015, Timothy A. Davis, Patrick R. Amestoy, and Iain S. Duff.
+    All Rights Reserved. Used in BRISK, and therefore in cuSKY, under the BSD 3-clause license
+    (third_party/brisk-1.6.5/amd/LICENSE_AMD.txt).
+
+
+Other software
+--------------
+cuSKY links against NVIDIA CUDA (cuBLAS, cuSOLVER, CUDA runtime) and OpenBLAS. The benchmark
+tools use cuLoRADS, Python, NumPy, SciPy, h5py and Matplotlib. None of these are included in this
+repository; docs/THIRD_PARTY.md lists them with their licenses.
