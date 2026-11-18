@@ -33,7 +33,20 @@ full symmetric matrices, problem.c:1772 of BRISK 1.6.5) to compare with BRISK's 
 eigenvalue ranges, the rounding scale eps * n * max|lambda| of each eigenvalue computation, sum |X_ij Z_ij| (the
 rounding scale of <X,Z>), traces, the input's SHA-256.
 
-usage: dimacs_check.py PROBLEM (--brisk PREFIX | --culorads FILE.out.mat [--dual-sign +1|-1] [--culorads-log LOG])
+Two dual-slack conventions (2026-11-18, the Direct-IPM experiment):
+  * reconstructed (all earlier results; the top-level keys dimacs, max_abs_dimacs, ...): Z := C - A*(y), so err3 = 0;
+  * native (--native-z, cuSKY only; key native_z): the solver's own Z of the returned iterate, as exported with its
+    metadata. Then err3 = ||C - A*(y) - Z||_F / (1 + ||C||_max) is evaluated from the data (Rd = C - A*(y) - Z, the full
+    symmetric matrices, LP blocks as vectors), err4 and err6 use that Z, and err1, err2, err5 are unchanged. Z - Zr = -Rd
+    exactly. The two conventions measure different notions of dual feasibility: a comparison of a native-Z result with
+    a reconstructed-Z result (cuLoRADS, which has no Z) is asymmetric and is labelled so.
+  The native check fails closed: without the metadata file, with native_z_available not true, with a block not
+  marked native, or with a malformed matrix file, native_z.valid is false and no native errors are given.
+The matrix readers fail closed on malformed files (wrong columns, out-of-range or non-integer block/index, off-diagonal
+LP entry, duplicated entry, non-finite value); a well-formed file reads exactly as before.
+
+usage: dimacs_check.py PROBLEM (--brisk PREFIX [--native-z ZFILE [--native-z-meta META]] |
+                                --culorads FILE.out.mat [--dual-sign +1|-1] [--culorads-log LOG])
                        [--out result.json] [--no-hash]
        dimacs_check.py PROBLEM --summary            (the problem's dimensions and norms only)"""
 import argparse, hashlib, json, math, os, re, sys, time
@@ -252,9 +265,15 @@ def read_problem(path):
 
 # ---------------------------------------------------------------------------------------------- solution readers
 def read_brisk_blocks(path, blocks):
+    """The matrix files BRISK writes (-x, -z, and cuSKY's native Z): lines "block i j value" (1-based, upper triangle of
+    each PSD block, i = j for LP blocks), or for a SeDuMi input one value per line. Fails closed (ValueError) on a file
+    that is not such a file for these blocks: a wrong number of columns, a non-integer or out-of-range block or index,
+    an off-diagonal LP entry, an entry given twice, a non-finite value (2026-11-18; a valid file reads as before)."""
     a = np.loadtxt(path, ndmin=2) if os.path.getsize(path) else np.zeros((0, 4))
     N = sum(n if kind == 'l' else n * n for kind, n in blocks)
-    if a.size and a.shape[1] == 1 and a.shape[0] == N:
+    if a.size and not np.all(np.isfinite(a)): raise ValueError(f"{path}: non-finite values")
+    if a.size and a.shape[1] == 1:
+        if a.shape[0] != N: raise ValueError(f"{path}: {a.shape[0]} values in one column, expected N = {N}")
         # a SeDuMi input: BRISK writes x of the problem as read, one value per line ([x_l; vec(X_1); ...], column-major)
         x, out, o = a[:, 0], [], 0
         for kind, n in blocks:
@@ -262,13 +281,22 @@ def read_brisk_blocks(path, blocks):
             else: M = x[o:o + n * n].reshape(n, n, order="F"); out.append((M + M.T) / 2); o += n * n
         return out
     if a.size and a.shape[1] != 4: raise ValueError(f"{path}: {a.shape[1]} columns ({a.shape[0]} lines, N = {N})")
+    if a.size:
+        if np.any(a[:, :3] != np.round(a[:, :3])): raise ValueError(f"{path}: non-integer block or index")
+        bk = a[:, 0].astype(np.int64)
+        if bk.min() < 1 or bk.max() > len(blocks): raise ValueError(f"{path}: block number outside 1..{len(blocks)}")
     out = []
     for k, (kind, n) in enumerate(blocks):
         sel = a[:, 0] == k + 1
         i = a[sel, 1].astype(np.int64) - 1; j = a[sel, 2].astype(np.int64) - 1; v = a[sel, 3]
+        if i.size and (min(i.min(), j.min()) < 0 or max(i.max(), j.max()) >= n): raise ValueError(f"{path}: block {k + 1}: index outside 1..{n}")
         if kind == 'l':
+            if np.any(i != j): raise ValueError(f"{path}: LP block {k + 1}: off-diagonal entry")
+            if np.unique(i).size != i.size: raise ValueError(f"{path}: LP block {k + 1}: an entry given twice")
             x = np.zeros(n); x[i] = v; out.append(x)
         else:
+            lo, hi = np.minimum(i, j), np.maximum(i, j)
+            if np.unique(lo * n + hi).size != lo.size: raise ValueError(f"{path}: block {k + 1}: an entry given twice")
             M = np.zeros((n, n)); M[i, j] = v; M[j, i] = v; out.append(M)
     return out
 
@@ -333,7 +361,7 @@ def eig_info(B):
     return float(w[0]), amax, float(EPS * B.shape[0] * amax)
 
 
-def check(P, X, y):
+def check(P, X, y, Zn=None, zmeta=None):
     t0 = time.time()
     y = np.asarray(y, float).ravel()
     if y.size != P.m: raise ValueError(f"y has {y.size} entries, m = {P.m}")
@@ -359,13 +387,63 @@ def check(P, X, y):
                 max(0.0, -lminZ) / (1 + cn), (CX - by) / den, XZ / den]
     e = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
     kx = int(np.argmin([v[0] for v in lx])); kz = int(np.argmin([v[0] for v in lz]))
-    return dict(valid=True, CX=float(CX), by=float(by), dimacs=e, max_abs_dimacs=max(abs(v) for v in e),
-                dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
-                lmin_X=lminX, lmin_X_block=kx + 1, eig_rounding_X=lx[kx][2], lmax_abs_X=max(v[1] for v in lx),
-                lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=lz[kz][2], lmax_abs_Z=max(v[1] for v in lz),
-                XZ=XZ, XZ_abs_sum=xz_abs, rp_norm2=float(np.linalg.norm(rp)), AX_rounding_scale=float(EPS * np.max(AXscale)),
-                trace_X=float(sum(np.trace(B) if B.ndim == 2 else np.sum(B) for B in X)), y_norm2=float(np.linalg.norm(y)),
-                norms=nr, seconds_check=time.time() - t0)
+    res = dict(valid=True, CX=float(CX), by=float(by), dimacs=e, max_abs_dimacs=max(abs(v) for v in e),
+               dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
+               lmin_X=lminX, lmin_X_block=kx + 1, eig_rounding_X=lx[kx][2], lmax_abs_X=max(v[1] for v in lx),
+               lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=lz[kz][2], lmax_abs_Z=max(v[1] for v in lz),
+               XZ=XZ, XZ_abs_sum=xz_abs, rp_norm2=float(np.linalg.norm(rp)), AX_rounding_scale=float(EPS * np.max(AXscale)),
+               trace_X=float(sum(np.trace(B) if B.ndim == 2 else np.sum(B) for B in X)), y_norm2=float(np.linalg.norm(y)),
+               norms=nr, seconds_check=time.time() - t0)
+    if Zn is not None:
+        res["native_z"] = check_native(P, X, y, Zn, Z, dict(CX=CX, by=by, rp=rp, lx=lx, lz=lz, xz=XZ, den=den, nr=nr), zmeta)
+        res["seconds_check"] = time.time() - t0
+    return res
+
+
+def check_native(P, X, y, Zn, Zr, s, zmeta):
+    """The six errors with a solver's own dual slack Z (cuSKY's native Z, 2026-11-18): the X terms (err1, err2) and err5
+    are those above; err3 = ||C - A*(y) - Z||_F / (1 + ||C||_max) is the dual equality residual Rd = C - A*(y) - Z,
+    evaluated here from the data (node3's ||A^T y + Z - C||_F; the Frobenius norm of the full symmetric matrices, LP
+    blocks as vectors); err4 = max(0, -lambda_min(Z)) / (1 + ||C||_max); err6 = <X,Z> / (1 + |<C,X>| + |b'y|). The
+    reconstructed slack Zr = C - A*(y) of the main check has Rd = 0 by construction, so Z - Zr = -Rd: the two
+    conventions differ exactly by the dual residual, and err3, err4 and err6 measure different things under them."""
+    if len(Zn) != len(P.blocks): return dict(valid=False, reason=f"native Z has {len(Zn)} blocks, the problem {len(P.blocks)}")
+    for k, (kind, n) in enumerate(P.blocks):
+        want = (n,) if kind == 'l' else (n, n)
+        if Zn[k].shape != want: return dict(valid=False, reason=f"native Z block {k + 1} has shape {Zn[k].shape}, expected {want}")
+        if not np.all(np.isfinite(Zn[k])): return dict(valid=False, reason=f"native Z block {k + 1}: non-finite values")
+    nr, den = s["nr"], s["den"]
+    lz, xz, rd2, rdmax, zn2, zr2, rdk = [], [], 0.0, 0.0, 0.0, 0.0, []
+    xz_abs = 0.0
+    for k in range(len(P.blocks)):
+        lz.append(eig_info(Zn[k]))
+        prod = X[k] * Zn[k]; xz.append(float(np.sum(prod))); xz_abs += float(np.sum(np.abs(prod)))
+        R = Zr[k] - Zn[k]                                   # Rd = C - A*(y) - Z
+        f2 = float(np.sum(R * R)); rd2 += f2; rdk.append(math.sqrt(f2))
+        rdmax = max(rdmax, float(np.max(np.abs(R))) if R.size else 0.0)
+        zn2 += float(np.sum(Zn[k] * Zn[k])); zr2 += float(np.sum(Zr[k] * Zr[k]))
+    XZn = math.fsum(xz); lminZ = min(v[0] for v in lz); rd = math.sqrt(rd2)
+    def errs(bn, cn):
+        return [float(np.linalg.norm(s["rp"])) / (1 + bn), max(0.0, -min(v[0] for v in s["lx"])) / (1 + bn), rd / (1 + cn),
+                max(0.0, -lminZ) / (1 + cn), (s["CX"] - s["by"]) / den, XZn / den]
+    e = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
+    kz = int(np.argmin([v[0] for v in lz]))
+    # the reconstructed-Z errors of the main check, for the differences (same X, y; err3 = 0 there by construction)
+    lminZr = min(v[0] for v in s["lz"])
+    er = [float(np.linalg.norm(s["rp"])) / (1 + nr["b_max"]), max(0.0, -min(v[0] for v in s["lx"])) / (1 + nr["b_max"]), 0.0,
+          max(0.0, -lminZr) / (1 + nr["C_max"]), (s["CX"] - s["by"]) / den, s["xz"] / den]
+    out = dict(valid=True, convention="native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+               dimacs=e, max_abs_dimacs=max(abs(v) for v in e), dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
+               dimacs_minus_reconstructed=[a - b for a, b in zip(e, er)],
+               lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=lz[kz][2], lmax_abs_Z=max(v[1] for v in lz),
+               err4_rounding_bound=lz[kz][2] / (1 + nr["C_max"]),
+               XZ=XZn, XZ_abs_sum=xz_abs,
+               Rd_fro=rd, Rd_fro_blocks=rdk, Rd_max_abs=rdmax,
+               Zn_fro=math.sqrt(zn2), Zr_fro=math.sqrt(zr2), Rd_rel_to_Zr_fro=rd / max(math.sqrt(zr2), 1e-300),
+               Rd_over_1_plus_Cmax=rd / (1 + nr["C_max"]), Rd_over_1_plus_C1=rd / (1 + nr["C_1"]),
+               note="Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro")
+    if zmeta is not None: out["metadata"] = zmeta
+    return out
 
 
 def sha256(path):
@@ -390,6 +468,40 @@ def culorads_log_info(path):
                 log_dobj=float(do[-1]) if do else None, log_time_limit=("Time Limit" in t), log=path)
 
 
+class _Done(Exception):
+    pass
+
+
+def read_native_z(path, meta_path, P):
+    """(Z blocks, metadata, None) or (None, metadata or None, the reason): the native Z is used only when its metadata
+    file exists, parses, says native_z_available true and marks no block other than native, and the matrix file reads
+    as a complete set of blocks of this problem."""
+    try:
+        meta = json.load(open(meta_path))
+    except (OSError, ValueError) as ex:
+        return None, None, f"native-Z metadata missing or unreadable ({type(ex).__name__}: {ex})"
+    if meta.get("native_z_available") is not True:
+        return None, meta, f"native-Z unavailable: {meta.get('reason', 'the metadata does not say native_z_available true')}"
+    bad = [b for b in meta.get("blocks", []) if b.get("native") is not True]
+    if bad: return None, meta, f"native-Z unavailable for {len(bad)} block(s), e.g. block {bad[0].get('block')}: {bad[0].get('map', '?')}"
+    if "blocks" in meta and len(meta["blocks"]) != len(P.blocks):
+        return None, meta, f"native-Z metadata lists {len(meta['blocks'])} blocks, the problem has {len(P.blocks)}"
+    # a truncated file would read as zeros (unlisted entries are 0): the writer records its line count, which must match
+    if not isinstance(meta.get("file_lines"), int):
+        return None, meta, "native-Z metadata without file_lines (the line count the writer wrote)"
+    try:
+        with open(path, "rb") as f: nl = sum(chunk.count(b"\n") for chunk in iter(lambda: f.read(1 << 24), b""))
+    except OSError as ex:
+        return None, meta, f"native-Z file unreadable ({type(ex).__name__}: {ex})"
+    if nl != meta["file_lines"]:
+        return None, meta, f"native-Z file has {nl} lines, its metadata says {meta['file_lines']} (truncated or replaced)"
+    try:
+        Z = read_brisk_blocks(path, P.blocks)
+    except (OSError, ValueError, IndexError) as ex:
+        return None, meta, f"native-Z file unreadable ({type(ex).__name__}: {ex})"
+    return Z, meta, None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("problem")
@@ -399,8 +511,14 @@ def main():
     ap.add_argument("--dual-sign", type=float, default=1.0)
     ap.add_argument("--culorads-log", metavar="LOG", help="the run's log: the saved dual is divided by 10^j, the exact power of ten b'y_saved / (the log's dual objective), 0 <= j <= its "
                     "number of re-optimization rounds; b'y of the saved dual over the log's dual objective is recorded as a cross-check")
+    ap.add_argument("--native-z", metavar="ZFILE", help="with --brisk: the solver's own dual slack (cuSKY -znative, the -x format); the "
+                    "errors are then also computed with it (result key native_z). Fails closed: a missing, malformed or "
+                    "unvouched file (see --native-z-meta) gives native_z.valid = false")
+    ap.add_argument("--native-z-meta", metavar="META", help="its metadata (default ZFILE.meta.json): it must exist and state "
+                    "native_z_available true and every block native, otherwise the native check is not made")
     ap.add_argument("--out"); ap.add_argument("--no-hash", action="store_true")
     a = ap.parse_args()
+    if a.native_z and not a.brisk: ap.error("--native-z needs --brisk")
     t0 = time.time()
     P = read_problem(a.problem); t_read = time.time() - t0
     res = dict(problem=a.problem, problem_sha256=None if a.no_hash else sha256(a.problem), problem_summary=P.summary(),
@@ -409,6 +527,13 @@ def main():
         try:
             if a.brisk:
                 X, y = read_brisk(a.brisk, P); res.update(solver_format="brisk", solution=a.brisk)
+                if a.native_z:
+                    Zn, zmeta, why = read_native_z(a.native_z, a.native_z_meta or a.native_z + ".meta.json", P)
+                    if Zn is None:
+                        res.update(check(P, X, y)); res["native_z"] = dict(valid=False, reason=why, metadata=zmeta, file=a.native_z)
+                    else:
+                        res.update(check(P, X, y, Zn, zmeta)); res["native_z"]["file"] = a.native_z
+                    raise _Done
             else:
                 X, y, extra = read_culorads(a.culorads, P, a.dual_sign)
                 res.update(solver_format="culorads", solution=a.culorads, dual_sign=a.dual_sign, **extra)
@@ -433,10 +558,17 @@ def main():
                     y = np.asarray(y, float) / fac
                 res["dual_scale"] = ds
             res.update(check(P, X, y))
-        except (OSError, ValueError, KeyError) as ex:
+        except _Done:
+            pass
+        except (OSError, ValueError, KeyError, IndexError) as ex:
             res.update(valid=False, reason=f"{type(ex).__name__}: {ex}")
+            if a.native_z: res["native_z"] = dict(valid=False, reason=f"the solution itself is invalid ({type(ex).__name__}: {ex})", file=a.native_z)
     res["seconds_total"] = time.time() - t0
     if a.out: json.dump(res, open(a.out, "w"), indent=1)
+    if "native_z" in res:
+        nz = res["native_z"]
+        print("dimacs_check: native Z: " + (f"max |DIMACS| {nz['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in nz["dimacs"])
+              + f" | ||Rd||_F {nz['Rd_fro']:.3e} | lambda_min(Z) {nz['lmin_Z']:.3e}" if nz.get("valid") else f"INVALID ({nz.get('reason')})"))
     if "dimacs" in res:
         print(f"dimacs_check: max |DIMACS| {res['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in res["dimacs"])
               + f" | BRISK-normalized max {res['max_abs_dimacs_brisk_norm']:.2e} | <C,X> {res['CX']:.10e} b'y {res['by']:.10e}"

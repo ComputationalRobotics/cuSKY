@@ -1,0 +1,32 @@
+checker regression: 2026-11-18T12:30:57-05:00 holy8a24501.rc.fas.harvard.edu job 61868201; checker sha256 7ccc0beb1a8813f04e57c1bfa034bb45d88e40fafad2ef870ce0c5cf8b78534c
+S8 theta102: identical
+S8 1dc.1024: identical
+S8 swissroll: identical
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/bench/plato75_direct/compare_check_json.py", line 34, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/n/home00/yukuanwei/cuSKY/bench/plato75_direct/compare_check_json.py", line 26, in main
+    old, new = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+                         ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/n/home00/yukuanwei/cuSKY/results/plato75/checks_final/S8/NH2-.json'
+S8 NH2-: 
+S8 hamming_9_5_6: identical
+S8 G48mc: identical
+L5 theta102: identical
+L5 hamming_9_5_6: identical
+ls: cannot access '/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions/L5/r1/NH2-/*.out.mat': No such file or directory
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/bench/plato75_direct/compare_check_json.py", line 34, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/n/home00/yukuanwei/cuSKY/bench/plato75_direct/compare_check_json.py", line 26, in main
+    old, new = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
+                         ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/n/home00/yukuanwei/cuSKY/results/plato75/checks_final/L5/NH2-.r1.json'
+L5 NH2-: 
+L5 1dc.1024: identical
+L5 G48mc: identical
+S8 torusg3-15: identical
+S8 biomedP: identical
+ALLDONE
