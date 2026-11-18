@@ -1,0 +1,182 @@
+# cuSKY Direct-IPM-Only + Native Internal Z: Implementation and H200 Benchmark
+
+Repository: ComputationalRobotics/cuSKY (private GitHub)
+Target experiment branch: Direct-IPM
+
+IMPORTANT: The branch name is exactly `Direct-IPM` (a Git branch cannot contain spaces). This branch is for the new implementation and experiment. Do not modify `main` or overwrite historical results. When finished, COMMIT AND PUSH all source-code, test, benchmark-script, and documentation changes to `origin/Direct-IPM`. The prompt itself is committed in this branch at `experiments/Direct_IPM_experiment_prompt.txt`. If the branch already exists, use it; do not force-push or reset another person's work. Record the final commit SHA and provide a link to the branch and results. Do not claim that code has been pushed or experiments have run unless you have verified them.
+
+## Objective
+
+Conduct an honest, reproducible experiment on the 75 PLATO sparse-SDP instances. Compare:
+1. Historical cuSKY baseline (existing dispatch policy).
+2. New cuSKY with every applicable BRISK preprocessing step preserved, followed by **Direct primal-dual IPM only**.
+3. cuLoRADS 1.1.0 using its existing official configurations.
+
+The central difference is the dual slack Z used for external verification:
+- New cuSKY primary checker: the **genuine internal dual slack Z** of the final returned primal-dual iterate, correctly mapped into ORIGINAL-problem coordinates.
+- cuLoRADS checker: `Z_reconstructed = C - A*(y)` (consistent with our previous independent checker).
+- New cuSKY secondary diagnostic: also check its `Z_reconstructed` for a convention-matched comparison against cuLoRADS.
+
+Evaluate accuracy, runtime, reliability, memory, and the effect of different Z conventions. The primary qualification metric is the maximum of the six independent original-problem node3 DIMACS errors. Never infer accuracy solely from solver-reported OPTIMAL or 'Problem Solved'.
+
+## 1. Git workflow: do this explicitly
+
+1. Fetch latest repository state; examine the existing branch and working tree.
+2. Check out the `Direct-IPM` branch (created from the default branch). Do not change `main`.
+3. Document the initial commit SHA and the configuration of the H200 environment.
+4. Make incremental, meaningful commits for the direct-only dispatch, native-Z export, checker, tests, benchmarks, and report.
+5. Push these commits to `origin/Direct-IPM` as work is completed. Verify the remote branch head using GitHub after pushing.
+6. Do not commit giant solver binaries, raw private benchmark inputs, or huge GPU logs. Store large logs/solutions on the existing scratch location and commit reproducible scripts, compact data, checksums, summary tables, and report artifacts. Make enough information available to audit the results.
+7. Never force-push. If push fails, preserve the work and report exactly why; do not claim success.
+8. Include a final link to `https://github.com/ComputationalRobotics/cuSKY/tree/Direct-IPM` and the final commit SHA.
+
+## 2. Preprocessing + Direct IPM only
+
+For every SDP benchmark instance, retain all applicable BRISK 1.6.5 preprocessing and coordinate-recovery mechanisms: facial reduction, chordal decomposition, symmetry and *-algebra reductions, dependent-row elimination, scaling, free-variable elimination, low-rank data recognition, automatic dualization where appropriate, and postsolve. 'Keep preprocessing' means preserve BRISK's legitimate automatic applicability decisions; do NOT force transformations that are mathematically inapplicable or too expensive.
+
+Allow as the optimization engine ONLY BRISK's direct-factorization primal-dual interior-point algorithm (Mehrotra predictor-corrector, HKM or NT search direction, HSD/infeasible-start, numerical regularization/refinement). Retain cuSKY's GPU-accelerated Schur assembly and dense Schur factorization, plus CPU direct-factorization fallback if GPU does not fit or fails. A permitted CPU fallback must remain a *direct IPM* and must be logged and timed.
+
+Disable or bypass ALL optimization engines other than direct-factorization IPM:
+- automatic matrix-free attempt (`-mftry 0`), forced MFIPM and hybrid MFIPM (`-mfipm 0`);
+- Burer-Monteiro (`-bm 0`);
+- first-order method and all automatic first-order races/fallbacks (`-fom 0`, `-fomrace 0`, `-fombound 0`, plus any other automatic paths);
+- low-rank ALM (`-lralm 0`);
+- sparse dual-scaling or other distinct algorithm engines (`-dual 0`);
+- any additional alternate optimization engine reachable through emergency re-solves or restarts.
+
+These flags are only starting points. Inspect the actual BRISK dispatch and cuSKY hooks; introduce an explicit, testable `direct-only` experimental mode if options alone do not guarantee direct IPM for every instance. Keep preprocessing dualization if that is a legal coordinate change; do not confuse it with a separate optimization engine that must be disabled.
+
+Do not silently fall back to MFIPM, first order, BM, or any other engine on an OOM, timeout, or numerical failure. Record such a run as a direct-only failure with a precise reason. Keep timeout and memory-accounting semantics consistent with historical experiments.
+
+Parse each solver log to audit the actual algorithm, direction, presolve transformations, and GPU-vs-CPU direct path. A configuration setting alone is not proof that direct IPM ran.
+
+## 3. Native internal Z (critical engineering work)
+
+Inspect BRISK/cuSKY source code and trace all dual-slack representations through Newton steps, HSD, infeasible-start logic, best-iterate retention, polishing/refinement, preprocessing transformations, and postsolve.
+
+The primary cuSKY Z must be the actual internally maintained Z belonging to the *same final iterate* as the exported X and y. It must NOT be synthesized by `C - A*(y)` or by copying an unrelated iterate. Do not assume the current `-z` option already exports native Z: verify its implementation line by line.
+
+Determine whether every presolve transformation admits a mathematically valid inverse map for native dual slack. In particular investigate facial reduction, chordal conversion, symmetry reduction, scaling, free-variable elimination, automatic dualization, and HSD variable normalization. Implement correct mappings where possible. For operations where an original-coordinate native Z is not uniquely defined or cannot be recovered without reconstructing from the dual equality, declare the limitation; do not mislabel a reconstructed slack as 'internal'.
+
+If a final polished X or y has no corresponding native internal Z, either produce a mathematically coherent final (X,y,Z) triple and document precisely which iterate was returned, or mark native-Z qualification as unavailable. Do not mix quantities from different iterates.
+
+Export X, y, native Z, and metadata describing source iterate, scaling, mapped original blocks, and any presolve transformation. Export `Z_reconstructed = C - A*(y)` separately ONLY as a diagnostic. Compute the original-data dual equality residual
+
+    Rd = C - A*(y) - Z_internal
+
+and norm differences between Z_internal and Z_reconstructed, with absolute Frobenius norms and properly documented relative scaling. All outputs should use the same original SDP conventions and variable sign conventions.
+
+Write focused unit tests for small SDPs with nonzero Rd, multiple PSD blocks, symmetry reduction, chordal conversion, facial reduction, and dualization where feasible. Verify native Z output is not secretly reconstructed and that X/y/Z all refer to the final returned iterate. If mapping fails for an instance, report it explicitly rather than force success.
+
+## 4. Independent DIMACS checker
+
+Extend `tools/dimacs_check.py` in a backward-compatible way or add a separate checker. Keep previous results reproducible.
+
+Compute all six DIMACS errors on the original SDP (the original C, A, b and original-coordinate X, y, Z). Explicitly document every formula and convention. The standard six terms measure primal equality, primal PSD feasibility, dual equality, dual PSD feasibility, normalized primal-dual objective gap, and complementary slackness. In particular, with native Z, the dual equality residual `C - A*(y) - Z` MUST be independently evaluated and may be nonzero.
+
+Compute both:
+- **node3 / official:** denominators based on 1 + max absolute b_i or C_ij as appropriate;
+- **sum / BRISK-style:** denominators based on 1 + sum absolute b_i or C_ij as appropriate.
+
+Use the maximum of the absolute values of the six official node3 errors for primary pass/fail at 1e-4, 1e-6, or 1e-8. Keep signed error values in raw output and handle eigenvalue-rounding uncertainty explicitly. Also report objectives, gap, minimum eigenvalues, complementarity, and all six residuals.
+
+For cuLoRADS retain the prior validated treatment: `Z = C - A*(y)` plus the correctly verified dual rescaling. For new cuSKY produce BOTH (a) native-Z errors and (b) reconstructed-Z errors in independent checker output. This distinguishes true algorithmic accuracy from changes in checker conventions. Clearly label comparisons with asymmetric vs symmetric Z conventions; do not imply they measure identical dual-feasibility notions.
+
+Do not use solver printed errors as the independent check. Make the checker fail closed on malformed files, mismatched block sizes, missing native Z, or missing solutions.
+
+## 5. H200 benchmarking protocol
+
+Use the same canonical PLATO75 instances, input SHA-256 identities, FASRC Cannon setup, GPU type, and scoring conventions as:
+
+    docs/BENCHMARK_PLATO75.md
+    bench/plato75/
+    results/plato75/
+    tools/dimacs_check.py
+
+Run on NVIDIA H200 nodes, one solver per GPU at a time; assign 12 CPU cores per solver process; 3,600 s time limit per solver run; FP64 cuSKY; the existing median-of-repeats policy; end-to-end timing including file read/startup; GPU peak-memory and host RSS collection. Do not overlap two solver processes on a single GPU. Do not exclude failed runs from performance scoring.
+
+New configurations:
+    Direct-S4: cuSKY direct-only, requested `-tol 1e-4` vs cuLoRADS L4
+    Direct-S6: cuSKY direct-only, requested `-tol 1e-6` vs cuLoRADS L6
+    Direct-S8: cuSKY direct-only, requested `-tol 1e-8` vs cuLoRADS L8
+    Direct-default: cuSKY direct-only, default tolerance vs cuLoRADS L5
+
+Maintain the same time limits, instance ordering, and preset documented options across comparable runs. Do NOT tune each instance using its measured outcome.
+
+Reuse previously saved cuLoRADS results and their independent checks only if hardware, inputs, configurations, time-limit and timing scope are compatible. Verify and document reuse. If they are unavailable or incompatible, rerun cuLoRADS under matching conditions. In the report disclose exactly which runs are reused and whether cuLoRADS is evaluated via reconstructed Z, as requested.
+
+Before the full campaign, run small tests and an H200 pilot on the seven historical cuSKY S4 node3 failures:
+
+    1dc.1024
+    1et.2048
+    1tc.2048
+    G48mc
+    swissroll
+    theta102
+    theta123
+
+Historical diagnosis to verify:
+- theta102 and theta123: S4 kept an MFIPM reduced-accuracy result because a CPU-oriented cost estimate predicted that a direct factorization would not finish, while S8 continued with GPU Direct IPM.
+- G48mc: S4 and S8 used Burer-Monteiro; not MFIPM.
+- 1dc.1024, 1et.2048, and 1tc.2048: S4/S8 used Direct IPM, but S4's sum-normalized stopping did not imply node3 success.
+- swissroll: Direct IPM, with numerical difficulties at stricter stopping tolerance.
+
+Determine how many failures are fixed by direct-only routing itself. Separately quantify failures still caused by stopping normalization or numerical pathology. **Do not silently change the stopping criterion in the primary direct-only experiment**, or we will not know whether an improvement comes from routing or stopping. If time permits, report a distinctly named secondary experiment with node3-aware stopping/polishing, without mixing the results.
+
+## 6. Metrics and reporting
+
+For EVERY instance/configuration capture:
+- input identity/hash and dimensions;
+- actual preprocessing steps and whether any were rejected;
+- exact optimization algorithm and CPU/GPU direct-factorization route;
+- solver-returned status and reason;
+- solver iterations, total wall time, reported solve time, presolve, factorization, linear solves, postsolve;
+- peak GPU and CPU memory;
+- X/y/native-Z availability, final-iterate linkage metadata, and transformed-original consistency;
+- all six node3 DIMACS errors, all six sum DIMACS errors, maxima;
+- cuSKY native-Z vs reconstructed-Z residual differences;
+- primal and dual objectives, duality gap and minimum eigenvalues;
+- achieved independent accuracy at 1e-4, 1e-6, 1e-8;
+- timeout, OOM, numerical difficulty, malformed output or failed checker status.
+
+Compare historical cuSKY, Direct-only cuSKY, and cuLoRADS 1.1.0 with:
+1. Per-instance accuracy and timing tables.
+2. Counts passing each official node3 threshold, plus sum-normalized sensitivity.
+3. Correct accuracy-qualified shifted geometric means and default PLATO-style score, using documented failure penalties, matching the existing scoring code.
+4. Runtime and memory distributions, preprocessing overhead, direct factorization cost, and reasons for failures.
+5. CuSKY native-Z vs reconstructed-Z error deltas, especially dual equality and dual PSD feasibility.
+6. Comparison of direct-only against the earlier MFIPM/BM/first-order dispatch with no cherry-picking.
+7. Answer whether generalizability improves or deteriorates, noting memory limitations of O(m^2) dense Schur and O(m^3) direct factorization.
+
+Use independent checker judgments, not self-reported SOLVED flags. If some problem has no valid original-coordinate native Z, show it separately as 'native-Z unavailable' and do not count it as passing a native-Z threshold.
+
+## 7. Outputs and documentation
+
+Put all NEW experiment materials under a separate directory such as:
+
+    results/plato75_direct_ipm_native_z/
+
+Retain all historical benchmark data and do not edit `docs/RESULTS_PLATO75.md` or overwrite any `results/plato75/` file. Add a new report such as:
+
+    docs/RESULTS_PLATO75_DIRECT_IPM_NATIVE_Z.md
+
+Deliver:
+- source-code implementation with a deliberate direct-only mode;
+- native internal-Z export and correct original-coordinate mapping or explicit limitations;
+- independent native-Z and reconstructed-Z checks with unit/regression tests;
+- reproducible H200 Slurm scripts, configs, environment/commit manifests;
+- compact per-instance output CSV/JSON, plots, failure audits, score calculations;
+- a written technical report with sources/commit SHAs and links to logs.
+
+Run build, tests and checks; verify outputs before reporting completion. Confirm the H200 hardware from Slurm/NVIDIA logs, rather than assuming it. Never fabricate results or claim asynchronous work was done.
+
+## 8. Final git push and response requirements
+
+When all available implementation and benchmark work is complete:
+- `git status` must identify any remaining uncommitted work; commit the intended tracked changes.
+- Push to `origin/Direct-IPM` and verify its remote commit SHA, not just local history.
+- Clearly distinguish COMPLETED benchmarks, INCOMPLETE benchmarks, and BLOCKED tasks.
+- Provide the branch URL, the final SHA, the direct-only invocation used, native-Z implementation notes, pass counts at L4/L6/L8, the comparison tables, and the biggest limitations.
+- If access to H200 or remote Git operations is blocked, leave reproducible scripts and give the precise blocker. Do not report hypothetical benchmark results as measured.
+
+Final research question: Does BRISK preprocessing + Direct IPM only, verified with truly native internal Z, improve the accuracy, speed, reliability, and generalizability of cuSKY relative to its existing algorithm dispatch and cuLoRADS?
