@@ -16,21 +16,31 @@ the interior-point method maintained for the point whose y is returned:
   * the embedding's native free-variable mode keeps z = 0 on both slots of a split pair; BRISK overwrites them with a
     synthetic mu/x at the end (solver.c, the re-split): the snapshots of the embedding's points restore the 0.
 Mapping to the problem as read (main.c: run_finish / map_back, the returned point only), stage by stage:
-  * the postsolve stage: the identity when the presolve changed no block; facial reduction determines Z only on the
-    face (Z off the face depends on the rebuilt duals): unavailable by construction;
+  * the postsolve stage: the identity when the presolve changed no block. Facial reduction (v4/v5): X_o = T X~ T' with
+    the cumulative basis T, the data T' M T; the reduced Z determines only T' Z T, and the export is the PSD-preserving
+    lift Z_o = M Z~ M', M = T (T'T)^{-1} (factor form F F', F = T (T'T)^{-1} L, Z~ = L L'; LP: z_o = z~ / t; a removed
+    block 0), with self-checks (T' Z_o T = Z~, BRISK's own X_o = T X~ T') and the basis in <file>.basis;
   * the moment form of the chordal conversion and the dual form solve the dual written as a primal: the original Z is
     the solved problem's PRIMAL X of the same point (cliques summed, small blocks, LP slacks; the dual form's blocks).
     BRISK's polishes act on that primal, so this needs the returned X to be the point's own X, bit for bit (the
-    snapshots keep X for these forms); otherwise unavailable;
+    snapshots keep X); otherwise unavailable. v4: the dual form is mapped at the dual stage, after BRISK's maps of X
+    (facial reduction's X = T X~ T' included);
+  * the trace-bound row (v4): Z~ kept on the blocks (PSD), the slack's block dropped, the row's multiplier w recorded
+    (it enters the dual residual as w I); the free elimination outside the dual form (v4): LP slots back to the file's
+    layout, z = 0 on the eliminated pairs;
   * the symmetry reduction: sym_unmap's map of X on the reduced blocks divided by d_r * bscale_k (an invariant Z's
     reduced blocks are d_r bscale_k W' Z W), an LP orbit's slack divided by the orbit's size; the sign symmetry: the
     embedding (sign_unmap);
-  * not mapped (unavailable, with the stage named): the overlap form of the chordal conversion, the trace-bound row and
-    the free elimination outside the dual form, the *-algebra reduction (never applied on PLATO), blkscale / the
-    moment ellipsoid, second-order-cone blocks, the solve's second point (alt_judge).
+  * not mapped (unavailable, with the stage named): the overlap form of the chordal conversion, facial reduction
+    together with a chordal conversion, the *-algebra reduction (never applied on PLATO), blkscale / the moment
+    ellipsoid, second-order-cone blocks, the solve's second point (alt_judge).
+  * v4: the embedding's probe candidate (hsd_run's fallback, returned with the probe's polished X) is snapshotted where
+    it is stored (its iterate's y/tau, Z/tau, X/tau), so its y is matched too (diamond_patch at -tol 1e-6).
 Output: CUSKY_ZNATIVE=<file> writes <file> (the -x format: "block i j value", the upper triangle's nonzeros) and
-<file>.meta.json (availability, the reason, the source point, the maps, the file's line count). Without a native Z the
-matrix file is not written.
+<file>.meta.json (availability, the reason, the source point, the maps, the file's line count; v5 format
+cusky-native-z/3: the lift per block and its self-checks, the corrections, the limitations). Without a native Z the
+matrix file is not written. v4: <file>.reduced (the native Z on the solved problem, Z_native_reduced) and
+<file>.xcap.reduced (the captured point's X there); v5: <file>.basis (the facial-reduction basis).
 usage: python3 apply_znative_hooks.py <brisk dir>   (in place; idempotent)"""
 import sys, pathlib
 
@@ -40,6 +50,7 @@ MARK = "cuSKY native Z"
 HEADER = r'''/* cuSKY, the Direct-IPM experiment: the native dual slack Z (tools/apply_znative_hooks.py; generated, do not edit) */
 #ifndef CUSKY_ZNATIVE_H
 #define CUSKY_ZNATIVE_H
+#include <stdarg.h>
 typedef struct {
     int have, avail;           /* a capture was made; the native Z is available */
     int nb, it, xpol;          /* blocks of the solved problem P; the source point's iteration (-1: none); X polished */
@@ -47,6 +58,18 @@ typedef struct {
     double **Z;                /* P's blocks: cs * sym(Z~) (SDP n*n, LP n), the solved problem's coordinates */
     double **Zo; int nZo;      /* mapped to the problem as read (the blocks of -x), or NULL */
     char why[600], src[200], xsrc[120], maps[1200];
+    double **Zred, **Xcap;     /* v4: the native Z and the captured point's X on the solved problem P (unscaled, symmetric) */
+    int nred, *redn, *redt;    /* ... P's blocks: order, type (0 SDP, 1 LP, 2 other) */
+    double comp_cap, comp_ret; /* <Xcap, Zred> and <X returned, Zred> on P */
+    double t_lift, tbw; int have_tbw;   /* the PSD lift's time (s); the trace row's multiplier when Z~ is kept */
+    char lift[1500];           /* the facial-reduction lift, per block */
+    /* v5: the lift's self-checks (timed apart from the lift): max over the lifted blocks of max|T' Z_o T - Z~| / max|Z~|
+     * and of max|T X~ T' - X_o| / max|X_o| (X_o: BRISK's own postsolve of the returned X); the basis file */
+    double lift_res, orient_res, t_lcheck; int have_lift_res, have_orient;
+    int frj_trunc;             /* v5: frj could not hold every block (the JSON stays valid; the metadata says so) */
+    int nfr_identity, nfr_factor, nfr_cong, nfr_sel, nfr_removed;
+    long basis_lines; int basis_ok;
+    char frj[16000];           /* v5: the lift per block, JSON objects */
 } CuskyZnCap;
 typedef struct {
     int want;                  /* CUSKY_ZNATIVE given */
@@ -81,12 +104,17 @@ s = p.read_text()
 if MARK not in s:
     s = add_include(s)
     helpers = r'''/* ---- cuSKY native Z (tools/apply_znative_hooks.py): snapshots of the returnable points, the capture at the output */
+static void blk_out(const Problem *P, int k, const double *Xk, double *dst);
 CuskyZn g_zn;
 typedef struct { const char *label; int it, nb; double *y; double **Z; double **X; } ZnSnap;
 static ZnSnap g_zns[8]; static int g_nzns = 0;
+static ZnSnap g_znfb;   /* v4: the iterate of the embedding's probe candidate (its y/tau, Z/tau, X/tau) */
 void zn_cap_free(CuskyZnCap *c) {
     if (c->Z) { for (int k = 0; k < c->nb; k++) free(c->Z[k]); free(c->Z); }
     if (c->Zo) { for (int k = 0; k < c->nZo; k++) free(c->Zo[k]); free(c->Zo); }
+    if (c->Zred) { for (int k = 0; k < c->nred; k++) free(c->Zred[k]); free(c->Zred); }
+    if (c->Xcap) { for (int k = 0; k < c->nred; k++) free(c->Xcap[k]); free(c->Xcap); }
+    free(c->redn); free(c->redt);
     memset(c, 0, sizeof(*c));
 }
 void zn_cap_unavail(CuskyZnCap *c, const char *why) {
@@ -105,6 +133,10 @@ static void zn_snaps_free(void) {
         if (g_zns[q].X) { for (int k = 0; k < g_zns[q].nb; k++) free(g_zns[q].X[k]); free(g_zns[q].X); }
     }
     memset(g_zns, 0, sizeof(g_zns)); g_nzns = 0;
+    free(g_znfb.y);
+    if (g_znfb.Z) { for (int k = 0; k < g_znfb.nb; k++) free(g_znfb.Z[k]); free(g_znfb.Z); }
+    if (g_znfb.X) { for (int k = 0; k < g_znfb.nb; k++) free(g_znfb.X[k]); free(g_znfb.X); }
+    memset(&g_znfb, 0, sizeof(g_znfb));
 }
 /* a copy of a point's y and Z (Z given per block); zero_pairs: the embedding's native free pairs back to z = 0 */
 static void zn_snap(const Problem *P, double *const *Z, const double *y, const char *label, int it, int zero_pairs, double *const *X) {
@@ -123,7 +155,7 @@ static void zn_snap(const Problem *P, double *const *Z, const double *y, const c
         memcpy(q->Z[k], Z[k], sizeof(double) * len);
     }
     if (zero_pairs) for (int f = 0; f < g_zn.nfp; f++) q->Z[g_zn.fpk[f]][g_zn.fpi[f]] = 0.0;
-    if (g_zn.xsnap && X && (q->X = calloc(P->nblk + 1, sizeof(double *)))) {   /* (a dual or moment form: its X is the original Z) */
+    if (X && (q->X = calloc(P->nblk + 1, sizeof(double *)))) {   /* (v4: always: the captured X; for a dual or moment form its X is the original Z) */
         for (int k = 0; k < P->nblk; k++) {
             const size_t len = bsz(&P->blk[k]);
             if (!X[k] || !(q->X[k] = malloc(sizeof(double) * (len + 1)))) { for (int j = 0; j < k; j++) free(q->X[j]); free(q->X); q->X = NULL; break; }
@@ -140,6 +172,27 @@ static void zn_snap_S(const Problem *P, const BS *S, int which, const double *y,
     zn_snap(P, Z, y, label, it, zero_pairs, X);
     free(Z); free(X);
 }
+/* v4: the embedding's probe candidate (hsd_run keeps fby = y/tau with the probe's POLISHED X, Z): its iterate's own
+ * y/tau, Z/tau, X/tau, taken where the candidate is stored, replaced with it */
+static void zn_snap_fb(const Problem *P, const BS *S, double tau, const double *yt, int it) {
+    ZnSnap keep[8]; const int nk = g_nzns; memcpy(keep, g_zns, sizeof(keep));
+    free(g_znfb.y);
+    if (g_znfb.Z) { for (int k = 0; k < g_znfb.nb; k++) free(g_znfb.Z[k]); free(g_znfb.Z); }
+    if (g_znfb.X) { for (int k = 0; k < g_znfb.nb; k++) free(g_znfb.X[k]); free(g_znfb.X); }
+    memset(&g_znfb, 0, sizeof(g_znfb));
+    double **Z = calloc(P->nblk + 1, sizeof(double *)), **X = calloc(P->nblk + 1, sizeof(double *)); int ok = Z && X;
+    const double it_ = tau > 0 ? 1.0 / tau : 1.0;
+    for (int k = 0; ok && k < P->nblk; k++) {
+        const size_t len = bsz(&P->blk[k]);
+        if (!(Z[k] = malloc(sizeof(double) * (len + 1))) || !(X[k] = malloc(sizeof(double) * (len + 1)))) { ok = 0; break; }
+        for (size_t i = 0; i < len; i++) { Z[k][i] = S[k].Z[i] / (tau > 0 ? tau : 1.0); X[k][i] = S[k].X[i] / (tau > 0 ? tau : 1.0); }
+    }
+    (void)it_;
+    if (ok) { g_nzns = 0; zn_snap(P, Z, yt, "the iterate of the embedding's probe candidate", it, 0, X); if (g_nzns == 1) g_znfb = g_zns[0]; }
+    memcpy(g_zns, keep, sizeof(keep)); g_nzns = nk;
+    if (Z) { for (int k = 0; k < P->nblk; k++) free(Z[k]); free(Z); }
+    if (X) { for (int k = 0; k < P->nblk; k++) free(X[k]); free(X); }
+}
 /* the output: the snapshot whose y is the returned y, bit for bit; its Z as the output scales X (cs instead of bs) */
 static void zn_capture(const Problem *P, const BS *S, const double *y, int xsrc) {
     CuskyZnCap *c = &g_zn.cap;
@@ -154,6 +207,9 @@ static void zn_capture(const Problem *P, const BS *S, const double *y, int xsrc)
     int hit = -1;
     for (int q = g_nzns - 1; q >= 0 && hit < 0; q--)
         if (g_zns[q].y && !memcmp(g_zns[q].y, y, sizeof(double) * P->m)) hit = q;
+    if (hit < 0 && g_znfb.y && g_nzns < 8 && !memcmp(g_znfb.y, y, sizeof(double) * P->m)) {   /* v4: the probe candidate's iterate */
+        g_zns[g_nzns] = g_znfb; memset(&g_znfb, 0, sizeof(g_znfb)); hit = g_nzns++;
+    }
     if (hit < 0) {
         snprintf(c->why, sizeof c->why, "the returned y is the y of none of the stored points (%d stored); its Z is not known", g_nzns);
         zn_snaps_free(); return;
@@ -180,6 +236,23 @@ static void zn_capture(const Problem *P, const BS *S, const double *y, int xsrc)
         }
     }
     snprintf(c->src, sizeof c->src, "%s", g_zns[hit].label);
+    /* v4: the native Z and the point's X on P (as the output scales them), the complementarities of both X */
+    c->nred = P->nblk; c->redn = calloc(P->nblk + 1, sizeof(int)); c->redt = calloc(P->nblk + 1, sizeof(int));
+    c->Zred = calloc(P->nblk + 1, sizeof(double *)); c->Xcap = calloc(P->nblk + 1, sizeof(double *));
+    double cc = 0, cr = 0;
+    for (int k = 0; c->Zred && c->Xcap && c->redn && c->redt && k < P->nblk; k++) {
+        const size_t len = bsz(&P->blk[k]); const int n = P->blk[k].n, sdp = P->blk[k].type == BLK_SDP;
+        c->redn[k] = n; c->redt[k] = sdp ? 0 : P->blk[k].type == BLK_LP ? 1 : 2;
+        c->Zred[k] = malloc(sizeof(double) * (len + 1)); c->Xcap[k] = malloc(sizeof(double) * (len + 1));
+        double *Xr = malloc(sizeof(double) * (len + 1));
+        if (!c->Zred[k] || !c->Xcap[k] || !Xr) { free(Xr); break; }
+        memcpy(c->Zred[k], c->Z[k], sizeof(double) * len);
+        if (g_zns[hit].X) blk_out(P, k, g_zns[hit].X[k], c->Xcap[k]); else memset(c->Xcap[k], 0, sizeof(double) * len);
+        blk_out(P, k, xsrc == 2 ? S[k].G : xsrc == 1 ? S[k].Xb : S[k].X, Xr);
+        for (size_t i = 0; i < len; i++) { cc += c->Xcap[k][i] * c->Zred[k][i]; cr += Xr[i] * c->Zred[k][i]; }
+        free(Xr); (void)n;
+    }
+    c->comp_cap = cc; c->comp_ret = cr;
     zn_snaps_free();
 }
 '''
@@ -204,6 +277,10 @@ static void zn_capture(const Problem *P, const BS *S, const double *y, int xsrc)
         if (rc.y && rc.have) zn_snap_S(P, S, 2, rc.y, "the restoration candidate", rc.it, g_zn.nfp > 0);
     }
 ''', "before")
+    s = once(s, "solver.c", "static int hsd_run(Problem *P, const Params *par, Result *R, BS *S, Schur *Sc, double *y,\n",
+             "static void zn_snap_fb(const Problem *P, const BS *S, double tau, const double *yt, int it);   /* " + MARK + " v4 */\n", "before")
+    s = once(s, "solver.c", "                memcpy(fby, a0, sizeof(double) * m);\n",
+             "                if (g_zn.want) zn_snap_fb(P, S, tau, a0, it);   /* " + MARK + " v4: the probe candidate's iterate */\n")
     s = once(s, "solver.c", "                else dd_ok = dd_endgame(P, Xs, Zs, yc, par, dd_maxit, par->tol, par->verbose, dd_meas_cb, &mctx, ddbar);\n",
              "                if (g_zn.want && dd_ok > 0) zn_snap(P, Zs, yc, \"the double-double end phase's point\", -1, 0, Xs);   /* " + MARK + " */\n")
     s = once(s, "solver.c", "                if (aug_endgame(P, S, &Sc, augX, augZ, augy, par, Ntot, augend > 1 ? augend : 15, wbud, work_it, par->verbose, &augR)) {\n",
@@ -237,8 +314,21 @@ if MARK not in s:
     s = once(s, "main.c", a, r'''    double **zn_Z = NULL; int zn_nb = 0;   /* cuSKY native Z, carried along the stages (main_res only) */
     if (main_res && u->zn.have && u->zn.avail) zn_Z = zn_p2o(u, &zn_nb);
 ''')
-    stages = [("    if (u->Otb) {\n", "u->Otb && !u->dual", "the trace-bound row"),
-              ("    if (u->fe) {\n", "u->fe && !u->dual", "the free-variable elimination"),
+    s = once(s, "main.c", "    if (u->Otb) {\n", r'''    if (zn_Z && u->Otb && !u->dual) {   /* cuSKY native Z v4: the trace-bound row: Z~ kept (PSD); its multiplier w enters the residual */
+        u->zn.tbw = yo[O->m - 1]; u->zn.have_tbw = 1;
+        free(zn_Z[O->nblk - 1]); zn_Z[O->nblk - 1] = NULL; zn_nb = O->nblk - 1;
+        zn_note_map(&u->zn, "trace-bound row: Z~ kept on the blocks (PSD; the row's multiplier w enters the dual residual as w I on the semidefinite blocks), the slack's block dropped");
+    }
+''', "before")
+    s = once(s, "main.c", "    if (u->fe) {\n", r'''    if (zn_Z && u->fe && !u->dual) {   /* cuSKY native Z v4: the free elimination: LP slots back to the file's layout */
+        char why_[300]; why_[0] = 0;
+        double **zf_ = zn_fe(u->fe, zn_Z, O, u->Ofile, why_, sizeof why_);
+        zn_free_blocks(zn_Z, zn_nb); zn_Z = zf_; zn_nb = u->Ofile->nblk;
+        if (zn_Z) zn_note_map(&u->zn, "free elimination: the SDP blocks unchanged, LP slots back to the file's layout, z = 0 on the eliminated pairs");
+        else zn_cap_unavail(&u->zn, why_);
+    }
+''', "before")
+    stages = [
               ("    if (u->alg) {\n", "u->alg", "the *-algebra block diagonalisation"),
               ("    if (u->aff || u->maff) {\n", "u->aff || u->maff", "the scaled coordinates (blkscale / moment ellipsoid)")]
     for anchor, cond, what in stages:
@@ -246,9 +336,13 @@ if MARK not in s:
     # the stages with a map (v2: the symmetry and sign-symmetry reductions; v3: the dual form)
     s = once(s, "main.c", "    if (u->dual) {\n", r'''    if (u->dual && main_res && u->zn.have && u->zn.avail) {   /* cuSKY native Z: the dual form: Z from the primal X' */
         zn_free_blocks(zn_Z, zn_nb); zn_Z = NULL; char why_[300]; why_[0] = 0;
-        if (!u->zn.x_native) snprintf(why_, sizeof why_, "the dual form: the original Z is the solved problem's primal, which BRISK returned polished (not the iterate's)");
+        int zn_fromcap = 0;
+        if (!u->zn.x_native) {   /* v5: the returned X' is polished: the captured point's own X', mapped as BRISK maps X */
+            const PSOrig *Oc_ = NULL; double **Xc_ = zn_xcap_to_dual_stage(u, &Oc_, why_, sizeof why_);
+            if (Xc_) { zn_Z = zn_dual(u->dual, Xc_, Oc_, why_, sizeof why_); zn_free_blocks(Xc_, Oc_->nblk); zn_fromcap = 1; }
+        }
         else zn_Z = zn_dual(u->dual, Xo, O, why_, sizeof why_);
-        if (zn_Z) { zn_nb = u->dual->nblk; zn_note_map(&u->zn, "dual form: the original Z = the solved problem's primal X' of the same point (Z_k = X'_sdpmap(k), LP slots from the nonnegative block, free pairs 0)"); }
+        if (zn_Z) { zn_nb = u->dual->nblk; zn_note_map(&u->zn, zn_fromcap ? "dual form: the original Z = the solved problem's primal X' of the CAPTURED point (the returned X' is a polish of it): Xcap mapped as BRISK maps X (the postsolve's T X~ T', the trace-bound slack dropped, the free elimination's LP layout), then Z_k = X'_sdpmap(k), LP slots from the nonnegative block, free pairs 0" : "dual form: the original Z = the solved problem's primal X' of the same point (Z_k = X'_sdpmap(k), LP slots from the nonnegative block, free pairs 0)"); }
         else zn_cap_unavail(&u->zn, why_);
     }
 ''', "before")
@@ -363,13 +457,238 @@ static double **zn_dual(const PSDual *D, double **Xp, const PSOrig *Op, char *wh
     }
     return Z;
 }
+/* v5: append to a fixed buffer, clamped (the lift's text and its JSON) */
+static int zn_app(char *b, size_t cap, const char *fmt, ...) {   /* 0: did not fit (the text is rolled back) */
+    const size_t l = strlen(b);
+    if (l + 1 >= cap) return 0;
+    va_list ap; va_start(ap, fmt); const int w = vsnprintf(b + l, cap - l, fmt, ap); va_end(ap);
+    if (w < 0 || (size_t)w >= cap - l) { b[l] = 0; return 0; }
+    return 1;
+}
+#define ZN_APPJ(...) do { if (!zn_app(fj, sizeof cz->frj, __VA_ARGS__)) cz->frj_trunc = 1; } while (0)
+/* v4/v5: facial reduction (postsolve.c): X_o = T X~ T', T the cumulative basis of block o (n_o x n_c, full column rank,
+ * not orthonormal in general: deletions select, rank-one faces add w_r T_p to T_r, faces combine columns by N; the
+ * presolve maps every data matrix to T' M T, presolve.c block_rank1_reduce / block_face_reduce / block_delete_indices).
+ * The reduced slack carries Z~ = T' Z T only: Z off the face is not determined by the reduced problem. The
+ * PSD-preserving lift Z_o = M Z~ M', M = T (T'T)^{-1}, has T' Z_o T = Z~, Z_o >= 0 whenever Z~ >= 0, Z_o v = 0 for v
+ * orthogonal to range(T), and <X_o, Z_o> = <X~, Z~> for the same point (T' M = I). It is computed as Z_o = F F',
+ * F = T (G^{-1} L), G = T'T = U'U and Z~ = L L' (Cholesky factors; F is the PSD certificate); when Z~ has no Cholesky
+ * factor, Z_o = T W T', W = G^{-1} Z~ G^{-1} (no clipping). An LP block's basis is a selection with scaling:
+ * z_o[i] = z~_c / t_ic (z_o >= 0 for z~ >= 0, t > 0). A block the reduction removed entirely has Z_o = 0 (X_o = 0 there).
+ * v5: self-checks per lifted block (timed apart): max|T' Z_o T - Z~| / max|Z~|, and the orientation of T against BRISK's
+ * own postsolve of the returned X, max|T X~ T' - X_o| / max|X_o|; the basis is written to <CUSKY_ZNATIVE>.basis
+ * ("block_o row_orig col_cur value", 1-based, non-identity blocks) for the independent checker. */
+static double **zn_fr_lift(Run *u, char *why, size_t wn) {
+    const Problem *P = &u->P; const PSOrig *O = u->O; const Postsolve *ps = P->ps;
+    const int nbo = O->nblk, nbl = P->nblk;
+    CuskyZnCap *cz = &u->zn;
+    double **Zc = cz->Z;
+    int *cur = malloc(sizeof(int) * (nbo + 1)); double **Z = zn_zero_blocks(O);
+    if (!cur || !Z || !Zc) { snprintf(why, wn, "the facial-reduction lift: out of memory"); free(cur); if (Z) zn_free_blocks(Z, nbo); return NULL; }
+    for (int o = 0; o < nbo; o++) cur[o] = -1;
+    for (int k = 0; k < nbl; k++) { const int o = ps->cur2orig[k]; if (o < 0 || o >= nbo) { snprintf(why, wn, "the facial-reduction lift: block %d maps to no block", k + 1); free(cur); zn_free_blocks(Z, nbo); return NULL; } cur[o] = k; }
+    char *lb = cz->lift, *fj = cz->frj;
+    const char *zfile = getenv("CUSKY_ZNATIVE");
+    char bpath[4096]; FILE *bf = NULL;
+    if (zfile && *zfile) { snprintf(bpath, sizeof bpath, "%s.basis", zfile); bf = fopen(bpath, "w"); }
+    cz->basis_lines = 0; cz->basis_ok = bf != NULL;
+    cz->lift_res = 0; cz->orient_res = 0; cz->have_lift_res = cz->have_orient = 0;
+    cz->nfr_identity = cz->nfr_factor = cz->nfr_cong = cz->nfr_sel = cz->nfr_removed = 0;
+    cz->frj_trunc = 0; fj[0] = 0;
+    const int xok = u->X && u->Xo && u->nXo == nbo;
+    const double t0 = wtime(); double tchk = 0; int fail = 0;
+    for (int o = 0; o < nbo && !fail; o++) {
+        const int bs = O->bs[o], no = abs(bs), k = cur[o];
+        const PSBasis *T = &ps->basis[o];
+        if (k < 0) {
+            zn_app(lb, sizeof cz->lift, "%sblock %d: removed by the reduction (Z = 0)", *lb ? "; " : "", o + 1);
+            ZN_APPJ("%s{\"block\": %d, \"type\": \"%s\", \"n_orig\": %d, \"n_cur\": 0, \"cur_block\": 0, \"method\": \"removed (Z_o = 0; X_o = 0)\"}", *fj ? ", " : "", o + 1, bs < 0 ? "lp" : "sdp", no);
+            cz->nfr_removed++; continue;
+        }
+        const int nc = P->blk[k].n;
+        if ((bs < 0) != (P->blk[k].type == BLK_LP)) { snprintf(why, wn, "the facial-reduction lift: block %d changed type", o + 1); fail = 1; break; }
+        if (T->identity) {
+            if (nc != no) { snprintf(why, wn, "the facial-reduction lift: block %d has order %d, its basis is the identity of %d", o + 1, nc, no); fail = 1; break; }
+            memcpy(Z[o], Zc[k], sizeof(double) * (bs < 0 ? (size_t)no : (size_t)no * no)); cz->nfr_identity++; continue;
+        }
+        if (T->n_orig != no || T->n_cur != nc) { snprintf(why, wn, "the facial-reduction lift: block %d: basis %d x %d against orders %d, %d", o + 1, T->n_orig, T->n_cur, no, nc); fail = 1; break; }
+        if (bf) for (int c = 0; c < nc; c++) for (int e = 0; e < T->nz[c]; e++) { if (fprintf(bf, "%d %d %d %.17g\n", o + 1, T->idx[c][e] + 1, c + 1, T->val[c][e]) < 0) cz->basis_ok = 0; cz->basis_lines++; }
+        if (bs < 0) {
+            char *used = calloc(no + 1, 1);
+            for (int c = 0; c < nc && !fail; c++) {
+                if (!used || T->nz[c] != 1 || !(T->val[c][0] > 0) || used[T->idx[c][0]]) { snprintf(why, wn, "the facial-reduction lift: LP block %d's basis is not a positive selection (not mapped)", o + 1); fail = 1; break; }
+                used[T->idx[c][0]] = 1; Z[o][T->idx[c][0]] = Zc[k][c] / T->val[c][0];
+            }
+            free(used);
+            if (!fail) {
+                zn_app(lb, sizeof cz->lift, "%sblock %d (LP): %d -> %d, selection", *lb ? "; " : "", o + 1, nc, no);
+                ZN_APPJ("%s{\"block\": %d, \"type\": \"lp\", \"n_orig\": %d, \"n_cur\": %d, \"cur_block\": %d, \"method\": \"selection (z_o[i] = z~_c / t_ic, 0 elsewhere)\"}", *fj ? ", " : "", o + 1, no, nc, k + 1);
+                cz->nfr_sel++;
+            }
+            continue;
+        }
+        double *Td = calloc((size_t)no * nc + 1, sizeof(double)), *G = malloc(sizeof(double) * ((size_t)nc * nc + 1)), *L = malloc(sizeof(double) * ((size_t)nc * nc + 1));
+        double *F = malloc(sizeof(double) * ((size_t)no * nc + 1));
+        if (!Td || !G || !L || !F) { free(Td); free(G); free(L); free(F); snprintf(why, wn, "the facial-reduction lift: out of memory (block %d, %d x %d)", o + 1, no, nc); fail = 1; break; }
+        for (int c = 0; c < nc; c++) for (int e = 0; e < T->nz[c]; e++) Td[T->idx[c][e] + (size_t)c * no] = T->val[c][e];
+        const double one = 1.0, zero = 0.0; int info = 0;
+        BL(dsyrk_)("U", "T", &nc, &no, &one, Td, &no, &zero, G, &nc);              /* G = T'T (upper) */
+        double dev = 0; for (int j = 0; j < nc; j++) for (int i = 0; i <= j; i++) { const double v = fabs(G[i + (size_t)j * nc] - (i == j ? 1.0 : 0.0)); if (v > dev) dev = v; }
+        BL(dpotrf_)("U", &nc, G, &nc, &info);
+        if (info) { snprintf(why, wn, "the facial-reduction lift: block %d's basis is not of full column rank (Cholesky of T'T failed at %d)", o + 1, info); free(Td); free(G); free(L); free(F); fail = 1; break; }
+        memcpy(L, Zc[k], sizeof(double) * (size_t)nc * nc);
+        int infz = 0; BL(dpotrf_)("L", &nc, L, &nc, &infz);
+        const char *how, *hj;
+        if (!infz) {
+            for (int j = 1; j < nc; j++) for (int i = 0; i < j; i++) L[i + (size_t)j * nc] = 0.0;      /* (the strict upper triangle) */
+            BL(dpotrs_)("U", &nc, &nc, G, &nc, L, &nc, &info);                     /* L <- G^{-1} L */
+            BL(dgemm_)("N", "N", &no, &nc, &nc, &one, Td, &no, L, &nc, &zero, F, &no);   /* F = T G^{-1} L */
+            BL(dsyrk_)("L", "N", &no, &nc, &one, F, &no, &zero, Z[o], &no);          /* Z_o = F F' (lower) */
+            for (int j = 0; j < no; j++) for (int i = 0; i < j; i++) Z[o][i + (size_t)j * no] = Z[o][j + (size_t)i * no];
+            how = "factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L)"; hj = "factor"; cz->nfr_factor++;
+        } else {
+            memcpy(L, Zc[k], sizeof(double) * (size_t)nc * nc);
+            BL(dpotrs_)("U", &nc, &nc, G, &nc, L, &nc, &info);                     /* L <- G^{-1} Z~ */
+            for (int j = 0; j < nc; j++) for (int i = 0; i < j; i++) { const double t = L[i + (size_t)j * nc]; L[i + (size_t)j * nc] = L[j + (size_t)i * nc]; L[j + (size_t)i * nc] = t; }
+            BL(dpotrs_)("U", &nc, &nc, G, &nc, L, &nc, &info);                     /* L <- G^{-1} Z~ G^{-1} */
+            BL(dgemm_)("N", "N", &no, &nc, &nc, &one, Td, &no, L, &nc, &zero, F, &no);   /* F = T W */
+            BL(dgemm_)("N", "T", &no, &no, &nc, &one, F, &no, Td, &no, &zero, Z[o], &no);   /* Z_o = T W T' */
+            for (int j = 0; j < no; j++) for (int i = 0; i < j; i++) { const double v = 0.5 * (Z[o][i + (size_t)j * no] + Z[o][j + (size_t)i * no]); Z[o][i + (size_t)j * no] = Z[o][j + (size_t)i * no] = v; }
+            how = "congruence (Z~ has no Cholesky factor: Z_o = T (T'T)^{-1} Z~ (T'T)^{-1} T', no clipping)"; hj = "congruence"; cz->nfr_cong++;
+        }
+        /* v5 self-checks: T' Z_o T against Z~ (F = Z_o T, L = T' F); BRISK's postsolve of the returned X against T X~ T' */
+        const double tc0 = wtime();
+        BL(dgemm_)("N", "N", &no, &nc, &no, &one, Z[o], &no, Td, &no, &zero, F, &no);
+        BL(dgemm_)("T", "N", &nc, &nc, &no, &one, Td, &no, F, &no, &zero, L, &nc);
+        double rmax = 0, zmax = 0;
+        for (size_t q = 0; q < (size_t)nc * nc; q++) { const double d = fabs(L[q] - Zc[k][q]); if (d > rmax) rmax = d; if (fabs(Zc[k][q]) > zmax) zmax = fabs(Zc[k][q]); }
+        const double ires = zmax > 0 ? rmax / zmax : rmax;
+        if (ires > cz->lift_res) cz->lift_res = ires;
+        cz->have_lift_res = 1;
+        double ores = -1;
+        if (xok && u->Xo[o] && u->X[k]) {
+            double *Xm = malloc(sizeof(double) * ((size_t)no * no + 1));
+            if (Xm) {
+                BL(dgemm_)("N", "N", &no, &nc, &nc, &one, Td, &no, u->X[k], &nc, &zero, F, &no);   /* F = T X~ */
+                BL(dgemm_)("N", "T", &no, &no, &nc, &one, F, &no, Td, &no, &zero, Xm, &no);       /* T X~ T' */
+                double dm = 0, xm = 0;
+                for (size_t q = 0; q < (size_t)no * no; q++) { const double d = fabs(Xm[q] - u->Xo[o][q]); if (d > dm) dm = d; if (fabs(u->Xo[o][q]) > xm) xm = fabs(u->Xo[o][q]); }
+                ores = xm > 0 ? dm / xm : dm;
+                if (ores > cz->orient_res) cz->orient_res = ores;
+                cz->have_orient = 1;
+                free(Xm);
+            }
+        }
+        tchk += wtime() - tc0;
+        zn_app(lb, sizeof cz->lift, "%sblock %d: %d -> %d, %s, max|T'T - I| %.1e", *lb ? "; " : "", o + 1, nc, no, how, dev);
+        char ob[48]; if (ores >= 0) snprintf(ob, sizeof ob, "%.3e", ores); else snprintf(ob, sizeof ob, "null");
+        ZN_APPJ("%s{\"block\": %d, \"type\": \"sdp\", \"n_orig\": %d, \"n_cur\": %d, \"cur_block\": %d, \"method\": \"%s\", \"max_abs_TtT_minus_I\": %.3e, \"lift_identity_residual\": %.3e, \"orientation_residual\": %s}",
+               *fj ? ", " : "", o + 1, no, nc, k + 1, hj, dev, ires, ob);
+        free(Td); free(G); free(L); free(F);
+    }
+    if (bf && fclose(bf) != 0) cz->basis_ok = 0;
+    free(cur);
+    cz->t_lcheck = tchk;
+    cz->t_lift = wtime() - t0 - tchk;
+    if (fail) { zn_free_blocks(Z, nbo); return NULL; }
+    return Z;
+}
+/* v4: the free-variable elimination outside the dual form (freeelim.c, free_elim_post): the SDP blocks are the file's, the
+ * LP blocks are compacted (file slot lpoff[k] + l -> reduced slot lpmap or -1): z back to the file's layout, z = 0 on the
+ * dropped slots (an eliminated free variable has no slack: its dual equation is in the residual) */
+static double **zn_fe(const PSFreeElim *F, double **Zr, const PSOrig *Or, const PSOrig *Of, char *why, size_t wn) {
+    if (Or->nblk != Of->nblk || F->nblk != Of->nblk) { snprintf(why, wn, "the free elimination: %d blocks reduced, %d in the file", Or->nblk, Of->nblk); return NULL; }
+    double **Z = zn_zero_blocks(Of);
+    if (!Z) { snprintf(why, wn, "the free elimination: out of memory"); return NULL; }
+    for (int k = 0; k < Of->nblk; k++) {
+        const int n = abs(Of->bs[k]), nr = abs(Or->bs[k]);
+        if (Of->bs[k] > 0) {
+            if (Or->bs[k] != Of->bs[k]) { snprintf(why, wn, "the free elimination: SDP block %d changed order", k + 1); zn_free_blocks(Z, Of->nblk); return NULL; }
+            memcpy(Z[k], Zr[k], sizeof(double) * (size_t)n * n); continue;
+        }
+        if (F->lpmap && F->lpoff[k + 1] - F->lpoff[k] == n) {
+            for (int l = 0; l < n; l++) { const int c = F->lpmap[F->lpoff[k] + l]; if (c >= 0 && c < nr) Z[k][l] = Zr[k][c]; }
+        } else {
+            if (nr != n) { snprintf(why, wn, "the free elimination: LP block %d has %d slots, the file %d", k + 1, nr, n); zn_free_blocks(Z, Of->nblk); return NULL; }
+            memcpy(Z[k], Zr[k], sizeof(double) * n);
+        }
+    }
+    return Z;
+}
+/* v5: the dual form when the returned X' is a polish of the captured point: the original Z is the solved primal of the
+ * captured point itself (Xcap, the interior-point method's own X'), mapped as BRISK maps X up to the dual stage: the
+ * postsolve (X_o = T X~ T' on a reduced block, the LP selections, 0 on a removed block; the identity otherwise), the
+ * trace-bound slack's block dropped, the free elimination's LP layout (the SDP blocks unchanged; the dual form's
+ * eliminated free pairs are not read by zn_dual). Returns the blocks on *Oout (the problem at the dual stage). */
+static double **zn_xcap_to_dual_stage(Run *u, const PSOrig **Oout, char *why, size_t wn) {
+    const Problem *P = &u->P; const PSOrig *O = u->O; const Postsolve *ps = P->ps; CuskyZnCap *cz = &u->zn;
+    if (!cz->Xcap || cz->nred != P->nblk) { snprintf(why, wn, "the dual form: the captured point's X' was not kept (the returned X' is polished)"); return NULL; }
+    if (ps && (ps->mom || (ps->chordal && ps->nch > 0))) { snprintf(why, wn, "the dual form with a chordal conversion: not mapped"); return NULL; }
+    const int nbo = O->nblk;
+    double **X = zn_zero_blocks(O); int *cur = malloc(sizeof(int) * (nbo + 1));
+    if (!X || !cur) { snprintf(why, wn, "the dual form: out of memory"); free(cur); if (X) zn_free_blocks(X, nbo); return NULL; }
+    for (int o = 0; o < nbo; o++) cur[o] = -1;
+    for (int k = 0; k < P->nblk; k++) {
+        const int o = ps && ps->cur2orig ? ps->cur2orig[k] : k;
+        if (o < 0 || o >= nbo) { snprintf(why, wn, "the dual form: block %d maps to no block", k + 1); free(cur); zn_free_blocks(X, nbo); return NULL; }
+        cur[o] = k;
+    }
+    int fail = 0;
+    for (int o = 0; o < nbo && !fail; o++) {
+        const int bs = O->bs[o], no = abs(bs), k = cur[o];
+        if (k < 0) continue;                                     /* (removed: X = 0) */
+        const PSBasis *T = ps && ps->basis ? &ps->basis[o] : NULL;
+        const int nc = P->blk[k].n; const double *Xk = cz->Xcap[k];
+        if ((bs < 0) != (P->blk[k].type == BLK_LP) || !Xk) { snprintf(why, wn, "the dual form: block %d changed type", o + 1); fail = 1; break; }
+        if (!T || T->identity) {
+            if (nc != no) { snprintf(why, wn, "the dual form: block %d has order %d, the problem before the postsolve %d", o + 1, nc, no); fail = 1; break; }
+            memcpy(X[o], Xk, sizeof(double) * (bs < 0 ? (size_t)no : (size_t)no * no)); continue;
+        }
+        if (T->n_orig != no || T->n_cur != nc) { snprintf(why, wn, "the dual form: block %d: basis %d x %d against orders %d, %d", o + 1, T->n_orig, T->n_cur, no, nc); fail = 1; break; }
+        if (bs < 0) { for (int c = 0; c < nc; c++) for (int e = 0; e < T->nz[c]; e++) X[o][T->idx[c][e]] += T->val[c][e] * Xk[c]; continue; }
+        double *Td = calloc((size_t)no * nc + 1, sizeof(double)), *F = malloc(sizeof(double) * ((size_t)no * nc + 1));
+        if (!Td || !F) { free(Td); free(F); snprintf(why, wn, "the dual form: out of memory (block %d)", o + 1); fail = 1; break; }
+        for (int c = 0; c < nc; c++) for (int e = 0; e < T->nz[c]; e++) Td[T->idx[c][e] + (size_t)c * no] = T->val[c][e];
+        const double one = 1.0, zero = 0.0;
+        BL(dgemm_)("N", "N", &no, &nc, &nc, &one, Td, &no, Xk, &nc, &zero, F, &no);      /* F = T X~ */
+        BL(dgemm_)("N", "T", &no, &no, &nc, &one, F, &no, Td, &no, &zero, X[o], &no);    /* X_o = T X~ T' */
+        for (int j = 0; j < no; j++) for (int i = 0; i < j; i++) { const double v = 0.5 * (X[o][i + (size_t)j * no] + X[o][j + (size_t)i * no]); X[o][i + (size_t)j * no] = X[o][j + (size_t)i * no] = v; }
+        free(Td); free(F);
+    }
+    free(cur);
+    if (fail) { zn_free_blocks(X, nbo); return NULL; }
+    int nb = nbo; const PSOrig *Oc = O;
+    if (u->Otb) { free(X[nbo - 1]); X[nbo - 1] = NULL; nb = nbo - 1; Oc = u->Otb; }
+    if (u->fe) {
+        double **Xf = zn_fe(u->fe, X, Oc, u->Ofile, why, wn);
+        zn_free_blocks(X, nb);
+        if (!Xf) return NULL;
+        X = Xf; Oc = u->Ofile;
+    }
+    *Oout = Oc;
+    return X;
+}
 /* P -> O: the identity when the presolve recorded no change of blocks (no facial reduction, no chordal conversion, the
  * same blocks); facial reduction leaves Z off the face undetermined; the chordal forms are not mapped in this version */
 static double **zn_p2o(Run *u, int *nbo) {
     const Problem *P = &u->P; const PSOrig *O = u->O; const Postsolve *ps = P->ps;
     char why[300]; why[0] = 0;
-    if (ps) for (int k = 0; k < ps->nblk_orig && !why[0]; k++)
-        if (ps->basis && !ps->basis[k].identity) snprintf(why, sizeof why, "facial reduction changed block %d: the native Z is determined only on the face (off the face it depends on the rebuilt duals)", k + 1);
+    if (u->dual) {   /* v4: the dual form: the original Z is the solved primal X', taken at the dual stage after BRISK's own
+                      * maps of X (which include facial reduction's X = T X~ T'): nothing of the capture is used here */
+        zn_note_map(&u->zn, "postsolve stage: not used (dual form: the original Z is built from the solved primal at the dual stage, after BRISK's maps of X, facial reduction's X = T X~ T' included)");
+        return NULL;
+    }
+    int fr = 0;
+    if (ps) for (int k = 0; k < ps->nblk_orig; k++) if (ps->basis && !ps->basis[k].identity) fr = 1;
+    if (ps && ps->cur2orig && !(ps->mom || (ps->chordal && ps->nch > 0))) for (int k = 0; k < P->nblk; k++) if (ps->cur2orig[k] != k) fr = 1;
+    if (!fr && ps && !(ps->mom || (ps->chordal && ps->nch > 0)) && P->nblk != O->nblk) fr = 1;
+    if (fr && ps && (ps->mom || (ps->chordal && ps->nch > 0))) snprintf(why, sizeof why, "facial reduction together with a chordal conversion: not mapped");
+    else if (fr) {   /* v4: the PSD-preserving lift of the reduced native slack */
+        double **Z = zn_fr_lift(u, why, sizeof why);
+        if (Z) { *nbo = O->nblk; zn_free_blocks(u->zn.Z, u->zn.nb); u->zn.Z = NULL; u->zn.nb = 0;
+                 zn_note_map(&u->zn, "facial reduction: PSD-preserving lift Z_o = M Z~ M', M = T (T'T)^{-1} (T the cumulative basis, X_o = T X~ T'; T' Z_o T = Z~, <X_o, Z_o> = <X~, Z~>), LP z_o = T (T'T)^{-1} z~, a removed block 0");
+                 return Z; }
+    }
     if (!why[0] && ps && ps->mom) {
         /* the moment form: the solved problem's primal holds the original Z (and y); BRISK's polishes act on it */
         if (!u->zn.x_native) snprintf(why, sizeof why, "the moment-form chordal conversion: the original Z is the solved problem's primal, which BRISK returned polished (not the iterate's)");
@@ -454,6 +773,19 @@ static void zn_json_str(FILE *f, const char *s) {
 }
 /* CUSKY_ZNATIVE=<file>: the native Z on the problem as read (the -x format, nonzeros of the upper triangle) and
  * <file>.meta.json; without a native Z only the metadata is written */
+/* v4: matrices on the solved problem P (block sizes and types from the capture), the -x format; the line count */
+static int zn_write_red(const char *path, const CuskyZnCap *c, double **M, long *lines) {
+    FILE *f = fopen(path, "w"); *lines = 0;
+    if (!f) return 0;
+    for (int k = 0; k < c->nred; k++) {
+        const int n = c->redn[k]; const double *A = M[k];
+        if (!A) continue;
+        if (c->redt[k] != 0) { for (int i = 0; i < n; i++) if (A[i] != 0) { fprintf(f, "%d %d %d %.17g\n", k + 1, i + 1, i + 1, A[i]); (*lines)++; } }
+        else for (int j = 0; j < n; j++) for (int i = 0; i <= j; i++) { const double v = A[i + (size_t)j * n]; if (v != 0) { fprintf(f, "%d %d %d %.17g\n", k + 1, i + 1, j + 1, v); (*lines)++; } }
+    }
+    const int bad = ferror(f);
+    return fclose(f) == 0 && !bad;
+}
 static void zn_output(const char *zf, const PSOrig *O, Run *u, const char *status_text) {
     CuskyZnCap *c = &u->zn;
     char why[700]; why[0] = 0;
@@ -473,15 +805,43 @@ static void zn_output(const char *zf, const PSOrig *O, Run *u, const char *statu
             const int bad = ferror(f); if (fclose(f) != 0 || bad) snprintf(why, sizeof why, "writing %s failed (disk full?)", zf);
         }
     }
+    /* v4: the native Z on the solved problem and the captured point's X there (Z_native_reduced, X_captured_reduced) */
+    char rz[4096], rx[4096]; long rzl = 0, rxl = 0; int rok = 0;
+    snprintf(rz, sizeof rz, "%s.reduced", zf); snprintf(rx, sizeof rx, "%s.xcap.reduced", zf);
+    if (c->have && c->Zred && c->Xcap && c->redn) rok = zn_write_red(rz, c, c->Zred, &rzl) && zn_write_red(rx, c, c->Xcap, &rxl);
+    const int lifted = strstr(c->maps, "PSD-preserving lift") != NULL;
     char mf[4096]; snprintf(mf, sizeof mf, "%s.meta.json", zf);
     FILE *m = fopen(mf, "w");
     if (!m) { fprintf(stderr, "cuSKY native Z: cannot write %s\n", mf); return; }
-    fprintf(m, "{\n \"format\": \"cusky-native-z/1\",\n \"native_z_available\": %s,\n", why[0] ? "false" : "true");
+    fprintf(m, "{\n \"format\": \"cusky-native-z/3\",\n \"native_z_available\": %s,\n", why[0] ? "false" : "true");
+    fprintf(m, " \"z_kind\": \"%s\",\n", why[0] ? "none" : lifted ? "psd_lifted (derived from the IPM's reduced Z; not uniquely determined off the face)" : "native (the IPM's Z, mapped by exact maps)");
     fprintf(m, " \"reason\": "); zn_json_str(m, why[0] ? why : ""); fprintf(m, ",\n");
     fprintf(m, " \"file\": "); zn_json_str(m, zf); fprintf(m, ",\n \"file_lines\": %ld,\n", why[0] ? 0L : lines);
     fprintf(m, " \"source\": {\"point\": "); zn_json_str(m, c->src); fprintf(m, ", \"iteration\": %d, \"x\": ", c->it); zn_json_str(m, c->xsrc);
     fprintf(m, ", \"y\": \"the point's own y (bitwise the stored point's)\", \"z\": \"the point's own Z, times the internal scale cs, symmetrized, mapped as listed\"},\n");
     fprintf(m, " \"maps\": "); zn_json_str(m, c->maps); fprintf(m, ",\n \"status\": "); zn_json_str(m, status_text ? status_text : "");
+    fprintf(m, ",\n \"x_native\": %s, \"x_polished\": %s, \"x_z_same_iterate\": %s", c->x_native ? "true" : "false", c->xpol ? "true" : "false", c->xpol ? "false" : "true");
+    fprintf(m, ",\n \"complementarity\": {\"captured_point_reduced\": %.17g, \"returned_x_reduced\": %.17g, \"note\": \"<X, Z> on the solved problem P: the captured point's own X, and the returned X; the lift and the exact maps keep <X, Z>\"}", c->comp_cap, c->comp_ret);
+    fprintf(m, ",\n \"lift\": "); zn_json_str(m, c->lift); fprintf(m, ", \"t_lift_s\": %.6f", c->t_lift);
+    /* v5: the lift's self-checks, per block, the basis file, the corrections and the limitations */
+    if (lifted) {
+        fprintf(m, ",\n \"t_lift_check_s\": %.6f", c->t_lcheck);
+        if (c->have_lift_res) fprintf(m, ", \"lift_identity_residual\": %.3e", c->lift_res); else fprintf(m, ", \"lift_identity_residual\": null");
+        if (c->have_orient) fprintf(m, ", \"orientation_residual\": %.3e", c->orient_res); else fprintf(m, ", \"orientation_residual\": null");
+        fprintf(m, ",\n \"lift_counts\": {\"identity\": %d, \"factor\": %d, \"congruence\": %d, \"lp_selection\": %d, \"removed\": %d}", c->nfr_identity, c->nfr_factor, c->nfr_cong, c->nfr_sel, c->nfr_removed);
+        fprintf(m, ",\n \"lift_blocks\": [%s], \"lift_blocks_truncated\": %s", c->frj, c->frj_trunc ? "true" : "false");
+        char bp[4096]; snprintf(bp, sizeof bp, "%s.basis", zf);
+        fprintf(m, ",\n \"basis\": {\"written\": %s, \"file\": ", c->basis_ok ? "true" : "false"); zn_json_str(m, bp);
+        fprintf(m, ", \"lines\": %ld, \"format\": \"block_o row_orig col_cur value (1-based; the non-identity blocks of the postsolve's problem; X_o = T X~ T')\"}", c->basis_lines);
+    }
+    fprintf(m, ",\n \"postsolve_problem_is_file\": %s", (u->Otb || u->fe || u->dual || u->alg || u->sym || u->sign || u->aff || u->maff) ? "false" : "true");
+    fprintf(m, ",\n \"corrections\": \"none: no eigenvalue clipping, no regularization, no shift (Z~ symmetrized as (Z~ + Z~')/2 and scaled by cs, as BRISK writes X)\"");
+    if (lifted) fprintf(m, ",\n \"limitations\": \"facial reduction: the reduced problem determines Z only through T' Z T; the lift is the canonical PSD extension (zero on the orthogonal complement of range(T)); C - A*(y) - Z need not vanish off the face (the duals of the removed constraints are BRISK's rebuilt ones)\"");
+    if (c->have_tbw) fprintf(m, ",\n \"trace_bound_multiplier\": %.17g", c->tbw);
+    fprintf(m, ",\n \"reduced\": {\"available\": %s, \"z_file\": ", rok ? "true" : "false"); zn_json_str(m, rz);
+    fprintf(m, ", \"z_lines\": %ld, \"x_file\": ", rzl); zn_json_str(m, rx); fprintf(m, ", \"x_lines\": %ld, \"blocks\": [", rxl);
+    for (int k = 0; k < c->nred && c->redn; k++) fprintf(m, "%s{\"block\": %d, \"n\": %d, \"type\": \"%s\"}", k ? ", " : "", k + 1, c->redn[k], c->redt[k] == 0 ? "sdp" : c->redt[k] == 1 ? "lp" : "other");
+    fprintf(m, "]}");
     fprintf(m, ",\n \"blocks\": [");
     for (int k = 0; k < O->nblk; k++) fprintf(m, "%s{\"block\": %d, \"n\": %d, \"type\": \"%s\", \"native\": %s}", k ? ", " : "", k + 1, abs(O->bs[k]), O->bs[k] < 0 ? "lp" : "sdp", why[0] ? "false" : "true");
     fprintf(m, "]\n}\n");

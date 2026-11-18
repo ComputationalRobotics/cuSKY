@@ -156,6 +156,42 @@ def main():
                    check=True, capture_output=True)
     rc = json.load(open(out))
     ok(rc["valid"] is False and rc["native_z"]["valid"] is False, "CLI: malformed X -> invalid, native invalid")
+
+    # --- v5 (2026-11-18): the independent basis check of the facial-reduction lift. Block 1 (order 4) reduced to order 2 by
+    # a non-orthonormal T (X_o = T X~ T'), block 2 kept (identity), the LP block's 2 slots reduced to 1 by the selection
+    # x_o[0] = 2 x~ (t = 2). Z_o = T G^{-1} Z~ G^{-1} T' (G = T'T), z_o[0] = z~ / 2.
+    T1 = np.array([[1.0, 0.0], [1.0, 0.5], [0.0, 1.0], [-1.0, 2.0]])
+    rb = [('s', 2), ('s', 3), ('l', 1)]
+    g = rng.standard_normal((2, 2)); Zt1 = g @ g.T + 0.1 * np.eye(2); g = rng.standard_normal((3, 3)); Zt2 = g @ g.T
+    g = rng.standard_normal((2, 2)); Xt1 = g @ g.T; g = rng.standard_normal((3, 3)); Xt2 = g @ g.T
+    zt3, xt3 = np.array([0.7]), np.array([0.3])
+    G1 = T1.T @ T1; W1 = np.linalg.solve(G1, np.linalg.solve(G1, Zt1).T)
+    Zo = [T1 @ W1 @ T1.T, Zt2.copy(), np.array([zt3[0] / 2, 0.0])]
+    Xo = [T1 @ Xt1 @ T1.T, Xt2.copy(), np.array([2 * xt3[0], 0.0])]
+    bd = os.path.join(d, "lift"); write_blocks(bd + ".Zn", blocks, Zo); write_blocks(bd + ".X", blocks, Xo)
+    write_blocks(bd + ".Zn.reduced", rb, [Zt1, Zt2, zt3]); write_blocks(bd + ".Zn.xcap.reduced", rb, [Xt1, Xt2, xt3])
+    with open(bd + ".Zn.basis", "w") as f:
+        for c in range(2):
+            for i in range(4):
+                if T1[i, c] != 0: f.write(f"1 {i + 1} {c + 1} {T1[i, c]:.17g}\n")
+        f.write("3 1 1 2\n")
+    lmeta = dict(native_z_available=True, x_native=True, x_polished=False, postsolve_problem_is_file=True,
+                 reduced=dict(available=True, z_file=bd + ".Zn.reduced", x_file=bd + ".Zn.xcap.reduced", z_lines=nlines(bd + ".Zn.reduced"),
+                              x_lines=nlines(bd + ".Zn.xcap.reduced"), blocks=[dict(block=1, n=2, type="sdp"), dict(block=2, n=3, type="sdp"), dict(block=3, n=1, type="lp")]),
+                 basis=dict(written=True, file=bd + ".Zn.basis", lines=nlines(bd + ".Zn.basis")),
+                 lift_blocks=[dict(block=1, type="sdp", n_orig=4, n_cur=2, cur_block=1, method="factor"), dict(block=3, type="lp", n_orig=2, n_cur=1, cur_block=3, method="selection")])
+    Zl = dc.read_brisk_blocks(bd + ".Zn", P.blocks); Xl = dc.read_brisk_blocks(bd + ".X", P.blocks)
+    bc = dc.basis_check(lmeta, P, Xl, Zl); w = bc.get("worst", {})
+    ok(bc.get("valid") and all(w[k] <= 1e-12 for k in ("lift_identity", "formula", "off_face", "orientation", "lp_selection")) and w["identity_blocks"] == 0.0,
+       f"basis check: an exact lift passes ({ {k: f'{v:.1e}' for k, v in w.items()} })")
+    v = np.array([1.0, -1.0, 0.5, 0.0]); v -= T1 @ np.linalg.solve(G1, T1.T @ v)        # v orthogonal to range(T)
+    Zbad = [Zl[0] + 1e-3 * np.outer(v, v), Zl[1], Zl[2]]
+    bc2 = dc.basis_check(lmeta, P, Xl, Zbad); w2 = bc2["worst"]
+    ok(w2["off_face"] > 1e-6 and w2["lift_identity"] <= 1e-12, f"basis check: Z off the face detected (off_face {w2['off_face']:.1e}), T'ZT unchanged")
+    Xbad = [T1[:, ::-1] @ Xt1 @ T1[:, ::-1].T, Xl[1], Xl[2]]
+    ok(dc.basis_check(lmeta, P, Xbad, Zl)["worst"]["orientation"] > 1e-3, "basis check: a wrongly oriented X detected")
+    ok(dc.basis_check(dict(lmeta, postsolve_problem_is_file=False), P, Xl, Zl).get("applicable") is False, "basis check: not applicable after later stages")
+    ok(dc.basis_check(dict(lmeta, basis=dict(lmeta["basis"], lines=99)), P, Xl, Zl).get("valid") is False, "basis check: a basis file of the wrong length fails closed")
     print(f"test_dimacs_check: {len(fails)} failure(s)" + (": " + "; ".join(fails) if fails else ""))
     return 1 if fails else 0
 

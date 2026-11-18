@@ -438,6 +438,7 @@ def check_native(P, X, y, Zn, Zr, s, zmeta):
                dimacs_minus_reconstructed=[a - b for a, b in zip(e, er)],
                lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=lz[kz][2], lmax_abs_Z=max(v[1] for v in lz),
                err4_rounding_bound=lz[kz][2] / (1 + nr["C_max"]),
+               psd_pass=bool(lminZ >= -10.0 * lz[kz][2]), psd_margin_over_rounding=(lminZ / lz[kz][2] if lz[kz][2] > 0 else None),
                XZ=XZn, XZ_abs_sum=xz_abs,
                Rd_fro=rd, Rd_fro_blocks=rdk, Rd_max_abs=rdmax,
                Zn_fro=math.sqrt(zn2), Zr_fro=math.sqrt(zr2), Rd_rel_to_Zr_fro=rd / max(math.sqrt(zr2), 1e-300),
@@ -472,6 +473,131 @@ def culorads_log_info(path):
 
 class _Done(Exception):
     pass
+
+
+def reduced_check(meta, nz):
+    """cuSKY native-Z metadata v2 (2026-11-18): the native Z on the solved (reduced) problem and the captured point's X there.
+    Reports lambda_min of the reduced native Z (its PSD-ness, the source of the lift's), <X_cap, Z_red> recomputed against
+    the solver's value, and the complementarity of the returned X with the exported Z (native_z.XZ) against it: the lift and
+    the exact maps keep <X, Z> for the same point, so the two agree unless the returned X is a polish of the point."""
+    rd = meta["reduced"]
+    blocks = [("s" if b["type"] == "sdp" else "l", int(b["n"])) for b in rd["blocks"]]
+    out = dict(blocks=len(blocks))
+    try:
+        for key, fk, lk in (("Z", "z_file", "z_lines"), ("X", "x_file", "x_lines")):
+            with open(rd[fk], "rb") as f: nl = sum(c.count(b"\n") for c in iter(lambda: f.read(1 << 24), b""))
+            if nl != rd[lk]: return dict(valid=False, reason=f"{rd[fk]}: {nl} lines, metadata {rd[lk]}")
+        Zr = read_brisk_blocks(rd["z_file"], blocks); Xc = read_brisk_blocks(rd["x_file"], blocks)
+    except (OSError, ValueError, KeyError) as ex:
+        return dict(valid=False, reason=f"{type(ex).__name__}: {ex}")
+    lz = [eig_info(B) for B in Zr]; k = int(np.argmin([v[0] for v in lz])) if lz else 0
+    comp = math.fsum(float(np.sum(a * b)) for a, b in zip(Xc, Zr))
+    sol = (meta.get("complementarity") or {}).get("captured_point_reduced")
+    out.update(valid=True, lmin_Z_reduced=(lz[k][0] if lz else None), eig_rounding_Z_reduced=(lz[k][2] if lz else None),
+               psd_pass_reduced=(bool(lz[k][0] >= -10.0 * lz[k][2]) if lz else None),
+               comp_captured_reduced=comp, comp_captured_solver=sol,
+               comp_captured_rel_diff=(abs(comp - sol) / max(1e-300, abs(sol)) if sol not in (None, 0) else None),
+               comp_returned_reduced_solver=(meta.get("complementarity") or {}).get("returned_x_reduced"))
+    if nz and nz.get("valid") and "XZ" in nz:
+        out.update(comp_returned_original=nz["XZ"], comp_returned_vs_captured_rel=(abs(nz["XZ"] - comp) / max(1e-300, abs(comp)) if comp else None))
+    return out
+
+
+def read_basis(path, nlines):
+    """cuSKY native-Z v5 basis file: lines "block_o row_orig col_cur value" (1-based). Returns {block_o: (rows, cols, vals)}
+    (0-based indices); fails closed on a line count other than the metadata's."""
+    with open(path, "rb") as f: nl = sum(c.count(b"\n") for c in iter(lambda: f.read(1 << 24), b""))
+    if nl != nlines: raise ValueError(f"{path}: {nl} lines, metadata {nlines}")
+    a = np.loadtxt(path, ndmin=2) if nl else np.zeros((0, 4))
+    if a.size and a.shape[1] != 4: raise ValueError(f"{path}: {a.shape[1]} columns")
+    out = {}
+    for o in (np.unique(a[:, 0]).astype(int) if a.size else []):
+        s = a[:, 0] == o
+        out[int(o)] = (a[s, 1].astype(np.int64) - 1, a[s, 2].astype(np.int64) - 1, a[s, 3])
+    return out
+
+
+def basis_check(meta, P, X, Zn, y=None):
+    """Independent check of the facial-reduction lift (cuSKY native-Z v5) where the postsolve's problem is the problem as
+    read (no later stage): from the exported basis T (X_o = T X~ T'), the reduced native Z~ and the captured point's X~,
+    per block of the problem as read:
+      lift identity   max|T' Z_o T - Z~| / max|Z~|            (the lift reproduces the reduced slack on the face);
+      formula         max|Z_o - T G^{-1} Z~ G^{-1} T'| / max|Z_o|, G = T'T (solves, no inverse);
+      off the face    max|Z_o - Q Q' Z_o Q Q'| / max|Z_o|, Q an orthonormal basis of range(T) (Z_o v = 0 for v orthogonal);
+      orientation     max|T X~cap T' - X_o| / max|X_o|, X_o the returned X (0 up to rounding when the returned X is the
+                      captured point's own: x_native true and not polished);
+    identity blocks: Z_o = Z~ and X_o = X~cap exactly; a removed block: Z_o = 0; an LP selection: z_o = z~ / t.
+    With y: the dual equality residual Rd = C - A*(y) - Z_o of each lifted block split by the orthogonal projector QQ' onto
+    range(T): on the face ||Q' Rd Q||_F (the reduced problem's own residual, in orthonormal coordinates) and off it
+    (the rest, sqrt(||Rd||_F^2 - ||Q' Rd Q||_F^2): the part the reduced problem does not determine), and ||T' Rd T||_F (the
+    reduced residual in the solver's coordinates)."""
+    if not (meta.get("basis") or {}).get("written") or meta.get("postsolve_problem_is_file") is not True:
+        return dict(applicable=False, reason="no basis file, or the postsolve's problem is not the problem as read (later stages: the in-solver self-checks apply)")
+    rd = meta.get("reduced") or {}
+    try:
+        T = read_basis(meta["basis"]["file"], int(meta["basis"]["lines"]))
+        rblocks = [("s" if b["type"] == "sdp" else "l", int(b["n"])) for b in rd["blocks"]]
+        Zr = read_brisk_blocks(rd["z_file"], rblocks); Xc = read_brisk_blocks(rd["x_file"], rblocks)
+    except (OSError, ValueError, KeyError) as ex:
+        return dict(applicable=True, valid=False, reason=f"{type(ex).__name__}: {ex}")
+    lb = {int(b["block"]): b for b in meta.get("lift_blocks", [])}
+    t0 = time.time(); worst = dict(lift_identity=0.0, formula=0.0, off_face=0.0, orientation=0.0, identity_blocks=0.0, lp_selection=0.0)
+    Zrec = None
+    if y is not None:
+        Cd = P.C(); Ay = P.Aty(np.asarray(y, float).ravel()); Zrec = [Cd[k] - Ay[k] for k in range(len(P.blocks))]; del Ay
+    split = dict(Rd_on_face_fro2=0.0, Rd_off_face_fro2=0.0, Rd_reduced_TtRdT_fro2=0.0)
+    blocks = []
+    rel = lambda a, s: float(a) / s if s > 0 else float(a)
+    for o, (kind, n) in enumerate(P.blocks, start=1):
+        b = lb.get(o)
+        if b is None:                                       # identity block: the reduced block of the same order, same position
+            continue
+        k = int(b["cur_block"])
+        if k == 0:
+            v = float(np.max(np.abs(Zn[o - 1]))) if Zn[o - 1].size else 0.0
+            worst["identity_blocks"] = max(worst["identity_blocks"], v); blocks.append(dict(block=o, method="removed", max_abs_Z=v)); continue
+        rows, cols, vals = T.get(o, (np.zeros(0, int), np.zeros(0, int), np.zeros(0)))
+        nc = rblocks[k - 1][1]
+        if kind == 'l':
+            z = np.zeros(n); x = np.zeros(n)
+            for r, c, v in zip(rows, cols, vals): z[r] = Zr[k - 1][c] / v; x[r] = Xc[k - 1][c] * v
+            e = rel(np.max(np.abs(z - Zn[o - 1])), np.max(np.abs(Zn[o - 1])) if Zn[o - 1].size else 0)
+            worst["lp_selection"] = max(worst["lp_selection"], e); blocks.append(dict(block=o, method="lp selection", rel=e)); continue
+        Td = np.zeros((n, nc)); Td[rows, cols] = vals
+        Zo, Zt, Xt = Zn[o - 1], Zr[k - 1], Xc[k - 1]
+        G = Td.T @ Td
+        li = rel(np.max(np.abs(Td.T @ Zo @ Td - Zt)), np.max(np.abs(Zt)))
+        W = np.linalg.solve(G, np.linalg.solve(G, Zt).T)          # G^{-1} Z~ G^{-1} (G, Z~ symmetric)
+        fo = rel(np.max(np.abs(Zo - Td @ W @ Td.T)), np.max(np.abs(Zo)))
+        Q, _ = np.linalg.qr(Td)
+        PZP = Q @ ((Q.T @ Zo @ Q) @ Q.T)
+        of = rel(np.max(np.abs(Zo - PZP)), np.max(np.abs(Zo)))
+        rsplit = {}
+        if Zrec is not None:
+            Rd = Zrec[o - 1] - Zo; tot = float(np.sum(Rd * Rd)); on = Q.T @ Rd @ Q; on2 = float(np.sum(on * on)); tr = Td.T @ Rd @ Td
+            rsplit = dict(Rd_fro=math.sqrt(tot), Rd_on_face_fro=math.sqrt(on2), Rd_off_face_fro=math.sqrt(max(0.0, tot - on2)), Rd_TtRdT_fro=float(np.linalg.norm(tr)))
+            split["Rd_on_face_fro2"] += on2; split["Rd_off_face_fro2"] += max(0.0, tot - on2); split["Rd_reduced_TtRdT_fro2"] += float(np.sum(tr * tr))
+            del Rd, on, tr
+        orr = rel(np.max(np.abs(Td @ Xt @ Td.T - X[o - 1])), np.max(np.abs(X[o - 1])))
+        for key, v in (("lift_identity", li), ("formula", fo), ("off_face", of), ("orientation", orr)): worst[key] = max(worst[key], v)
+        blocks.append(dict(block=o, n_orig=n, n_cur=nc, cur_block=k, method=b.get("method"), max_abs_TtT_minus_I=float(np.max(np.abs(G - np.eye(nc)))),
+                           lift_identity=li, formula=fo, off_face=of, orientation=orr, **rsplit))
+        del Td, G, W, Q, PZP
+    # the identity blocks: the remaining reduced blocks in order against the remaining blocks of the problem as read
+    lifted = set(lb); used = {int(b["cur_block"]) for b in lb.values() if int(b["cur_block"]) > 0}
+    rest_o = [o for o in range(1, len(P.blocks) + 1) if o not in lifted]; rest_k = [k for k in range(1, len(rblocks) + 1) if k not in used]
+    if len(rest_o) == len(rest_k):
+        for o, k in zip(rest_o, rest_k):
+            if Zn[o - 1].shape != Zr[k - 1].shape: worst["identity_blocks"] = float("inf"); continue
+            worst["identity_blocks"] = max(worst["identity_blocks"], float(np.max(np.abs(Zn[o - 1] - Zr[k - 1]))) if Zr[k - 1].size else 0.0)
+    else:
+        worst["identity_blocks"] = float("inf")
+    out = dict(applicable=True, valid=True, worst=worst, blocks=blocks, x_native=meta.get("x_native"), x_polished=meta.get("x_polished"),
+               seconds=time.time() - t0)
+    if Zrec is not None:
+        out["residual_split_lifted_blocks"] = dict(Rd_on_face_fro=math.sqrt(split["Rd_on_face_fro2"]), Rd_off_face_fro=math.sqrt(split["Rd_off_face_fro2"]),
+                                                   Rd_TtRdT_fro=math.sqrt(split["Rd_reduced_TtRdT_fro2"]))
+    return out
 
 
 def read_native_z(path, meta_path, P):
@@ -535,6 +661,10 @@ def main():
                         res.update(check(P, X, y)); res["native_z"] = dict(valid=False, reason=why, metadata=zmeta, file=a.native_z)
                     else:
                         res.update(check(P, X, y, Zn, zmeta)); res["native_z"]["file"] = a.native_z
+                    if zmeta and (zmeta.get("reduced") or {}).get("available"):
+                        res["native_z"]["reduced_check"] = reduced_check(zmeta, res.get("native_z"))
+                        if Zn is not None and zmeta.get("lift_blocks") is not None:
+                            res["native_z"]["basis_check"] = basis_check(zmeta, P, X, Zn, y)
                     raise _Done
             else:
                 X, y, extra = read_culorads(a.culorads, P, a.dual_sign)
