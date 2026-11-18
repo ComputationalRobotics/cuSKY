@@ -1,0 +1,44 @@
+BRISK 1.6.5
+presolve: sign symmetry: 8 generator(s), reduction not applied: too small a gain (1.14 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+presolve: algebra symmetry: block 1: 2 -> 2x1; 0.00s
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/truss1.dat-s: m = 6, 6 SDP blocks (max n = 2), 2 LP variables, read 0.00s
+Schur routes: 16 sparse-sparse, 7 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+   the semidefinite blocks are second-order cones (5 of order 2, 0 with arrow data): solved by the SOCP solver (-conesolver 0: by the semidefinite solver)
+   SOCP solver: OPTIMAL, 8 iterations, 0.00 s (its errors: pinf 3.3e-09 dinf 8.3e-09 gap -2.5e-10)
+   (errors on the file data: 2.5e-09 0.0e+00 0.0e+00 1.6e-10 -2.5e-10 3.7e-09; reduced problem 3.7e-09)
+status: OPTIMAL   iterations: 8
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -8.9999962943e+00
+  primal obj <C,X> = 8.9999962943e+00   dual obj b'y = 8.9999962989e+00
+  DIMACS errors: 2.5e-09 0.0e+00 0.0e+00 1.6e-10 -2.5e-10 3.7e-09
+  (errors of the original problem, Z = C - A'y; presolved problem: gap -2.47e-10 pinf 3.29e-09 dinf 8.28e-09 compl 4.30e-09)
+direction: NT
+(solver setup 0.000s)
+time: total 0.003s (read 0.002, presolve+analysis 0.001) | schur 0.000  chol/solve 0.000  dense 0.000  step 0.000  postsolve 0.000  setup 0.000  other 0.002
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   6 equality constraints, 7 semidefinite blocks (largest of order 2)
+  Preprocessing:     symmetry reduction (block diagonalisation): blocks 7 -> 6, nonnegative variables 0 -> 2
+  Solve:             the SOCP solver (each semidefinite block is equivalent to a second-order cone), 8 iterations
+  Time:              0.00 s (presolve 0.00, solve and re-solves 0.00; reading the file 0.00 s more)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 8.9999962943e+00, dual b'y = 8.9999962989e+00
+  DIMACS errors:     pinf 2.5e-09, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 1.6e-10, gap -2.5e-10, compl 3.7e-09
+Solved to DIMACS error 3.7e-09
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY profile: brisk_solve                     1 calls      0.002 s
+cuSKY profile: remove_dependent_rows           1 calls      0.000 s
+cuSKY profile: postsolve                       1 calls      0.000 s
+cuSKY profile: ps_lammin_tol                  26 calls      0.000 s
+cuSKY profile: schol_factor                   10 calls      0.000 s
+cuSKY profile: facial_reduction                1 calls      0.000 s
+cuSKY profile: ps_measure_xc                   1 calls      0.000 s
+cuSKY profile: lifted_faces                    1 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s
+cuSKY profile: ps_lammin                       4 calls      0.000 s

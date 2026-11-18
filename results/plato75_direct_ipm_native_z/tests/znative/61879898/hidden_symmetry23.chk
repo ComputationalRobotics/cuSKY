@@ -1,0 +1,2 @@
+dimacs_check: native Z: INVALID (native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented)
+dimacs_check: max |DIMACS| 3.59e-09: 1.49e-15 0.00e+00 0.00e+00 3.59e-09 -6.68e-11 -6.68e-11 | BRISK-normalized max 6.68e-11 | <C,X> 6.5953392267e+01 b'y 6.5953392276e+01

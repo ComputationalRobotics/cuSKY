@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/hamming_9_5_6.mat",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 53761,
+  "psd_blocks": 1,
+  "psd_max": 512,
+  "psd_sum": 512,
+  "psd_sizes": "512",
+  "lp_size": 0,
+  "nnz_C": 77568,
+  "nnz_A": 54272,
+  "duplicates_coalesced": 130816,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 154624.0
+ },
+ "seconds_read": 1.3887596130371094,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/hamming_9_5_6",
+ "valid": true,
+ "CX": -85.33333337183109,
+ "by": -85.3333333391842,
+ "dimacs": [
+  3.810551874039501e-10,
+  0.0,
+  0.0,
+  0.0,
+  -1.901760871266905e-10,
+  1.8886301837944595e-10
+ ],
+ "max_abs_dimacs": 3.810551874039501e-10,
+ "dimacs_brisk_norm": [
+  3.810551874039501e-10,
+  0.0,
+  0.0,
+  0.0,
+  -1.901760871266905e-10,
+  1.8886301837944595e-10
+ ],
+ "max_abs_dimacs_brisk_norm": 3.810551874039501e-10,
+ "lmin_X": 4.0589746903852763e-13,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.8947806295476518e-14,
+ "lmax_abs_X": 0.16666666674178982,
+ "lmin_Z": 1.112563313081468e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 1.2935035759177594e-11,
+ "lmax_abs_Z": 113.777777783313,
+ "XZ": 3.24214848301807e-08,
+ "XZ_abs_sum": 200.00000011729855,
+ "rp_norm2": 7.621103748079002e-10,
+ "AX_rounding_scale": 2.590520391860866e-14,
+ "trace_X": 1.0000000007621144,
+ "y_norm2": 253.98679297118414,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 154624.0
+ },
+ "seconds_check": 0.05876612663269043,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.810551874039501e-10,
+   0.0,
+   2.2804507793102878e-09,
+   0.0,
+   -1.901760871266905e-10,
+   1.9485836628534563e-10
+  ],
+  "max_abs_dimacs": 2.2804507793102878e-09,
+  "dimacs_brisk_norm": [
+   3.810551874039501e-10,
+   0.0,
+   2.9496533928023125e-14,
+   0.0,
+   -1.901760871266905e-10,
+   1.9485836628534563e-10
+  ],
+  "max_abs_dimacs_brisk_norm": 3.810551874039501e-10,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.2804507793102878e-09,
+   0.0,
+   0.0,
+   5.995347905899683e-12
+  ],
+  "lmin_Z": 5.427069536451978e-09,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 1.2935035759183407e-11,
+  "lmax_abs_Z": 113.77777778336413,
+  "err4_rounding_bound": 6.467517879591704e-12,
+  "XZ": 3.345068622095937e-08,
+  "XZ_abs_sum": 200.0000001162049,
+  "Rd_fro": 4.5609015586205756e-09,
+  "Rd_fro_blocks": [
+   4.5609015586205756e-09
+  ],
+  "Rd_max_abs": 4.958167210133979e-11,
+  "Zn_fro": 1977.363880485124,
+  "Zr_fro": 1977.363880484362,
+  "Rd_rel_to_Zr_fro": 2.306556523882376e-12,
+  "Rd_over_1_plus_Cmax": 2.2804507793102878e-09,
+  "Rd_over_1_plus_C1": 2.9496533928023125e-14,
+  "C_fro": 393.22258327822425,
+  "Rd_over_1_plus_Cfro": 1.1569356379062891e-11,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/hamming_9_5_6.Zn",
+   "file_lines": 131328,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 7,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 512,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/hamming_9_5_6.Zn"
+ },
+ "seconds_total": 1.722597599029541
+}

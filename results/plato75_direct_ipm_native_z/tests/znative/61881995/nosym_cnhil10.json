@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/cnhil10.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 5005,
+  "psd_blocks": 1,
+  "psd_max": 220,
+  "psd_sum": 220,
+  "psd_sizes": "220",
+  "lp_size": 0,
+  "nnz_C": 0,
+  "nnz_A": 24310,
+  "duplicates_coalesced": 0,
+  "b_max": 1.666666666666667,
+  "b_1": 71.87777777777778,
+  "C_max": 0.0,
+  "C_1": 0.0
+ },
+ "seconds_read": 0.022778749465942383,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/nosym_cnhil10",
+ "valid": true,
+ "CX": 0.0,
+ "by": -1.8339646497903866e-09,
+ "dimacs": [
+  3.311405022058824e-16,
+  1.2094302721570676e-09,
+  0.0,
+  4.316853738095572e-10,
+  1.83396464642696e-09,
+  1.8339646531740245e-09
+ ],
+ "max_abs_dimacs": 1.8339646531740245e-09,
+ "dimacs_brisk_norm": [
+  1.2116743486722333e-17,
+  4.425419504767438e-11,
+  0.0,
+  4.316853738095572e-10,
+  1.83396464642696e-09,
+  1.8339646531740245e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 1.8339646531740245e-09,
+ "lmin_X": -3.2251473924188473e-09,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.0417834280073484e-13,
+ "lmax_abs_X": 2.1326252082612056,
+ "lmin_Z": -4.316853738095572e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.521038849179904e-14,
+ "lmax_abs_Z": 0.5160795282615073,
+ "XZ": 1.8339646565374511e-09,
+ "XZ_abs_sum": 1.4429891144601235,
+ "rp_norm2": 8.830413392156865e-16,
+ "AX_rounding_scale": 4.586815800102519e-16,
+ "trace_X": 20.421324953119516,
+ "y_norm2": 0.550427257718862,
+ "norms": {
+  "b_max": 1.666666666666667,
+  "b_1": 71.87777777777778,
+  "C_max": 0.0,
+  "C_1": 0.0
+ },
+ "seconds_check": 0.00774693489074707,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.311405022058824e-16,
+   1.2094302721570676e-09,
+   7.034408197498274e-09,
+   0.0,
+   1.83396464642696e-09,
+   1.151897616943926e-08
+  ],
+  "max_abs_dimacs": 1.151897616943926e-08,
+  "dimacs_brisk_norm": [
+   1.2116743486722333e-17,
+   4.425419504767438e-11,
+   7.034408197498274e-09,
+   0.0,
+   1.83396464642696e-09,
+   1.151897616943926e-08
+  ],
+  "max_abs_dimacs_brisk_norm": 1.151897616943926e-08,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   7.034408197498274e-09,
+   -4.316853738095572e-10,
+   0.0,
+   9.685011516265235e-09
+  ],
+  "lmin_Z": 4.257433101278321e-11,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.521038851496652e-14,
+  "lmax_abs_Z": 0.5160795287357666,
+  "err4_rounding_bound": 2.521038851496652e-14,
+  "XZ": 1.1518976190564656e-08,
+  "XZ_abs_sum": 1.4429891241451351,
+  "Rd_fro": 7.034408197498274e-09,
+  "Rd_fro_blocks": [
+   7.034408197498274e-09
+  ],
+  "Rd_max_abs": 4.742597425888562e-10,
+  "Zn_fro": 1.0064359450625497,
+  "Zr_fro": 1.0064359429823306,
+  "Rd_rel_to_Zr_fro": 6.9894246589142065e-09,
+  "Rd_over_1_plus_Cmax": 7.034408197498274e-09,
+  "Rd_over_1_plus_C1": 7.034408197498274e-09,
+  "C_fro": 0.0,
+  "Rd_over_1_plus_Cfro": 7.034408197498274e-09,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/nosym_cnhil10.Zn",
+   "file_lines": 24310,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 13,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 220,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/nosym_cnhil10.Zn"
+ },
+ "seconds_total": 0.11478662490844727
+}

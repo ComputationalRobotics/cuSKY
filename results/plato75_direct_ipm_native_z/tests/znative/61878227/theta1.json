@@ -1,0 +1,94 @@
+{
+ "problem": "/n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/theta1.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 104,
+  "psd_blocks": 1,
+  "psd_max": 50,
+  "psd_sum": 50,
+  "psd_sizes": "50",
+  "lp_size": 0,
+  "nnz_C": 1275,
+  "nnz_A": 153,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 2500.0
+ },
+ "seconds_read": 0.0037195682525634766,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61878227/theta1",
+ "valid": true,
+ "CX": -22.99999999652385,
+ "by": -22.999999996534076,
+ "dimacs": [
+  4.0098615009773085e-15,
+  0.0,
+  0.0,
+  2.1464651010147935e-09,
+  2.1754702061910786e-13,
+  2.127515067505971e-13
+ ],
+ "max_abs_dimacs": 2.1464651010147935e-09,
+ "dimacs_brisk_norm": [
+  4.0098615009773085e-15,
+  0.0,
+  0.0,
+  1.716485486617188e-12,
+  2.1754702061910786e-13,
+  2.127515067505971e-13
+ ],
+ "max_abs_dimacs_brisk_norm": 1.716485486617188e-12,
+ "lmin_X": 1.2503921881934885e-12,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 9.708333586958278e-15,
+ "lmax_abs_X": 0.8744489504922754,
+ "lmin_Z": -4.292930202029587e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 6.8889295048374e-13,
+ "lmax_abs_Z": 62.04996070193466,
+ "XZ": 9.999320815801127e-12,
+ "XZ_abs_sum": 44.00000691203435,
+ "rp_norm2": 8.019723001954617e-15,
+ "AX_rounding_scale": 5.1070274488252656e-15,
+ "trace_X": 0.999999999999992,
+ "y_norm2": 205.19410701564902,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 2500.0
+ },
+ "seconds_check": 0.010619401931762695,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: the native Z could not be mapped to the problem as read (0 blocks against 1)",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "the native Z could not be mapped to the problem as read (0 blocks against 1)",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61878227/theta1.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 8,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 50,
+     "type": "sdp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61878227/theta1.Zn"
+ },
+ "seconds_total": 0.06482863426208496
+}

@@ -1,0 +1,94 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48mc.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 3000,
+  "psd_blocks": 1,
+  "psd_max": 3000,
+  "psd_sum": 3000,
+  "psd_sizes": "3000",
+  "lp_size": 0,
+  "nnz_C": 9000,
+  "nnz_A": 3000,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 3000.0,
+  "C_max": 2.0,
+  "C_1": 12000.0
+ },
+ "seconds_read": 0.011106014251708984,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61878227/G48mc",
+ "valid": true,
+ "CX": -11999.999940872298,
+ "by": -11999.999940877453,
+ "dimacs": [
+  2.432376777795247e-14,
+  0.0,
+  0.0,
+  6.569171701212327e-09,
+  2.1478338381930528e-13,
+  2.2004964842571286e-13
+ ],
+ "max_abs_dimacs": 6.569171701212327e-09,
+ "dimacs_brisk_norm": [
+  1.6210441704733402e-17,
+  0.0,
+  0.0,
+  1.642156078963168e-12,
+  2.1478338381930528e-13,
+  2.2004964842571286e-13
+ ],
+ "max_abs_dimacs_brisk_norm": 1.642156078963168e-12,
+ "lmin_X": 1.8510580612324557e-09,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.998397422396826e-09,
+ "lmax_abs_X": 2999.9939622815014,
+ "lmin_Z": -1.970751510363698e-08,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.664535245972535e-12,
+ "lmax_abs_Z": 3.999999980292487,
+ "XZ": 5.281411585844609e-09,
+ "XZ_abs_sum": 11999.999881749636,
+ "rp_norm2": 4.864753555590494e-14,
+ "AX_rounding_scale": 2.6645352459713884e-12,
+ "trace_X": 3000.000000000002,
+ "y_norm2": 219.08902192264117,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 3000.0,
+  "C_max": 2.0,
+  "C_1": 12000.0
+ },
+ "seconds_check": 3.9472546577453613,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: the symmetry reduction: its map of the native Z is not implemented",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "the symmetry reduction: its map of the native Z is not implemented",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61878227/G48mc.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 11,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 3000,
+     "type": "sdp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61878227/G48mc.Zn"
+ },
+ "seconds_total": 9.402076005935669
+}

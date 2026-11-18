@@ -395,7 +395,8 @@ def check(P, X, y, Zn=None, zmeta=None):
                trace_X=float(sum(np.trace(B) if B.ndim == 2 else np.sum(B) for B in X)), y_norm2=float(np.linalg.norm(y)),
                norms=nr, seconds_check=time.time() - t0)
     if Zn is not None:
-        res["native_z"] = check_native(P, X, y, Zn, Z, dict(CX=CX, by=by, rp=rp, lx=lx, lz=lz, xz=XZ, den=den, nr=nr), zmeta)
+        cfro = math.sqrt(sum(float(np.sum(B * B)) for B in Cd))
+        res["native_z"] = check_native(P, X, y, Zn, Z, dict(CX=CX, by=by, rp=rp, lx=lx, lz=lz, xz=XZ, den=den, nr=nr, C_fro=cfro), zmeta)
         res["seconds_check"] = time.time() - t0
     return res
 
@@ -441,6 +442,7 @@ def check_native(P, X, y, Zn, Zr, s, zmeta):
                Rd_fro=rd, Rd_fro_blocks=rdk, Rd_max_abs=rdmax,
                Zn_fro=math.sqrt(zn2), Zr_fro=math.sqrt(zr2), Rd_rel_to_Zr_fro=rd / max(math.sqrt(zr2), 1e-300),
                Rd_over_1_plus_Cmax=rd / (1 + nr["C_max"]), Rd_over_1_plus_C1=rd / (1 + nr["C_1"]),
+               C_fro=s.get("C_fro"), Rd_over_1_plus_Cfro=(rd / (1 + s["C_fro"]) if s.get("C_fro") is not None else None),
                note="Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro")
     if zmeta is not None: out["metadata"] = zmeta
     return out

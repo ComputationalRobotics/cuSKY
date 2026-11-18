@@ -1,0 +1,31 @@
+test_znative: 2026-11-18T13:12:24-05:00 holygpu7c26202.rc.fas.harvard.edu job 61878227 build d2 (4fe47c2d0fe1de45); NVIDIA A100-SXM4-40GB
+== Z2/Z1 problems whose presolve changes nothing
+PASS Z1 control1: the solve with the export = without (identical (51 lines after removing times))
+FAIL Z2 control1: native False, source 'the restoration candidate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 7.50e-09; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as read (0 bl
+PASS Z1 theta1: the solve with the export = without (identical (44 lines after removing times))
+FAIL Z2 theta1: native False, source 'the best iterate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 2.15e-09; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as read (0 bl
+PASS Z1 arch0: the solve with the export = without (identical (59 lines after removing times))
+FAIL Z2 arch0: native False, source 'the restoration candidate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 1.36e-08; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as read (0 bl
+PASS Z1 truss1: the solve with the export = without (identical (42 lines after removing times))
+FAIL Z2 truss1: native False, source 'the restoration candidate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 6.80e-09; cuSKY native Z: unavailable: the *-algebra block diagonalisation: its map of the native Z 
+PASS Z1 mcp250-1: the solve with the export = without (identical (47 lines after removing times))
+FAIL Z2 mcp250-1: native False, source 'the restoration candidate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 1.35e-09; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as read (0 bl
+PASS Z1 theta3: the solve with the export = without (identical (47 lines after removing times))
+FAIL Z2 theta3: native False, source 'the best iterate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 2.59e-09; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as read (0 bl
+PASS Z1 G48mc: the solve with the export = without (identical (55 lines after removing times))
+FAIL Z2 G48mc: native False, source 'the restoration candidate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 6.57e-09; cuSKY native Z: unavailable: the symmetry reduction: its map of the native Z is not implem
+PASS Z1 theta12: the solve with the export = without (identical (46 lines after removing times))
+FAIL Z2 theta12: native False, source 'the best iterate', err3 -1, file vs -z differ; native max -1.00e+00 reconstructed max 9.87e-08; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as read (0 bl
+== Z3 a point stopped early: the iterate's own Z has a dual residual
+FAIL Z3 control1 -maxit 4: native False (the final iterate) err3 native -1 vs reconstructed 0.0; ||Rd||_F -1.000e+00; solver: gap 1.37e-02 pinf 9.70e+01 dinf 1.69e-02 compl 1.63e-01); cuSKY native Z: unavailable: the native Z could not be mapped to the problem as 
+FAIL Z3 theta3 -maxit 4: native False (the final iterate) err3 native -1 vs reconstructed 0.0; ||Rd||_F -1.000e+00; solver: gap 7.53e-08 pinf 5.10e-16 dinf 7.12e-02 compl 1.05e-02); cuSKY native Z: unavailable: the native Z could not be mapped to the problem as 
+FAIL Z3 G48mc -maxit 4: native False (the final iterate) err3 native -1 vs reconstructed 0.0; ||Rd||_F -1.000e+00; solver: gap 7.16e-07 pinf 6.52e-16 dinf 1.44e-02 compl 3.90e-03); cuSKY native Z: unavailable: the symmetry reduction: its map of the native Z is 
+== Z4 a SeDuMi .mat input; the embedding's native free pairs
+FAIL Z4 torusg3-15: native False (native-Z unavailable: the native Z could not be mapped to the problem as read (0 blocks against 1)) err3 -1, max native -1.00e+00 vs reconstructed 9.33e-09; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as 
+FAIL Z4 NH2-.1A1.STO6G.r14: native False (native-Z unavailable: the native Z could not be mapped to the problem as read (0 blocks against 22)) err3 -1, max native -1.00e+00 vs reconstructed 3.40e-09; cuSKY native Z: unavailable: the native Z could not be mapped to the problem as 
+== Z5 presolve stages this version does not map: unavailable, nothing written
+PASS Z5 hidden_symmetry23: native False: native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented
+PASS Z5 band120: native False: native-Z unavailable: the native Z could not be mapped to the problem as read (0 blocks against 1)
+PASS Z5 1dc.1024: native False: native-Z unavailable: the symmetry reduction: its map of the native Z is not implemented
+PASS Z5 swissroll: native False: native-Z unavailable: the native Z could not be mapped to the problem as read (0 blocks against 1)
+test_znative: 12 passed, 13 failed (2026-11-18T13:15:16-05:00)

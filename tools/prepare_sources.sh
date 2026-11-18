@@ -13,4 +13,6 @@ python3 -I $ROOT/tools/apply_asm_hooks.py $ROOT/brisk
 python3 -I $ROOT/tools/apply_dense_hooks.py $ROOT/brisk
 python3 -I $ROOT/tools/apply_cpu_hooks.py $ROOT/brisk
 python3 -I $ROOT/tools/apply_policy_hooks.py $ROOT/brisk
+python3 -I $ROOT/tools/apply_direct_hooks.py $ROOT/brisk     # the Direct-IPM experiment: CUSKY_DIRECT_ONLY=1 (off by default)
+python3 -I $ROOT/tools/apply_znative_hooks.py $ROOT/brisk    # the Direct-IPM experiment: CUSKY_ZNATIVE=<file> (off by default)
 echo "prepare_sources: brisk/ = BRISK 1.6.5 + cuSKY hooks"

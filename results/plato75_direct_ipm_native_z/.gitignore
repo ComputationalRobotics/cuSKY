@@ -1,0 +1,5 @@
+# solution matrices of the tests (large; reproducible with the scripts): not in the repository
+*.X
+*.y
+*.Zn
+*.Zr

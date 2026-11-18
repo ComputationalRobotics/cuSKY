@@ -1,0 +1,147 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/trto5.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 3280,
+  "psd_blocks": 1,
+  "psd_max": 1761,
+  "psd_sum": 1761,
+  "psd_sizes": "1761",
+  "lp_size": 3280,
+  "nnz_C": 2,
+  "nnz_A": 24158,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 3280.0,
+  "C_max": 1.0,
+  "C_1": 2.5
+ },
+ "seconds_read": 0.022379159927368164,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/trto5",
+ "valid": true,
+ "CX": -12799.994824852842,
+ "by": -12799.99482222419,
+ "dimacs": [
+  7.20699622910798e-10,
+  4.1839837867986134e-08,
+  0.0,
+  3.1949587181371615e-09,
+  -1.0267776934100285e-10,
+  -1.0272379431676371e-10
+ ],
+ "max_abs_dimacs": 4.1839837867986134e-08,
+ "dimacs_brisk_norm": [
+  4.3931705145431145e-13,
+  2.550432055348134e-11,
+  0.0,
+  1.825690696078378e-09,
+  -1.0267776934100285e-10,
+  -1.0272379431676371e-10
+ ],
+ "max_abs_dimacs_brisk_norm": 1.825690696078378e-09,
+ "lmin_X": -8.367967573597227e-08,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 5.142636799102885e-07,
+ "lmax_abs_X": 1315183.2579296737,
+ "lmin_Z": -6.389917436274323e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 1.821537647522384e-08,
+ "lmax_abs_Z": 46584.192337439745,
+ "XZ": -2.629830794811938e-06,
+ "XZ_abs_sum": 500270219.51987255,
+ "rp_norm2": 1.441399245821596e-09,
+ "AX_rounding_scale": 5.677661768439571e-10,
+ "trace_X": 1315989.3453258814,
+ "y_norm2": 930.6185980560815,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 3280.0,
+  "C_max": 1.0,
+  "C_1": 2.5
+ },
+ "seconds_check": 1.3137707710266113,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   7.20699622910798e-10,
+   4.1839837867986134e-08,
+   2.485624563877347e-07,
+   0.0,
+   -1.0267776934100285e-10,
+   3.598142753913412e-07
+  ],
+  "max_abs_dimacs": 3.598142753913412e-07,
+  "dimacs_brisk_norm": [
+   4.3931705145431145e-13,
+   2.550432055348134e-11,
+   1.4203568936441983e-07,
+   0.0,
+   -1.0267776934100285e-10,
+   3.598142753913412e-07
+  ],
+  "max_abs_dimacs_brisk_norm": 3.598142753913412e-07,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.485624563877347e-07,
+   -3.1949587181371615e-09,
+   0.0,
+   3.59916999185658e-07
+  ],
+  "lmin_Z": 6.120571427545182e-10,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 1.8215376475226527e-08,
+  "lmax_abs_Z": 46584.19233744661,
+  "err4_rounding_bound": 9.107688237613263e-09,
+  "XZ": 0.009211601539164251,
+  "XZ_abs_sum": 500270219.5290867,
+  "Rd_fro": 4.971249127754694e-07,
+  "Rd_fro_blocks": [
+   2.9382012378387345e-07,
+   4.010023862293682e-07
+  ],
+  "Rd_max_abs": 7.0140231400728226e-09,
+  "Zn_fro": 225141.84795982004,
+  "Zr_fro": 225141.84795974882,
+  "Rd_rel_to_Zr_fro": 2.2080520226712632e-12,
+  "Rd_over_1_plus_Cmax": 2.485624563877347e-07,
+  "Rd_over_1_plus_C1": 1.4203568936441983e-07,
+  "C_fro": 1.5,
+  "Rd_over_1_plus_Cfro": 1.9884996511018775e-07,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/trto5.Zn",
+   "file_lines": 13911,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 49,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 1761,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 3280,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/trto5.Zn"
+ },
+ "seconds_total": 3.075859308242798
+}

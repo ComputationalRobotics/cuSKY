@@ -1,0 +1,2 @@
+dimacs_check: native Z: INVALID (native-Z unavailable: the symmetry reduction: its map of the native Z is not implemented)
+dimacs_check: max |DIMACS| 6.57e-09: 2.43e-14 0.00e+00 0.00e+00 6.57e-09 2.15e-13 2.20e-13 | BRISK-normalized max 1.64e-12 | <C,X> -1.1999999941e+04 b'y -1.1999999941e+04

@@ -1,0 +1,130 @@
+{
+ "problem": "/n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/truss1.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 6,
+  "psd_blocks": 7,
+  "psd_max": 2,
+  "psd_sum": 13,
+  "psd_sizes": "6x2,1",
+  "lp_size": 0,
+  "nnz_C": 1,
+  "nnz_A": 25,
+  "duplicates_coalesced": 0,
+  "b_max": 2.0,
+  "b_1": 3.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 0.00774836540222168,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61879898/truss1",
+ "valid": true,
+ "CX": 8.999996293433533,
+ "by": 8.999996299830572,
+ "dimacs": [
+  5.980988874413411e-09,
+  0.0,
+  0.0,
+  0.0,
+  -3.366864124439174e-10,
+  6.7972212908418085e-09
+ ],
+ "max_abs_dimacs": 6.7972212908418085e-09,
+ "dimacs_brisk_norm": [
+  4.485741655810058e-09,
+  0.0,
+  0.0,
+  0.0,
+  -3.366864124439174e-10,
+  6.7972212908418085e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 6.7972212908418085e-09,
+ "lmin_X": 1.1365494101411855e-09,
+ "lmin_X_block": 5,
+ "eig_rounding_X": 2.9605945375213866e-15,
+ "lmax_abs_X": 8.999996293433533,
+ "lmin_Z": 2.815463417960018e-10,
+ "lmin_Z_block": 7,
+ "eig_rounding_Z": 6.251584623218105e-26,
+ "lmax_abs_Z": 9.999995973992043,
+ "XZ": 1.2914715418077143e-07,
+ "XZ_abs_sum": 35.999984678800125,
+ "rp_norm2": 1.794296662324023e-08,
+ "AX_rounding_scale": 3.996801245154976e-15,
+ "trace_X": 18.999992612138044,
+ "y_norm2": 14.982544935740355,
+ "norms": {
+  "b_max": 2.0,
+  "b_1": 3.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_check": 0.0008821487426757812,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "the *-algebra block diagonalisation: its map of the native Z is not implemented",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61879898/truss1.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 6,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 2,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 2,
+     "n": 2,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 3,
+     "n": 2,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 4,
+     "n": 2,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 5,
+     "n": 2,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 6,
+     "n": 2,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 7,
+     "n": 1,
+     "type": "sdp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61879898/truss1.Zn"
+ },
+ "seconds_total": 0.05656290054321289
+}

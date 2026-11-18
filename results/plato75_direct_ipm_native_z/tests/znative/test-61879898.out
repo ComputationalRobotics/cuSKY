@@ -1,0 +1,34 @@
+test_znative: 2026-11-18T13:18:41-05:00 holygpu7c26202.rc.fas.harvard.edu job 61879898 build d3 (0fad03eaa788d414); NVIDIA A100-SXM4-40GB
+== Z2/Z1 problems whose presolve changes nothing
+PASS Z1 control1: the solve with the export = without (identical (51 lines after removing times))
+PASS Z2 control1: native True, source 'the restoration candidate', err3 6.547902531647478e-11, file vs -z differ; native max 7.50e-09 reconstructed max 7.50e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 theta1: the solve with the export = without (identical (44 lines after removing times))
+PASS Z2 theta1: native True, source 'the best iterate', err3 1.5868610461435547e-08, file vs -z differ; native max 1.59e-08 reconstructed max 2.15e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 arch0: the solve with the export = without (identical (59 lines after removing times))
+PASS Z2 arch0: native True, source 'the restoration candidate', err3 8.695295234979597e-14, file vs -z differ; native max 1.36e-08 reconstructed max 1.36e-08; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 mcp250-1: the solve with the export = without (identical (47 lines after removing times))
+PASS Z2 mcp250-1: native True, source 'the restoration candidate', err3 2.2870563629996093e-14, file vs -z differ; native max 1.35e-09 reconstructed max 1.35e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 theta3: the solve with the export = without (identical (47 lines after removing times))
+PASS Z2 theta3: native True, source 'the best iterate', err3 3.315951054453816e-08, file vs -z differ; native max 3.32e-08 reconstructed max 2.59e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 G48mc: the solve with the export = without (identical (55 lines after removing times))
+FAIL Z2 G48mc: native True, source 'the restoration candidate', err3 1.9761604327643504e-07, file vs -z differ; native max 1.98e-07 reconstructed max 6.57e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 theta12: the solve with the export = without (identical (46 lines after removing times))
+FAIL Z2 theta12: native True, source 'the best iterate', err3 2.4681973565419864e-06, file vs -z differ; native max 2.47e-06 reconstructed max 9.87e-08; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 1dc.1024: the solve with the export = without (identical (60 lines after removing times))
+FAIL Z2 1dc.1024: native True, source 'the best iterate', err3 2.105891391048143e-06, file vs -z differ; native max 2.11e-06 reconstructed max 6.55e-08; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+PASS Z1 cnhil10: the solve with the export = without (identical (51 lines after removing times))
+PASS Z2 cnhil10: native True, source 'the restoration candidate', err3 8.605811353751428e-09, file vs -z differ; native max 1.41e-08 reconstructed max 4.02e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/t
+== Z3 a point stopped early: the iterate's own Z has a dual residual
+PASS Z3 control1 -maxit 4: native True (the final iterate) err3 native 0.027322189973808163 vs reconstructed 0.0; ||Rd||_F 5.464e-02; solver: gap 1.37e-02 pinf 9.70e+01 dinf 1.69e-02 compl 1.63e-01); cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_
+PASS Z3 theta3 -maxit 4: native True (the final iterate) err3 native 5.3774109184011145 vs reconstructed 0.0; ||Rd||_F 1.075e+01; solver: gap 7.53e-08 pinf 5.10e-16 dinf 7.12e-02 compl 1.05e-02); cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_
+PASS Z3 G48mc -maxit 4: native True (the final iterate) err3 native 0.6173156337879282 vs reconstructed 0.0; ||Rd||_F 1.852e+00; solver: gap 7.16e-07 pinf 6.52e-16 dinf 1.44e-02 compl 3.90e-03); cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_
+== Z4 a SeDuMi .mat input; the embedding's native free pairs
+PASS Z4 torusg3-15: native True () err3 1.9934405007259386e-12, max native 9.33e-09 vs reconstructed 9.33e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_
+PASS Z4 NH2-.1A1.STO6G.r14: native True () err3 3.672417190770272e-08, max native 6.36e-08 vs reconstructed 3.40e-09; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_
+PASS Z4 hamming_9_5_6: native True () err3 2.2804507793102878e-09, max native 2.28e-09 vs reconstructed 3.81e-10; cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_
+== Z5 presolve stages this version does not map: unavailable, nothing written
+PASS Z5 hidden_symmetry23: native False: native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented
+PASS Z5 band120: native False: native-Z unavailable: the moment-form chordal conversion: its map of the native Z is not implemented
+PASS Z5 truss1: native False: native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented
+PASS Z5 swissroll: native False: native-Z unavailable: facial reduction changed block 1: the native Z is determined only on the face (off the face it depends on the rebuilt duals)
+test_znative: 25 passed, 3 failed (2026-11-18T13:22:20-05:00)

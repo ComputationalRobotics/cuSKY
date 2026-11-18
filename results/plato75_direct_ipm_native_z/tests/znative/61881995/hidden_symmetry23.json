@@ -1,0 +1,94 @@
+{
+ "problem": "/n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/hidden_symmetry23.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 20,
+  "psd_blocks": 1,
+  "psd_max": 23,
+  "psd_sum": 23,
+  "psd_sizes": "23",
+  "lp_size": 0,
+  "nnz_C": 276,
+  "nnz_A": 5267,
+  "duplicates_coalesced": 0,
+  "b_max": 35.021879602913465,
+  "b_1": 185.40640018508373,
+  "C_max": 5.994112440376903,
+  "C_1": 385.0941771929264
+ },
+ "seconds_read": 0.01465916633605957,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/hidden_symmetry23",
+ "valid": true,
+ "CX": 65.95339226715528,
+ "by": 65.95339227603995,
+ "dimacs": [
+  1.4913826477197136e-15,
+  0.0,
+  0.0,
+  3.5855350096381746e-09,
+  -6.684887480383582e-11,
+  -6.684884807296808e-11
+ ],
+ "max_abs_dimacs": 3.5855350096381746e-09,
+ "dimacs_brisk_norm": [
+  2.8820043799296924e-16,
+  0.0,
+  0.0,
+  6.495211919185795e-11,
+  -6.684887480383582e-11,
+  -6.684884807296808e-11
+ ],
+ "max_abs_dimacs_brisk_norm": 6.684887480383582e-11,
+ "lmin_X": 2.2657059424539046e-09,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 4.2934477129606743e-14,
+ "lmax_abs_X": 8.406943269662783,
+ "lmin_Z": -2.5077635016317277e-08,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 4.642050994934358e-14,
+ "lmax_abs_Z": 9.08953875261792,
+ "XZ": -8.88466544779476e-09,
+ "XZ_abs_sum": 170.35323581664431,
+ "rp_norm2": 5.372240617803383e-14,
+ "AX_rounding_scale": 5.2788365708426495e-14,
+ "trace_X": 35.021879602913465,
+ "y_norm2": 3.754832980936,
+ "norms": {
+  "b_max": 35.021879602913465,
+  "b_1": 185.40640018508373,
+  "C_max": 5.994112440376903,
+  "C_1": 385.0941771929264
+ },
+ "seconds_check": 0.0008153915405273438,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "the *-algebra block diagonalisation: its map of the native Z is not implemented",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/hidden_symmetry23.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 6,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 23,
+     "type": "sdp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/hidden_symmetry23.Zn"
+ },
+ "seconds_total": 0.27040648460388184
+}
