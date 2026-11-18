@@ -1,0 +1,11 @@
+{
+ "format": "cusky-native-z/1",
+ "native_z_available": true,
+ "reason": "",
+ "file": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_nopolish.Zn",
+ "file_lines": 239,
+ "source": {"point": "the final iterate", "iteration": 7, "x": "X of the point in hand", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "moment-form chordal conversion: the original Z from the solved problem's primal X of the same point (the decomposed blocks sum_t P_t' X_t P_t, the small blocks X, the LP slacks; eliminated multipliers |a| ysc x_s)",
+ "status": "OPTIMAL",
+ "blocks": [{"block": 1, "n": 120, "type": "sdp", "native": true}]
+}

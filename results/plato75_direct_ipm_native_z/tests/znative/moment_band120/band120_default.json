@@ -1,0 +1,94 @@
+{
+ "problem": "third_party/brisk-1.6.5/examples/band120.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 120,
+  "psd_blocks": 1,
+  "psd_max": 120,
+  "psd_sum": 120,
+  "psd_sizes": "120",
+  "lp_size": 0,
+  "nnz_C": 239,
+  "nnz_A": 120,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 120.0,
+  "C_max": 0.5,
+  "C_1": 119.0
+ },
+ "seconds_read": 0.003027200698852539,
+ "solver_format": "brisk",
+ "solution": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_default",
+ "valid": true,
+ "CX": 7.939521262656513e-11,
+ "by": 6.209854852556873e-11,
+ "dimacs": [
+  0.0,
+  0.0,
+  0.0,
+  3.454469241041813e-13,
+  1.7296664098549026e-11,
+  1.729669185412464e-11
+ ],
+ "max_abs_dimacs": 1.729669185412464e-11,
+ "dimacs_brisk_norm": [
+  0.0,
+  0.0,
+  0.0,
+  4.318086551302266e-15,
+  1.7296664098549026e-11,
+  1.729669185412464e-11
+ ],
+ "max_abs_dimacs_brisk_norm": 1.729669185412464e-11,
+ "lmin_X": 3.3546383493488597e-13,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 3.1974423106667814e-12,
+ "lmax_abs_X": 119.9999999904798,
+ "lmin_Z": -5.18170386156272e-13,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.6640787242677628e-14,
+ "lmax_abs_Z": 0.9998286624914969,
+ "XZ": 1.729669185657201e-11,
+ "XZ_abs_sum": 118.99999999985852,
+ "rp_norm2": 0.0,
+ "AX_rounding_scale": 2.6423307986061128e-14,
+ "trace_X": 120.0,
+ "y_norm2": 1.8856581668457056e-07,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 120.0,
+  "C_max": 0.5,
+  "C_1": 119.0
+ },
+ "seconds_check": 0.002233266830444336,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: the moment-form chordal conversion: the original Z is the solved problem's primal, which BRISK returned polished (not the iterate's)",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "the moment-form chordal conversion: the original Z is the solved problem's primal, which BRISK returned polished (not the iterate's)",
+   "file": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_default.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 7,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 120,
+     "type": "sdp",
+     "native": false
+    }
+   ]
+  },
+  "file": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_default.Zn"
+ },
+ "seconds_total": 0.08315515518188477
+}

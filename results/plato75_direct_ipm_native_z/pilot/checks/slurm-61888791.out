@@ -1,0 +1,30 @@
+checks (Direct-IPM): solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions_pilot (logs /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/pilot/runs) -> /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/pilot/checks; checker sha256 65771f8f5dfb54ec4fe9aa2c6eed6778a6cb20e8279d57f0aae55b2268189983; 2026-11-18T13:54:10-05:00 holy8a24502.rc.fas.harvard.edu
+Direct-S4 theta102: dimacs_check: native Z: max |DIMACS| 1.06e-03: 8.88e-16 0.00e+00 1.06e-03 0.00e+00 2.59e-10 1.22e-06 | ||Rd||_ | dimacs_check: max |DIMACS| 4.40e-05: 8.88e-16 0.00e+00 0.00e+00 4.40e-
+Direct-S4 theta123: dimacs_check: native Z: max |DIMACS| 7.01e-03: 3.89e-16 0.00e+00 7.01e-03 0.00e+00 3.50e-09 1.14e-05 | ||Rd||_ | dimacs_check: max |DIMACS| 2.55e-04: 3.89e-16 0.00e+00 0.00e+00 2.55e-
+Direct-S4 swissroll: dimacs_check: native Z: INVALID (native-Z unavailable: facial reduction changed block 1: the native Z is deter | dimacs_check: max |DIMACS| 1.93e-03: 2.53e-08 1.93e-03 0.00e+00 8.75e-
+Direct-S4 1dc.1024: dimacs_check: native Z: max |DIMACS| 4.55e-02: 6.66e-16 0.00e+00 4.55e-02 0.00e+00 1.61e-10 1.47e-05 | ||Rd||_ | dimacs_check: max |DIMACS| 1.41e-03: 6.66e-16 0.00e+00 0.00e+00 1.41e-
+Direct-S6 1dc.1024: dimacs_check: native Z: max |DIMACS| 1.70e-04: 2.69e-15 0.00e+00 1.70e-04 0.00e+00 2.38e-12 5.52e-08 | ||Rd||_ | dimacs_check: max |DIMACS| 5.30e-06: 2.69e-15 0.00e+00 0.00e+00 5.30e-
+Direct-S6 theta102: dimacs_check: native Z: max |DIMACS| 2.25e-04: 1.27e-21 0.00e+00 2.25e-04 0.00e+00 3.40e-11 2.59e-07 | ||Rd||_ | dimacs_check: max |DIMACS| 9.10e-06: 1.27e-21 0.00e+00 0.00e+00 9.10e-
+Direct-S6 swissroll: dimacs_check: native Z: INVALID (native-Z unavailable: facial reduction changed block 1: the native Z is deter | dimacs_check: max |DIMACS| 1.42e-05: 8.63e-11 1.42e-05 0.00e+00 0.00e+
+Direct-S6 theta123: dimacs_check: native Z: max |DIMACS| 1.35e-04: 3.89e-16 0.00e+00 1.35e-04 0.00e+00 2.67e-11 2.18e-07 | ||Rd||_ | dimacs_check: max |DIMACS| 4.90e-06: 3.89e-16 0.00e+00 0.00e+00 4.90e-
+Direct-S8 1dc.1024: dimacs_check: native Z: max |DIMACS| 2.10e-06: 1.41e-11 0.00e+00 2.10e-06 0.00e+00 4.43e-11 6.81e-10 | ||Rd||_ | dimacs_check: max |DIMACS| 6.54e-08: 1.41e-11 0.00e+00 0.00e+00 6.54e-
+Direct-S4 1et.2048: dimacs_check: native Z: max |DIMACS| 1.90e-02: 8.88e-16 0.00e+00 1.90e-02 0.00e+00 -1.26e-10 1.78e-06 | ||Rd|| | dimacs_check: max |DIMACS| 1.17e-03: 8.88e-16 0.00e+00 0.00e+00 1.17e-
+Direct-S4 1tc.2048: dimacs_check: native Z: max |DIMACS| 4.94e-02: 6.66e-16 0.00e+00 4.94e-02 0.00e+00 4.76e-10 3.05e-06 | ||Rd||_ | dimacs_check: max |DIMACS| 1.33e-03: 6.66e-16 0.00e+00 0.00e+00 1.33e-
+Direct-S6 1tc.2048: dimacs_check: native Z: max |DIMACS| 2.89e-04: 7.44e-15 0.00e+00 2.89e-04 0.00e+00 -1.52e-12 1.78e-08 | ||Rd|| | dimacs_check: max |DIMACS| 7.90e-06: 7.44e-15 0.00e+00 0.00e+00 7.90e-
+Direct-S6 1et.2048: dimacs_check: native Z: max |DIMACS| 2.27e-04: 2.28e-14 0.00e+00 2.27e-04 0.00e+00 -1.57e-11 2.12e-08 | ||Rd|| | dimacs_check: max |DIMACS| 1.41e-05: 2.28e-14 0.00e+00 0.00e+00 1.41e-
+Direct-S8 swissroll: dimacs_check: native Z: INVALID (native-Z unavailable: facial reduction changed block 1: the native Z is deter | dimacs_check: max |DIMACS| 1.42e-05: 8.63e-11 1.42e-05 0.00e+00 0.00e+
+Direct-S8 theta102: dimacs_check: native Z: max |DIMACS| 9.47e-07: 4.44e-16 0.00e+00 9.47e-07 0.00e+00 8.43e-14 1.09e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 4.01e-08: 4.44e-16 0.00e+00 0.00e+00 4.01e-
+Direct-S8 theta123: dimacs_check: native Z: max |DIMACS| 7.50e-07: 7.22e-16 0.00e+00 7.50e-07 0.00e+00 3.39e-13 1.22e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 2.63e-08: 7.22e-16 0.00e+00 0.00e+00 2.63e-
+Direct-default 1dc.1024: dimacs_check: native Z: max |DIMACS| 2.10e-06: 1.41e-11 0.00e+00 2.10e-06 0.00e+00 4.43e-11 6.81e-10 | ||Rd||_ | dimacs_check: max |DIMACS| 6.54e-08: 1.41e-11 0.00e+00 0.00e+00 6.54e-
+Direct-S8 1et.2048: dimacs_check: native Z: max |DIMACS| 3.36e-06: 1.28e-15 0.00e+00 3.36e-06 0.00e+00 -7.53e-13 3.15e-10 | ||Rd|| | dimacs_check: max |DIMACS| 2.09e-07: 1.28e-15 0.00e+00 0.00e+00 2.09e-
+Direct-S8 1tc.2048: dimacs_check: native Z: max |DIMACS| 9.77e-07: 1.17e-15 0.00e+00 9.77e-07 0.00e+00 -2.95e-14 6.03e-11 | ||Rd|| | dimacs_check: max |DIMACS| 2.68e-08: 1.17e-15 0.00e+00 0.00e+00 2.68e-
+Direct-default swissroll: dimacs_check: native Z: INVALID (native-Z unavailable: facial reduction changed block 1: the native Z is deter | dimacs_check: max |DIMACS| 1.42e-05: 8.63e-11 1.42e-05 0.00e+00 0.00e+
+Direct-default theta102: dimacs_check: native Z: max |DIMACS| 9.47e-07: 4.44e-16 0.00e+00 9.47e-07 0.00e+00 8.43e-14 1.09e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 4.01e-08: 4.44e-16 0.00e+00 0.00e+00 4.01e-
+Direct-default theta123: dimacs_check: native Z: max |DIMACS| 7.50e-07: 7.22e-16 0.00e+00 7.50e-07 0.00e+00 3.39e-13 1.22e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 2.63e-08: 7.22e-16 0.00e+00 0.00e+00 2.63e-
+Direct-S4 G48mc: dimacs_check: native Z: max |DIMACS| 7.67e-05: 4.86e-14 0.00e+00 7.67e-05 0.00e+00 1.28e-10 1.89e-06 | ||Rd||_ | dimacs_check: max |DIMACS| 2.55e-06: 4.86e-14 0.00e+00 0.00e+00 2.55e-
+Direct-S6 G48mc: dimacs_check: native Z: max |DIMACS| 2.51e-05: 3.65e-14 0.00e+00 2.51e-05 0.00e+00 -2.96e-11 6.20e-07 | ||Rd|| | dimacs_check: max |DIMACS| 8.91e-07: 3.65e-14 0.00e+00 0.00e+00 8.91e-
+Direct-default 1et.2048: dimacs_check: native Z: max |DIMACS| 3.36e-06: 1.28e-15 0.00e+00 3.36e-06 0.00e+00 -7.53e-13 3.15e-10 | ||Rd|| | dimacs_check: max |DIMACS| 2.09e-07: 1.28e-15 0.00e+00 0.00e+00 2.09e-
+Direct-default 1tc.2048: dimacs_check: native Z: max |DIMACS| 9.77e-07: 1.17e-15 0.00e+00 9.77e-07 0.00e+00 -2.95e-14 6.03e-11 | ||Rd|| | dimacs_check: max |DIMACS| 2.68e-08: 1.17e-15 0.00e+00 0.00e+00 2.68e-
+Direct-S8 G48mc: dimacs_check: native Z: max |DIMACS| 1.98e-07: 2.43e-14 0.00e+00 1.98e-07 0.00e+00 2.21e-13 4.88e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 6.57e-09: 2.43e-14 0.00e+00 0.00e+00 6.57e-
+Direct-default G48mc: dimacs_check: native Z: max |DIMACS| 1.98e-07: 2.43e-14 0.00e+00 1.98e-07 0.00e+00 2.21e-13 4.88e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 6.57e-09: 2.43e-14 0.00e+00 0.00e+00 6.57e-
+ALLDONE
