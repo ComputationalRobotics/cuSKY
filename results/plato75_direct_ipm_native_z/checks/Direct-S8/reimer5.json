@@ -1,0 +1,147 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/reimer5.dat-s",
+ "problem_sha256": "fe35d38c856354de6ea526829f9964d58a9a86997634f926bcdd3eaaf54f53b4",
+ "problem_summary": {
+  "m": 6187,
+  "psd_blocks": 1,
+  "psd_max": 462,
+  "psd_sum": 462,
+  "psd_sizes": "462",
+  "lp_size": 102144,
+  "nnz_C": 11,
+  "nnz_A": 719806,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 461.0,
+  "C_max": 1.0,
+  "C_1": 11.0
+ },
+ "seconds_read": 0.657160758972168,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/reimer5",
+ "valid": true,
+ "CX": -15.183519809972655,
+ "by": -15.183519809767429,
+ "dimacs": [
+  1.323352284182097e-10,
+  1.957741880815792e-10,
+  0.0,
+  1.056932319443149e-12,
+  -6.542729593150248e-12,
+  -6.417994138039246e-12
+ ],
+ "max_abs_dimacs": 1.957741880815792e-10,
+ "dimacs_brisk_norm": [
+  5.728797767022066e-13,
+  8.475073077124641e-13,
+  0.0,
+  1.7615538657385818e-13,
+  -6.542729593150248e-12,
+  -6.417994138039246e-12
+ ],
+ "max_abs_dimacs_brisk_norm": 6.542729593150248e-12,
+ "lmin_X": -3.915483761631584e-10,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 2.8248837434946268e-11,
+ "lmax_abs_X": 275.3711120036228,
+ "lmin_Z": -2.113864638886298e-12,
+ "lmin_Z_block": 2,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 7.13838744716165,
+ "XZ": -2.0131347640713666e-10,
+ "XZ_abs_sum": 1840.5281491502021,
+ "rp_norm2": 2.646704568364194e-10,
+ "AX_rounding_scale": 4.974202436278879e-12,
+ "trace_X": 3993779.348030561,
+ "y_norm2": 2.951708280775664,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 461.0,
+  "C_max": 1.0,
+  "C_1": 11.0
+ },
+ "seconds_check": 0.07720708847045898,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.323352284182097e-10,
+   1.957741880815792e-10,
+   4.595492619512105e-10,
+   0.0,
+   -6.542729593150248e-12,
+   3.65323731984528e-07
+  ],
+  "max_abs_dimacs": 3.65323731984528e-07,
+  "dimacs_brisk_norm": [
+   5.728797767022066e-13,
+   8.475073077124641e-13,
+   7.659154365853508e-11,
+   0.0,
+   -6.542729593150248e-12,
+   3.65323731984528e-07
+  ],
+  "max_abs_dimacs_brisk_norm": 3.65323731984528e-07,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   4.595492619512105e-10,
+   -1.056932319443149e-12,
+   0.0,
+   3.6533014997866606e-07
+  ],
+  "lmin_Z": 7.55467351162751e-13,
+  "lmin_Z_block": 2,
+  "eig_rounding_Z": 0.0,
+  "lmax_abs_Z": 7.138387447164519,
+  "err4_rounding_bound": 0.0,
+  "XZ": 1.1459123975189997e-05,
+  "XZ_abs_sum": 1840.5281604171205,
+  "Rd_fro": 9.19098523902421e-10,
+  "Rd_fro_blocks": [
+   6.176199792004046e-11,
+   9.170210206165037e-10
+  ],
+  "Rd_max_abs": 2.892790174069404e-12,
+  "Zn_fro": 8.261549303449485,
+  "Zr_fro": 8.261549303443857,
+  "Rd_rel_to_Zr_fro": 1.1125014088087466e-10,
+  "Rd_over_1_plus_Cmax": 4.595492619512105e-10,
+  "Rd_over_1_plus_C1": 7.659154365853508e-11,
+  "C_fro": 3.3166247903554,
+  "Rd_over_1_plus_Cfro": 2.1292064252514034e-10,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/reimer5.Zn",
+   "file_lines": 209097,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 14,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 462,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 102144,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/reimer5.Zn"
+ },
+ "seconds_total": 1.110506534576416
+}

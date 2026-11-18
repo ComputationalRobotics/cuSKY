@@ -1,0 +1,4 @@
+config Direct-S8 solver cusky tolerance [1e-8 (-tol 1e-8), direct-only] instance Bex2_1_5 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/Bex2_1_5.dat-s
+node holygpu8a12301.rc.fas.harvard.edu job 61889370 gpu GPU-d20bd064-55d5-1f11-9aee-695ae63d9da5 cores 56,57,58,59,64,65,66,67,68,69,70,71
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,64,65,66,67,68,69,70,71 /n/home00/yukuanwei/cuSKY/bin/cusky-d4 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/Bex2_1_5.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-8 
+start 1795031511.775704278 end 1795031514.780768055 wall 3.005 exit 0 loadavg_before 18.69 loadavg_after 19.27 gpumem_base_mib 0 gpumem_peak_mib 959 leftover_killed 0

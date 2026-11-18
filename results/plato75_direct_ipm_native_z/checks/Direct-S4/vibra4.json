@@ -1,0 +1,154 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/vibra4.dat-s",
+ "problem_sha256": "d67f32ab4d48c2c86a6e0174032c0249542127d77ea2229d33588f3133acd468",
+ "problem_summary": {
+  "m": 1200,
+  "psd_blocks": 2,
+  "psd_max": 673,
+  "psd_sum": 1345,
+  "psd_sizes": "672,673",
+  "lp_size": 1200,
+  "nnz_C": 4,
+  "nnz_A": 17509,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1200.0,
+  "C_max": 1.0,
+  "C_1": 2.502
+ },
+ "seconds_read": 0.0200960636138916,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/vibra4",
+ "valid": true,
+ "CX": -165.58759752911996,
+ "by": -165.6200384538361,
+ "dimacs": [
+  3.101485632218486e-06,
+  0.0,
+  0.0,
+  0.0,
+  9.765255581840814e-05,
+  9.7652048244103e-05
+ ],
+ "max_abs_dimacs": 9.765255581840814e-05,
+ "dimacs_brisk_norm": [
+  5.16483868812404e-09,
+  0.0,
+  0.0,
+  0.0,
+  9.765255581840814e-05,
+  9.7652048244103e-05
+ ],
+ "max_abs_dimacs_brisk_norm": 9.765255581840814e-05,
+ "lmin_X": 4.2808389700911125e-08,
+ "lmin_X_block": 2,
+ "eig_rounding_X": 1.083630983118087e-09,
+ "lmax_abs_X": 208270.80135398018,
+ "lmin_Z": 2.4043791185465735e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 4.46185532598051e-11,
+ "lmax_abs_Z": 299.0250263761701,
+ "XZ": 0.03244075609606703,
+ "XZ_abs_sum": 803611.5932357726,
+ "rp_norm2": 6.202971264436972e-06,
+ "AX_rounding_scale": 8.035396295853057e-11,
+ "trace_X": 215575.9940707213,
+ "y_norm2": 14.251259440544139,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1200.0,
+  "C_max": 1.0,
+  "C_1": 2.502
+ },
+ "seconds_check": 0.1598663330078125,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.101485632218486e-06,
+   0.0,
+   2.9977367083168926e-13,
+   0.0,
+   9.765255581840814e-05,
+   9.765204955208861e-05
+  ],
+  "max_abs_dimacs": 9.765255581840814e-05,
+  "dimacs_brisk_norm": [
+   5.16483868812404e-09,
+   0.0,
+   1.7120141109748104e-13,
+   0.0,
+   9.765255581840814e-05,
+   9.765204955208861e-05
+  ],
+  "max_abs_dimacs_brisk_norm": 9.765255581840814e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.9977367083168926e-13,
+   0.0,
+   0.0,
+   1.3079856073022408e-12
+  ],
+  "lmin_Z": 2.4043822939578963e-09,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 4.46185532598051e-11,
+  "lmax_abs_Z": 299.02502637617,
+  "err4_rounding_bound": 2.230927662990255e-11,
+  "XZ": 0.03244075653058984,
+  "XZ_abs_sum": 803611.593235773,
+  "Rd_fro": 5.995473416633785e-13,
+  "Rd_fro_blocks": [
+   4.2151732168896345e-13,
+   4.2239245202573915e-13,
+   5.800671412406086e-14
+  ],
+  "Rd_max_abs": 1.1368683772161603e-13,
+  "Zn_fro": 1760.7169304573904,
+  "Zr_fro": 1760.7169304573902,
+  "Rd_rel_to_Zr_fro": 3.405131916960844e-16,
+  "Rd_over_1_plus_Cmax": 2.9977367083168926e-13,
+  "Rd_over_1_plus_C1": 1.7120141109748104e-13,
+  "C_fro": 1.5000006666665184,
+  "Rd_over_1_plus_Cfro": 2.3981887271366626e-13,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/vibra4.Zn",
+   "file_lines": 8964,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 37,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 672,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 673,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 3,
+     "n": 1200,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/vibra4.Zn"
+ },
+ "seconds_total": 0.6626744270324707
+}

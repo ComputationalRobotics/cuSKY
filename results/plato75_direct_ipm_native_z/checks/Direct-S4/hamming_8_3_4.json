@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/hamming_8_3_4.mat",
+ "problem_sha256": "ecf39b3df37fd0484202c1543a29e64ee8b81a11e4934d8be96cef96b3ea6816",
+ "problem_summary": {
+  "m": 16129,
+  "psd_blocks": 1,
+  "psd_max": 256,
+  "psd_sum": 256,
+  "psd_sizes": "256",
+  "lp_size": 0,
+  "nnz_C": 16768,
+  "nnz_A": 16384,
+  "duplicates_coalesced": 32640,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 33280.0
+ },
+ "seconds_read": 4.86482572555542,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/hamming_8_3_4",
+ "valid": true,
+ "CX": -25.600473374655177,
+ "by": -25.600016357852663,
+ "dimacs": [
+  1.7636472069426645e-05,
+  0.0,
+  0.0,
+  0.0,
+  -8.755029020912985e-06,
+  8.5434283862305e-06
+ ],
+ "max_abs_dimacs": 1.7636472069426645e-05,
+ "dimacs_brisk_norm": [
+  1.7636472069426645e-05,
+  0.0,
+  0.0,
+  0.0,
+  -8.755029020912985e-06,
+  8.5434283862305e-06
+ ],
+ "max_abs_dimacs_brisk_norm": 1.7636472069426645e-05,
+ "lmin_X": 3.2665503123354414e-08,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 5.684446996368829e-15,
+ "lmax_abs_X": 0.10000184911974216,
+ "lmin_Z": 5.617153377040542e-06,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.9103845860477093e-12,
+ "lmax_abs_Z": 51.20002709855195,
+ "XZ": 0.0004459711457558413,
+ "XZ_abs_sum": 49.20132217456544,
+ "rp_norm2": 3.527294413885329e-05,
+ "AX_rounding_scale": 5.684446996369092e-15,
+ "trace_X": 1.0000352729441442,
+ "y_norm2": 108.29472312222421,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 33280.0
+ },
+ "seconds_check": 0.012710332870483398,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.7636472069426645e-05,
+   0.0,
+   9.690635327279974e-05,
+   0.0,
+   -8.755029020912985e-06,
+   8.974585257840772e-06
+  ],
+  "max_abs_dimacs": 9.690635327279974e-05,
+  "dimacs_brisk_norm": [
+   1.7636472069426645e-05,
+   0.0,
+   5.823524129250908e-09,
+   0.0,
+   -8.755029020912985e-06,
+   8.974585257840772e-06
+  ],
+  "max_abs_dimacs_brisk_norm": 1.7636472069426645e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   9.690635327279974e-05,
+   0.0,
+   0.0,
+   4.3115687161027213e-07
+  ],
+  "lmin_Z": 1.0618517279332186e-05,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.9103857232267756e-12,
+  "lmax_abs_Z": 51.20004710401765,
+  "err4_rounding_bound": 1.4551928616133878e-12,
+  "XZ": 0.0004684777456054334,
+  "XZ_abs_sum": 49.201306701383835,
+  "Rd_fro": 0.00019381270654559947,
+  "Rd_fro_blocks": [
+   0.00019381270654559947
+  ],
+  "Rd_max_abs": 3.5165850817975297e-06,
+  "Zn_fro": 458.3557301287591,
+  "Zr_fro": 458.35568990434507,
+  "Rd_rel_to_Zr_fro": 4.2284346156158015e-07,
+  "Rd_over_1_plus_Cmax": 9.690635327279974e-05,
+  "Rd_over_1_plus_C1": 5.823524129250908e-09,
+  "C_fro": 182.42806801586207,
+  "Rd_over_1_plus_Cfro": 1.0566142283570222e-06,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/hamming_8_3_4.Zn",
+   "file_lines": 32896,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 5,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 256,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/hamming_8_3_4.Zn"
+ },
+ "seconds_total": 4.939737558364868
+}

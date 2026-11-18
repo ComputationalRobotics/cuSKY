@@ -1,0 +1,100 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu1.dat-s",
+ "problem_sha256": "eb13324223f196d9347d766bfc54ee97c15a8f814d52d4fee1ea3afe3e7458f4",
+ "problem_summary": {
+  "m": 3003,
+  "psd_blocks": 1,
+  "psd_max": 252,
+  "psd_sum": 252,
+  "psd_sizes": "252",
+  "lp_size": 2,
+  "nnz_C": 2,
+  "nnz_A": 31880,
+  "duplicates_coalesced": 0,
+  "b_max": 125.0,
+  "b_1": 480.0,
+  "C_max": 1.0,
+  "C_1": 2.0
+ },
+ "seconds_read": 0.03794527053833008,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/neu1",
+ "valid": true,
+ "CX": -0.0013068580856838707,
+ "by": -0.0012855994413829563,
+ "dimacs": [
+  4.619877435113051e-09,
+  8.333901465951077e-08,
+  0.0,
+  0.0,
+  -2.1203674674901972e-05,
+  -2.283989234586733e-05
+ ],
+ "max_abs_dimacs": 2.283989234586733e-05,
+ "dimacs_brisk_norm": [
+  1.210196583834188e-09,
+  2.1831010077127563e-08,
+  0.0,
+  0.0,
+  -2.1203674674901972e-05,
+  -2.283989234586733e-05
+ ],
+ "max_abs_dimacs_brisk_norm": 2.283989234586733e-05,
+ "lmin_X": -1.0500715847098357e-05,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 8.10834951674271e-12,
+ "lmax_abs_X": 144.90777723092145,
+ "lmin_Z": 0.0,
+ "lmin_Z_block": 2,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 251.20595968057492,
+ "XZ": -2.2899103796696768e-05,
+ "XZ_abs_sum": 4496.283635435077,
+ "rp_norm2": 5.821045568242444e-07,
+ "AX_rounding_scale": 2.7755575615628914e-14,
+ "trace_X": 542.4327078611343,
+ "y_norm2": 58.67961072291803,
+ "norms": {
+  "b_max": 125.0,
+  "b_1": 480.0,
+  "C_max": 1.0,
+  "C_1": 2.0
+ },
+ "seconds_check": 0.00739741325378418,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: facial reduction changed block 6: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "facial reduction changed block 6: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/neu1.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 11,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 252,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 2,
+     "n": 2,
+     "type": "lp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/neu1.Zn"
+ },
+ "seconds_total": 0.1127927303314209
+}

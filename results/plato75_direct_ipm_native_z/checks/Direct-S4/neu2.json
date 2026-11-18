@@ -1,0 +1,100 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu2.dat-s",
+ "problem_sha256": "988017053668d1d411a1fcaeb06044774f69371f8cc479aaaf4d31e16beafff1",
+ "problem_summary": {
+  "m": 3003,
+  "psd_blocks": 1,
+  "psd_max": 252,
+  "psd_sum": 252,
+  "psd_sizes": "252",
+  "lp_size": 2,
+  "nnz_C": 2,
+  "nnz_A": 31880,
+  "duplicates_coalesced": 0,
+  "b_max": 1900.0,
+  "b_1": 2905.0,
+  "C_max": 1.0,
+  "C_1": 2.0
+ },
+ "seconds_read": 0.04019594192504883,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/neu2",
+ "valid": true,
+ "CX": -604.0787969146993,
+ "by": -604.0774134429428,
+ "dimacs": [
+  1.6353662542789993e-07,
+  0.0,
+  0.0,
+  0.0,
+  -1.144162966434897e-06,
+  7.898649761732101e-05
+ ],
+ "max_abs_dimacs": 7.898649761732101e-05,
+ "dimacs_brisk_norm": [
+  1.0697974017152022e-07,
+  0.0,
+  0.0,
+  0.0,
+  -1.144162966434897e-06,
+  7.898649761732101e-05
+ ],
+ "max_abs_dimacs_brisk_norm": 7.898649761732101e-05,
+ "lmin_X": 0.0,
+ "lmin_X_block": 2,
+ "eig_rounding_X": 0.0,
+ "lmax_abs_X": 1370.6957121060127,
+ "lmin_Z": 0.0,
+ "lmin_Z_block": 2,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 3136.647679872531,
+ "XZ": 0.0955070141283828,
+ "XZ_abs_sum": 60752.81414121869,
+ "rp_norm2": 0.00031088312493843777,
+ "AX_rounding_scale": 4.218847493575595e-13,
+ "trace_X": 3609.6973732710157,
+ "y_norm2": 753.0945770016209,
+ "norms": {
+  "b_max": 1900.0,
+  "b_1": 2905.0,
+  "C_max": 1.0,
+  "C_1": 2.0
+ },
+ "seconds_check": 0.007619142532348633,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: facial reduction changed block 6: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "facial reduction changed block 6: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/neu2.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 12,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 252,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 2,
+     "n": 2,
+     "type": "lp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/neu2.Zn"
+ },
+ "seconds_total": 0.10948562622070312
+}

@@ -1,0 +1,147 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/reimer5.dat-s",
+ "problem_sha256": "fe35d38c856354de6ea526829f9964d58a9a86997634f926bcdd3eaaf54f53b4",
+ "problem_summary": {
+  "m": 6187,
+  "psd_blocks": 1,
+  "psd_max": 462,
+  "psd_sum": 462,
+  "psd_sizes": "462",
+  "lp_size": 102144,
+  "nnz_C": 11,
+  "nnz_A": 719806,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 461.0,
+  "C_max": 1.0,
+  "C_1": 11.0
+ },
+ "seconds_read": 0.6507842540740967,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/reimer5",
+ "valid": true,
+ "CX": -15.183285676304685,
+ "by": -15.183271674548374,
+ "dimacs": [
+  5.605392367222884e-07,
+  0.0,
+  0.0,
+  1.4464035003047826e-07,
+  -4.463912361887622e-07,
+  -4.486634498682987e-07
+ ],
+ "max_abs_dimacs": 5.605392367222884e-07,
+ "dimacs_brisk_norm": [
+  2.4265767823475686e-09,
+  0.0,
+  0.0,
+  2.410672500507971e-08,
+  -4.463912361887622e-07,
+  -4.486634498682987e-07
+ ],
+ "max_abs_dimacs_brisk_norm": 4.486634498682987e-07,
+ "lmin_X": 5.0991167115310975e-06,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 2.834582476463826e-11,
+ "lmax_abs_X": 276.31654945353733,
+ "lmin_Z": -2.892807000609565e-07,
+ "lmin_Z_block": 2,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 7.1375640736289,
+ "XZ": -1.4073027831525576e-05,
+ "XZ_abs_sum": 1841.4615557665552,
+ "rp_norm2": 1.1210784734445768e-06,
+ "AX_rounding_scale": 4.972860270877844e-12,
+ "trace_X": 3992740.895955031,
+ "y_norm2": 2.951461984450077,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 461.0,
+  "C_max": 1.0,
+  "C_1": 11.0
+ },
+ "seconds_check": 0.08147168159484863,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   5.605392367222884e-07,
+   0.0,
+   6.148095769831991e-05,
+   0.0,
+   -4.463912361887622e-07,
+   0.048863494911079115
+  ],
+  "max_abs_dimacs": 0.048863494911079115,
+  "dimacs_brisk_norm": [
+   2.4265767823475686e-09,
+   0.0,
+   1.024682628305332e-05,
+   0.0,
+   -4.463912361887622e-07,
+   0.048863494911079115
+  ],
+  "max_abs_dimacs_brisk_norm": 0.048863494911079115,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   6.148095769831991e-05,
+   -1.4464035003047826e-07,
+   0.0,
+   0.04886394357452899
+  ],
+  "lmin_Z": 9.45893604244082e-08,
+  "lmin_Z_block": 2,
+  "eig_rounding_Z": 0.0,
+  "lmax_abs_Z": 7.137564457498957,
+  "err4_rounding_bound": 0.0,
+  "XZ": 1.5326796154914795,
+  "XZ_abs_sum": 1842.9672855703625,
+  "Rd_fro": 0.00012296191539663983,
+  "Rd_fro_blocks": [
+   8.250974280809872e-06,
+   0.0001226847751818775
+  ],
+  "Rd_max_abs": 3.838700838101894e-07,
+  "Zn_fro": 8.260565260085688,
+  "Zr_fro": 8.260564507130724,
+  "Rd_rel_to_Zr_fro": 1.4885413132540284e-05,
+  "Rd_over_1_plus_Cmax": 6.148095769831991e-05,
+  "Rd_over_1_plus_C1": 1.024682628305332e-05,
+  "C_fro": 3.3166247903554,
+  "Rd_over_1_plus_Cfro": 2.8485662147743915e-05,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/reimer5.Zn",
+   "file_lines": 209097,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 11,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 462,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 102144,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/reimer5.Zn"
+ },
+ "seconds_total": 1.1158859729766846
+}

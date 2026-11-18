@@ -119,5 +119,95 @@
    "lor_solved": 0,
    "sgm_n": 7
   }
+ },
+ "extra": {
+  "Direct-default": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 1
+   },
+   "fail_reasons": {
+    "native Z unavailable": 1,
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 6
+   },
+   "native_over_recon_log10_median": 1.4667600817473474,
+   "native_over_recon_log10_max": 1.561801542167082,
+   "native_err3_dominates": 6,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 6,
+   "hist_engines": {
+    "Burer-Monteiro": 1,
+    "direct IPM": 4,
+    "matrix-free attempt, then direct IPM": 2
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.985204,
+   "wall_total_s": 123.071
+  },
+  "Direct-S4": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 1
+   },
+   "fail_reasons": {
+    "native Z unavailable": 1,
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 5
+   },
+   "native_over_recon_log10_median": 1.459136636284021,
+   "native_over_recon_log10_max": 1.5689601995422404,
+   "native_err3_dominates": 6,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 6,
+   "hist_engines": {
+    "Burer-Monteiro": 1,
+    "direct IPM": 4,
+    "matrix-free IPM (kept)": 2
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.971316,
+   "wall_total_s": 93.295
+  },
+  "Direct-S6": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 1
+   },
+   "fail_reasons": {
+    "native Z unavailable": 1,
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 6
+   },
+   "native_over_recon_log10_median": 1.444442069045414,
+   "native_over_recon_log10_max": 1.5628695725770947,
+   "native_err3_dominates": 6,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 6,
+   "hist_engines": {
+    "Burer-Monteiro": 1,
+    "direct IPM": 4,
+    "matrix-free attempt, then direct IPM": 2
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.964136,
+   "wall_total_s": 117.911
+  },
+  "Direct-S8": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 1
+   },
+   "fail_reasons": {
+    "native Z unavailable": 1,
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 6
+   },
+   "native_over_recon_log10_median": 1.4667600817473474,
+   "native_over_recon_log10_max": 1.561801542167082,
+   "native_err3_dominates": 6,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 6,
+   "hist_engines": {
+    "Burer-Monteiro": 1,
+    "direct IPM": 4,
+    "matrix-free attempt, then direct IPM": 2
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.98342,
+   "wall_total_s": 123.505
+  }
  }
 }

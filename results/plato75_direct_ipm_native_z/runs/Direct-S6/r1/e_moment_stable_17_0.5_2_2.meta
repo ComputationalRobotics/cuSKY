@@ -1,0 +1,4 @@
+config Direct-S6 solver cusky tolerance [1e-6 (-tol 1e-6), direct-only] instance e_moment_stable_17_0.5_2_2 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/e_moment_stable_17_0.5_2_2.dat-s
+node holygpu8a12404.rc.fas.harvard.edu job 61889375 gpu GPU-1af93520-f4cc-e297-c4e6-3bf0d78f43dd cores 57,58,59,60,61,62,63,64,65,66,67,68
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 57,58,59,60,61,62,63,64,65,66,67,68 /n/home00/yukuanwei/cuSKY/bin/cusky-d4 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/e_moment_stable_17_0.5_2_2.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-6 
+start 1795030431.855095757 end 1795030432.759159386 wall 0.904 exit 0 loadavg_before 15.43 loadavg_after 15.00 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

@@ -73,6 +73,20 @@ def parse_run(cfg, rep, inst):
     return r
 
 
+HCFG = {"Direct-default": "S8", "Direct-S4": "S4", "Direct-S6": "S6", "Direct-S8": "S8D"}
+
+
+def hist_engine(cfg, inst):
+    """the engine of the historical cuSKY run (its r1 log): direct IPM, matrix-free (kept or followed by the IPM),
+    Burer-Monteiro"""
+    t = read(os.path.join(HIST, "runs", HCFG[cfg], "r1", inst + ".log")) or ""
+    if "Burer-Monteiro method first" in t or "BRISK 1.6.5 Burer-Monteiro" in t: return "Burer-Monteiro"
+    if "this result is kept" in t or re.search(r"tried first automatically \(-mftry\): its result is returned", t): return "matrix-free IPM (kept)"
+    if "matrix-free interior-point method" in t: return "matrix-free attempt, then direct IPM"
+    if re.search(r"first-order", t): return "first-order"
+    return "direct IPM" if t else ""
+
+
 def check_of(cfg, inst):
     try: return json.load(open(os.path.join(CHECKS, cfg, inst + ".json")))
     except (OSError, ValueError): return None
@@ -127,6 +141,18 @@ def main():
                     c[f"{tag}_time"] = num(h[f"{v}_{sv}_time"]); c[f"{tag}_wall_s"] = num(h[f"{v}_{sv}_raw_time"])
                     c[f"{tag}_flag"] = h[f"{v}_{sv}_flag"]; c[f"{tag}_max_node3"] = num(h[f"{v}_{sv}_maxerr"]); c[f"{tag}_status"] = h[f"{v}_{sv}_status"]
                     c[f"{tag}_ok"] = h[f"{v}_{sv}_flag"] in (("", "a") if v == "A" else ("ok",))
+            c["hist_engine"] = hist_engine(cfg, inst)
+            thr_c = {"Direct-default": 1e-8, "Direct-S4": 1e-4, "Direct-S6": 1e-6, "Direct-S8": 1e-8}[cfg]
+            tk = f"{thr_c:.0e}"
+            # why a cell is not qualified (native Z, the configuration's own threshold)
+            if c[f"native_ok_{tk}"]: c["fail_reason"] = ""
+            elif c["time_limit_hit"]: c["fail_reason"] = "time limit"
+            elif c["direct_stop"]: c["fail_reason"] = "direct-only stop: " + c["direct_stop"]
+            elif not c["check_valid"]: c["fail_reason"] = "no valid solution"
+            elif not c["native_valid"]: c["fail_reason"] = "native Z unavailable" + (" (reconstructed passes)" if c[f"recon_ok_{tk}"] else "")
+            elif c[f"native_sum_ok_{tk}"]: c["fail_reason"] = "stopping normalization (sum-normalized errors pass, node3 does not)"
+            elif c["status"] and ("NUMERICAL" in c["status"] or "REDUCED" in c["status"]): c["fail_reason"] = "numerical: " + c["status"][:40]
+            else: c["fail_reason"] = "accuracy (node3 and sum both above the threshold)"
             cells.append(c)
     keys = sorted({k for r in runs for k in r}); kc = list(cells[0].keys()) if cells else []
     for c in cells:
@@ -169,7 +195,6 @@ def main():
                 s["flags_native"] = {k: f_n.count(k) for k in ("", "a", "f", "t")}; s["flags_lor"] = {k: f_l.count(k) for k in ("", "a", "f", "t")}
                 s["flags_hist"] = {k: f_h.count(k) for k in ("", "a", "f", "t")}; s["sgm_n"] = len(both)
         summ[cfg] = s
-    json.dump(dict(runs_dir=RUNS, checks_dir=CHECKS, instances=len(insts), summary=summ), open(os.path.join(OUT, "direct_summary.json"), "w"), indent=1)
     # a compact table per cell
     with open(os.path.join(OUT, "direct_tables.md"), "w") as f:
         f.write("| config | instance | wall s | status | engine audit | native Z | native max node3 | recon max node3 | hist max node3 | cuLoRADS max node3 | verify = timed |\n|---|---|---|---|---|---|---|---|---|---|---|\n")
@@ -178,7 +203,48 @@ def main():
             f.write(f"| {c['config']} | {c['instance']} | {c['wall_s']:.1f} | {c['status'] or c['direct_stop'] or '-'} | {'ok' if c['direct_ipm_audit'] else 'NO'} | "
                     f"{'yes' if c['native_valid'] else 'no: ' + (c['native_reason'] or '')[:60]} | {fe(c['native_max_node3'])} | {fe(c['recon_max_node3'])} | "
                     f"{fe(c.get('hist_max_node3'))} | {fe(c.get('lor_max_node3'))} | {c['verify_log_equal']} |\n")
+    extra = {}
+    for cfg, *_ in CONFIGS:
+        cc = [c for c in cells if c["config"] == cfg]
+        rs = {}
+        for c in cc:
+            if not c["native_valid"]:
+                k = re.sub(r"block \d+", "block k", (c["native_reason"] or "?")).replace("native-Z unavailable: ", "").split(":")[0][:80]; rs[k] = rs.get(k, 0) + 1
+        fr = {}
+        for c in cc:
+            if c["fail_reason"]: k = c["fail_reason"].split(":")[0]; fr[k] = fr.get(k, 0) + 1
+        both = [c for c in cc if c["native_valid"] and c["check_valid"]]
+        lg = lambda v: math.log10(v) if v and v > 0 else None
+        d = [lg(c["native_max_node3"]) - lg(c["recon_max_node3"]) for c in both if lg(c["native_max_node3"]) is not None and lg(c["recon_max_node3"]) is not None]
+        extra[cfg] = dict(native_unavailable_reasons=rs, fail_reasons=fr,
+                          native_over_recon_log10_median=(statistics.median(d) if d else None), native_over_recon_log10_max=(max(d) if d else None),
+                          native_err3_dominates=sum(1 for c in both if c["native_err3"] is not None and abs(c["native_err3"] - c["native_max_node3"]) <= 1e-300 + 1e-12 * abs(c["native_max_node3"])),
+                          native_err4_gt_recon_err4=sum(1 for c in both if (c["native_err4"] or 0) > (c["recon_err4"] or 0)), n_both=len(both),
+                          hist_engines={e: sum(1 for c in cc if c["hist_engine"] == e) for e in sorted({c["hist_engine"] for c in cc})},
+                          gpumem_used_mib_max=max((c["gpumem_used_mib"] or 0) for c in cc) if cc else None,
+                          rss_gb_max=max((c["max_rss_kb"] or 0) for c in cc) / 1e6 if cc else None,
+                          wall_total_s=sum((c["wall_s"] or 0) for c in cc))
+    json.dump(dict(runs_dir=RUNS, checks_dir=CHECKS, instances=len(insts), summary=summ, extra=extra), open(os.path.join(OUT, "direct_summary.json"), "w"), indent=1, default=str)
+    try:
+        import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(1, 4, figsize=(18, 4.4))
+        for a, (cfg, *_r) in zip(ax, CONFIGS):
+            cc = [c for c in cells if c["config"] == cfg and c["native_valid"] and c["recon_max_node3"]]
+            a.loglog([c["recon_max_node3"] for c in cc], [c["native_max_node3"] for c in cc], "o", ms=4, color="#2a6db0")
+            lo, hi = 1e-13, 1e1; a.plot([lo, hi], [lo, hi], "k:", lw=0.8)
+            a.set_xlim(lo, hi); a.set_ylim(lo, hi); a.set_title(cfg); a.set_xlabel("max |node3|, Z := C - A*(y)"); a.set_ylabel("max |node3|, native Z")
+        fig.tight_layout(); fig.savefig(os.path.join(OUT, "native_vs_reconstructed.png"), dpi=130); plt.close(fig)
+        fig, ax = plt.subplots(1, 4, figsize=(18, 4.4))
+        for a, (cfg, *_r) in zip(ax, CONFIGS):
+            cc = [c for c in cells if c["config"] == cfg and c.get("hist_wall_s")]
+            a.loglog([c["hist_wall_s"] for c in cc], [c["wall_s"] for c in cc], "o", ms=4, color="#b0402a")
+            a.plot([0.1, 1e4], [0.1, 1e4], "k:", lw=0.8); a.set_xlim(0.1, 1e4); a.set_ylim(0.1, 1e4)
+            a.set_title(cfg); a.set_xlabel("historical cuSKY wall s"); a.set_ylabel("direct-only cuSKY wall s")
+        fig.tight_layout(); fig.savefig(os.path.join(OUT, "time_direct_vs_historical.png"), dpi=130); plt.close(fig)
+    except Exception as ex:   # (plots are optional)
+        print("plots skipped:", ex)
     print(json.dumps(summ, indent=1, default=str)[:3000])
+    print(json.dumps(extra, indent=1, default=str)[:3000])
 
 
 if __name__ == "__main__":

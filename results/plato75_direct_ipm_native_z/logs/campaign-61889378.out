@@ -1,0 +1,62 @@
+e1c6a058d7ff5e449bfacac00357b68137beb2ded8135f3ea5e1199c3f5ae4d3  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/runs/env/61889378/scripts/campaign.conf
+9ef0d6cfbdd5d025ff891087dfc397c568499a2a0d6556ae3aa4204f177ee5e9  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/runs/env/61889378/scripts/campaign.sh
+110f55d77f563ae891cd88106fc6f6aa609047699807f73fdd71d21341d2127a  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/runs/env/61889378/scripts/run_one.sh
+campaign (Direct-IPM): job 61889378 start 2026-11-18T13:55:51-05:00 on holygpu8a12404.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/runs; queue /n/home00/yukuanwei/cuSKY/bench/plato75_direct/queue.txt; limits 3600/4500 s; budget 40 GPU-h (plato75d); resume 0
+13:56:15 phase A biggs done: Direct-default 0.949 s; load 6.02; 0.03 GPU-h used
+13:56:22 phase A taha1b done: Direct-default 1.435 s; load 6.03; 0.04 GPU-h used
+13:58:09 phase A inc_1200 done: Direct-default 26.352 s; load 10.19; 0.16 GPU-h used
+13:58:12 phase A neu2 done: Direct-default 0.345 s; load 9.77; 0.16 GPU-h used
+14:01:01 phase A diamond_patch done: Direct-default 79.686 s; load 11.41; 0.35 GPU-h used
+14:01:15 phase A Bst_jcbpaf2 done: Direct-default 3.144 s; load 11.63; 0.36 GPU-h used
+14:01:19 phase A spar060-020-1_LS done: Direct-default 0.648 s; load 12.14; 0.37 GPU-h used
+14:02:44 phase A neosfbr30e8 done: Direct-default 20.958 s; load 9.81; 0.46 GPU-h used
+14:02:47 phase A neu1 done: Direct-default 0.341 s; load 10.63; 0.46 GPU-h used
+14:03:04 phase A yalsdp done: Direct-default 4.290 s; load 9.16; 0.48 GPU-h used
+14:03:50 phase A tiger_texture done: Direct-default 11.078 s; load 9.93; 0.54 GPU-h used
+14:04:55 phase A prob_2_4_0 done: Direct-default 16.209 s; load 7.92; 0.61 GPU-h used
+14:07:31 phase A G60mc done: Direct-default 66.962 s; load 13.01; 0.78 GPU-h used
+14:07:56 phase A fap09 done: Direct-default 5.815 s; load 13.61; 0.81 GPU-h used
+14:07:58 phase A neu3 done: Direct-default 0.240 s; load 13.16; 0.81 GPU-h used
+14:08:11 phase A Bex2_1_5 done: Direct-default 3.002 s; load 14.21; 0.82 GPU-h used
+14:08:35 phase A 1zc.1024 done: Direct-default 5.732 s; load 15.42; 0.85 GPU-h used
+14:09:31 phase A H3O+_1-A1_STO-6GN10r16g1T2_5 done: Direct-default 13.381 s; load 15.66; 0.91 GPU-h used
+14:11:54 phase A ice_2.0 done: Direct-default 62.852 s; load 11.46; 1.07 GPU-h used
+14:12:28 phase A G48mc done: Direct-default 6.593 s; load 10.32; 1.11 GPU-h used
+14:13:21 phase B buck5 done: Direct-S4 12.402 s; load 14.36; 1.17 GPU-h used
+14:15:43 phase B diamond_patch done: Direct-S4 66.899 s; load 13.45; 1.33 GPU-h used
+14:18:21 phase B theta123 done: Direct-S4 39.115 s; load 21.48; 1.50 GPU-h used
+14:22:09 phase B G60_mb done: Direct-S4 51.730 s; load 12.03; 1.76 GPU-h used
+14:22:43 phase B H3O+_1-A1_STO-6GN10r16g1T2_5 done: Direct-S4 7.970 s; load 13.11; 1.79 GPU-h used
+14:24:30 phase B ice_2.0 done: Direct-S4 22.403 s; load 10.94; 1.91 GPU-h used
+14:25:20 phase B G48mc done: Direct-S4 10.642 s; load 12.41; 1.97 GPU-h used
+14:26:38 phase C inc_1200 done: Direct-S6 18.782 s; load 16.14; 2.05 GPU-h used
+14:26:41 phase C neu2g done: Direct-S6 0.312 s; load 16.14; 2.06 GPU-h used
+14:27:11 phase C reimer5 done: Direct-S6 6.970 s; load 17.72; 2.09 GPU-h used
+14:27:59 phase C broyden25 done: Direct-S6 11.441 s; load 23.05; 2.14 GPU-h used
+14:28:21 phase C neu2c done: Direct-S6 5.118 s; load 23.71; 2.17 GPU-h used
+14:28:39 phase C mater-6 done: Direct-S6 3.813 s; load 24.69; 2.19 GPU-h used
+14:29:18 phase C foot done: Direct-S6 8.686 s; load 20.13; 2.23 GPU-h used
+14:29:22 phase C spar060-020-1_LS done: Direct-S6 0.604 s; load 20.13; 2.24 GPU-h used
+14:32:23 phase C theta123 done: Direct-S6 44.411 s; load 11.17; 2.44 GPU-h used
+14:36:32 phase C G60mc done: Direct-S6 54.550 s; load 11.57; 2.71 GPU-h used
+14:37:24 phase C H3O+_1-A1_STO-6GN10r16g1T2_5 done: Direct-S6 12.375 s; load 14.06; 2.77 GPU-h used
+14:39:21 phase C ice_2.0 done: Direct-S6 24.274 s; load 20.62; 2.90 GPU-h used
+14:40:12 phase C G48mc done: Direct-S6 10.875 s; load 21.57; 2.96 GPU-h used
+14:42:02 phase D inc_1200 done: Direct-S8 26.985 s; load 18.23; 3.08 GPU-h used
+14:42:22 phase D taha1a done: Direct-S8 4.404 s; load 18.06; 3.10 GPU-h used
+14:44:09 phase D swissroll done: Direct-S8 26.298 s; load 19.53; 3.22 GPU-h used
+14:45:11 phase D foot done: Direct-S8 14.259 s; load 13.89; 3.29 GPU-h used
+14:48:43 phase D theta123 done: Direct-S8 51.891 s; load 5.06; 3.53 GPU-h used
+14:48:45 phase D cnhil10 done: Direct-S8 0.200 s; load 5.06; 3.53 GPU-h used
+14:49:45 phase D theta102 done: Direct-S8 14.143 s; load 7.74; 3.60 GPU-h used
+14:49:51 phase D e_moment_stable_17_0.5_2_2 done: Direct-S8 0.883 s; load 7.44; 3.60 GPU-h used
+14:50:13 phase D theta12 done: Direct-S8 5.817 s; load 8.26; 3.63 GPU-h used
+14:50:34 phase D cancer_100 done: Direct-S8 4.643 s; load 7.33; 3.65 GPU-h used
+14:53:03 phase D NH4+.1A1.STO6GN.r18 done: Direct-S8 37.379 s; load 17.73; 3.82 GPU-h used
+14:53:56 phase D NH2-.1A1.STO6G.r14 done: Direct-S8 12.796 s; load 16.71; 3.87 GPU-h used
+14:54:23 phase D torusg3-15 done: Direct-S8 5.142 s; load 13.18; 3.90 GPU-h used
+14:54:54 phase D G40_mb done: Direct-S8 6.711 s; load 12.10; 3.94 GPU-h used
+14:55:05 phase D hamming_9_5_6 done: Direct-S8 2.226 s; load 11.30; 3.95 GPU-h used
+14:55:50 phase D G59mc done: Direct-S8 9.459 s; load 11.05; 4.00 GPU-h used
+14:55:52 phase D cphil12 done: Direct-S8 0.215 s; load 11.05; 4.00 GPU-h used
+campaign: job 61889378 done 2026-11-18T14:55:52-05:00 (57 items)

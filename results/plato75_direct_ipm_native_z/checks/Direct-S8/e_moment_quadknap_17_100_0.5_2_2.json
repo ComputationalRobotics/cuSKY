@@ -1,0 +1,106 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/e_moment_quadknap_17_100_0.5_2_2.dat-s",
+ "problem_sha256": "7ca9e3dd2fadbb0bece43d6ec12118d4c1e718fb1b17265c8c9aeed88386bc89",
+ "problem_summary": {
+  "m": 5984,
+  "psd_blocks": 2,
+  "psd_max": 171,
+  "psd_sum": 189,
+  "psd_sizes": "171,18",
+  "lp_size": 5814,
+  "nnz_C": 2,
+  "nnz_A": 29410,
+  "duplicates_coalesced": 0,
+  "b_max": 196.0,
+  "b_1": 7306.0,
+  "C_max": 226.0,
+  "C_1": 227.0
+ },
+ "seconds_read": 0.03546881675720215,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/e_moment_quadknap_17_100_0.5_2_2",
+ "valid": true,
+ "CX": 4927.360970442613,
+ "by": 4927.360970414524,
+ "dimacs": [
+  1.7543330392493887e-10,
+  0.0,
+  0.0,
+  1.1763945760158915e-12,
+  2.8500027230995797e-12,
+  1.921067264821402e-12
+ ],
+ "max_abs_dimacs": 1.7543330392493887e-10,
+ "dimacs_brisk_norm": [
+  4.72976062313028e-12,
+  0.0,
+  0.0,
+  1.1712349506824885e-12,
+  2.8500027230995797e-12,
+  1.921067264821402e-12
+ ],
+ "max_abs_dimacs_brisk_norm": 4.72976062313028e-12,
+ "lmin_X": 0.0,
+ "lmin_X_block": 3,
+ "eig_rounding_X": 0.0,
+ "lmax_abs_X": 7025.9666466557155,
+ "lmin_Z": -2.670415687556074e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 3.5030862192235563e-12,
+ "lmax_abs_Z": 92.26022100316916,
+ "XZ": 1.89335047917627e-08,
+ "XZ_abs_sum": 117892.77438286523,
+ "rp_norm2": 3.456036087321296e-08,
+ "AX_rounding_scale": 3.4516041356806024e-12,
+ "trace_X": 365392.18995018175,
+ "y_norm2": 43.36847641204315,
+ "norms": {
+  "b_max": 196.0,
+  "b_1": 7306.0,
+  "C_max": 226.0,
+  "C_1": 227.0
+ },
+ "seconds_check": 0.005088090896606445,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: facial reduction changed block 3: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "facial reduction changed block 3: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/e_moment_quadknap_17_100_0.5_2_2.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 15,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 171,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 2,
+     "n": 18,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 3,
+     "n": 5814,
+     "type": "lp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/e_moment_quadknap_17_100_0.5_2_2.Zn"
+ },
+ "seconds_total": 0.11510205268859863
+}
