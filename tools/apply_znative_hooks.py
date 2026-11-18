@@ -75,6 +75,7 @@ typedef struct {
     int want;                  /* CUSKY_ZNATIVE given */
     int xsnap;                 /* the solved problem is a dual or moment form: snapshots also keep X (main.c sets it) */
     CuskyZnCap cap;            /* the last brisk_solve's returned point (solver.c) */
+    CuskyZnCap cap_alt;        /* v6: the solve's second point (main.c's alt_judge may return it), when its y is a stored point's */
     int nfp; int *fpk, *fpi;   /* this solve's split free pairs in the embedding's native mode: block, slot (z = 0) */
 } CuskyZn;
 extern CuskyZn g_zn;
@@ -97,6 +98,51 @@ def once(s, fname, anchor, new, where="after"):
     if s.count(anchor) != 1: sys.exit(f"apply_znative_hooks: {fname}: anchor {anchor[:80]!r} found {s.count(anchor)} times")
     return s.replace(anchor, anchor + new if where == "after" else new + anchor)
 
+
+ALTFN = r'''/* cuSKY native Z v6: the solve's second point (g_alt; main.c's alt_judge returns it when it is the better one on the
+ * problem as read): the snapshot whose y, scaled as slot_store scales y (cs d_i y_i), is the slot's y bit for bit; its
+ * own Z and X; the slot's X (blk_out, as slot_store wrote it) is the X returned with it */
+static void zn_capture_alt(const Problem *P) {
+    CuskyZnCap *c = &g_zn.cap_alt;
+    zn_cap_free(c);
+    if (!g_alt.have || !g_alt.y || !g_alt.X || g_alt.nb != P->nblk) return;
+    const char *w = g_alt.what ? g_alt.what : "?";
+    c->have = 1; c->nb = P->nblk; c->it = -1;
+    snprintf(c->xsrc, sizeof c->xsrc, "X of the solve's second point (%s)", w);
+    for (int k = 0; k < P->nblk; k++)
+        if (P->blk[k].type == BLK_SOC) { snprintf(c->why, sizeof c->why, "block %d of the solved problem is a second-order cone (its native Z is not mapped)", k + 1); return; }
+    int hit = -1;
+    for (int q = g_nzns - 1; q >= 0 && hit < 0; q--) {
+        if (!g_zns[q].y) continue;
+        int eq = 1;
+        for (int i = 0; i < P->m && eq; i++) { const double v = P->cs * P->d[i] * g_zns[q].y[i]; if (memcmp(&v, &g_alt.y[i], sizeof v)) eq = 0; }
+        if (eq) hit = q;
+    }
+    if (hit < 0) { snprintf(c->why, sizeof c->why, "the returned point is the solve's second point (%s), whose y is the y of none of the %d stored points; its Z is not known", w, g_nzns); return; }
+    const ZnSnap *q = &g_zns[hit];
+    c->Z = calloc(P->nblk + 1, sizeof(double *)); c->nred = P->nblk;
+    c->redn = calloc(P->nblk + 1, sizeof(int)); c->redt = calloc(P->nblk + 1, sizeof(int));
+    c->Zred = calloc(P->nblk + 1, sizeof(double *)); c->Xcap = calloc(P->nblk + 1, sizeof(double *));
+    if (!c->Z || !c->redn || !c->redt || !c->Zred || !c->Xcap) { snprintf(c->why, sizeof c->why, "out of memory for the native Z"); return; }
+    double cc = 0, cr = 0; int xn = q->X != NULL;
+    for (int k = 0; k < P->nblk; k++) {
+        const size_t len = bsz(&P->blk[k]); const int n = P->blk[k].n, sdp = P->blk[k].type == BLK_SDP;
+        c->Z[k] = malloc(sizeof(double) * (len + 1)); c->Zred[k] = malloc(sizeof(double) * (len + 1)); c->Xcap[k] = malloc(sizeof(double) * (len + 1));
+        if (!c->Z[k] || !c->Zred[k] || !c->Xcap[k] || !q->Z[k] || !g_alt.X[k]) { snprintf(c->why, sizeof c->why, "out of memory for the native Z"); return; }
+        const double *Zk = q->Z[k];
+        if (!sdp) { for (size_t i = 0; i < len; i++) c->Z[k][i] = Zk[i] * P->cs; }
+        else for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) c->Z[k][i + (size_t)j * n] = 0.5 * (Zk[i + (size_t)j * n] + Zk[j + (size_t)i * n]) * P->cs;
+        memcpy(c->Zred[k], c->Z[k], sizeof(double) * len);
+        if (q->X) blk_out(P, k, q->X[k], c->Xcap[k]); else memset(c->Xcap[k], 0, sizeof(double) * len);
+        if (xn && memcmp(c->Xcap[k], g_alt.X[k], sizeof(double) * len)) xn = 0;
+        c->redn[k] = n; c->redt[k] = sdp ? 0 : P->blk[k].type == BLK_LP ? 1 : 2;
+        for (size_t i = 0; i < len; i++) { cc += c->Xcap[k][i] * c->Zred[k][i]; cr += g_alt.X[k][i] * c->Zred[k][i]; }
+    }
+    c->avail = 1; c->it = q->it; c->x_native = xn; c->xpol = !xn;
+    snprintf(c->src, sizeof c->src, "the solve's second point (%s), which is %s", w, q->label);
+    c->comp_cap = cc; c->comp_ret = cr;
+}
+'''
 
 # ------------------------------------------------------------------------------------------------------------ solver.c
 p = d / "solver.c"
@@ -194,8 +240,10 @@ static void zn_snap_fb(const Problem *P, const BS *S, double tau, const double *
     if (X) { for (int k = 0; k < P->nblk; k++) free(X[k]); free(X); }
 }
 /* the output: the snapshot whose y is the returned y, bit for bit; its Z as the output scales X (cs instead of bs) */
+static void zn_capture_alt(const Problem *P);   /* v6 (after the slots' definitions) */
 static void zn_capture(const Problem *P, const BS *S, const double *y, int xsrc) {
     CuskyZnCap *c = &g_zn.cap;
+    zn_capture_alt(P);   /* v6: the second point too, while the snapshots exist */
     zn_cap_free(c);
     c->have = 1; c->nb = P->nblk; c->it = -1; c->xpol = xsrc == 2;
     snprintf(c->xsrc, sizeof c->xsrc, "%s", xsrc == 2 ? "X of that point after BRISK's polish (y unchanged)" : xsrc == 1 ? "X of the best iterate" : "X of the point in hand");
@@ -257,6 +305,7 @@ static void zn_capture(const Problem *P, const BS *S, const double *y, int xsrc)
 }
 '''
     s = once(s, "solver.c", "static void blk_out(const Problem *P, int k, const double *Xk, double *dst) {\n", helpers, "before")
+    s = once(s, "solver.c", "static void alt_store(const Problem *P, double *const *Xk, const double *y, const Result *R, const char *what) { slot_store(&g_alt, P, Xk, y, R, what); }\n", ALTFN)
     s = once(s, "solver.c", "static int brisk_solve_body(Problem *P, const Params *par_user, Result *R, double *yout, double **Xout) {\n",
              "    { const char *e_ = getenv(\"CUSKY_ZNATIVE\"); g_zn.want = e_ && *e_; g_zn.nfp = 0; zn_snaps_free(); }   /* " + MARK + " */\n")
     split = ("        for (int f = 0; f < nf; f++) {\n            for (int w = 0; w < 3; w++) {\n"
@@ -288,11 +337,12 @@ static void zn_capture(const Problem *P, const BS *S, const double *y, int xsrc)
     s = once(s, "solver.c", "    if (Xout) for (int k = 0; k < nb; k++) blk_out(P, k, xsrc == 2 ? S[k].G : xsrc == 1 ? S[k].Xb : S[k].X, Xout[k]);\n",
              "    if (g_zn.want) zn_capture(P, S, y, xsrc);   /* " + MARK + " */\n")
     s = once(s, "solver.c", "        int st2 = brisk_solve(P, &p2, &R2, y2, X2);\n",
-             "        CuskyZnCap zn_first_ = g_zn.cap; memset(&g_zn.cap, 0, sizeof(g_zn.cap));   /* " + MARK + ": the first solve's, while the retry runs */\n", "before")
+             "        CuskyZnCap zn_first_ = g_zn.cap; memset(&g_zn.cap, 0, sizeof(g_zn.cap));   /* " + MARK + ": the first solve's, while the retry runs */\n"
+             "        CuskyZnCap zn_alt_first_ = g_zn.cap_alt; memset(&g_zn.cap_alt, 0, sizeof(g_zn.cap_alt));   /* " + MARK + " v6: its second point's */\n", "before")
     s = once(s, "solver.c", "            alt_free(&alt1);                                 /* the retry's own earlier point, if any, goes with its result */\n",
-             "            zn_cap_free(&zn_first_);   /* " + MARK + ": the retry's point is returned */\n")
+             "            zn_cap_free(&zn_first_); zn_cap_free(&zn_alt_first_);   /* " + MARK + ": the retry's point is returned */\n")
     s = once(s, "solver.c", "            alt_free(&g_alt); g_alt = alt1;\n",
-             "            zn_cap_free(&g_zn.cap); g_zn.cap = zn_first_;   /* " + MARK + ": the first solve's point is returned */\n")
+             "            zn_cap_free(&g_zn.cap); g_zn.cap = zn_first_; zn_cap_free(&g_zn.cap_alt); g_zn.cap_alt = zn_alt_first_;   /* " + MARK + ": the first solve's point is returned */\n")
     p.write_text(s)
     print("apply_znative_hooks: solver.c: snapshots, the capture at the output, the retry")
 
@@ -301,14 +351,23 @@ p = d / "main.c"
 s = p.read_text()
 if MARK not in s:
     s = add_include(s)
-    s = once(s, "main.c", "} Run;\n", "    CuskyZnCap zn;          /* cuSKY native Z of the returned point (tools/apply_znative_hooks.py) */\n", "before")
+    s = once(s, "main.c", "} Run;\n", "    CuskyZnCap zn;          /* cuSKY native Z of the returned point (tools/apply_znative_hooks.py) */\n"
+             "    CuskyZnCap zn_alt;      /* v6: of the solve's second point (alt_judge) */\n", "before")
     s = once(s, "main.c", "    brisk_solve(P, par, R, u->y, u->X);\n",
-             "    zn_cap_free(&u->zn); u->zn = g_zn.cap; memset(&g_zn.cap, 0, sizeof(g_zn.cap));   /* " + MARK + " */\n")
+             "    zn_cap_free(&u->zn); u->zn = g_zn.cap; memset(&g_zn.cap, 0, sizeof(g_zn.cap));   /* " + MARK + " */\n"
+             "    zn_cap_free(&u->zn_alt); u->zn_alt = g_zn.cap_alt; memset(&g_zn.cap_alt, 0, sizeof(g_zn.cap_alt));   /* " + MARK + " v6 */\n")
     s = once(s, "main.c", "    brisk_solve(P, par, R, u->y, u->X);\n",
              "    g_zn.xsnap = u->dual != NULL || (P->ps && P->ps->mom);   /* " + MARK + ": a dual or moment form keeps the original Z in X */\n", "before")
-    s = once(s, "main.c", "static void run_free(Run *u) {\n", "    zn_cap_free(&u->zn);   /* " + MARK + " */\n")
-    s = once(s, "main.c", "            u->Xo = Xo2; u->nXo = nXo2; Xo2 = NULL;\n",
-             "            zn_cap_unavail(&u->zn, \"the returned point is the solve's second point (alt_judge), whose Z is not stored\");   /* " + MARK + " */\n", "before")
+    s = once(s, "main.c", "static void run_free(Run *u) {\n", "    zn_cap_free(&u->zn); zn_cap_free(&u->zn_alt);   /* " + MARK + " */\n")
+    s = once(s, "main.c", "            u->Xo = Xo2; u->nXo = nXo2; Xo2 = NULL;\n", r'''            if (u->zn.have) {   /* cuSKY native Z v6: the second point's own capture replaces the returned point's */
+                zn_cap_free(&u->zn); u->zn = u->zn_alt; memset(&u->zn_alt, 0, sizeof(u->zn_alt));
+                if (!u->zn.have) { u->zn.have = 1; snprintf(u->zn.why, sizeof u->zn.why, "the returned point is the solve's second point (alt_judge), whose Z was not captured"); }
+            }
+''', "before")
+    s = once(s, "main.c", "            free(u->y); u->y = ya; ya = NULL;\n", r'''            if (u->zn.have && u->zn.avail) {   /* cuSKY native Z v6: mapped along the stages (no orientation check: Xo is already mapped back) */
+                const int nx_ = u->nXo; u->nXo = -1; zn_map_chain(u); u->nXo = nx_;
+            }
+''')
     # the map to the problem as read, along map_back's stages (the returned point only)
     a = "    double **Xo = *pXo, *yo = *pyo;\n"
     s = once(s, "main.c", a, r'''    double **zn_Z = NULL; int zn_nb = 0;   /* cuSKY native Z, carried along the stages (main_res only) */
@@ -765,6 +824,55 @@ static double **zn_sign(const PSSign *S, double **Zr, const PSOrig *Os) {
     sign_unmap(S, Zr, yz, Zo, yd);
     free(yz); free(yd);
     return Zo;
+}
+/* v6: the stage maps of map_back applied to the native Z alone, for a point whose X and y BRISK mapped already (the
+ * solve's second point, alt_judge): the postsolve stage (facial reduction's lift), the trace-bound row (w = u->tbw), the
+ * free elimination, the dual form (from the captured X'), the symmetry and sign-symmetry reductions; the *-algebra and
+ * the scaled coordinates are not mapped (unavailable), as in map_back */
+static void zn_map_chain(Run *u) {
+    int nb = 0; char why[300]; why[0] = 0;
+    double **Z = zn_p2o(u, &nb);
+    if (!u->zn.avail) { zn_free_blocks(Z, nb); return; }
+    const PSOrig *O = u->O;
+    if (Z && u->Otb && !u->dual) {
+        u->zn.tbw = u->tbw; u->zn.have_tbw = 1;
+        free(Z[O->nblk - 1]); Z[O->nblk - 1] = NULL; nb = O->nblk - 1;
+        zn_note_map(&u->zn, "trace-bound row: Z~ kept on the blocks (PSD; the row's multiplier w enters the dual residual as w I on the semidefinite blocks), the slack's block dropped");
+    }
+    if (u->Otb) O = u->Otb;
+    if (Z && u->fe && !u->dual) {
+        double **zf = zn_fe(u->fe, Z, O, u->Ofile, why, sizeof why);
+        zn_free_blocks(Z, nb); Z = zf; nb = u->Ofile->nblk;
+        if (!Z) { zn_cap_unavail(&u->zn, why); return; }
+        zn_note_map(&u->zn, "free elimination: the SDP blocks unchanged, LP slots back to the file's layout, z = 0 on the eliminated pairs");
+    }
+    if (u->fe) O = u->Ofile;
+    if (u->dual) {
+        zn_free_blocks(Z, nb); Z = NULL;
+        const PSOrig *Oc = NULL; double **Xc = zn_xcap_to_dual_stage(u, &Oc, why, sizeof why);
+        if (Xc) { Z = zn_dual(u->dual, Xc, Oc, why, sizeof why); zn_free_blocks(Xc, Oc->nblk); }
+        if (!Z) { zn_cap_unavail(&u->zn, why); return; }
+        nb = u->dual->nblk; O = u->Odual;
+        zn_note_map(&u->zn, "dual form: the original Z = the solved problem's primal X' of the captured point, mapped as BRISK maps X (the postsolve's T X~ T', the trace-bound slack dropped, the free elimination's LP layout), then Z_k = X'_sdpmap(k), LP slots from the nonnegative block, free pairs 0");
+    }
+    if (u->alg) { zn_free_blocks(Z, nb); zn_cap_unavail(&u->zn, "the *-algebra block diagonalisation: its map of the native Z is not implemented"); return; }
+    if (u->sym) {
+        double **zs = zn_sym(u->sym, Z, O, u->Osym);
+        zn_free_blocks(Z, nb); Z = zs; nb = u->Osym->nblk; O = u->Osym;
+        if (!Z) { zn_cap_unavail(&u->zn, "the symmetry reduction: out of memory for the native Z"); return; }
+        zn_note_map(&u->zn, "symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average");
+    }
+    if (u->sign) {
+        double **zs = zn_sign(u->sign, Z, u->Osign);
+        zn_free_blocks(Z, nb); Z = zs; nb = u->Osign->nblk; O = u->Osign;
+        if (!Z) { zn_cap_unavail(&u->zn, "the sign-symmetry reduction: out of memory for the native Z"); return; }
+        zn_note_map(&u->zn, "sign-symmetry reduction: the class blocks embedded, zero between classes (sign_unmap's map of X)");
+    }
+    if (u->aff || u->maff) { zn_free_blocks(Z, nb); zn_cap_unavail(&u->zn, "the scaled coordinates (blkscale / moment ellipsoid): its map of the native Z is not implemented"); return; }
+    if (!Z) { zn_cap_unavail(&u->zn, "the native Z could not be mapped (no stage produced it)"); return; }
+    zn_note_map(&u->zn, "(the solve's second point, returned by alt_judge: its own capture, mapped by zn_map_chain)");
+    if (u->zn.Zo) zn_free_blocks(u->zn.Zo, u->zn.nZo);
+    u->zn.Zo = Z; u->zn.nZo = nb;
 }
 static void zn_json_str(FILE *f, const char *s) {
     fputc('"', f);

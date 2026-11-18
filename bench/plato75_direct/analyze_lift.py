@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """The merged 75-instance analysis of the PSD-lifted native-Z experiment (2026-11-18): 300 (configuration, instance)
-cells, exactly one per pair, each from one source:
+cells, exactly one per pair. The timed runs of a cell come from one source:
   * rerun: the 20 facial-reduction instances in all four configurations and diamond_patch at Direct-S6 (81 cells): the
-    new campaign (results/plato75_direct_ipm_psd_lifted/runs: timed runs r1..r3 and the verification run, build d7),
-    checks in checks/rerun/;
+    new campaign (results/plato75_direct_ipm_psd_lifted/runs: timed runs r1..r3, build d7);
   * reused: the other 219 cells: the Direct-IPM campaign's timed runs (results/plato75_direct_ipm_native_z/runs, build
-    d4), whose verification runs were repeated with build d7 (regression55/, the brief's test 12; each compared with the
-    d4 verification run: log, X, y, C - A'y and the native Z bitwise) and checked again with this checker
-    (checks/regress55/). A reused cell is kept only if its regression run is identical to the d4 one; otherwise it is
-    flagged (regression_identical false) and listed.
+    d4), reused only after their verification runs were repeated with the new builds and found identical (d7:
+    regression55/; the final build d8: verify_final/; log, X, y, C - A'y and the native Z bitwise; the brief's test 12).
+The verification solution of every cell (X, y, the PSD-lifted Z) is the final build's (verify_final/, build d8), each
+compared with its reference (d4 for the reused cells, the d7 rerun for the rerun cells), and checked by this checker
+(checks/final/). A cell whose final run differs from its reference is flagged and listed.
 Qualification as in analyze_direct.py (node3 errors of the independent checker; ended within the limit; no direct-only
 stop), with the native Z now the PSD-lifted one where facial reduction applies. Historical cuSKY and cuLoRADS cells:
 results/plato75/analysis/plato75_per_instance.csv (reconstructed Z), as before.
@@ -23,8 +23,8 @@ import scoring                # noqa: E402
 L = os.path.join(R, "results/plato75_direct_ipm_psd_lifted")
 D4_RUNS = os.path.join(R, "results/plato75_direct_ipm_native_z/runs")
 D4_CELLS = os.path.join(R, "results/plato75_direct_ipm_native_z/analysis/direct_cells.csv")
-NEW_RUNS = os.path.join(L, "runs"); REG = os.path.join(L, "regression55")
-CHK_RERUN = os.path.join(L, "checks/rerun"); CHK_REG = os.path.join(L, "checks/regress55")
+NEW_RUNS = os.path.join(L, "runs"); REG = os.path.join(L, "regression55"); VER = os.path.join(L, "verify_final")
+CHK = os.path.join(L, "checks/final")
 OUT = os.environ.get("PLATO75L_OUT", os.path.join(L, "analysis"))
 FR20 = ("G40_mb G48_mb G60_mb G60mc biomedP cancer_100 e_moment_quadknap_17_100_0.5_2_2 e_moment_stable_17_0.5_2_2 fap09 foot hand "
         "inc_1200 neu1 neu2 neu3 neu3g spar060-020-1_LS swissroll taha1b tiger_texture").split()
@@ -58,9 +58,14 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     H = {r["instance"]: r for r in csv.DictReader(open(os.path.join(AD.HIST, "analysis", "plato75_per_instance.csv")))}
     D4 = {(r["config"], r["instance"]): r for r in csv.DictReader(open(D4_CELLS))}
-    REGT = {}
+    CMP = {}
+    if os.path.exists(os.path.join(NEW_RUNS, "compare_d4.tsv")):
+        for r in csv.DictReader(open(os.path.join(NEW_RUNS, "compare_d4.tsv")), delimiter="\t"): CMP[(r["config"], r["instance"])] = r
+    REGT, FIN = {}, {}
     if os.path.exists(os.path.join(REG, "verify.tsv")):
         for r in csv.DictReader(open(os.path.join(REG, "verify.tsv")), delimiter="\t"): REGT[(r["config"], r["instance"])] = r
+    if os.path.exists(os.path.join(VER, "verify.tsv")):
+        for r in csv.DictReader(open(os.path.join(VER, "verify.tsv")), delimiter="\t"): FIN[(r["config"], r["instance"])] = r
     VIEW = {"Direct-default": "A", "Direct-S4": "B", "Direct-S6": "C", "Direct-S8": "D"}
     runs, cells, problems = [], [], []
     for cfg, hcs, hcl, _ in CONFIGS:
@@ -72,12 +77,17 @@ def main():
             runs += rr
             if not rr: problems.append(f"{cfg} {inst}: no timed run in {os.path.relpath(tdir, R)}"); continue
             med = sorted(rr, key=lambda x: x["wall_s"] or 1e9)[len(rr) // 2] if len(rr) == 3 else rr[0]
-            vdir = NEW_RUNS if rerun else REG
+            vdir = VER
             ver = parse(vdir, cfg, "verify", inst)
-            chk = jload(os.path.join(CHK_RERUN if rerun else CHK_REG, cfg, inst + ".json")) or {}
+            chk = jload(os.path.join(CHK, cfg, inst + ".json")) or {}
+            fin = FIN.get((cfg, inst))
+            fin_ok = bool(fin and fin["log"].startswith("identical") and fin["X"] == fin["y"] == fin["Zr"] == "identical"
+                          and (fin["Zn"] == "identical" or (rerun and fin["Zn"] == "new")))
+            if not fin_ok: problems.append(f"{cfg} {inst}: final verification run not identical to its reference ({fin})")
             nz = chk.get("native_z") or {}; m = nz.get("metadata") or {}
             rc = nz.get("reduced_check") or {}; bc = nz.get("basis_check") or {}
             reg = REGT.get((cfg, inst)) if not rerun else None
+            cmpd4 = CMP.get((cfg, inst)) if rerun else None
             reg_ok = None if rerun else bool(reg and reg["log"].startswith("identical") and reg["X"] == reg["y"] == reg["Zr"] == reg["Zn"] == "identical")
             if not rerun and not reg_ok: problems.append(f"{cfg} {inst}: regression run not identical to d4 ({reg})")
             d4 = D4.get((cfg, inst), {})
@@ -88,6 +98,10 @@ def main():
                      timed_build=med.get("build"), timed_jobs=";".join(sorted({str(x.get("job")) for x in rr})), verify_build=(ver or {}).get("build"),
                      verify_job=(ver or {}).get("job"), verify_dir=(ver or {}).get("source_dir"),
                      regression_identical=reg_ok, regression_log=(reg or {}).get("log"),
+                     final_reference=("d7 rerun" if rerun else "d4 campaign"), final_identical=fin_ok, final_vs_ref_log=(fin or {}).get("log"),
+                     final_vs_ref_X=(fin or {}).get("X"), final_vs_ref_y=(fin or {}).get("y"), final_vs_ref_Zr=(fin or {}).get("Zr"), final_vs_ref_Zn=(fin or {}).get("Zn"),
+                     rerun_vs_d4_r1_log=(cmpd4 or {}).get("r1_log"), rerun_vs_d4_verify_log=(cmpd4 or {}).get("verify_log"),
+                     rerun_vs_d4_X=(cmpd4 or {}).get("X"), rerun_vs_d4_y=(cmpd4 or {}).get("y"), rerun_vs_d4_Zr=(cmpd4 or {}).get("Zr"),
                      runs=len(rr), wall_s=med["wall_s"], solver_time_s=med["solver_time_s"], exit=med["exit"], status=med["status"],
                      iterations=med["iterations"], engine=med["engine"], direct_ipm_audit=all(x["direct_ipm_audit"] for x in rr),
                      direct_stop=med["direct_stop"], forbidden=med["forbidden"], presolve=med["presolve"],
@@ -104,6 +118,8 @@ def main():
                      psd_margin_over_rounding=nz.get("psd_margin_over_rounding"), lmin_Zr=chk.get("lmin_Z"),
                      lmin_Z_reduced=rc.get("lmin_Z_reduced"), psd_pass_reduced=rc.get("psd_pass_reduced"),
                      comp_captured_reduced=rc.get("comp_captured_reduced"), comp_returned_original=nz.get("XZ"), XZ_abs_sum=nz.get("XZ_abs_sum"),
+                     comp_rel_diff=(abs(nz["XZ"] - rc["comp_captured_reduced"]) / max(nz.get("XZ_abs_sum") or 0.0, 1e-300)
+                                    if nz.get("valid") and rc.get("comp_captured_reduced") is not None else None),
                      x_native=m.get("x_native"), x_polished=m.get("x_polished"), x_z_same_iterate=m.get("x_z_same_iterate"),
                      native_source=(m.get("source") or {}).get("point"), native_iteration=(m.get("source") or {}).get("iteration"), native_maps=m.get("maps"),
                      lifted="PSD-preserving lift" in (m.get("maps") or ""), lift_factor=lc.get("factor"), lift_congruence=lc.get("congruence"),
@@ -118,6 +134,8 @@ def main():
                      solver_dinf=(ver or {}).get("solver_dinf"), pobj=chk.get("CX"), dobj=chk.get("by"),
                      **{f"native_e{i + 1}": ne[i] for i in range(6)}, **{f"native_sum_e{i + 1}": nb[i] for i in range(6)},
                      **{f"recon_e{i + 1}": re_[i] for i in range(6)}, **{f"recon_sum_e{i + 1}": rb[i] for i in range(6)})
+            for t in THR:   # the previous campaign's qualification of the same cell (its native Z: unavailable on the 20)
+                c[f"d4_native_ok_{t:.0e}"] = d4.get(f"native_ok_{t:.0e}") == "True"; c[f"d4_recon_ok_{t:.0e}"] = d4.get(f"recon_ok_{t:.0e}") == "True"
             ended = bool(chk.get("valid")) and not c["time_limit_hit"] and not c["direct_stop"]
             for t in THR:
                 c[f"native_ok_{t:.0e}"] = scoring.qualified(c["native_max_node3"] if c["native_valid"] else None, t, ended)
@@ -159,6 +177,9 @@ def main():
         cc = [c for c in cells if c["config"] == cfg]
         s = dict(n=len(cc), rerun=sum(c["cell_source"] == "rerun" for c in cc), reused=sum(c["cell_source"] == "reused" for c in cc),
                  regression_identical=sum(c["regression_identical"] is True for c in cc), audit_ok=sum(bool(c["direct_ipm_audit"]) for c in cc),
+                 final_identical=sum(c["final_identical"] is True for c in cc),
+                 final_Zn=dict(identical=sum(c["final_vs_ref_Zn"] == "identical" for c in cc), differ=sum(c["final_vs_ref_Zn"] == "differ" for c in cc),
+                               new=sum(c["final_vs_ref_Zn"] == "new" for c in cc)),
                  stops=sum(bool(c["direct_stop"]) for c in cc), timeouts=sum(bool(c["time_limit_hit"]) for c in cc),
                  native_available=sum(bool(c["native_valid"]) for c in cc), native_available_fr20=sum(bool(c["native_valid"]) for c in cc if c["fr_instance"]),
                  psd_pass=sum(c["psd_pass"] is True for c in cc), psd_pass_fr20=sum(c["psd_pass"] is True for c in cc if c["fr_instance"]),
@@ -168,6 +189,10 @@ def main():
             for kind in ("native", "recon", "native_sum", "recon_sum"):
                 s[f"solved_{kind}_{t:.0e}"] = sum(bool(c[f"{kind}_ok_{t:.0e}"]) for c in cc)
             s[f"solved_native_{t:.0e}_fr20"] = sum(bool(c[f"native_ok_{t:.0e}"]) for c in cc if c["fr_instance"])
+            s[f"d4_solved_native_{t:.0e}"] = sum(bool(c[f"d4_native_ok_{t:.0e}"]) for c in cc)
+            s[f"d4_solved_recon_{t:.0e}"] = sum(bool(c[f"d4_recon_ok_{t:.0e}"]) for c in cc)
+            s[f"newly_qualified_native_{t:.0e}"] = sorted(c["instance"] for c in cc if c[f"native_ok_{t:.0e}"] and not c[f"d4_native_ok_{t:.0e}"])
+            s[f"lost_native_{t:.0e}"] = sorted(c["instance"] for c in cc if c[f"d4_native_ok_{t:.0e}"] and not c[f"native_ok_{t:.0e}"])
             s[f"solved_recon_{t:.0e}_fr20"] = sum(bool(c[f"recon_ok_{t:.0e}"]) for c in cc if c["fr_instance"])
             s[f"hist_ok_{t:.0e}"] = sum(1 for c in cc if c.get("hist_max_node3") is not None and c.get("hist_flag") not in ("f", "m", "t") and c["hist_max_node3"] <= t)
             s[f"lor_ok_{t:.0e}"] = sum(1 for c in cc if c.get("lor_max_node3") is not None and c.get("lor_flag") not in ("f", "m", "t") and c["lor_max_node3"] <= t)
@@ -191,6 +216,15 @@ def main():
         rr_ = [c for c in cc if c["cell_source"] == "rerun" and c["wall_s"] and c["d4_wall_s"]]
         s["rerun_wall_ratio_new_over_d4_median"] = statistics.median([c["wall_s"] / c["d4_wall_s"] for c in rr_]) if rr_ else None
         s["rerun_iterations_equal_d4"] = sum(1 for c in rr_ if c["iterations"] == c["d4_iterations"])
+        rc_ = [c for c in cc if c["cell_source"] == "rerun"]
+        s["rerun_vs_d4_identical"] = dict(r1_log=sum(1 for c in rc_ if (c["rerun_vs_d4_r1_log"] or "").startswith("identical")),
+                                          verify_log=sum(1 for c in rc_ if (c["rerun_vs_d4_verify_log"] or "").startswith("identical")),
+                                          X=sum(1 for c in rc_ if c["rerun_vs_d4_X"] == "identical"), y=sum(1 for c in rc_ if c["rerun_vs_d4_y"] == "identical"),
+                                          Zr=sum(1 for c in rc_ if c["rerun_vs_d4_Zr"] == "identical"), n=len(rc_))
+        same = [c for c in cc if c["native_valid"] and c["x_native"] and not c["x_polished"] and c["comp_rel_diff"] is not None]
+        pol = [c for c in cc if c["native_valid"] and c["x_polished"] and c["comp_rel_diff"] is not None]
+        s["comp_rel_diff_same_iterate_max"] = max([c["comp_rel_diff"] for c in same] or [None], key=lambda v: -1 if v is None else v); s["comp_same_iterate_n"] = len(same)
+        s["comp_rel_diff_polished_median"] = statistics.median([c["comp_rel_diff"] for c in pol]) if pol else None; s["comp_polished_n"] = len(pol)
         s["t_lift_total_s"] = sum(c["t_lift_s"] or 0 for c in cc); s["t_lift_max_s"] = max([c["t_lift_s"] or 0 for c in cc] or [0])
         s["t_lift_check_total_s"] = sum(c["t_lift_check_s"] or 0 for c in cc)
         summ[cfg] = s

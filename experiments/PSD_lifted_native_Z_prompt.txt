@@ -1,0 +1,521 @@
+# Task: Recover PSD-Preserving Native Z for the 20 Facial-Reduction Problems, Rerun on H200, and Produce a Complete 75-Instance Report
+
+## Repository and branch
+
+Repository: `ComputationalRobotics/cuSKY`
+
+Existing branch: `Direct-IPM`
+
+Starting commit: `7399ad80ee21224b57bacadf08d5d5bcd933b1ec`
+
+Existing report:
+
+`docs/RESULTS_PLATO75_DIRECT_IPM_NATIVE_Z.md`
+
+Existing benchmark data:
+
+`results/plato75_direct_ipm_native_z/`
+
+**Work on the existing `Direct-IPM` branch. Do not create another branch, overwrite historical results, or modify `main`. Commit and push all validated changes to `origin/Direct-IPM`.**
+
+You have permission to inspect the code, modify the native-Z export and postsolve implementation, build and test the solver, submit H200 jobs, analyze results, and push the final implementation and report.
+
+## 1. Objective
+
+The previous experiment ran Direct-IPM-only cuSKY on all 75 PLATO sparse-SDP instances under four configurations.
+
+The independent checker produced:
+
+| Accuracy | Reconstructed Z | Native Z |
+|---|---:|---:|
+| 1e-4 | 70/75 | 35/75 |
+| 1e-6 | 67/75 | 31/75 |
+| 1e-8 | 54/75 | 20/75 |
+
+The native-Z results are incomplete because 20 instances undergo facial reduction and their original-coordinate native Z was not exported.
+
+We now want to:
+
+1. Implement a mathematically justified **PSD-preserving lifting** of the internally maintained reduced dual slack.
+2. Recover an original-coordinate PSD dual slack for each of those 20 instances.
+3. Rerun those 20 instances on H200 under all four existing configurations.
+4. Validate the lifted Z using the original problem data and all six DIMACS errors.
+5. Combine these new measurements with the previously validated 55 instances.
+6. Produce a complete, reproducible 75-instance comparison against historical cuSKY and cuLoRADS 1.1.0.
+
+The primary objective is **to preserve positive semidefiniteness of the actual IPM dual slack**, even when dual equality is not satisfied exactly.
+
+Do not reconstruct the primary Z as C − A*(y).
+
+## 2. Mathematical requirement: PSD-preserving lifting
+
+Suppose facial reduction transforms an original SDP variable into:
+
+\[
+X=V\widetilde X V^\top,
+\qquad V^\top V=I.
+\]
+
+The reduced Direct IPM maintains:
+
+\[
+\widetilde Z_{\mathrm{IPM}}\succeq0.
+\]
+
+We want to construct the original-coordinate dual slack as:
+
+\[
+Z_{\mathrm{lifted}}
+=V\widetilde Z_{\mathrm{IPM}}V^\top.
+\]
+
+This guarantees, in exact arithmetic:
+
+\[
+Z_{\mathrm{lifted}}\succeq0.
+\]
+
+It also preserves complementarity for the matching reduced primal iterate:
+
+\[
+\langle X,Z_{\mathrm{lifted}}\rangle
+=\langle\widetilde X,\widetilde Z_{\mathrm{IPM}}\rangle.
+\]
+
+However, it does not necessarily satisfy:
+
+\[
+C-\mathcal A^*(y)-Z_{\mathrm{lifted}}=0.
+\]
+
+**This is acceptable. We explicitly want to measure the actual dual equality residual instead of eliminating it through reconstruction.**
+
+Do not assume BRISK always uses an orthonormal V.
+
+For a general full-column-rank transformation:
+
+\[
+X=T\widetilde XT^\top,
+\]
+
+the reduced slack may correspond to:
+
+\[
+\widetilde Z=T^\top ZT.
+\]
+
+A canonical PSD extension is then:
+
+\[
+Z_{\mathrm{lifted}}
+=T(T^\top T)^{-1}
+\widetilde Z
+(T^\top T)^{-1}T^\top.
+\]
+
+Verify the actual transformation conventions before using this expression. Implement numerically stable linear solves or factor-based operations rather than explicit matrix inverses.
+
+If BRISK uses additional scaling, block transformations, chordal conversion, or automatic dualization, derive the correct slack map for each stage. Do not blindly apply the same formula to every transformation.
+
+Where feasible, construct and retain a factor representation:
+
+\[
+\widetilde Z=LL^\top,\qquad
+Z_{\mathrm{lifted}}=BB^\top.
+\]
+
+Use the factor representation as a PSD certificate. In floating-point arithmetic, also check the serialized matrix for small negative eigenvalues due to rounding.
+
+Do not apply an arbitrary eigenvalue-clipping correction without documenting it and separately reporting its effect on complementarity and dual equality.
+
+Call this output **PSD-lifted native-derived Z**. It is derived from the actual IPM iterate, but it is not a uniquely determined original-space native matrix.
+
+## 3. Investigate BRISK's facial reduction and postsolve
+
+Inspect the actual source, especially:
+
+- `tools/apply_znative_hooks.py`
+- BRISK `main.c`
+- BRISK `solver.c`
+- Facial-reduction and postsolve implementations
+- Scaling, symmetry, dualization, and chordal-conversion code
+
+Currently, `zn_p2o()` marks native Z unavailable when a facial-reduction basis is non-identity.
+
+Replace that conservative unavailable path with a correct PSD-preserving lifting implementation wherever mathematically justified.
+
+Requirements:
+
+- Recover the full chain of facial-reduction bases.
+- Verify the orientation and normalization of each basis.
+- Correctly handle successive reductions.
+- Correctly handle multiple SDP blocks.
+- Preserve the original SDP block dimensions and ordering.
+- Handle symmetry, scaling, and any relevant dualization consistently.
+- Use the actual IPM-maintained reduced Z, not a reconstructed reduced slack.
+- Preserve the exact provenance of the captured iteration.
+- Never silently replace a missing internal Z with C − A*(y).
+- Keep the optimization algorithm and preprocessing decisions unchanged.
+
+The output must correspond to the same final returned X and y whenever possible.
+
+BRISK may polish X after the last IPM iteration. If the returned X is polished, record this explicitly and distinguish complementarity with the returned X from complementarity with the original captured IPM X.
+
+Do not claim exact preservation of complementarity when X and Z come from different stages.
+
+Add metadata containing:
+
+- Source iterate and iteration number.
+- Native reduced-Z availability.
+- Applied facial-reduction transformations.
+- PSD-lifting method.
+- Whether the final X was polished.
+- Whether X and Z come from the same iterate.
+- Original and reduced block dimensions.
+- PSD verification status.
+- Any numerical regularization or correction.
+- Any mathematical limitations.
+
+## 4. The 20 target instances
+
+Recover Z for these 20 previously unavailable instances:
+
+```text
+G40_mb
+G48_mb
+G60_mb
+G60mc
+biomedP
+cancer_100
+e_moment_quadknap_17_100_0.5_2_2
+e_moment_stable_17_0.5_2_2
+fap09
+foot
+hand
+inc_1200
+neu1
+neu2
+neu3
+neu3g
+spar060-020-1_LS
+swissroll
+taha1b
+tiger_texture
+```
+
+Verify the list against the previous report and checker metadata before running.
+
+There is one additional issue:
+
+`diamond_patch` at Direct-S6 lacked native Z because the returned y belonged to an earlier probe candidate that had not been captured.
+
+Investigate and repair that snapshot issue without changing the returned numerical solution.
+
+The target is to make an original-coordinate PSD-lifted/native Z available for all 75 instances in every configuration, if mathematically and computationally feasible.
+
+Report any cases where this cannot be achieved rather than inventing Z.
+
+## 5. Solver configurations and H200 reruns
+
+Retain the existing Direct-IPM-only mode:
+
+```bash
+CUSKY_DIRECT_ONLY=1
+```
+
+Retain the historical GPU acceleration settings:
+
+```bash
+CUSKY_GPUASM=1
+CUSKY_GPUASM_MINFLOPS=5e10
+CUSKY_GPUASM_NOHOST=1
+CUSKY_DENSE=1
+CUSKY_DENSE_MINN=1024
+CUSKY_ZSP=1
+CUSKY_GPU_SOFTM=3000
+```
+
+Use the same build procedure and benchmark protocol as the previous `Direct-IPM` experiment.
+
+Run on Harvard FASRC H200:
+
+- 1 solver process per GPU.
+- 12 CPU cores.
+- 3,600-second solver time limit.
+- Same outer time limit.
+- Same canonical input hashes.
+- Same repetition and median-selection rules.
+- End-to-end timing.
+- FP64.
+- Same solver tolerance and stopping rules as before.
+
+Use these configurations:
+
+| Configuration | Solver tolerance |
+|---|---|
+| Direct-default | BRISK default |
+| Direct-S4 | 1e-4 |
+| Direct-S6 | 1e-6 |
+| Direct-S8 | 1e-8 |
+
+Rerun the 20 target instances under all four configurations: **80 benchmark cells**, plus `diamond_patch` at Direct-S6 if needed.
+
+Do not rerun the other 55 instances unnecessarily.
+
+Reuse their previous validated results only after verifying that the new export/postsolve changes do not modify their numerical solutions.
+
+If the implementation changes solver iterations, stopping behavior, or final X/y for any reused instance, run the affected instances again and report the reason.
+
+Do not automatically rerun the original cuLoRADS benchmark.
+
+Reuse the existing verified cuLoRADS and historical cuSKY data under the same comparison protocol.
+
+## 6. Critical numerical checks
+
+Extend the independent checker to evaluate every lifted Z on the ORIGINAL SDP.
+
+For each instance, calculate:
+
+**Primal feasibility**
+
+\[
+r_p=\mathcal A(X)-b.
+\]
+
+**Dual equality residual**
+
+\[
+r_d=C-\mathcal A^*(y)-Z_{\mathrm{lifted}}.
+\]
+
+**Primal cone violation**
+
+\[
+\max(0,-\lambda_{\min}(X)).
+\]
+
+**Dual cone violation**
+
+\[
+\max(0,-\lambda_{\min}(Z_{\mathrm{lifted}})).
+\]
+
+**Primal-dual objective gap**
+
+\[
+\langle C,X\rangle-b^\top y.
+\]
+
+**Complementarity**
+
+\[
+\langle X,Z_{\mathrm{lifted}}\rangle.
+\]
+
+Compute the complete six standard DIMACS errors, including the official node3 normalization and the sum-based normalization.
+
+The primary checker must use the lifted/native-derived Z.
+
+Save separately:
+
+1. `Z_native_reduced`: actual IPM dual slack in reduced coordinates.
+2. `Z_psd_lifted`: PSD-preserving original-coordinate lifting.
+3. `Z_reconstructed`: C − A*(y), diagnostic only.
+
+Never confuse these three objects.
+
+Check:
+
+- Minimum eigenvalue of the lifted Z.
+- PSD violation relative to scale and eigenvalue rounding bounds.
+- Native reduced-Z minimum eigenvalue.
+- Dual equality residual.
+- Complementarity.
+- Reconstruction difference.
+- The largest of all six DIMACS errors.
+
+Verify complementarity against the matching reduced iterate before polishing, and separately against the final returned X.
+
+If PSD fails beyond justified floating-point roundoff, mark the result as a failure and investigate the transformation.
+
+Do not call an output successful merely because the lifting formula was intended to preserve PSD.
+
+## 7. Tests before the full H200 campaign
+
+Implement mathematical unit tests and regression tests.
+
+Include:
+
+1. A small SDP with one facial-reduction step and known lifting.
+2. An SDP with multiple facial-reduction steps.
+3. Multiple SDP blocks.
+4. A nonorthonormal basis or scaling transformation.
+5. A case with nonzero dual equality residual.
+6. A case where the final X is polished.
+7. A case involving symmetry reduction.
+8. A case combining facial reduction and dualization.
+9. A check that PSD is preserved.
+10. A check that complementarity is preserved for matching iterates.
+11. A check that the exported Z is not secretly reconstructed.
+12. A regression verifying that previously supported 55-instance outputs remain unchanged.
+
+Run H200 pilot checks on at least:
+
+- `G60mc`
+- `biomedP`
+- `fap09`
+- `swissroll`
+- `neu1`
+- `taha1b`
+- `diamond_patch` at Direct-S6
+
+Only then launch the full rerun.
+
+Do not accept known failing tests by merely changing their expected outputs. Correct the implementation or document the mathematical reason for the failure.
+
+## 8. Merge the results into a complete 75-instance campaign
+
+After rerunning the target problems, combine:
+
+- The 55 previously validated instances.
+- The 20 newly rerun facial-reduction instances.
+- The repaired Direct-S6 `diamond_patch`, if successful.
+
+Produce one complete 75-instance table for each of the four configurations.
+
+The merged analysis must have exactly 75 unique instances per configuration and 300 unique configuration-instance cells.
+
+Do not double-count old and new results.
+
+Preserve the original campaign and create a new results directory:
+
+```text
+results/plato75_direct_ipm_psd_lifted/
+```
+
+For every row, record whether the solver result was reused or rerun, with the original job ID or new job ID and the relevant commit and checker versions.
+
+Compare:
+
+| Solver or evaluation | Primary Z convention |
+|---|---|
+| New Direct IPM | PSD-lifted native-derived Z |
+| Previous Direct IPM | Reconstructed Z |
+| Historical cuSKY | Reconstructed Z |
+| cuLoRADS 1.1.0 | Reconstructed Z |
+
+Also provide a convention-matched comparison using reconstructed Z for the new Direct IPM.
+
+Explicitly identify the asymmetric native-Z-versus-reconstructed-Z comparison.
+
+## 9. Required final report
+
+Create:
+
+```text
+docs/RESULTS_PLATO75_DIRECT_IPM_PSD_LIFTED_Z.md
+```
+
+The report must contain:
+
+### A. Mathematical explanation
+
+- Exact facial-reduction lifting formula.
+- Proof that PSD is preserved in exact arithmetic.
+- Conditions under which complementarity is preserved.
+- How scaling, symmetry, and dualization are handled.
+- Why dual equality need not hold exactly.
+- Difference between native reduced Z, PSD-lifted Z, and reconstructed Z.
+
+### B. Recovery coverage
+
+A table listing all 20 facial-reduction instances, their reduced and original dimensions, lifting status, minimum eigenvalue, dual residual, and any numerical problems.
+
+Also report whether `diamond_patch` at S6 was fixed.
+
+### C. Accuracy results
+
+For each target precision, report:
+
+- Qualified count using PSD-lifted Z.
+- Qualified count using reconstructed Z.
+- Historical cuSKY qualified count.
+- cuLoRADS qualified count.
+- Native-Z availability.
+- Native PSD pass count.
+- All six DIMACS error distributions.
+- Dual equality residual distributions.
+- Complementarity error distributions.
+
+The primary comparison must use original-data node3 DIMACS errors.
+
+**Do not assume that successful lifting makes all 20 problems pass the accuracy thresholds.** PSD preservation alone does not guarantee small dual equality residual or complementarity.
+
+### D. Performance
+
+Report:
+
+- Old and new runtime for each rerun.
+- Additional time spent on PSD lifting.
+- GPU memory and host memory.
+- Solver iteration counts.
+- Overall PLATO-style shifted geometric mean.
+- Accuracy-qualified shifted geometric mean.
+- Total successful instances at 1e-4, 1e-6, and 1e-8.
+
+Do not present improved accuracy-qualified SGM as a solver speedup when the underlying timed solver did not change.
+
+### E. Scientific conclusions
+
+Answer explicitly:
+
+1. Were all 20 original-coordinate Z matrices recovered?
+2. Do the recovered Z matrices satisfy the PSD cone condition?
+3. How large are their dual equality residuals?
+4. How much complementarity is preserved?
+5. Did any mappings materially change the solver results?
+6. How many of the 75 instances pass each target precision under the new primary check?
+7. What fraction of historical native-Z failures came from missing lifting rather than numerical convergence?
+8. How does the new Direct IPM compare with cuLoRADS under both evaluation conventions?
+9. Is PSD-preserving native-Z output suitable as the standard output contract for cuSKY?
+10. What additional changes are needed to improve internal dual feasibility without sacrificing PSD?
+
+## 10. Engineering and Git requirements
+
+Preserve:
+
+```text
+results/plato75/
+results/plato75_direct_ipm_native_z/
+docs/RESULTS_PLATO75_DIRECT_IPM_NATIVE_Z.md
+```
+
+Make the new lifting output opt-in and backward compatible.
+
+Add reproducible build instructions, tests, Slurm scripts, native-Z metadata, checker outputs, analysis scripts, tables, and plots.
+
+Do not commit massive solution matrices, binaries, or scratch files.
+
+All claimed benchmark results must come from actual completed H200 runs and independent checks.
+
+Commit and push everything to:
+
+```text
+origin/Direct-IPM
+```
+
+Verify the final remote commit SHA.
+
+At the end, provide:
+
+- GitHub branch URL.
+- Final commit SHA.
+- Report URL.
+- Exact number of completed H200 runs.
+- Number of successfully recovered Z matrices.
+- PSD verification statistics.
+- New 75-instance native/PSD-lifted accuracy table.
+- Comparison against historical cuSKY and cuLoRADS.
+- Remaining mathematical and numerical limitations.
+
+**Final objective:** Recover an original-coordinate, PSD-preserving dual slack derived from the actual Direct IPM iterate for all 20 facial-reduced problems, rerun them on H200, and produce a complete and independently verified 75-instance comparison without replacing internal Z by C − A*(y).

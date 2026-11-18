@@ -1,0 +1,840 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu3.dat-s",
+ "problem_sha256": "755469f5cea135c5e27e3a199cc04599e40594c6a9cd7fb8419bb95c2a61e325",
+ "problem_summary": {
+  "m": 7364,
+  "psd_blocks": 1,
+  "psd_max": 418,
+  "psd_sum": 418,
+  "psd_sizes": "418",
+  "lp_size": 2,
+  "nnz_C": 2,
+  "nnz_A": 87573,
+  "duplicates_coalesced": 0,
+  "b_max": 6.0,
+  "b_1": 21.0,
+  "C_max": 1.0,
+  "C_1": 2.0
+ },
+ "seconds_read": 0.08693790435791016,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_solutions/Direct-S8/verify/neu3",
+ "valid": true,
+ "CX": 3.2720653765648537e-09,
+ "by": -2.5182704963226387e-09,
+ "dimacs": [
+  1.4132981426061817e-17,
+  1.09114848817044e-17,
+  0.0,
+  4.599401315481176e-10,
+  5.790335839359504e-09,
+  5.7903358393595055e-09
+ ],
+ "max_abs_dimacs": 5.7903358393595055e-09,
+ "dimacs_brisk_norm": [
+  4.496857726474214e-18,
+  3.471836098724128e-18,
+  0.0,
+  3.066267543654117e-10,
+  5.790335839359504e-09,
+  5.7903358393595055e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 5.7903358393595055e-09,
+ "lmin_X": -7.638039417193081e-17,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 5.585968417276157e-13,
+ "lmax_abs_X": 6.018412747021114,
+ "lmin_Z": -9.198802630962352e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 9.28252920479062e-14,
+ "lmax_abs_Z": 1.0001147145394924,
+ "XZ": 5.790335872887494e-09,
+ "XZ_abs_sum": 1.4992241824981097e-07,
+ "rp_norm2": 9.893086998243271e-17,
+ "AX_rounding_scale": 1.3322676295501878e-15,
+ "trace_X": 27.307535523135005,
+ "y_norm2": 1.0000573535332418,
+ "norms": {
+  "b_max": 6.0,
+  "b_1": 21.0,
+  "C_max": 1.0,
+  "C_1": 2.0
+ },
+ "seconds_check": 0.026985883712768555,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.4132981426061817e-17,
+   1.09114848817044e-17,
+   8.181551362936209e-06,
+   6.493883694896768e-20,
+   5.790335839359504e-09,
+   1.4051890997333071e-08
+  ],
+  "max_abs_dimacs": 8.181551362936209e-06,
+  "dimacs_brisk_norm": [
+   4.496857726474214e-18,
+   3.471836098724128e-18,
+   5.4543675752908055e-06,
+   4.329255796597845e-20,
+   5.790335839359504e-09,
+   1.4051890997333071e-08
+  ],
+  "max_abs_dimacs_brisk_norm": 5.4543675752908055e-06,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   8.181551362936209e-06,
+   -4.5994013148317876e-10,
+   0.0,
+   8.261555157973566e-09
+  ],
+  "lmin_Z": -1.2987767389793535e-19,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 9.282529206368416e-14,
+  "lmax_abs_Z": 1.0001147147094867,
+  "err4_rounding_bound": 4.641264603184208e-14,
+  "psd_pass": true,
+  "psd_margin_over_rounding": -1.3991625666939013e-06,
+  "XZ": 1.4051891078698239e-08,
+  "XZ_abs_sum": 1.5624413415738917e-07,
+  "Rd_fro": 1.6363102725872417e-05,
+  "Rd_fro_blocks": [
+   1.6363102725872417e-05,
+   0.0
+  ],
+  "Rd_max_abs": 8.903671964881984e-06,
+  "Zn_fro": 1.000172076969686,
+  "Zr_fro": 1.0001720767956022,
+  "Rd_rel_to_Zr_fro": 1.6360287500024282e-05,
+  "Rd_over_1_plus_Cmax": 8.181551362936209e-06,
+  "Rd_over_1_plus_C1": 5.4543675752908055e-06,
+  "C_fro": 1.4142135623730951,
+  "Rd_over_1_plus_Cfro": 6.777819071560516e-06,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/3",
+   "native_z_available": true,
+   "z_kind": "psd_lifted (derived from the IPM's reduced Z; not uniquely determined off the face)",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_solutions/Direct-S8/verify/neu3.Zn",
+   "file_lines": 272,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 12,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "facial reduction: PSD-preserving lift Z_o = M Z~ M', M = T (T'T)^{-1} (T the cumulative basis, X_o = T X~ T'; T' Z_o T = Z~, <X_o, Z_o> = <X~, Z~>), LP z_o = T (T'T)^{-1} z~, a removed block 0; free elimination: the SDP blocks unchanged, LP slots back to the file's layout, z = 0 on the eliminated pairs; sign-symmetry reduction: the class blocks embedded, zero between classes (sign_unmap's map of X)",
+   "status": "OPTIMAL",
+   "x_native": false,
+   "x_polished": true,
+   "x_z_same_iterate": false,
+   "complementarity": {
+    "captured_point_reduced": 1.4103900777495043e-08,
+    "returned_x_reduced": 1.4051891078698232e-08,
+    "note": "<X, Z> on the solved problem P: the captured point's own X, and the returned X; the lift and the exact maps keep <X, Z>"
+   },
+   "lift": "block 1: 13 -> 25, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 2: 4 -> 19, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 3: 6 -> 25, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 4: 6 -> 24, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 5: 7 -> 25, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 6: 6 -> 24, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 7: 6 -> 25, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 8: 1 -> 6, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 9: 1 -> 6, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 10: 1 -> 7, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 11: 1 -> 6, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 12: 2 -> 7, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 13: 4 -> 7, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 14: 1 -> 6, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 15: 1 -> 7, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00; block 16: 4 -> 7, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 0.0e+00",
+   "t_lift_s": 0.003431,
+   "t_lift_check_s": 3.2e-05,
+   "lift_identity_residual": 2.216e-16,
+   "orientation_residual": 0.0,
+   "lift_counts": {
+    "identity": 0,
+    "factor": 35,
+    "congruence": 0,
+    "lp_selection": 0,
+    "removed": 9
+   },
+   "lift_blocks": [
+    {
+     "block": 1,
+     "type": "sdp",
+     "n_orig": 25,
+     "n_cur": 13,
+     "cur_block": 1,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.694e-21,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 2,
+     "type": "sdp",
+     "n_orig": 19,
+     "n_cur": 4,
+     "cur_block": 2,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.315e-18,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 3,
+     "type": "sdp",
+     "n_orig": 25,
+     "n_cur": 6,
+     "cur_block": 3,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 2.125e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 4,
+     "type": "sdp",
+     "n_orig": 24,
+     "n_cur": 6,
+     "cur_block": 4,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 5.397e-19,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 5,
+     "type": "sdp",
+     "n_orig": 25,
+     "n_cur": 7,
+     "cur_block": 5,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 6,
+     "type": "sdp",
+     "n_orig": 24,
+     "n_cur": 6,
+     "cur_block": 6,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 9.145e-19,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 7,
+     "type": "sdp",
+     "n_orig": 25,
+     "n_cur": 6,
+     "cur_block": 7,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.908e-18,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 8,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 8,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.347e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 9,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 9,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 10,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 10,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.253e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 11,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 11,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.269e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 12,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 2,
+     "cur_block": 12,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 13,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 4,
+     "cur_block": 13,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 14,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 14,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 15,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 15,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 16,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 4,
+     "cur_block": 16,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 2.033e-18,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 17,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 4,
+     "cur_block": 17,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 2.773e-18,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 18,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 18,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 19,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 19,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 20,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 20,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 21,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 2,
+     "cur_block": 21,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 22,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 22,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.215e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 23,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 24,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 25,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 23,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 26,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 24,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.778e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 27,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 28,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 25,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 29,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 26,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 30,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 1,
+     "cur_block": 27,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 31,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 28,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.486e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 32,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 29,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 33,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 34,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 35,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 30,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.881e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 36,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 37,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 31,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.425e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 38,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 32,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 2.216e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 39,
+     "type": "sdp",
+     "n_orig": 6,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 40,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 33,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 0.0,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 41,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 34,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.317e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 42,
+     "type": "sdp",
+     "n_orig": 7,
+     "n_cur": 1,
+     "cur_block": 35,
+     "method": "factor",
+     "max_abs_TtT_minus_I": 0.0,
+     "lift_identity_residual": 1.772e-16,
+     "orientation_residual": 0.0
+    },
+    {
+     "block": 43,
+     "type": "lp",
+     "n_orig": 1,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    },
+    {
+     "block": 44,
+     "type": "lp",
+     "n_orig": 21,
+     "n_cur": 0,
+     "cur_block": 0,
+     "method": "removed (Z_o = 0; X_o = 0)"
+    }
+   ],
+   "lift_blocks_truncated": false,
+   "basis": {
+    "written": true,
+    "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_solutions/Direct-S8/verify/neu3.Zn.basis",
+    "lines": 87,
+    "format": "block_o row_orig col_cur value (1-based; the non-identity blocks of the postsolve's problem; X_o = T X~ T')"
+   },
+   "postsolve_problem_is_file": false,
+   "corrections": "none: no eigenvalue clipping, no regularization, no shift (Z~ symmetrized as (Z~ + Z~')/2 and scaled by cs, as BRISK writes X)",
+   "limitations": "facial reduction: the reduced problem determines Z only through T' Z T; the lift is the canonical PSD extension (zero on the orthogonal complement of range(T)); C - A*(y) - Z need not vanish off the face (the duals of the removed constraints are BRISK's rebuilt ones)",
+   "reduced": {
+    "available": true,
+    "z_file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_solutions/Direct-S8/verify/neu3.Zn.reduced",
+    "z_lines": 272,
+    "x_file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_solutions/Direct-S8/verify/neu3.Zn.xcap.reduced",
+    "x_lines": 272,
+    "blocks": [
+     {
+      "block": 1,
+      "n": 13,
+      "type": "sdp"
+     },
+     {
+      "block": 2,
+      "n": 4,
+      "type": "sdp"
+     },
+     {
+      "block": 3,
+      "n": 6,
+      "type": "sdp"
+     },
+     {
+      "block": 4,
+      "n": 6,
+      "type": "sdp"
+     },
+     {
+      "block": 5,
+      "n": 7,
+      "type": "sdp"
+     },
+     {
+      "block": 6,
+      "n": 6,
+      "type": "sdp"
+     },
+     {
+      "block": 7,
+      "n": 6,
+      "type": "sdp"
+     },
+     {
+      "block": 8,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 9,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 10,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 11,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 12,
+      "n": 2,
+      "type": "sdp"
+     },
+     {
+      "block": 13,
+      "n": 4,
+      "type": "sdp"
+     },
+     {
+      "block": 14,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 15,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 16,
+      "n": 4,
+      "type": "sdp"
+     },
+     {
+      "block": 17,
+      "n": 4,
+      "type": "sdp"
+     },
+     {
+      "block": 18,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 19,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 20,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 21,
+      "n": 2,
+      "type": "sdp"
+     },
+     {
+      "block": 22,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 23,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 24,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 25,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 26,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 27,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 28,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 29,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 30,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 31,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 32,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 33,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 34,
+      "n": 1,
+      "type": "sdp"
+     },
+     {
+      "block": 35,
+      "n": 1,
+      "type": "sdp"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 418,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 2,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_solutions/Direct-S8/verify/neu3.Zn",
+  "reduced_check": {
+   "blocks": 35,
+   "valid": true,
+   "lmin_Z_reduced": 1.7768006632853717e-11,
+   "eig_rounding_Z_reduced": 2.8869109971959186e-15,
+   "psd_pass_reduced": true,
+   "comp_captured_reduced": 1.4103900777495054e-08,
+   "comp_captured_solver": 1.4103900777495043e-08,
+   "comp_captured_rel_diff": 8.21086928959463e-16,
+   "comp_returned_reduced_solver": 1.4051891078698232e-08,
+   "comp_returned_original": 1.4051891078698239e-08,
+   "comp_returned_vs_captured_rel": 0.003687610939507235
+  },
+  "basis_check": {
+   "applicable": false,
+   "reason": "no basis file, or the postsolve's problem is not the problem as read (later stages: the in-solver self-checks apply)"
+  }
+ },
+ "seconds_total": 0.20513677597045898
+}

@@ -1,0 +1,50 @@
+9ef0d6cfbdd5d025ff891087dfc397c568499a2a0d6556ae3aa4204f177ee5e9  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/campaign.sh
+c7ddf9ba383b8c45b2b499aaed0d1e76466ebdfed9601977a0231c428416a528  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/campaign_lift.conf
+f7d2c9f4bd828e9d463faae6c45ae3b1ae238ed98410ed52ebb0128f26d1c956  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/campaign_lift_dp.conf
+354c5658a5fb0225053c867f2635311b26f1b471d983b042a45e189d185c3a30  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/queue_dp.txt
+73eafdc29f37cb28513017f50dad4c1fa2448f4aadff1e7a4a55223705a96bd6  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/queue_fr20.txt
+110f55d77f563ae891cd88106fc6f6aa609047699807f73fdd71d21341d2127a  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/run_one.sh
+campaign (Direct-IPM): job 61931188 start 2026-11-18T17:09:57-05:00 on holygpu8a12301.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs; queue /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/queue_fr20.txt; limits 3600/4500 s; budget 40 GPU-h (plato75L); resume 0
+17:10:44 phase A taha1b done: Direct-default 1.998 s; load 3.54; 0.06 GPU-h used
+17:12:37 phase A inc_1200 done: Direct-default 26.462 s; load 5.89; 0.18 GPU-h used
+17:12:43 phase A spar060-020-1_LS done: Direct-default 0.648 s; load 6.46; 0.19 GPU-h used
+17:12:46 phase A neu3g done: Direct-default 0.449 s; load 7.31; 0.19 GPU-h used
+17:12:49 phase A neu1 done: Direct-default 0.384 s; load 7.31; 0.19 GPU-h used
+17:13:38 phase A tiger_texture done: Direct-default 10.683 s; load 5.69; 0.25 GPU-h used
+17:13:44 phase A e_moment_stable_17_0.5_2_2 done: Direct-default 0.926 s; load 5.48; 0.26 GPU-h used
+17:14:05 phase A cancer_100 done: Direct-default 4.702 s; load 4.77; 0.28 GPU-h used
+17:14:31 phase A fap09 done: Direct-default 5.719 s; load 5.01; 0.31 GPU-h used
+17:14:33 phase A neu3 done: Direct-default 0.225 s; load 5.01; 0.31 GPU-h used
+17:14:53 phase A hand done: Direct-default 4.358 s; load 4.36; 0.33 GPU-h used
+17:15:51 phase A G48_mb done: Direct-default 12.105 s; load 3.55; 0.40 GPU-h used
+17:16:27 phase A G40_mb done: Direct-default 6.760 s; load 5.38; 0.44 GPU-h used
+17:16:33 phase B taha1b done: Direct-S4 1.145 s; load 6.15; 0.44 GPU-h used
+17:17:47 phase B inc_1200 done: Direct-S4 17.381 s; load 5.91; 0.53 GPU-h used
+17:23:17 phase B biomedP done: Direct-S4 54.314 s; load 5.71; 0.89 GPU-h used
+17:24:05 phase C foot done: Direct-S6 9.180 s; load 5.87; 0.95 GPU-h used
+17:24:08 phase C spar060-020-1_LS done: Direct-S6 0.632 s; load 6.76; 0.95 GPU-h used
+17:24:11 phase C neu3g done: Direct-S6 0.357 s; load 7.02; 0.95 GPU-h used
+17:24:51 phase C tiger_texture done: Direct-S6 8.882 s; load 6.45; 1.00 GPU-h used
+17:24:55 phase C e_moment_stable_17_0.5_2_2 done: Direct-S6 0.947 s; load 6.34; 1.00 GPU-h used
+17:25:16 phase C cancer_100 done: Direct-S6 4.539 s; load 7.26; 1.02 GPU-h used
+17:25:42 phase C fap09 done: Direct-S6 6.240 s; load 8.06; 1.05 GPU-h used
+17:25:45 phase C neu3 done: Direct-S6 0.245 s; load 8.06; 1.06 GPU-h used
+17:26:06 phase C hand done: Direct-S6 4.057 s; load 8.14; 1.08 GPU-h used
+17:27:00 phase C G48_mb done: Direct-S6 11.092 s; load 7.34; 1.14 GPU-h used
+17:27:36 phase C G40_mb done: Direct-S6 6.361 s; load 8.79; 1.18 GPU-h used
+17:27:43 phase D taha1b done: Direct-S8 1.428 s; load 9.53; 1.19 GPU-h used
+17:29:32 phase D inc_1200 done: Direct-S8 26.224 s; load 10.92; 1.31 GPU-h used
+17:29:46 phase D e_moment_quadknap_17_100_0.5_2_2 done: Direct-S8 2.868 s; load 10.22; 1.32 GPU-h used
+17:29:51 phase D neu2 done: Direct-S8 0.535 s; load 10.28; 1.33 GPU-h used
+17:31:41 phase D swissroll done: Direct-S8 27.062 s; load 11.43; 1.45 GPU-h used
+17:31:47 phase D e_moment_stable_17_0.5_2_2 done: Direct-S8 0.821 s; load 11.72; 1.46 GPU-h used
+17:32:09 phase D cancer_100 done: Direct-S8 4.772 s; load 10.00; 1.48 GPU-h used
+17:32:35 phase D fap09 done: Direct-S8 5.886 s; load 9.13; 1.51 GPU-h used
+17:32:38 phase D neu3 done: Direct-S8 0.507 s; load 8.80; 1.52 GPU-h used
+17:32:59 phase D hand done: Direct-S8 3.900 s; load 9.11; 1.54 GPU-h used
+17:33:54 phase D G48_mb done: Direct-S8 11.414 s; load 5.81; 1.60 GPU-h used
+17:34:31 phase D G40_mb done: Direct-S8 6.461 s; load 7.80; 1.64 GPU-h used
+campaign: job 61931188 done 2026-11-18T17:34:31-05:00 (39 items)
+campaign (Direct-IPM): job 61931188 start 2026-11-18T17:34:31-05:00 on holygpu8a12301.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs; queue /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/runs/env/61931188/scripts/queue_dp.txt; limits 3600/4500 s; budget 40 GPU-h (plato75L); resume 0
+17:37:30 phase C diamond_patch done: Direct-S6 74.310 s; load 18.22; 1.77 GPU-h used
+campaign: job 61931188 done 2026-11-18T17:37:30-05:00 (1 items)

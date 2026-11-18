@@ -27,7 +27,9 @@
 #       the dual form, whose original X is BRISK's reconstruction from the dual form's y, not the iterate's slack),
 #   L11 not reconstructed (the native Z file differs from C - A'y; a stopped point has err3 >= 1e-6, which C - A'y cannot
 #       have) are asserted in every run above (lift_test_check.py's default set).
-# L12, the regression of the 55 previously supported instances, is bench/plato75_direct/regress55.sh (H200 jobs).
+#   L13 (v6) the solve's second point: inc_1200 at the default tolerance, where BRISK's alt_judge returns the point before
+#       the polishes instead of the polished one: its own capture (the snapshot whose scaled y is the slot's), lifted.
+# L12, the regression of the 55 previously supported instances, is bench/plato75_direct/verify_runs.sh (H200 jobs).
 set -u
 R=$HOME/cuSKY; T=${TAG:-d7}
 O=$R/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/${SLURM_JOB_ID:-local}; mkdir -p $O $O/inputs
@@ -59,7 +61,7 @@ lt() {      # $1 test id, $2 label, $3 instance, then lift_test_check.py options
 E1='{"1": [[1,0,0,0,0]]}'
 U='{"1": [[1,0,0,0,0], [0,1,-1,0,0]]}'
 echo "== L0 the export does not change the solve"
-for nm in fr1 fr2 fr4 neu1 spar060-020-1_LS; do
+for nm in fr1 fr2 fr4 neu1 spar060-020-1_LS inc_1200; do
   solve $nm $nm; plain $nm $nm
   s=$($PY -I $R/bench/compare_logs.py $O/$nm.plain.log $O/$nm.log | head -1)
   ok "$(case "$s" in identical*) echo 1;; esac)" "L0 $nm: the solve with the export = without ($s)"
@@ -109,4 +111,7 @@ solve spar060 spar060-020-1_LS -tol 1e-6
 lt L8 spar060 spar060-020-1_LS --maps 'dual form' --need valid,psd
 solve fap09 fap09 -tol 1e-6
 lt L8 fap09 fap09 --maps 'dual form' --need valid,psd
+echo "== L13 the solve's second point (alt_judge returns the point before the polishes; v6: its own capture, mapped)"
+lt L13 inc_1200 inc_1200 --maps 'PSD-preserving lift|second point'
+ok "$(grep -q "the solve's second point (the method's point before the polishes).*returned" $O/inc_1200.log && echo 1)" "L13 inc_1200: $(grep -m1 "the solve's second point" $O/inc_1200.log | cut -c1-120)"
 echo "test_psd_lift: $pass passed, $fail failed ($(date -Is))"

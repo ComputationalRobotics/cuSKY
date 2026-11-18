@@ -1,0 +1,27 @@
+checks (Direct-IPM): solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_pilot (logs /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/pilot) -> /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/pilot/checks; checker sha256 b8da1328f3cc1ea756e10a654c3764a0c97958e6b3f3aefa3b5c1d3324b32290; 2026-11-18T16:53:35-05:00 holy8a24301.rc.fas.harvard.edu
+Direct-S4 neu1: dimacs_check: native Z: max |DIMACS| 3.03e-05: 4.62e-09 8.33e-08 4.62e-07 0.00e+00 -2.12e-05 3.03e-05 | ||Rd|| | dimacs_check: max |DIMACS| 2.28e-05: 4.62e-09 8.33e-08 0.00e+00 0.00e+
+Direct-S4 fap09: dimacs_check: native Z: max |DIMACS| 1.72e-05: 2.55e-16 1.70e-07 1.72e-07 0.00e+00 1.72e-05 1.51e-05 | ||Rd||_ | dimacs_check: max |DIMACS| 1.72e-05: 2.55e-16 1.70e-07 0.00e+00 1.99e-
+Direct-S4 taha1b: dimacs_check: native Z: max |DIMACS| 4.74e+08: 1.80e-08 8.94e-07 4.74e+08 0.00e+00 1.55e-05 2.08e-04 | ||Rd||_ | dimacs_check: max |DIMACS| 1.55e-05: 1.80e-08 8.94e-07 0.00e+00 4.00e-
+Direct-S6 neu1: dimacs_check: native Z: max |DIMACS| 1.09e-07: 6.08e-11 0.00e+00 1.57e-11 0.00e+00 5.41e-08 1.09e-07 | ||Rd||_ | dimacs_check: max |DIMACS| 1.07e-07: 6.08e-11 0.00e+00 0.00e+00 6.92e-
+Direct-S6 fap09: dimacs_check: native Z: max |DIMACS| 2.89e-07: 2.56e-16 3.04e-09 2.87e-09 0.00e+00 2.89e-07 2.53e-07 | ||Rd||_ | dimacs_check: max |DIMACS| 2.89e-07: 2.56e-16 3.04e-09 0.00e+00 3.42e-
+Direct-S4 swissroll: dimacs_check: native Z: max |DIMACS| 1.99e+00: 2.53e-08 1.93e-03 1.99e+00 0.00e+00 -2.51e-05 9.46e-04 | ||Rd|| | dimacs_check: max |DIMACS| 1.93e-03: 2.53e-08 1.93e-03 0.00e+00 8.75e-
+Direct-S6 taha1b: dimacs_check: native Z: max |DIMACS| 4.91e+08: 1.70e-10 8.43e-09 4.91e+08 0.00e+00 1.47e-07 2.41e-06 | ||Rd||_ | dimacs_check: max |DIMACS| 1.47e-07: 1.70e-10 8.43e-09 0.00e+00 3.82e-
+Direct-S6 swissroll: dimacs_check: native Z: max |DIMACS| 7.47e+02: 8.63e-11 1.42e-05 7.47e+02 8.58e-09 -2.54e-06 -2.50e-06 | ||Rd| | dimacs_check: max |DIMACS| 1.42e-05: 8.63e-11 1.42e-05 0.00e+00 0.00e+
+Direct-S8 fap09: dimacs_check: native Z: max |DIMACS| 8.75e-10: 2.54e-16 8.50e-12 8.57e-12 0.00e+00 8.75e-10 7.16e-10 | ||Rd||_ | dimacs_check: max |DIMACS| 8.75e-10: 2.54e-16 8.50e-12 0.00e+00 9.98e-
+Direct-S8 neu1: dimacs_check: native Z: max |DIMACS| 7.18e-09: 5.83e-12 0.00e+00 4.06e-13 0.00e+00 4.04e-09 7.18e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 7.13e-09: 5.83e-12 0.00e+00 0.00e+00 0.00e+
+Direct-S8 swissroll: dimacs_check: native Z: max |DIMACS| 7.47e+02: 8.63e-11 1.42e-05 7.47e+02 8.58e-09 -2.54e-06 -2.50e-06 | ||Rd| | dimacs_check: max |DIMACS| 1.42e-05: 8.63e-11 1.42e-05 0.00e+00 0.00e+
+Direct-S8 taha1b: dimacs_check: native Z: max |DIMACS| 4.93e+08: 4.31e-12 1.78e-11 4.93e+08 0.00e+00 3.25e-10 6.23e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 3.46e-10: 4.31e-12 1.78e-11 0.00e+00 7.97e-
+Direct-S6 diamond_patch: dimacs_check: native Z: max |DIMACS| 8.23e-07: 1.82e-12 5.69e-09 8.23e-07 0.00e+00 -2.04e-08 6.00e-07 | ||Rd|| | dimacs_check: max |DIMACS| 2.04e-08: 1.82e-12 5.69e-09 0.00e+00 0.00e+
+Direct-S6 biomedP: dimacs_check: native Z: max |DIMACS| 5.72e+05: 3.09e-07 0.00e+00 5.72e+05 0.00e+00 9.48e-07 9.49e-07 | ||Rd||_ | dimacs_check: max |DIMACS| 9.49e-07: 3.09e-07 0.00e+00 0.00e+00 7.54e-
+Direct-default fap09: dimacs_check: native Z: max |DIMACS| 8.75e-10: 2.54e-16 8.50e-12 8.57e-12 0.00e+00 8.75e-10 7.16e-10 | ||Rd||_ | dimacs_check: max |DIMACS| 8.75e-10: 2.54e-16 8.50e-12 0.00e+00 9.98e-
+Direct-S4 biomedP: dimacs_check: native Z: max |DIMACS| 5.51e+03: 2.15e-07 1.25e-14 5.51e+03 6.41e-17 2.11e-05 2.11e-05 | ||Rd||_ | dimacs_check: max |DIMACS| 2.11e-05: 2.15e-07 1.25e-14 0.00e+00 0.00e+
+Direct-S8 biomedP: dimacs_check: native Z: max |DIMACS| 1.45e+06: 6.93e-08 1.08e-09 1.45e+06 7.47e-14 1.51e-09 1.51e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 6.93e-08: 6.93e-08 1.08e-09 0.00e+00 3.55e-
+Direct-default neu1: dimacs_check: native Z: max |DIMACS| 7.18e-09: 5.83e-12 0.00e+00 4.06e-13 0.00e+00 4.04e-09 7.18e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 7.13e-09: 5.83e-12 0.00e+00 0.00e+00 0.00e+
+Direct-default taha1b: dimacs_check: native Z: max |DIMACS| 4.93e+08: 4.31e-12 1.78e-11 4.93e+08 0.00e+00 3.25e-10 6.23e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 3.46e-10: 4.31e-12 1.78e-11 0.00e+00 7.97e-
+Direct-default swissroll: dimacs_check: native Z: max |DIMACS| 7.47e+02: 8.63e-11 1.42e-05 7.47e+02 8.58e-09 -2.54e-06 -2.50e-06 | ||Rd| | dimacs_check: max |DIMACS| 1.42e-05: 8.63e-11 1.42e-05 0.00e+00 0.00e+
+Direct-default biomedP: dimacs_check: native Z: max |DIMACS| 1.45e+06: 6.93e-08 1.08e-09 1.45e+06 7.47e-14 1.51e-09 1.51e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 6.93e-08: 6.93e-08 1.08e-09 0.00e+00 3.55e-
+Direct-S6 G60mc: dimacs_check: native Z: max |DIMACS| 3.10e+05: 8.44e-11 0.00e+00 3.10e+05 1.23e-15 3.62e-07 3.62e-07 | ||Rd||_ | dimacs_check: max |DIMACS| 3.62e-07: 8.44e-11 0.00e+00 0.00e+00 0.00e+
+Direct-S4 G60mc: dimacs_check: native Z: max |DIMACS| 8.17e+03: 1.19e-10 0.00e+00 8.17e+03 0.00e+00 9.28e-06 9.28e-06 | ||Rd||_ | dimacs_check: max |DIMACS| 9.28e-06: 1.19e-10 0.00e+00 0.00e+00 0.00e+
+Direct-S8 G60mc: dimacs_check: native Z: max |DIMACS| 9.00e+06: 6.37e-10 6.47e-17 9.00e+06 9.02e-16 2.48e-09 2.38e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 2.48e-09: 6.37e-10 6.47e-17 0.00e+00 2.74e-
+Direct-default G60mc: dimacs_check: native Z: max |DIMACS| 9.00e+06: 6.37e-10 6.47e-17 9.00e+06 9.02e-16 2.48e-09 2.38e-09 | ||Rd||_ | dimacs_check: max |DIMACS| 2.48e-09: 6.37e-10 6.47e-17 0.00e+00 2.74e-
+ALLDONE

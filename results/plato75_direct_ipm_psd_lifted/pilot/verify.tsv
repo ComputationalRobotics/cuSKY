@@ -1,0 +1,26 @@
+date	job	node	config	instance	wall_s	exit	log	X	y	Zr	Zn	ref_native	new_native	ref_source	new_source
+16:23:14	61921099	holygpu8a12202	Direct-default	G60mc	201.147	0	identical (52 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:26:23	61921099	holygpu8a12202	Direct-S4	G60mc	185.488	0	identical (48 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:29:39	61921099	holygpu8a12202	Direct-S6	G60mc	190.626	0	identical (49 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:33:09	61921099	holygpu8a12202	Direct-S8	G60mc	203.595	0	identical (52 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:37:30	61921099	holygpu8a12202	Direct-default	biomedP	254.946	0	identical (73 lines after removing times)	identical	identical	identical	new	False	True	the augmented-system end phase's point	the augmented-system end phase's point
+16:40:34	61921099	holygpu8a12202	Direct-S4	biomedP	179.004	0	identical (52 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:43:55	61921099	holygpu8a12202	Direct-S6	biomedP	194.983	0	identical (55 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:48:43	61921099	holygpu8a12202	Direct-S8	biomedP	279.104	0	identical (73 lines after removing times)	identical	identical	identical	new	False	True	the augmented-system end phase's point	the augmented-system end phase's point
+16:48:51	61921099	holygpu8a12202	Direct-default	fap09	7.321	0	identical (73 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:48:58	61921099	holygpu8a12202	Direct-S4	fap09	5.885	0	identical (68 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:49:05	61921099	holygpu8a12202	Direct-S6	fap09	6.351	0	identical (70 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:49:13	61921099	holygpu8a12202	Direct-S8	fap09	6.828	0	identical (73 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:49:43	61921099	holygpu8a12202	Direct-default	swissroll	29.452	14	identical (112 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:49:54	61921099	holygpu8a12202	Direct-S4	swissroll	9.851	0	identical (56 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:50:25	61921099	holygpu8a12202	Direct-S6	swissroll	29.561	10	identical (109 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:50:55	61921099	holygpu8a12202	Direct-S8	swissroll	29.366	14	identical (112 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:50:57	61921099	holygpu8a12202	Direct-default	neu1	0.564	0	identical (78 lines after removing times)	identical	identical	identical	new	False	True	the double-double end phase's point	the double-double end phase's point
+16:50:58	61921099	holygpu8a12202	Direct-S4	neu1	0.445	0	identical (61 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:50:59	61921099	holygpu8a12202	Direct-S6	neu1	0.529	0	identical (65 lines after removing times)	identical	identical	identical	new	False	True	the best iterate	the best iterate
+16:51:00	61921099	holygpu8a12202	Direct-S8	neu1	0.443	0	identical (78 lines after removing times)	identical	identical	identical	new	False	True	the double-double end phase's point	the double-double end phase's point
+16:51:02	61921099	holygpu8a12202	Direct-default	taha1b	1.632	10	identical (69 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:51:04	61921099	holygpu8a12202	Direct-S4	taha1b	1.180	0	identical (61 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:51:07	61921099	holygpu8a12202	Direct-S6	taha1b	1.400	0	identical (64 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:51:09	61921099	holygpu8a12202	Direct-S8	taha1b	1.719	10	identical (69 lines after removing times)	identical	identical	identical	new	False	True	the restoration candidate	the restoration candidate
+16:52:40	61921099	holygpu8a12202	Direct-S6	diamond_patch	89.186	0	identical (132 lines after removing times)	identical	identical	identical	new	False	True		the iterate of the embedding's probe candidate

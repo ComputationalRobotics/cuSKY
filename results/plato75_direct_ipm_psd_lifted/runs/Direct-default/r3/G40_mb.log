@@ -1,0 +1,79 @@
+BRISK 1.6.5
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+presolve: facial reduction removed 1 constraint(s), 1 cone dimension(s), depth 1; 0 unused index(es)
+presolve: facial reduction: the per-iteration cost model gives 1.00x for the problem as read
+chordal (moment form): no clique decomposition of block 1 (n = 1999; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G40_mb.dat-s: m = 2000, 1 SDP blocks (max n = 1999), 0 LP variables, read 0.53s
+Schur routes: 1999 sparse-sparse, 0 row-product, 0 pattern row-product, 1 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   [cuSKY: the dense Schur complement (m = 2000, below CUSKY_GPU_SOFTM = 3000) on the CPU (BRISK's factorization)]
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 -4.90245123e+01 -4.90245123e+01 1.15e-11 5.97e+01 1.11e-14 8.44e+01 0.000 0.000 0.000   0.24
+  1 -4.55779174e+01 +1.81207219e+03 8.33e-12 6.95e+00 9.99e-01 1.08e+01 0.073 0.884 0.012   1.28
+  2 +2.19485027e+02 +7.86911623e+03 3.83e-13 3.20e-01 9.46e-01 4.28e+00 0.954 0.954 0.369   1.45
+  3 +6.26556621e+02 +5.97436638e+03 9.55e-14 2.09e-02 8.10e-01 2.70e+00 0.754 0.935 0.594   1.61
+  4 +1.17604593e+03 +4.29112505e+03 7.11e-15 1.25e-03 5.70e-01 1.56e+00 0.940 0.940 0.550   1.77
+  5 +1.63658285e+03 +3.58679402e+03 1.02e-15 7.97e-05 3.73e-01 9.76e-01 0.861 0.936 0.586   1.94
+  6 +2.01970739e+03 +3.24570887e+03 6.73e-15 5.69e-06 2.33e-01 6.13e-01 0.899 0.929 0.593   2.10
+  7 +2.31062234e+03 +3.03956538e+03 2.40e-15 3.89e-07 1.36e-01 3.65e-01 0.932 0.932 0.565   2.27
+  8 +2.53631992e+03 +2.92802525e+03 7.06e-15 2.31e-08 7.17e-02 1.96e-01 0.941 0.941 0.508   2.44
+  9 +2.69892782e+03 +2.88165656e+03 1.87e-14 1.17e-09 3.27e-02 9.14e-02 0.949 0.949 0.438   2.59
+ 10 +2.82624192e+03 +2.86608648e+03 7.52e-15 4.42e-11 7.00e-03 1.99e-02 0.962 0.962 0.187   2.75
+ 11 +2.85810752e+03 +2.86444040e+03 3.50e-14 1.54e-12 1.11e-03 3.17e-03 0.965 0.965 0.129   2.91
+ 12 +2.86374126e+03 +2.86433256e+03 9.17e-14 1.04e-13 1.03e-04 2.96e-04 0.963 0.933 0.058   3.06
+ 13 +2.86423397e+03 +2.86432400e+03 1.89e-13 6.37e-15 1.57e-05 4.50e-05 0.940 0.967 0.099   3.22
+ 14 +2.86431702e+03 +2.86432327e+03 6.91e-13 7.12e-15 1.09e-06 3.13e-06 0.936 0.955 0.006   3.36
+ 15 +2.86432252e+03 +2.86432323e+03 5.87e-12 7.13e-15 1.23e-07 3.51e-07 0.901 0.977 0.015   3.55
+ 16 +2.86432315e+03 +2.86432322e+03 6.13e-12 6.38e-15 1.30e-08 3.73e-08 0.911 0.948 0.019   3.70
+ 17 +2.86432321e+03 +2.86432322e+03 1.53e-11 6.39e-15 2.17e-09 6.23e-09 0.845 0.898 0.014   3.84
+   (Schur regularized in 0 its; 0 Newton refinements; 4 PCG steps)
+   (Schur factor 0.126s, solves 0.051s in 36 calls)
+status: OPTIMAL   iterations: 17
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 2.8643232121e+03
+  primal obj <C,X> = -2.8643232121e+03   dual obj b'y = -2.8643232246e+03
+  DIMACS errors: 3.5e-13 1.0e-12 0.0e+00 2.1e-11 2.2e-09 2.1e-09
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 2.17e-09 pinf 1.53e-11 dinf 6.39e-15 compl 2.17e-09)
+  postsolve: 1 constraint(s) removed by presolve, 1 dual(s) recovered, 0 not (1.003s)
+direction: HKM
+(solver setup 0.197s)
+time: total 5.952s (read 0.531, presolve+analysis 1.086) | schur 0.356  chol/solve 0.158  dense 2.303  step 0.829  postsolve 1.003  setup 0.197  other 0.020
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   2,001 equality constraints, 1 semidefinite block (largest of order 2000)
+  Preprocessing:     facial reduction: 1 constraint removed
+  Solve:             interior-point method: infeasible start, HKM direction, 17 iterations
+  Time:              5.95 s (presolve 1.09, solve and re-solves 4.87; reading the file 0.53 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = -2.8643232121e+03, dual b'y = -2.8643232246e+03
+  DIMACS errors:     pinf 3.5e-13, X>=0 1.0e-12, dinf 0.0e+00, Z>=0 2.1e-11, gap 2.2e-09, compl 2.1e-09
+Solved to DIMACS error 2.2e-09
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY dense offload: cold start: 6 call(s), 4.79e+10 flops, left to BRISK's CPU code (CUSKY_DN_COLDFLOPS 6.0e+10); then CUDA started
+cuSKY dense offload: gemm 2 calls 0.084 s (transfers 0.050 s, 378.6 GF/s); potrf 65 calls 0.327 s (transfers 0.264 s, 529.6 GF/s); potri_full 17 calls 0.137 s (transfers 0.059 s, 663.1 GF/s); prod3 63 calls 0.328 s (transfers 0.275 s, 6133.9 GF/s); lanczos 68 calls 0.530 s (transfers 0.302 s, 16.0 GF/s); total 1.406 s
+cuSKY profile: brisk_solve                     1 calls      3.855 s
+cuSKY profile: brisk_solve_impl                1 calls      3.855 s
+cuSKY profile: postsolve                       1 calls      1.003 s
+cuSKY profile: ps_lammin_tol                   4 calls      0.814 s
+cuSKY profile: ps_lammin                       1 calls      0.673 s
+cuSKY profile: facial_reduction                1 calls      0.648 s
+cuSKY profile: sdp_maxstep_lam                70 calls      0.534 s
+cuSKY profile: maxstep                        68 calls      0.533 s
+cuSKY profile: try_step                       34 calls      0.234 s
+cuSKY profile: schur_factor                   18 calls      0.126 s
+cuSKY profile: remove_dependent_rows           1 calls      0.099 s
+cuSKY profile: schur_solve                    36 calls      0.051 s
+cuSKY profile: lifted_faces                    1 calls      0.020 s
+cuSKY profile: schol_factor                    5 calls      0.016 s
+cuSKY profile: clique_faces                    1 calls      0.000 s
+cuSKY profile: zsp_setup                       1 calls      0.000 s
