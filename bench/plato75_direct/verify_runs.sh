@@ -63,8 +63,12 @@ while IFS='|' read -r cn name input; do
     rm_=$(mj $rs.Zn.meta.json)
   fi
   nm_=$(mj $sold/$name.Zn.meta.json)
+  # (2026-11-18: one file per item, then a copy into the shared table: concurrent appends over NFS from several nodes
+  # lost 4 of 300 rows of the final verification's table; rebuild_verify_tsv.sh rebuilds it from the files)
+  mkdir -p $O/rows/$cn
   printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" "$(date +%T)" $J $(hostname -s) $cn $name $w $rc "$lg" $cx $cy $cr $cz \
-    "$(echo "$rm_" | cut -f1)" "$(echo "$nm_" | cut -f1)" "$(echo "$rm_" | cut -f2)" "$(echo "$nm_" | cut -f2)" >> $O/verify.tsv
+    "$(echo "$rm_" | cut -f1)" "$(echo "$nm_" | cut -f1)" "$(echo "$rm_" | cut -f2)" "$(echo "$nm_" | cut -f2)" > $O/rows/$cn/$name.tsv
+  cat $O/rows/$cn/$name.tsv >> $O/verify.tsv
   echo "$J $(date -Is)" > $d/done
   n=$((n + 1))
   echo "$(date +%T) $cn $name: $w s, exit $rc; log $lg; X $cx y $cy Zr $cr Zn $cz; native $(echo "$nm_" | cut -f1)"

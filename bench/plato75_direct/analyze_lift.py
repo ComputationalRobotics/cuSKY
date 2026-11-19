@@ -154,8 +154,10 @@ def main():
             elif c["direct_stop"]: c["fail_reason"] = "direct-only stop: " + c["direct_stop"]
             elif not c["check_valid"]: c["fail_reason"] = "no valid solution"
             elif not c["native_valid"]: c["fail_reason"] = "native Z unavailable" + (" (reconstructed passes)" if c[f"recon_ok_{tk}"] else "")
-            elif c["native_e3"] is not None and c["native_max_node3"] is not None and c["native_e3"] >= c["native_max_node3"] and c[f"recon_ok_{tk}"]:
-                c["fail_reason"] = "dual equality residual (err3 of the native Z; the reconstructed Z passes)"
+            elif c["native_e3"] is not None and c["native_max_node3"] is not None and c["native_e3"] >= c["native_max_node3"]:
+                c["fail_reason"] = "dual equality residual (err3 of the native Z the largest; " + ("the reconstructed Z passes)" if c[f"recon_ok_{tk}"] else "the reconstructed Z fails too)")
+            elif c["native_e6"] is not None and c["native_max_node3"] is not None and abs(c["native_e6"]) >= c["native_max_node3"] and c["x_polished"]:
+                c["fail_reason"] = "complementarity of the polished X with the iterate's Z (err6 the largest" + ("; the reconstructed Z passes)" if c[f"recon_ok_{tk}"] else ")")
             elif c[f"native_sum_ok_{tk}"]: c["fail_reason"] = "stopping normalization (sum-normalized errors pass, node3 does not)"
             elif c["status"] and ("NUMERICAL" in c["status"] or "REDUCED" in c["status"]): c["fail_reason"] = "numerical: " + c["status"][:40]
             else: c["fail_reason"] = "accuracy (node3 and sum both above the threshold)"
@@ -221,8 +223,11 @@ def main():
                                           verify_log=sum(1 for c in rc_ if (c["rerun_vs_d4_verify_log"] or "").startswith("identical")),
                                           X=sum(1 for c in rc_ if c["rerun_vs_d4_X"] == "identical"), y=sum(1 for c in rc_ if c["rerun_vs_d4_y"] == "identical"),
                                           Zr=sum(1 for c in rc_ if c["rerun_vs_d4_Zr"] == "identical"), n=len(rc_))
-        same = [c for c in cc if c["native_valid"] and c["x_native"] and not c["x_polished"] and c["comp_rel_diff"] is not None]
-        pol = [c for c in cc if c["native_valid"] and c["x_polished"] and c["comp_rel_diff"] is not None]
+        nodual = lambda c: "dual form" not in (c["native_maps"] or "")   # (the dual form: the original X is BRISK's reconstruction from y)
+        same = [c for c in cc if c["native_valid"] and c["x_native"] and not c["x_polished"] and c["comp_rel_diff"] is not None and nodual(c)]
+        pol = [c for c in cc if c["native_valid"] and c["x_polished"] and c["comp_rel_diff"] is not None and nodual(c)]
+        dfc = [c for c in cc if c["native_valid"] and c["comp_rel_diff"] is not None and not nodual(c)]
+        s["comp_rel_diff_dual_form_max"] = max([c["comp_rel_diff"] for c in dfc] or [None], key=lambda v: -1 if v is None else v); s["comp_dual_form_n"] = len(dfc)
         s["comp_rel_diff_same_iterate_max"] = max([c["comp_rel_diff"] for c in same] or [None], key=lambda v: -1 if v is None else v); s["comp_same_iterate_n"] = len(same)
         s["comp_rel_diff_polished_median"] = statistics.median([c["comp_rel_diff"] for c in pol]) if pol else None; s["comp_polished_n"] = len(pol)
         s["t_lift_total_s"] = sum(c["t_lift_s"] or 0 for c in cc); s["t_lift_max_s"] = max([c["t_lift_s"] or 0 for c in cc] or [0])
@@ -294,11 +299,15 @@ def plots(cells):
         a.set_title(cfg); a.set_xlabel("max |node3|, Z := C - A*(y)"); a.set_ylabel("max |node3|, native / PSD-lifted Z")
     ax[0].legend(fontsize=7, loc="upper left"); fig.tight_layout(); fig.savefig(os.path.join(OUT, "native_vs_reconstructed.png"), dpi=130); plt.close(fig)
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.4))
-    cc = [c for c in cells if c["native_valid"] and c["lmax_abs_Zn"]]
-    for fr in (False, True):
-        xs = [c for c in cc if c["fr_instance"] == fr]
-        ax[0].semilogy([i for i, _ in enumerate(xs)], [max(-c["lmin_Zn"], 0) / c["eig_rounding_Zn"] if c["eig_rounding_Zn"] else 0 for c in xs], "o", ms=3, color=col[fr])
-    ax[0].axhline(10, color="k", ls=":", lw=0.8); ax[0].set_ylabel("max(0, -lambda_min(Z)) / rounding bound"); ax[0].set_xlabel("cell"); ax[0].set_title("PSD check (pass below 10)")
+    cc = [c for c in cells if c["native_valid"]]
+    neg = sorted([c for c in cc if (c["lmin_Zn"] or 0) < 0 and c["eig_rounding_Zn"]], key=lambda c: -c["lmin_Zn"] / c["eig_rounding_Zn"])
+    for fr in (True, False):
+        xs = [(i, -c["lmin_Zn"] / c["eig_rounding_Zn"]) for i, c in enumerate(neg) if c["fr_instance"] == fr]
+        if xs: ax[0].semilogy([a for a, _ in xs], [v for _, v in xs], "o", ms=4, color=col[fr], label="20 facial-reduction (lifted)" if fr else "55 others (native)")
+    ax[0].axhline(10, color="k", ls=":", lw=0.8); ax[0].text(0, 12, "PSD test limit: 10 x rounding bound", fontsize=8)
+    ax[0].set_ylim(1e-8, 1e2); ax[0].set_ylabel("-lambda_min(Z) / rounding bound"); ax[0].set_xlabel("cells with lambda_min(Z) < 0, sorted")
+    ax[0].set_title(f"PSD check: {len(neg)} of {len(cc)} cells have lambda_min < 0\n(the other {len(cc) - len(neg)} have lambda_min >= 0)", fontsize=10)
+    ax[0].legend(fontsize=7, loc="lower left")
     fr = [c for c in cells if c["fr_instance"] and c.get("Rd_on_face_fro") is not None]
     ax[1].loglog([max(c["Rd_on_face_fro"], 1e-16) for c in fr], [max(c["Rd_off_face_fro"], 1e-16) for c in fr], "o", ms=4, color=col[True])
     ax[1].set_xlabel("||Rd|| on the face (reduced problem's own)"); ax[1].set_ylabel("||Rd|| off the face"); ax[1].set_title("dual residual of the lifted Z (basis-checked cells)")

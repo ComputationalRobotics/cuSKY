@@ -37,12 +37,18 @@ def main():
     P("|---|---|---|---|---|---|---|---|---|---|")
     for inst in fr:
         cc = [by[(cf, inst)] for cf in CF if (cf, inst) in by]
-        lb = []
-        for c in cc:
-            if c["lift_blocks"]:
-                lb = json.loads(c["lift_blocks"]); break
-        desc = "; ".join(f"{x['n_orig']}→{x['n_cur']} {x['method'].split(' ')[0]}" + (" (T not orthonormal)" if (x.get("max_abs_TtT_minus_I") or 0) >= 0.5 else "")
-                         for x in lb[:3]) + (f"; +{len(lb) - 3} more" if len(lb) > 3 else "")
+        lb, meth = [], {}
+        for c in cc:   # (the blocks are the same in the four configurations; the method can differ: list each, with where)
+            if not c["lift_blocks"]: continue
+            bl = json.loads(c["lift_blocks"])
+            if not lb: lb = bl
+            for i, x in enumerate(bl): meth.setdefault(i, {}).setdefault(x["method"].split(" ")[0], []).append(SHORT[c["config"]])
+        def mdesc(i, x):
+            m = meth.get(i, {x["method"].split(" ")[0]: []})
+            if len(m) == 1: return next(iter(m))
+            return "; ".join(f"{k} ({', '.join(v)})" for k, v in sorted(m.items(), key=lambda kv: -len(kv[1])))
+        desc = "; ".join(f"{x['n_orig']}→{x['n_cur']} {mdesc(i, x)}" + (" (T not orthonormal)" if (x.get("max_abs_TtT_minus_I") or 0) >= 0.5 else "")
+                         for i, x in enumerate(lb[:3])) + (f"; +{len(lb) - 3} more" if len(lb) > 3 else "")
         maps = cc[0]["native_maps"] or ""
         st = [n for k, n in (("dual form", "dual form"), ("symmetry reduction:", "symmetry"), ("sign-symmetry", "sign symmetry"), ("free elimination", "free elim."), ("trace-bound", "trace bound")) if k in maps]
         if not lb and "dual form" in maps: desc = "(the dual form's primal: BRISK's own X map)"
@@ -97,8 +103,8 @@ def main():
     P("\n(log10 of 1e-300 marks an exact zero.)\n")
     # residuals and complementarity
     P("### C.4 Dual equality residual and complementarity of the lifted Z\n")
-    P("| Configuration | ‖Rd‖_F median [max], 20 FR | ‖Rd‖_F median [max], 55 others | err6 (node3) median [max], 20 FR | same-iterate cells: max \\|⟨X,Z⟩ − ⟨X̃,Z̃⟩\\| / Σ\\|X∘Z\\| | polished cells: median of that ratio |")
-    P("|---|---|---|---|---|---|")
+    P("| Configuration | ‖Rd‖_F median [max], 20 FR | ‖Rd‖_F median [max], 55 others | err6 (node3) median [max], 20 FR | same-iterate cells: max \\|⟨X,Z⟩ − ⟨X̃,Z̃⟩\\| / Σ\\|X∘Z\\| | polished cells: median of that ratio | dual-form cells (X reconstructed by BRISK): max of that ratio |")
+    P("|---|---|---|---|---|---|---|")
     for cf in CF:
         f_ = [c for c in cells if c["config"] == cf and b(c["native_valid"]) and b(c["fr_instance"])]
         o_ = [c for c in cells if c["config"] == cf and b(c["native_valid"]) and not b(c["fr_instance"])]
@@ -106,7 +112,7 @@ def main():
         a1 = md([num(c["Rd_fro"]) for c in f_ if num(c["Rd_fro"]) is not None]); a2 = md([num(c["Rd_fro"]) for c in o_ if num(c["Rd_fro"]) is not None])
         a3 = md([abs(num(c["native_e6"])) for c in f_ if num(c["native_e6"]) is not None])
         s = sm[cf]
-        P(f"| {cf} | {fe(a1[0])} [{fe(a1[1])}] | {fe(a2[0])} [{fe(a2[1])}] | {fe(a3[0])} [{fe(a3[1])}] | {fe(s.get('comp_rel_diff_same_iterate_max'))} ({s.get('comp_same_iterate_n')} cells) | {fe(s.get('comp_rel_diff_polished_median'))} ({s.get('comp_polished_n')} cells) |")
+        P(f"| {cf} | {fe(a1[0])} [{fe(a1[1])}] | {fe(a2[0])} [{fe(a2[1])}] | {fe(a3[0])} [{fe(a3[1])}] | {fe(s.get('comp_rel_diff_same_iterate_max'))} ({s.get('comp_same_iterate_n')} cells) | {fe(s.get('comp_rel_diff_polished_median'))} ({s.get('comp_polished_n')} cells) | {fe(s.get('comp_rel_diff_dual_form_max'))} ({s.get('comp_dual_form_n')} cells) |")
     # ---------------- D: performance
     P("\n### D.1 The 81 rerun cells: previous and new timed runs (median wall seconds, iterations)\n")
     P("| Instance | " + " | ".join(f"{SHORT[cf]}: d4 → new s (iters)" for cf in CF) + " | lift s (S6) | lift self-checks s (S6) | peak GPU MiB (S6) | peak RSS GB (S6) |")
@@ -135,16 +141,20 @@ def main():
         P(f"| {cf} | {s['n']} | {s['rerun']} | {s['reused']} | {s['regression_identical']} of {s['reused']} | {s['final_identical']} of {s['n']} | {s['final_Zn']['new']} | {s['verify_equal']} | {r.get('r1_log')} / {r.get('verify_log')} / {r.get('X')} / {r.get('y')} of {r.get('n')} |")
     # ---------------- E.7: the previous native-Z failures, by cause
     P("\n### E.7 The previous experiment's native-Z failures, by cause (each configuration at its own threshold)\n")
-    P("| Threshold (configuration) | Previous native-Z failures | of which: no native Z (facial reduction, diamond_patch S6) | ... now qualified with the lifted Z (missing lift only) | ... fail on the lifted Z's dual residual (err3 the largest error; C − A*(y) passes) | ... fail otherwise | failures with a native Z (convergence, normalization, numerics) |")
-    P("|---|---|---|---|---|---|---|")
+    P("| Threshold (configuration) | Previous native-Z failures | ... without a native Z (facial reduction; diamond_patch S6) | ... of these, now qualified with the lifted Z | ... err3 the largest error, C − A*(y) passes | ... err3 the largest error, C − A*(y) fails too | ... a polished X (err6 the largest) | ... numerics | Previous failures with a native Z |")
+    P("|---|---|---|---|---|---|---|---|---|")
     for t, cf in (("1e-04", "Direct-S4"), ("1e-06", "Direct-S6"), ("1e-08", "Direct-S8")):
         cc = [c for c in cells if c["config"] == cf]
         F = [c for c in cc if not b(c[f"d4_native_ok_{t}"])]
         Fu = [c for c in F if not b(c["d4_native_valid"])]
         ok = [c for c in Fu if b(c[f"native_ok_{t}"])]
-        e3 = [c for c in Fu if not b(c[f"native_ok_{t}"]) and c["fail_reason"].startswith("dual equality residual")]
-        oth = [c for c in Fu if c not in ok and c not in e3]
-        P(f"| {t.replace('e-0', 'e-')} ({cf}) | {len(F)} | {len(Fu)} | {len(ok)} ({', '.join(sorted(c['instance'] for c in ok)) or '–'}) | {len(e3)} | {len(oth)} ({', '.join(sorted(c['instance'] + ': ' + c['fail_reason'].split(':')[0][:40] for c in oth)) or '–'}) | {len(F) - len(Fu)} |")
+        rest = [c for c in Fu if c not in ok]
+        cat = lambda pre: [c for c in rest if c["fail_reason"].startswith(pre)]
+        e3p, e3f = cat("dual equality residual (err3 of the native Z the largest; the reconstructed Z passes"), cat("dual equality residual (err3 of the native Z the largest; the reconstructed Z fails")
+        pol, numc = cat("complementarity of the polished X"), cat("numerical")
+        other = [c for c in rest if c not in e3p + e3f + pol + numc]
+        nm = lambda xs: f"{len(xs)}" + (f" ({', '.join(sorted(c['instance'] for c in xs))})" if xs and len(xs) <= 6 else "")
+        P(f"| {t.replace('e-0', 'e-')} ({cf}) | {len(F)} | {len(Fu)} | {nm(ok)} | {nm(e3p)} | {nm(e3f)} | {nm(pol)} | {nm(numc)}" + (f" (other: {nm(other)})" if other else "") + f" | {len(F) - len(Fu)} |")
     txt = "\n".join(out) + "\n"
     open(os.path.join(A, "report_tables.md"), "w").write(txt)
     print(txt)
