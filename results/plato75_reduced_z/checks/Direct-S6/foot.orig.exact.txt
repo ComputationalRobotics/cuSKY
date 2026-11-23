@@ -1,0 +1,1 @@
+exact_recheck: foot.dat-s: CX -5.852973354514947e+05 (checker rel diff 4.5e-14), ||rp|| 3.704e-11 (checker 1.197e-09); native E 4.273e+09 (checker 4273385950.7761264), Rd 8.547e+09 (checker 8546771901.552253, double bound 7.6e-06); recon E 7.032e-07; 12 s

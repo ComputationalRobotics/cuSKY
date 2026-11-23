@@ -1,0 +1,294 @@
+{
+ "stats": {
+  "CX": {
+   "n": 380,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "by": {
+   "n": 380,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "rp_norm2": {
+   "n": 380,
+   "max_rel": 2.7452232018669607e-15,
+   "cell": "orig Direct-S6 1zc.1024",
+   "beyond_1e9": 0
+  },
+  "native_err1": {
+   "n": 368,
+   "max_rel": 2.7452232018669607e-15,
+   "cell": "orig Direct-S6 1zc.1024",
+   "beyond_1e9": 0
+  },
+  "native_err2": {
+   "n": 368,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "native_err3": {
+   "n": 380,
+   "max_rel": 1.2064157832222962e-09,
+   "cell": "red Direct-S4 biomedP",
+   "beyond_1e9": 2
+  },
+  "native_err4": {
+   "n": 380,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "native_err5": {
+   "n": 380,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "native_err6": {
+   "n": 380,
+   "max_rel": 4.907881338153785e-09,
+   "cell": "red Direct-default neu1",
+   "beyond_1e9": 2
+  },
+  "recon_err1": {
+   "n": 368,
+   "max_rel": 2.7452232018669607e-15,
+   "cell": "orig Direct-S6 1zc.1024",
+   "beyond_1e9": 0
+  },
+  "recon_err2": {
+   "n": 368,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "recon_err3": {
+   "n": 380,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "recon_err4_lminZr": {
+   "n": 380,
+   "max_rel": 0.5399426318328212,
+   "cell": "orig Direct-default biomedP",
+   "beyond_1e9": 90
+  },
+  "recon_err5": {
+   "n": 380,
+   "max_rel": 0.0,
+   "cell": null,
+   "beyond_1e9": 0
+  },
+  "recon_err6": {
+   "n": 380,
+   "max_rel": 3.982829740771623e-06,
+   "cell": "orig Direct-S6 tiger_texture",
+   "beyond_1e9": 33
+  },
+  "native_err1_tbrow": {
+   "n": 12,
+   "max_rel": 0.9999998999999984,
+   "cell": "red Direct-S4 fap09",
+   "beyond_1e9": 12
+  },
+  "native_err2_tbrow": {
+   "n": 12,
+   "max_rel": 0.9999999000000002,
+   "cell": "red Direct-S6 spar060-020-1_LS",
+   "beyond_1e9": 1
+  },
+  "recon_err1_tbrow": {
+   "n": 12,
+   "max_rel": 0.9999998999999984,
+   "cell": "red Direct-S4 fap09",
+   "beyond_1e9": 12
+  },
+  "recon_err2_tbrow": {
+   "n": 12,
+   "max_rel": 0.9999999000000002,
+   "cell": "red Direct-S6 spar060-020-1_LS",
+   "beyond_1e9": 1
+  }
+ },
+ "flips": [],
+ "missing": [],
+ "worst": {
+  "recon_err4_lminZr": [
+   [
+    0.5399426318328212,
+    "orig Direct-default biomedP",
+    1.6337200155178528e-11,
+    3.5511223785555815e-11
+   ],
+   [
+    0.5399426318328212,
+    "orig Direct-S8 biomedP",
+    1.6337200155178528e-11,
+    3.5511223785555815e-11
+   ],
+   [
+    0.17561977830746342,
+    "orig Direct-default hand",
+    1.3262624245477815e-09,
+    1.6087994224616762e-09
+   ],
+   [
+    0.17561977830746342,
+    "orig Direct-S8 hand",
+    1.3262624245477815e-09,
+    1.6087994224616762e-09
+   ],
+   [
+    0.10509407765765591,
+    "red Direct-S6 biomedP",
+    5.547017240289988e-14,
+    6.19843617278911e-14
+   ]
+  ],
+  "recon_err6": [
+   [
+    3.982829740771623e-06,
+    "orig Direct-S6 tiger_texture",
+    4.877965077024288e-07,
+    4.877945648919905e-07
+   ],
+   [
+    6.103931423850007e-08,
+    "orig Direct-default trto5",
+    -4.785115888142581e-10,
+    -4.785116180222791e-10
+   ],
+   [
+    6.103931423850007e-08,
+    "orig Direct-S8 trto5",
+    -4.785115888142581e-10,
+    -4.785116180222791e-10
+   ],
+   [
+    3.863240788001884e-08,
+    "orig Direct-default diamond_patch",
+    -2.6528281967479436e-09,
+    -2.6528280942628027e-09
+   ],
+   [
+    3.863240788001884e-08,
+    "orig Direct-S8 diamond_patch",
+    -2.6528281967479436e-09,
+    -2.6528280942628027e-09
+   ]
+  ],
+  "native_err1_tbrow": [
+   [
+    0.9999998999999984,
+    "red Direct-S4 fap09",
+    3.5512983754201156e-12,
+    3.551298319258691e-05
+   ],
+   [
+    0.9999998999999983,
+    "red Direct-S4 spar060-020-1_LS",
+    1.008866574161238e-12,
+    1.0088665568097943e-05
+   ],
+   [
+    0.9999998628499535,
+    "red Direct-S6 fap09",
+    8.139462234944182e-14,
+    5.93471343294389e-07
+   ],
+   [
+    0.999999734498179,
+    "red Direct-default e_moment_quadknap_17_100_0.5_2_2",
+    9.901746244399651e-17,
+    3.729445700127222e-10
+   ],
+   [
+    0.999999734498179,
+    "red Direct-S8 e_moment_quadknap_17_100_0.5_2_2",
+    9.901746244399651e-17,
+    3.729445700127222e-10
+   ]
+  ],
+  "recon_err1_tbrow": [
+   [
+    0.9999998999999984,
+    "red Direct-S4 fap09",
+    3.5512983754201156e-12,
+    3.551298319258691e-05
+   ],
+   [
+    0.9999998999999983,
+    "red Direct-S4 spar060-020-1_LS",
+    1.008866574161238e-12,
+    1.0088665568097943e-05
+   ],
+   [
+    0.9999998628499535,
+    "red Direct-S6 fap09",
+    8.139462234944182e-14,
+    5.93471343294389e-07
+   ],
+   [
+    0.999999734498179,
+    "red Direct-default e_moment_quadknap_17_100_0.5_2_2",
+    9.901746244399651e-17,
+    3.729445700127222e-10
+   ],
+   [
+    0.999999734498179,
+    "red Direct-S8 e_moment_quadknap_17_100_0.5_2_2",
+    9.901746244399651e-17,
+    3.729445700127222e-10
+   ]
+  ],
+  "native_err6": [
+   [
+    4.907881338153785e-09,
+    "red Direct-default neu1",
+    2.859671518861513e-11,
+    2.8596715328964415e-11
+   ],
+   [
+    4.907881338153785e-09,
+    "red Direct-S8 neu1",
+    2.859671518861513e-11,
+    2.8596715328964415e-11
+   ]
+  ],
+  "native_err3": [
+   [
+    1.2064157832222962e-09,
+    "red Direct-S4 biomedP",
+    5.4812527845325996e-11,
+    5.48125277791993e-11
+   ],
+   [
+    1.12733876940873e-09,
+    "red Direct-S6 biomedP",
+    5.4813064505005675e-11,
+    5.481306444321278e-11
+   ]
+  ],
+  "native_err2_tbrow": [
+   [
+    0.9999999000000002,
+    "red Direct-S6 spar060-020-1_LS",
+    4.2275969830577004e-16,
+    4.2275969926658755e-09
+   ]
+  ],
+  "recon_err2_tbrow": [
+   [
+    0.9999999000000002,
+    "red Direct-S6 spar060-020-1_LS",
+    4.2275969830577004e-16,
+    4.2275969926658755e-09
+   ]
+  ]
+ }
+}

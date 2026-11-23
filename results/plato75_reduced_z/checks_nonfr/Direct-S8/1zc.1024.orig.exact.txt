@@ -1,0 +1,1 @@
+exact_recheck: 1zc.1024.dat-s: CX -1.286666661397334e+02 (checker rel diff 8.9e-13), ||rp|| 2.316e-13 (checker 2.386e-13); native E 2.715e-09 (checker 2.7147043576208066e-09), Rd 9.518e-11 (checker 9.518281175500485e-11, double bound 1.2e-11); recon E 2.715e-09; 2 s

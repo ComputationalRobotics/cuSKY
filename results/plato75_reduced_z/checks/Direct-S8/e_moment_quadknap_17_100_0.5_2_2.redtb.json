@@ -1,0 +1,44 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/e_moment_quadknap_17_100_0.5_2_2.red.dat-s",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/e_moment_quadknap_17_100_0.5_2_2.red",
+ "trace_bound_rhs": 1970000000.0,
+ "applicable": true,
+ "rows": [
+  3214
+ ],
+ "b_max_without_row": 196.0,
+ "b_max_literal": 1970000000.0,
+ "err1_other_rows": 3.729457423723966e-10,
+ "err1_row_relative_to_R": 1.2102465938098367e-16,
+ "row_residual": [
+  -2.384185791015625e-07
+ ],
+ "lmin_X": 2.431762653117369e-10,
+ "err2": 0.0,
+ "native_z": {
+  "dimacs": [
+   3.729457423723966e-10,
+   0.0,
+   1.6496777535286774e-11,
+   0.0,
+   2.2831212722499266e-12,
+   1.1339737095957682e-09
+  ],
+  "max_abs_dimacs": 1.1339737095957682e-09
+ },
+ "reconstructed": {
+  "dimacs": [
+   3.729457423723966e-10,
+   0.0,
+   0.0,
+   1.1763941795168749e-12,
+   2.2831212722499266e-12,
+   1.3541450858217087e-12
+  ],
+  "max_abs_dimacs": 3.729457423723966e-10
+ },
+ "literal": {
+  "native": 1.1339737095957682e-09,
+  "reconstructed": 2.2831212722499266e-12
+ }
+}

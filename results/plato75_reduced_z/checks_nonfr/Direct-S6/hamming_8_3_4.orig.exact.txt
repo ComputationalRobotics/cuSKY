@@ -1,0 +1,1 @@
+exact_recheck: hamming_8_3_4.mat: CX -2.560000473366024e+01 (checker rel diff 5.6e-14), ||rp|| 3.527e-07 (checker 3.527e-07); native E 9.690e-07 (checker 9.690225980535411e-07), Rd 1.938e-06 (checker 1.9380451961070823e-06, double bound 7.9e-13); recon E 1.764e-07; 1 s

@@ -1,0 +1,1 @@
+exact_recheck: broyden25.dat-s: CX 3.552279506620064e+01 (checker rel diff 0.0e+00), ||rp|| 1.450e-15 (checker 1.578e-15); native E 2.824e-05 (checker 2.8243160627688102e-05), Rd 5.649e-05 (checker 5.6486321255376204e-05, double bound 2.2e-11); recon E 1.753e-07; 0 s

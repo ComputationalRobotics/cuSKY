@@ -1,0 +1,1 @@
+exact_recheck: rabmo.dat-s: CX -3.727252962601610e+00 (checker rel diff 1.1e-15), ||rp|| 5.785e-11 (checker 5.783e-11); native E 7.072e-07 (checker 7.071794768723776e-07), Rd 7.918e-09 (checker 7.91806414956742e-09, double bound 1.1e-14); recon E 9.320e-11; 0 s

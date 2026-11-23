@@ -1,0 +1,11 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/tiger_texture.dat-s",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/tiger_texture",
+ "lmin_Zr_ld": 4.986260471394833e-08,
+ "lmin_Zr_checker": -7.207216020498035e-07,
+ "err4_ld": 0.0,
+ "err4_checker": 1.4757381787840042e-07,
+ "lmin_per_block": [
+  4.986260471394833e-08
+ ]
+}

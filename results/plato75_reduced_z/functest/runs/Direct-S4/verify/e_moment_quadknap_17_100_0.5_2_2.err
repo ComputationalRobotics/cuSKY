@@ -1,0 +1,6 @@
+cuSKY: dense Schur complement m = 3214 on NVIDIA A100-SXM4-40GB MIG 3g.20gb (device 0): 0.08 GB allocated, 20.6 of 21.1 GB free
+cuSKY reduced problem: written to /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_functest/Direct-S4/verify/e_moment_quadknap_17_100_0.5_2_2.red (m 3214, 3 blocks, prepare call 1, self-check 0/0 not bitwise); X~ y~ written; native Z~ written
+cuSKY summary: NVIDIA A100-SXM4-40GB MIG 3g.20gb, 1 dense Schur handle(s), largest m 3214, peak device memory in use 0.43 GB
+cuSKY summary: uploads 9 (0.43 GB, 0.018 s, 24.5 GB/s; page-locking 0.003 s), device assemblies 0, mirror (and host copies) 0.002 s
+cuSKY summary: FP64 Cholesky 17 (8 failed) 0.054 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.002 s
+cuSKY summary: solves 52 calls / 70 columns 0.066 s, products 76 calls / 76 columns 0.016 s, triangular 0 0.000 s

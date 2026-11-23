@@ -1,0 +1,1 @@
+exact_recheck: p_auss2_3.0.dat-s: CX 8.618666157822259e+03 (checker rel diff 2.1e-16), ||rp|| 1.157e-12 (checker 1.157e-12); native E 3.321e-05 (checker 3.32125204406264e-05), Rd 2.200e-10 (checker 2.1995652710794381e-10, double bound 6.7e-12); recon E 3.321e-05; 77 s

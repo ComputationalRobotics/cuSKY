@@ -1,0 +1,1 @@
+exact_recheck: hand.red.dat-s: CX -2.474657245975516e+04 (checker rel diff 3.0e-14), ||rp|| 4.954e-13 (checker 9.663e-12); native E 2.446e-05 (checker 2.4463660359965734e-05), Rd 6.244e-11 (checker 6.245692503151081e-11, double bound 6.6e-11); recon E 2.446e-05; 4 s

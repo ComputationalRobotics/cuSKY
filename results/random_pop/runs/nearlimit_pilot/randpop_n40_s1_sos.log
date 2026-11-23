@@ -1,0 +1,74 @@
+BRISK 1.6.5
+SeDuMi problem /n/home00/yukuanwei/cuadmm-data/random_pop/mat/randpop_n40_s1_sos.mat: m = 135750, n = 741321; K.f = 0, K.l = 0, K.q: 0, K.r: 0 (largest 0), K.s: 1 (largest 861)
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.13s)
+chordal (moment form): no clique decomposition of block 1 (n = 861; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem (problem in memory): m = 135750, 1 SDP blocks (max n = 861), 0 LP variables, read 0.03s
+Schur routes: 9480 sparse-sparse, 126270 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   self-dual embedding first (dense work 7.7e+09 <= Schur factor 8.3e+14)
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 +5.70927256e+01 +0.00000000e+00 1.48e+01 1.47e+01 9.83e-01 1.18e+00 0.000 0.000 0.000    1.29  kap/mu 1.0e+00
+   [cuSKY GPU assembly: BRISK's estimate 1.54e+12 flops an assembly, threshold 5.00e+10: on]
+   [cuSKY GPU assembly: block 0 (n 861): 135750 sparse constraints, 741320 entries, 741320 rows in all; light (rows <= 1) 40, heavy 135710 (rows 2 to 6) in 2121 batches of 64]
+   [cuSKY GPU assembly: block 0: no device room for its data]
+  1 +2.63861069e+02 +1.67238216e+02 2.03e+01 2.00e+01 2.24e-01 9.14e-01 0.276 0.276 0.186   39.68  kap/mu 4.3e-01
+  2 +2.97678069e+02 +2.85920137e+02 3.89e+00 3.85e+00 2.01e-02 1.67e-01 0.821 0.821 0.004   69.56  kap/mu 6.6e-01
+  3 +5.88511831e+02 +5.85975478e+02 8.16e-01 8.07e-01 2.16e-03 4.36e-02 0.838 0.838 0.118   98.38  kap/mu 8.0e-01
+   (HSD: 2 centrality correctors accepted)
+   (HSD: second-order passes kept in 0 iterations, worse than the first direction in 1)
+   (Schur regularized in 0 its; 0 Newton refinements; 2 PCG steps)
+   (Schur factor 69.038s, solves 2.898s in 17 calls)
+status: ITERATION LIMIT (max rel error 3.3e+00)   iterations: 3
+  likely cause: X is large (trace 2.6e+03), so the small violation 3e-02 of Z >= 0 can move the objective by about 1e-01, although the two objective values agree to 2e-03
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -5.8851183062e+02
+  primal obj <C,X> = 5.8851183062e+02   dual obj b'y = 5.8597547834e+02
+  DIMACS errors: 9.3e-03 0.0e+00 0.0e+00 1.5e-02 2.2e-03 3.3e+00
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 2.16e-03 pinf 8.16e-01 dinf 8.07e-01 compl 3.43e+00)
+direction: HKM
+(solver setup 0.925s)
+time: total 106.327s (read 0.029, presolve+analysis 0.273) | schur 23.625  chol/solve 71.938  dense 1.429  step 0.095  postsolve 0.068  setup 0.925  other 7.974
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   135,750 equality constraints, 1 semidefinite block (largest of order 861)
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 3 iterations
+                     stopped at the iteration limit
+  Time:              106.33 s (presolve 0.27, solve and re-solves 106.05; reading the file 0.03 s more)
+  Number of threads: 12 (forced by user)
+  Status:            ITERATION LIMIT (DIMACS error 3.3e+00)
+                     likely cause: X is large (trace 2.6e+03), so the small violation 3e-02 of Z >=
+                     0 can move the objective by about 1e-01, although the two objective values
+                     agree to 2e-03
+  Objective:         primal <C,X> = 5.8851183062e+02, dual b'y = 5.8597547834e+02
+  DIMACS errors:     pinf 9.3e-03, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 1.5e-02, gap 2.2e-03, compl 3.3e+00
+Solved to DIMACS error 3.3e+00
+For a result:
+  -maxit <k>   a larger iteration limit
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+SeDuMi form: c'x = +5.885118306240e+02   b'y = +5.859754783397e+02
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY profile: brisk_solve                     1 calls    105.985 s
+cuSKY profile: brisk_solve_impl                1 calls    105.985 s
+cuSKY profile: hsd_run                         1 calls     97.152 s
+cuSKY profile: schur_factor                    3 calls     69.038 s
+cuSKY profile: eig_outside_                    4 calls      0.925 s
+cuSKY profile: schur_solve                     5 calls      0.549 s
+cuSKY profile: prod3                          29 calls      0.235 s
+cuSKY profile: postsolve                       1 calls      0.068 s
+cuSKY profile: sdp_maxstep_lam                40 calls      0.063 s
+cuSKY profile: maxstep                        38 calls      0.063 s
+cuSKY profile: ps_lammin_tol                   2 calls      0.061 s
+cuSKY profile: ps_lammin                       1 calls      0.044 s
+cuSKY profile: try_step                        6 calls      0.032 s
+cuSKY profile: facial_reduction                1 calls      0.028 s
+cuSKY profile: lifted_faces                    1 calls      0.012 s
+cuSKY profile: remove_dependent_rows           1 calls      0.009 s
+cuSKY profile: zsp_setup                       1 calls      0.002 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

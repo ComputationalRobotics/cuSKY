@@ -1,0 +1,1 @@
+exact_recheck: rose15.dat-s: CX -5.186578869543938e-07 (checker rel diff 4.5e-09), ||rp|| 4.510e-08 (checker 4.510e-08); native E 6.533e-07 (checker 6.533258920132568e-07), Rd 1.196e-10 (checker 1.195811408505046e-10, double bound 1.8e-13); recon E 6.071e-07; 0 s

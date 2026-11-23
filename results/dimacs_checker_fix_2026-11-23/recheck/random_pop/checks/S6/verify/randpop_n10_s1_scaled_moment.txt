@@ -1,0 +1,2 @@
+dimacs_check: native Z: max |DIMACS| 1.22e-07: 1.69e-08 0.00e+00 6.38e-08 0.00e+00 5.50e-08 1.22e-07 | ||Rd||_F 1.276e-07 | lambda_min(Z) 5.001e-09
+dimacs_check: max |DIMACS| 8.48e-08: 1.69e-08 0.00e+00 0.00e+00 5.35e-09 5.50e-08 8.48e-08 | BRISK-normalized max 8.48e-08 | <C,X> -4.6233324412e-02 b'y -4.6233384479e-02

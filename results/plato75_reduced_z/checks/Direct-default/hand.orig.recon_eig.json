@@ -1,0 +1,11 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/hand.dat-s",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/hand",
+ "lmin_Zr_ld": -2.4257296027977924e-09,
+ "lmin_Zr_checker": -3.2175988449233525e-09,
+ "err4_ld": 1.2128648013988962e-09,
+ "err4_checker": 1.6087994224616762e-09,
+ "lmin_per_block": [
+  -2.4257296027977924e-09
+ ]
+}

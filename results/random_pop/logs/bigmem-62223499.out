@@ -1,0 +1,21 @@
+22a507ac8b05486e2854454bb058659afa069b05690ad3009186fede15b3d0f2  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62223499/scripts/bigmem.sh
+ed2ec9234d751bb6e9ea51b06d13af000f78f147a8523d5fe35a9aee91b5c7e0  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62223499/scripts/campaign.conf
+7300552429f06759cc82fafde442767dd1c93bfec57cf90eada7d8c87a39f2df  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62223499/scripts/nearlimit_decide.sh
+5e818fbec658a26fe51ab338381640d334bcd17918c58738c55368bec8cf2d08  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62223499/scripts/run_one.sh
+bigmem (random POP, NEAR_LIMIT files): job 62223499 start 2026-11-19T19:44:30-05:00 on holygpu8a16504.rc.fas.harvard.edu; mem 327680 MB; queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_bigmem.txt
+decision GPU_FITS
+file randpop_n40_s1_sos m 135750 (8 m^2 = 147.4 GB)
+exit 13 gpumem_peak_mib 141861
+status: status: ITERATION LIMIT (max rel error 3.3e+00)   iterations: 3
+allocated: cuSKY: dense Schur complement m = 135750 on NVIDIA H200 (device 0): 147.52 GB allocated, 1.6 of 150.1 GB free
+does-not-fit: none
+device error (outside the GPU assembly): none
+direct-only stop: none
+GPU assembly fallback (designed, not a criterion): /n/home00/yukuanwei/cuSKY/results/random_pop/runs/nearlimit_pilot/randpop_n40_s1_sos.err:cuSKY asm: CUDA error out of memory at /n/home00/yukuanwei/cuSKY/gpu/cusky_asm.cu:163 /n/home00/yukuanwei/cuSKY/results/random_pop/runs/nearlimit_pilot/randpop_n40_s1_sos.log:   [cuSKY GPU assembly: block 0: no device room for its data] 
+factorizations: cuSKY summary: FP64 Cholesky 3 (0 failed) 59.204 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.188 s
+summary: cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 135750, peak device memory in use 148.75 GB
+pilot job 62202029; decided by nearlimit_decide.sh on boslogin06.rc.fas.harvard.edu 2026-11-19T18:23:29-05:00
+19:55:40 big_T4_randpop_n40_s1_scaled_sos done: 338.527 s
+20:08:09 big_T6_randpop_n40_s1_scaled_sos done: 378.738 s
+20:21:31 big_T8_randpop_n40_s1_scaled_sos done: 400.451 s
+bigmem: job 62223499 done 2026-11-19T20:21:31-05:00

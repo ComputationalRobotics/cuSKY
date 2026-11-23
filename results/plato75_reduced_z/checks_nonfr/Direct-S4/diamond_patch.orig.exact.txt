@@ -1,0 +1,1 @@
+exact_recheck: diamond_patch.dat-s: CX 1.612058979213628e+01 (checker rel diff 3.5e-15), ||rp|| 6.015e-13 (checker 7.958e-12); native E 5.828e-04 (checker 0.0005827776043933849), Rd 7.957e-04 (checker 0.0007957412667559738, double bound 3.2e-11); recon E 9.778e-06; 25 s

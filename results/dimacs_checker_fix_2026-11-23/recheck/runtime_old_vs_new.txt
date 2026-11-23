@@ -1,0 +1,13 @@
+checker runtime, old (a95eb18c / random-POP's) against fixed (ec828e9d), the same solutions, seconds_total of each JSON (read + check):
+plato75: 789 cells; total old 6860 s, fixed 7982 s; median ratio fixed/old 1.24; largest fixed 155 s (S4/p_auss2_3.0.json)
+   S4/p_auss2_3.0.json: old 103.1 s, fixed 155.4 s
+   S6/p_auss2_3.0.json: old 100.8 s, fixed 143.6 s
+   S8/p_auss2_3.0.json: old 102.7 s, fixed 143.2 s
+   S8/ice_2.0.json: old 72.3 s, fixed 121.3 s
+   S8/G60mc.json: old 79.8 s, fixed 112.9 s
+random_pop: 162 cells; total old 277 s, fixed 230 s; median ratio fixed/old 0.92; largest fixed 5 s (L4/r1/randpop_n60_s1_moment.json)
+   L4/r1/randpop_n60_s1_moment.json: old 3.8 s, fixed 5.3 s
+   L4/r1/randpop_n60_s1_scaled_moment.json: old 3.3 s, fixed 4.9 s
+   L8/r1/randpop_n60_s1_moment.json: old 3.7 s, fixed 4.7 s
+   L6/r1/randpop_n60_s1_moment.json: old 3.4 s, fixed 4.6 s
+   L8/r1/randpop_n60_s1_scaled_moment.json: old 3.4 s, fixed 4.6 s

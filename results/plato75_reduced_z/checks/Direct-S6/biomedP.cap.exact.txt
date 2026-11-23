@@ -1,0 +1,1 @@
+exact_recheck: biomedP.red.dat-s: CX 3.359957781012322e+01 (checker rel diff 4.3e-09), ||rp|| 3.012e-08 (checker 6.289e-07); native E 9.486e-07 (checker 9.505891767440797e-07), Rd 1.390e-10 (checker 1.389505308743492e-10, double bound 2.9e-12); recon E 9.485e-07; 110 s

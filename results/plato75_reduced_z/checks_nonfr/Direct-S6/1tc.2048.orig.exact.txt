@@ -1,0 +1,1 @@
+exact_recheck: 1tc.2048.dat-s: CX -3.746431358879281e+02 (checker rel diff 7.9e-14), ||rp|| 1.611e-14 (checker 1.489e-14); native E 2.886e-04 (checker 0.0002885649420166586), Rd 5.771e-04 (checker 0.0005771298840333172, double bound 5.2e-11); recon E 7.895e-06; 8 s

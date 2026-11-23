@@ -1,0 +1,1 @@
+exact_recheck: H3O+_1-A1_STO-6GN10r16g1T2_5.dat-s: CX 9.010662354652233e+01 (checker rel diff 2.2e-15), ||rp|| 1.003e-06 (checker 1.003e-06); native E 4.364e-07 (checker 4.364462723546706e-07), Rd 2.008e-05 (checker 2.0076532892777572e-05, double bound 7.5e-12); recon E 8.166e-08; 1 s

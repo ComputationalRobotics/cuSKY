@@ -1,0 +1,1 @@
+exact_recheck: ros_2000.dat-s: CX 2.437168711662333e+00 (checker rel diff 3.8e-15), ||rp|| 5.972e-16 (checker 6.279e-16); native E 1.094e-08 (checker 1.0935250338366209e-08), Rd 1.732e-08 (checker 1.7324715930651616e-08, double bound 3.6e-13); recon E 3.793e-09; 2 s

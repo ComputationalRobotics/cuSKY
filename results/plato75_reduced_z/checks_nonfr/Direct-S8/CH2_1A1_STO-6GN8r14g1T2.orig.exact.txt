@@ -1,0 +1,1 @@
+exact_recheck: CH2_1A1_STO-6GN8r14g1T2.dat-s: CX 4.485376549881626e+01 (checker rel diff 4.9e-15), ||rp|| 4.774e-11 (checker 4.774e-11); native E 3.284e-08 (checker 3.2835813480032094e-08), Rd 5.580e-07 (checker 5.580066601680918e-07, double bound 3.9e-12); recon E 3.349e-09; 1 s

@@ -1,0 +1,1 @@
+exact_recheck: prob_2_4_1.dat-s: CX 3.225815398431794e+11 (checker rel diff 6.2e-15), ||rp|| 4.635e+00 (checker 4.635e+00); native E 9.868e-07 (checker 9.868110345423563e-07), Rd 2.428e+03 (checker 2427.8800664252008, double bound 7.1e-02); recon E 2.714e-07; 23 s

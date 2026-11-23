@@ -1,0 +1,159 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/e_moment_quadknap_17_100_0.5_2_2.red.dat-s",
+ "problem_sha256": "75f86ae64ddde209eee13b1216a1604e32a62d16f7bdc99ea9b8bd27cdb7c415",
+ "problem_summary": {
+  "m": 3214,
+  "psd_blocks": 2,
+  "psd_max": 171,
+  "psd_sum": 189,
+  "psd_sizes": "171,18",
+  "lp_size": 1,
+  "nnz_C": 2,
+  "nnz_A": 17666,
+  "duplicates_coalesced": 0,
+  "b_max": 1970000000.0,
+  "b_1": 1970007306.0,
+  "C_max": 226.0,
+  "C_1": 227.0
+ },
+ "seconds_read": 0.013073921203613281,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/checks/Direct-S6/cap/e_moment_quadknap_17_100_0.5_2_2",
+ "valid": true,
+ "CX": 4927.522704508548,
+ "by": 4927.522096474429,
+ "dimacs": [
+  1.6475743372840036e-12,
+  0.0,
+  0.0,
+  5.0394118533900635e-08,
+  6.169149293010957e-08,
+  2.0572146025037762e-08
+ ],
+ "max_abs_dimacs": 6.169149293010957e-08,
+ "dimacs_brisk_norm": [
+  1.6475682270639725e-12,
+  0.0,
+  0.0,
+  5.017309169822563e-08,
+  6.169149293010957e-08,
+  2.0572146025037762e-08
+ ],
+ "max_abs_dimacs_brisk_norm": 6.169149293010957e-08,
+ "lmin_X": 1.6109289065556855e-05,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 2.5787160365240726e-10,
+ "lmax_abs_X": 1969960853.2352173,
+ "lmin_Z": -1.1439464907195444e-05,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 3.5006282984146244e-12,
+ "lmax_abs_Z": 92.19548713627319,
+ "XZ": 0.00020275999287513606,
+ "XZ_abs_sum": 110069.45273847417,
+ "rp_norm2": 0.0032457214460970612,
+ "AX_rounding_scale": 4.3742787170231157e-07,
+ "trace_X": 1969999999.9999995,
+ "y_norm2": 28.78350631311199,
+ "norms": {
+  "b_max": 1970000000.0,
+  "b_1": 1970007306.0,
+  "C_max": 226.0,
+  "C_1": 227.0
+ },
+ "seconds_check": 0.0059397220611572266,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.6475743372840036e-12,
+   0.0,
+   7.286655606579682e-07,
+   0.0,
+   6.169149293010957e-08,
+   4.7887010752300726e-05
+  ],
+  "max_abs_dimacs": 4.7887010752300726e-05,
+  "dimacs_brisk_norm": [
+   1.6475682270639725e-12,
+   0.0,
+   7.254696590761351e-07,
+   0.0,
+   6.169149293010957e-08,
+   4.7887010752300726e-05
+  ],
+  "max_abs_dimacs_brisk_norm": 4.7887010752300726e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   7.286655606579682e-07,
+   -5.0394118533900635e-08,
+   0.0,
+   4.786643860627569e-05
+  ],
+  "lmin_Z": 4.79475012416685e-13,
+  "lmin_Z_block": 3,
+  "eig_rounding_Z": 0.0,
+  "lmax_abs_Z": 92.19549916786801,
+  "err4_rounding_bound": 0.0,
+  "psd_pass": true,
+  "psd_margin_over_rounding": null,
+  "XZ": 0.47197652335982954,
+  "XZ_abs_sum": 110069.9245122375,
+  "Rd_fro": 0.0001654070822693588,
+  "Rd_fro_blocks": [
+   0.0001573335179590754,
+   5.1045734312317654e-05,
+   3.937898739118898e-13
+  ],
+  "Rd_max_abs": 1.2031595680334073e-05,
+  "Zn_fro": 92.66743679556652,
+  "Zr_fro": 92.6674226850561,
+  "Rd_rel_to_Zr_fro": 1.7849539512015907e-06,
+  "Rd_over_1_plus_Cmax": 7.286655606579682e-07,
+  "Rd_over_1_plus_C1": 7.254696590761351e-07,
+  "C_fro": 226.00221237855172,
+  "Rd_over_1_plus_Cfro": 7.286584590352973e-07,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/e_moment_quadknap_17_100_0.5_2_2.red.Zn",
+   "file_lines": 14878,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 11,
+    "x": "X of that point after BRISK's polish (y unchanged)"
+   },
+   "x_native": false,
+   "x_polished": true,
+   "complementarity": {
+    "captured_point_reduced": 0.4719765233600569,
+    "returned_x_reduced": 0.4717338552679225
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 171,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 3,
+     "n": 1,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/e_moment_quadknap_17_100_0.5_2_2.red.Zn"
+ },
+ "seconds_total": 0.07487130165100098
+}

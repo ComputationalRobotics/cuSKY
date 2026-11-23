@@ -1,0 +1,145 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/G40_mb.red.dat-s",
+ "problem_sha256": "aef7fface3fadf7e8a6a0ee6073d26c65f0bc6f38ec687efe45ecab83ca4f0b6",
+ "problem_summary": {
+  "m": 2000,
+  "psd_blocks": 1,
+  "psd_max": 1999,
+  "psd_sum": 1999,
+  "psd_sizes": "1999",
+  "lp_size": 0,
+  "nnz_C": 21333,
+  "nnz_A": 2000999,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 2000.0,
+  "C_max": 7.25,
+  "C_1": 11088.0
+ },
+ "seconds_read": 1.2007484436035156,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/G40_mb.red",
+ "valid": true,
+ "CX": -2864.3225249880684,
+ "by": -2864.3232271561983,
+ "dimacs": [
+  1.320094685932596e-10,
+  0.0,
+  0.0,
+  0.0,
+  1.225500075037834e-07,
+  1.225499983626533e-07
+ ],
+ "max_abs_dimacs": 1.225500075037834e-07,
+ "dimacs_brisk_norm": [
+  1.3194349684483718e-13,
+  0.0,
+  0.0,
+  0.0,
+  1.225500075037834e-07,
+  1.225499983626533e-07
+ ],
+ "max_abs_dimacs_brisk_norm": 1.225500075037834e-07,
+ "lmin_X": 3.064340568747839e-10,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.4140540813182115e-10,
+ "lmax_abs_X": 318.5759596651539,
+ "lmin_Z": 3.9104240617751744e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 5.078897328962323e-10,
+ "lmax_abs_Z": 1144.2381249708717,
+ "XZ": 0.0007021680775438632,
+ "XZ_abs_sum": 605456.2457997781,
+ "rp_norm2": 2.640189371865192e-10,
+ "AX_rounding_scale": 2.3409949810359016e-10,
+ "trace_X": 1999.0000000000837,
+ "y_norm2": 93.77334333646638,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 2000.0,
+  "C_max": 7.25,
+  "C_1": 11088.0
+ },
+ "seconds_check": 1.563101053237915,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.320094685932596e-10,
+   0.0,
+   4.8914433893508176e-14,
+   0.0,
+   1.225500075037834e-07,
+   1.225500010993963e-07
+  ],
+  "max_abs_dimacs": 1.225500075037834e-07,
+  "dimacs_brisk_norm": [
+   1.3194349684483718e-13,
+   0.0,
+   3.6391386024117816e-17,
+   0.0,
+   1.225500075037834e-07,
+   1.225500010993963e-07
+  ],
+  "max_abs_dimacs_brisk_norm": 1.225500075037834e-07,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   4.8914433893508176e-14,
+   0.0,
+   0.0,
+   2.7367429914390123e-15
+  ],
+  "lmin_Z": 3.910445948163738e-10,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 5.078897328962324e-10,
+  "lmax_abs_Z": 1144.238124970872,
+  "err4_rounding_bound": 6.156239186620999e-11,
+  "psd_pass": true,
+  "psd_margin_over_rounding": 0.7699399485523142,
+  "XZ": 0.0007021680932244312,
+  "XZ_abs_sum": 605456.2457997781,
+  "Rd_fro": 4.035440796214425e-13,
+  "Rd_fro_blocks": [
+   4.035440796214425e-13
+  ],
+  "Rd_max_abs": 2.4868995751603507e-14,
+  "Zn_fro": 1148.219012545998,
+  "Zr_fro": 1148.219012545998,
+  "Rd_rel_to_Zr_fro": 3.5145218395804636e-16,
+  "Rd_over_1_plus_Cmax": 4.8914433893508176e-14,
+  "Rd_over_1_plus_C1": 3.6391386024117816e-17,
+  "C_fro": 62.20831937932418,
+  "Rd_over_1_plus_Cfro": 6.384350724462454e-15,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/G40_mb.red.Zn",
+   "file_lines": 1999000,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 15,
+    "x": "X of the point in hand"
+   },
+   "x_native": true,
+   "x_polished": false,
+   "complementarity": {
+    "captured_point_reduced": 0.000702168093188682,
+    "returned_x_reduced": 0.000702168093188682
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 1999,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/G40_mb.red.Zn"
+ },
+ "seconds_total": 7.839112281799316
+}

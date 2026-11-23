@@ -1,0 +1,1 @@
+exact_recheck: G60mc.dat-s: CX 1.928068043531849e+03 (checker rel diff 2.0e-15), ||rp|| 1.234e-09 (checker 1.273e-09); native E 9.004e+06 (checker 9003678.44089051), Rd 4.052e+07 (checker 40516552.98400729, double bound 2.7e-08); recon E 2.481e-09; 108 s

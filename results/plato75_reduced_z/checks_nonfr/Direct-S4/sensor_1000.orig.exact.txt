@@ -1,0 +1,1 @@
+exact_recheck: sensor_1000.dat-s: CX 2.336058166070304e+00 (checker rel diff 5.7e-16), ||rp|| 3.188e-07 (checker 3.188e-07); native E 1.496e-04 (checker 0.00014958881002437728), Rd 1.946e-04 (checker 0.00019461758206057333, double bound 1.1e-11); recon E 8.428e-05; 1 s

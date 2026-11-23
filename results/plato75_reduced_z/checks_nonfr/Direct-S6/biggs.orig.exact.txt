@@ -1,0 +1,1 @@
+exact_recheck: biggs.dat-s: CX -1.414258688627765e+03 (checker rel diff 2.3e-15), ||rp|| 2.182e-08 (checker 2.182e-08); native E 1.400e-07 (checker 1.3999563333842743e-07), Rd 2.572e-07 (checker 2.57196728851736e-07, double bound 4.7e-08); recon E 1.332e-07; 0 s

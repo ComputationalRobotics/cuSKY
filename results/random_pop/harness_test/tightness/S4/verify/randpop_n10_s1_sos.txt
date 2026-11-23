@@ -1,0 +1,1 @@
+tightness: randpop_n10_s1_sos.mat lambda2/lambda1 1.20e-03 rank(1e-6) 50 f_raw(x_hat) -500.42647734533097 f_primal_raw -500.037413306994 f_local_raw -500.4453156454215

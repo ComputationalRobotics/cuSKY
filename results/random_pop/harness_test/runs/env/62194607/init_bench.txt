@@ -1,0 +1,17 @@
+cudaGetDeviceCount                              208.89 ms
+cudaSetDevice(0)                                  0.00 ms
+cudaFree(0) (context)                             0.01 ms
+cudaStreamCreate                                  0.01 ms
+cublasCreate #1                                  14.00 ms
+cusolverDnCreate #1                               5.68 ms
+cusolverDnSetDeterministicMode                    0.00 ms
+cudaMalloc 3 x 8 MB                               8.60 ms
+first DGEMM 1024                                 27.67 ms
+second DGEMM 1024                                 0.35 ms
+potrf bufferSize                                  0.05 ms
+first potrf 1024                                  6.01 ms
+second potrf 1024                                 0.58 ms
+cudaHostAlloc 2 x 64 MB                          37.25 ms
+cudaHostRegister 200 MB                           6.28 ms
+cudaHostUnregister 200 MB                         3.04 ms
+CUDA_MODULE_LOADING=(unset)

@@ -1,0 +1,4 @@
+config S6 solver cusky tolerance [1e-6 (-tol 1e-6), direct-only] instance randpop_n15_s1_sos input /n/home00/yukuanwei/cuadmm-data/random_pop/mat/randpop_n15_s1_sos.mat
+node holygpu8a18103.rc.fas.harvard.edu job 62229840 gpu GPU-bc72d7ac-8417-8ade-2e6a-dc1e3496fbfd cores 16,17,18,19,20,21,22,23,24,25,26,27
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 16,17,18,19,20,21,22,23,24,25,26,27 /n/home00/yukuanwei/cuSKY/bin/cusky-d8 /n/home00/yukuanwei/cuadmm-data/random_pop/mat/randpop_n15_s1_sos.mat -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-6  
+start 1795137967.002979431 end 1795137968.419872989 wall 1.417 exit 0 loadavg_before 9.08 loadavg_after 9.15 gpumem_base_mib 0 gpumem_peak_mib 1005 leftover_killed 0

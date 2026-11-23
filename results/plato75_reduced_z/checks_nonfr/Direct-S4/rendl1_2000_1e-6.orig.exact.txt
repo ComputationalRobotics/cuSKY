@@ -1,0 +1,1 @@
+exact_recheck: rendl1_2000_1e-6.dat-s: CX -4.902303133786859e+05 (checker rel diff 2.2e-14), ||rp|| 2.141e-07 (checker 2.141e-07); native E 6.392e-05 (checker 6.392330449214189e-05), Rd 5.409e-09 (checker 5.40937233219081e-09, double bound 3.5e-08); recon E 6.392e-05; 10 s

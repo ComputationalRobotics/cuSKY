@@ -1,0 +1,1 @@
+exact_recheck: neu3.red.dat-s: CX 3.272065376564854e-09 (checker rel diff 0.0e+00), ||rp|| 2.676e-08 (checker 2.676e-08); native E 1.410e-08 (checker 1.4103900695828733e-08), Rd 2.822e-09 (checker 2.8218825125928837e-09, double bound 1.3e-15); recon E 5.842e-09; 0 s

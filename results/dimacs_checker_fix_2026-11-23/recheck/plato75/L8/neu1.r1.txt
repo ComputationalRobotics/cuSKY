@@ -1,0 +1,1 @@
+dimacs_check: max |DIMACS| 5.93e-04: 1.92e-09 3.65e-17 0.00e+00 5.93e-04 8.79e-06 7.99e-06 | BRISK-normalized max 3.96e-04 | <C,X> 7.4605954237e-07 b'y -8.0439422018e-06 | dual /10^3 (b'y_saved/log dobj 1000, consistent True)

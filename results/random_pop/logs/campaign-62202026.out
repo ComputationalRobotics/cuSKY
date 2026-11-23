@@ -1,0 +1,35 @@
+ed2ec9234d751bb6e9ea51b06d13af000f78f147a8523d5fe35a9aee91b5c7e0  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202026/scripts/campaign.conf
+6a7d685403a3444212421e84e2201de0fa2be57c5ada3a2f81542a7712644274  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202026/scripts/campaign.sh
+5e818fbec658a26fe51ab338381640d334bcd17918c58738c55368bec8cf2d08  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202026/scripts/run_one.sh
+campaign (random POP): job 62202026 start 2026-11-19T18:20:16-05:00 on holygpu8a18103.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/random_pop/runs; queues /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt; limits 3600/4500 s; budget 60 GPU-h (randpop); resume 0
+18:21:38 group T6_n10_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 4): S6|randpop_n10_s1_scaled_sos L6|randpop_n10_s1_scaled_moment S6|randpop_n10_s1_scaled_moment
+18:23:18 group T6_n10_scaled done: S6 randpop_n10_s1_scaled_sos 0.393 s; L6 randpop_n10_s1_scaled_moment 16.904 s; S6 randpop_n10_s1_scaled_moment 4.732 s; load 6.74; 0.25 GPU-h used
+18:23:18 group T8_n10_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 6): S8|randpop_n10_s1_scaled_moment S8|randpop_n10_s1_scaled_sos L8|randpop_n10_s1_scaled_moment
+18:25:17 group T8_n10_scaled done: S8 randpop_n10_s1_scaled_moment 5.560 s; S8 randpop_n10_s1_scaled_sos 0.369 s; L8 randpop_n10_s1_scaled_moment 29.613 s; load 6.63; 0.38 GPU-h used
+18:25:17 group T6_n20_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 10): S6|randpop_n20_s1_scaled_sos L6|randpop_n20_s1_scaled_moment S6|randpop_n20_s1_scaled_moment
+18:26:59 group T6_n20_scaled done: S6 randpop_n20_s1_scaled_sos 2.016 s; L6 randpop_n20_s1_scaled_moment 36.726 s; S6 randpop_n20_s1_scaled_moment 2.619 s; load 6.02; 0.50 GPU-h used
+18:26:59 group T8_n20_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 12): S8|randpop_n20_s1_scaled_moment S8|randpop_n20_s1_scaled_sos L8|randpop_n20_s1_scaled_moment
+18:29:04 group T8_n20_scaled done: S8 randpop_n20_s1_scaled_moment 2.955 s; S8 randpop_n20_s1_scaled_sos 2.022 s; L8 randpop_n20_s1_scaled_moment 37.649 s; load 5.07; 0.64 GPU-h used
+18:29:04 group T4_n30_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 13): S4|randpop_n30_s1_sos L4|randpop_n30_s1_moment S4|randpop_n30_s1_moment
+18:41:20 group T4_n30_raw done: S4 randpop_n30_s1_sos 26.916 s; L4 randpop_n30_s1_moment 481.581 s; S4 randpop_n30_s1_moment 70.595 s; load 4.37; 1.46 GPU-h used
+18:41:20 group T4_n60_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 1): L4|randpop_n60_s1_moment
+18:56:09 group T4_n60_raw done: L4 randpop_n60_s1_moment 888.399 s; load 4.25; 2.69 GPU-h used
+18:56:09 group T4_n25_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 10): S4|randpop_n25_s1_scaled_sos L4|randpop_n25_s1_scaled_moment S4|randpop_n25_s1_scaled_moment
+18:57:57 group T4_n25_scaled done: S4 randpop_n25_s1_scaled_sos 4.395 s; L4 randpop_n25_s1_scaled_moment 20.925 s; S4 randpop_n25_s1_scaled_moment 5.877 s; load 4.92; 2.84 GPU-h used
+18:57:57 group T4_n15_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 11): L4|randpop_n15_s1_moment S4|randpop_n15_s1_moment S4|randpop_n15_s1_sos
+19:02:25 group T4_n15_raw done: L4 randpop_n15_s1_moment 252.242 s; S4 randpop_n15_s1_moment 1.554 s; S4 randpop_n15_s1_sos 1.393 s; load 4.32; 3.21 GPU-h used
+19:02:25 group T6_n50_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 16): L6|randpop_n50_s1_scaled_moment
+19:04:39 group T6_n50_scaled done: L6 randpop_n50_s1_scaled_moment 133.905 s; load 4.83; 3.40 GPU-h used
+19:04:40 group T6_n40_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 17): L6|randpop_n40_s1_moment
+19:07:46 group T6_n40_raw done: L6 randpop_n40_s1_moment 186.229 s; load 4.34; 3.66 GPU-h used
+19:07:46 group T6_n35_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 19): L6|randpop_n35_s1_moment S6|randpop_n35_s1_sos
+19:19:12 group T6_n35_raw done: L6 randpop_n35_s1_moment 426.398 s; S6 randpop_n35_s1_sos 128.924 s; load 4.39; 4.61 GPU-h used
+19:19:13 group T8_n50_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 27): L8|randpop_n50_s1_moment
+19:27:35 group T8_n50_raw done: L8 randpop_n50_s1_moment 501.969 s; load 4.31; 5.31 GPU-h used
+19:27:35 group T8_n35_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 32): S8|randpop_n35_s1_scaled_sos L8|randpop_n35_s1_scaled_moment
+19:31:30 group T8_n35_scaled done: S8 randpop_n35_s1_scaled_sos 83.261 s; L8 randpop_n35_s1_scaled_moment 66.509 s; load 4.25; 5.64 GPU-h used
+19:31:30 group T8_n25_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 33): S8|randpop_n25_s1_moment S8|randpop_n25_s1_sos L8|randpop_n25_s1_moment
+19:38:39 group T8_n25_raw done: S8 randpop_n25_s1_moment 13.414 s; S8 randpop_n25_s1_sos 10.040 s; L8 randpop_n25_s1_moment 331.022 s; load 6.32; 6.23 GPU-h used
+19:38:39 group T8_n15_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 36): S8|randpop_n15_s1_scaled_moment S8|randpop_n15_s1_scaled_sos L8|randpop_n15_s1_scaled_moment
+19:40:44 group T8_n15_scaled done: S8 randpop_n15_s1_scaled_moment 1.464 s; S8 randpop_n15_s1_scaled_sos 1.272 s; L8 randpop_n15_s1_scaled_moment 33.654 s; load 4.74; 6.39 GPU-h used
+campaign: job 62202026 done 2026-11-19T19:40:44-05:00 (15 groups)

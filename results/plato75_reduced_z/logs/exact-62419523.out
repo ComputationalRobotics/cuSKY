@@ -1,0 +1,9 @@
+node holy8a24402.rc.fas.harvard.edu start 2026-11-20T15:09:15-05:00
+2c23887c778b1c4304eb14235510a466e02c04f49c7b6961fddce52373f9a9cd  /n/home00/yukuanwei/cuSKY/bench/plato75_reduced/exact_recheck.py
+15:09:17 Direct-S8 neu1 red: exit 0 "CX_exact":124.99999999928502,"CX_bincount":124.99999999928502,"rp_norm2_exact":2.8204427406351523e-09,"rp_norm2_bincount":2.820442522454635e-09,"err1_node3_exact":5.530279883598338e-11,
+15:09:18 Direct-S8 neu1 orig: exit 0 "CX_exact":-7.149765224312432e-10,"CX_bincount":-7.149765224312432e-10,"rp_norm2_exact":7.344824489617268e-10,"rp_norm2_bincount":7.344832722464055e-10,"err1_node3_exact":5.82922578541053e-12,
+15:10:02 Direct-S6 biomedP orig: exit 0 "CX_exact":33.59957781003947,"CX_bincount":33.599577810039584,"rp_norm2_exact":3.000015429104569e-08,"rp_norm2_bincount":6.177902775054941e-07,"err1_node3_exact":1.5000077145522844e-08,
+15:10:04 Direct-default biomedP orig: exit 0 "CX_exact":33.59951324210752,"CX_bincount":33.599513242107314,"rp_norm2_exact":1.6284063134243092e-10,"rp_norm2_bincount":1.385921008317237e-07,"err1_node3_exact":8.142031567121546e-11,
+15:10:20 Direct-default biomedP red: exit 0 "CX_exact":33.59951324213961,"CX_bincount":33.59951319222447,"rp_norm2_exact":2.837698593766081e-11,"rp_norm2_bincount":1.3856379603708024e-07,"err1_node3_exact":1.4188492968830406e-11,
+15:10:21 Direct-S6 biomedP red: exit 0 "CX_exact":33.59957781012322,"CX_bincount":33.59957795385701,"rp_norm2_exact":3.012324879479285e-08,"rp_norm2_bincount":6.288563318611808e-07,"err1_node3_exact":1.5061624397396425e-08,
+exact_recheck: done 2026-11-20T15:10:21-05:00

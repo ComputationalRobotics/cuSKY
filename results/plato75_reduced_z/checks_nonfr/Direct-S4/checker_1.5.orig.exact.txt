@@ -1,0 +1,1 @@
+exact_recheck: checker_1.5.dat-s: CX 3.303912030966335e+03 (checker rel diff 2.5e-15), ||rp|| 3.626e-12 (checker 3.626e-12); native E 4.166e-06 (checker 4.165922442065666e-06), Rd 3.912e-11 (checker 3.911718974652702e-11, double bound 3.3e-12); recon E 4.166e-06; 13 s

@@ -1,0 +1,1 @@
+exact_recheck: cphil12.dat-s: CX 0.000000000000000e+00 (checker rel diff 0.0e+00), ||rp|| 5.239e-05 (checker 5.239e-05); native E 5.599e-05 (checker 5.59944358065431e-05), Rd 9.162e-06 (checker 9.162024129597234e-06, double bound 3.1e-20); recon E 1.655e-05; 0 s

@@ -1,0 +1,1 @@
+exact_recheck: torusg3-15.mat: CX -3.134054869202100e+08 (checker rel diff 2.3e-15), ||rp|| 1.543e-13 (checker 1.543e-13); native E 8.250e-05 (checker 8.249883730597139e-05), Rd 7.876e-05 (checker 7.876203940181069e-05, double bound 1.4e-08); recon E 8.250e-05; 8 s

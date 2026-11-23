@@ -1,0 +1,1 @@
+exact_recheck: shmup4.dat-s: CX -7.992543441088580e+03 (checker rel diff 1.3e-15), ||rp|| 1.162e-07 (checker 1.162e-07); native E 5.717e-07 (checker 5.716722562922689e-07), Rd 1.495e-10 (checker 1.4949662795684172e-10, double bound 8.6e-12); recon E 5.717e-07; 4 s

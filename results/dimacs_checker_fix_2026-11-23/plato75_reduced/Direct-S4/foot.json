@@ -1,0 +1,151 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S4/verify/foot.red.dat-s",
+ "problem_sha256": "97dad5cb1f8972f0890437d339ce626a6e182a42e4b151eea3adf0e88bbf0742",
+ "problem_summary": {
+  "m": 2208,
+  "psd_blocks": 1,
+  "psd_max": 2207,
+  "psd_sum": 2207,
+  "psd_sizes": "2207",
+  "lp_size": 0,
+  "free_size": 0,
+  "nnz_C": 2436528,
+  "nnz_A": 2438735,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 2208.0,
+  "C_max": 2.0,
+  "C_1": 4574088.987112267
+ },
+ "seconds_read": 3.57580304145813,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S4/verify/foot.red",
+ "valid": true,
+ "CX": -585265.5858716673,
+ "by": -585298.3631306958,
+ "dimacs": [
+  1.514482354665247e-12,
+  0.0,
+  0.0,
+  0.0,
+  2.8001230565165798e-05,
+  2.8001230564256196e-05
+ ],
+ "max_abs_dimacs": 2.8001230565165798e-05,
+ "dimacs_brisk_norm": [
+  1.3711927158580777e-15,
+  0.0,
+  0.0,
+  0.0,
+  2.8001230565165798e-05,
+  2.8001230564256196e-05
+ ],
+ "max_abs_dimacs_brisk_norm": 2.8001230565165798e-05,
+ "lmin_X": 4.171046487204652e-08,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 7.141983601150236e-10,
+ "lmax_abs_X": 1457.3916939205435,
+ "lmin_Z": 6.836533907452822e-05,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 1.586217839515462e-07,
+ "lmax_abs_Z": 323683.28368691745,
+ "XZ": 32.77725902745196,
+ "XZ_abs_sum": 484162922.71393657,
+ "rp_norm2": 3.028964709330494e-12,
+ "rp_max_abs": 1.3346884094793756e-12,
+ "AX_rounding_scale": 7.44215927210931e-10,
+ "Zr_rounding_bound_fro": 1.0687650835330006e-13,
+ "trace_X": 2206.999999999998,
+ "y_norm2": 13475.950259022837,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 2208.0,
+  "C_max": 2.0,
+  "C_1": 4574088.987112267
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "seconds_check": 3.307497978210449,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.514482354665247e-12,
+   0.0,
+   2.3666261930108523e-11,
+   0.0,
+   2.8001230565165798e-05,
+   2.8001230564663165e-05
+  ],
+  "max_abs_dimacs": 2.8001230565165798e-05,
+  "dimacs_brisk_norm": [
+   1.3711927158580777e-15,
+   0.0,
+   1.5521947751436525e-17,
+   0.0,
+   2.8001230565165798e-05,
+   2.8001230564663165e-05
+  ],
+  "max_abs_dimacs_brisk_norm": 2.8001230565165798e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.3666261930108523e-11,
+   0.0,
+   0.0,
+   4.0696883796959016e-16
+  ],
+  "lmin_Z": 6.836533880189535e-05,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 1.586217839515462e-07,
+  "lmax_abs_Z": 323683.28368691745,
+  "err4_rounding_bound": 5.2873927983848734e-08,
+  "psd_pass": true,
+  "psd_margin_over_rounding": 430.9959016901407,
+  "XZ": 32.777259027928345,
+  "XZ_abs_sum": 484162922.7139367,
+  "Rd_fro": 7.099878579032557e-11,
+  "Rd_fro_blocks": [
+   7.099878579032557e-11
+  ],
+  "Rd_max_abs": 1.0016432128168162e-12,
+  "Rd_rounding_bound_fro": 1.0687650835330006e-13,
+  "Zn_fro": 323962.4354361545,
+  "Zr_fro": 323962.43543615437,
+  "Rd_rel_to_Zr_fro": 2.1915746402739281e-16,
+  "Rd_over_1_plus_Cmax": 2.3666261930108523e-11,
+  "Rd_over_1_plus_C1": 1.5521947751436525e-17,
+  "C_fro": 2220.4626496590886,
+  "Rd_over_1_plus_Cfro": 3.1960377907421144e-14,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S4/verify/foot.red.Zn",
+   "file_lines": 2436528,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 13,
+    "x": "X of the point in hand"
+   },
+   "x_native": true,
+   "x_polished": false,
+   "complementarity": {
+    "captured_point_reduced": 32.77725903020843,
+    "returned_x_reduced": 32.77725903020843
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 2207,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S4/verify/foot.red.Zn"
+ },
+ "seconds_total": 12.415112495422363
+}

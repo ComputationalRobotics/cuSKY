@@ -1,0 +1,44 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S4/verify/fap09.red.dat-s",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S4/verify/fap09.red",
+ "trace_bound_rhs": 16781600.0,
+ "applicable": true,
+ "rows": [
+  14026
+ ],
+ "b_max_without_row": 0.6781599999999999,
+ "b_max_literal": 16781600.0,
+ "err1_other_rows": 3.5512983192584715e-05,
+ "err1_row_relative_to_R": 1.3319195105861166e-15,
+ "row_residual": [
+  2.2351741790771484e-08
+ ],
+ "lmin_X": 2.0183365275100112e-08,
+ "err2": 0.0,
+ "native_z": {
+  "dimacs": [
+   3.5512983192584715e-05,
+   0.0,
+   3.1309408371141774e-05,
+   0.0,
+   4.074392361131686e-06,
+   9.831048018533632e-06
+  ],
+  "max_abs_dimacs": 3.5512983192584715e-05
+ },
+ "reconstructed": {
+  "dimacs": [
+   3.5512983192584715e-05,
+   0.0,
+   0.0,
+   1.697111198897586e-07,
+   4.074392361131686e-06,
+   3.5659492491333686e-06
+  ],
+  "max_abs_dimacs": 3.5512983192584715e-05
+ },
+ "literal": {
+  "native": 3.1309408371141774e-05,
+  "reconstructed": 4.074392361131686e-06
+ }
+}

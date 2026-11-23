@@ -1,0 +1,5 @@
+# cuLoRADS on our H200 vs PLATO's B200 (reported solve times, defaults)
+
+* instances with a time on the page (>= 1 s) and ours: 72; ratio ours / PLATO: geometric mean 0.914, median 0.903, 10th-90th percentile 0.42-1.79, min 0.10, max 21.93
+* PLATO's failure flags (f/t/m) vs ours (f/t): agree on 59 of 75 with node3 errors, 71 with sum errors
+* differing: broyden25 PLATO 'a' ours 'f'/'f'; neu2c PLATO 'a' ours 'f'/'f'; sensor_1000 PLATO 't' ours 'f'/'a'; taha1c PLATO 'a' ours 't'/'t'

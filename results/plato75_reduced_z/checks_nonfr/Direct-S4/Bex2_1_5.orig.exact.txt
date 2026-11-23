@@ -1,0 +1,1 @@
+exact_recheck: Bex2_1_5.dat-s: CX 2.977966397339546e+00 (checker rel diff 5.4e-15), ||rp|| 1.298e-06 (checker 1.298e-06); native E 3.083e-05 (checker 3.083066890064576e-05), Rd 6.166e-05 (checker 6.166133780129151e-05, double bound 2.2e-12); recon E 7.432e-06; 1 s

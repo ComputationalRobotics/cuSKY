@@ -1,0 +1,1 @@
+exact_recheck: G48_mb.dat-s: CX 8.217168782929607e+00 (checker rel diff 5.7e-13), ||rp|| 5.878e-11 (checker 4.127e-10); native E 4.110e-03 (checker 0.004110084396903618), Rd 8.220e-03 (checker 0.008220168793807235, double bound 1.3e-13); recon E 1.974e-09; 17 s

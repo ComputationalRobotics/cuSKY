@@ -1,0 +1,1 @@
+exact_recheck: trto4.dat-s: CX -1.276580358137867e+04 (checker rel diff 0.0e+00), ||rp|| 4.397e-10 (checker 4.390e-10); native E 8.900e-07 (checker 8.900242469833449e-07), Rd 3.798e-11 (checker 3.9122862403462405e-11, double bound 2.4e-10); recon E 8.900e-07; 0 s
