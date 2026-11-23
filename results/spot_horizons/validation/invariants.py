@@ -1,0 +1,15 @@
+import scipy.io as sio, numpy as np, os, sys
+a = sio.loadmat(os.path.expanduser("~/cuSKY/results/spot_horizons/validation/rebuild/PushBox/PushBox_inst01_CS-MF_TS-MF.mat"))
+b = sio.loadmat(os.path.expanduser("~/SPOT_TrajOpt_SeDuMi/PushBox/PushBox_inst01_CS-MF_TS-MF.mat"))
+ks = lambda d: np.asarray(d["K"]["s"][0, 0], float).ravel()
+print("K.s multiset equal:", np.array_equal(np.sort(ks(a)), np.sort(ks(b))))
+print("b multiset equal:", np.array_equal(np.sort(a["b"].ravel()), np.sort(b["b"].ravel())))
+A1, A2 = a["A"].tocsr(), b["A"].tocsr()
+print("row nnz multiset equal:", np.array_equal(np.sort(np.diff(A1.indptr)), np.sort(np.diff(A2.indptr))))
+print("A value multiset equal:", np.array_equal(np.sort(A1.data), np.sort(A2.data)))
+# row signatures: (b_i, sorted values of row i) as a multiset
+sig = lambda A, bb: sorted((float(bb[i]), tuple(np.sort(A.data[A.indptr[i]:A.indptr[i+1]]))) for i in range(A.shape[0]))
+print("row signature multiset equal:", sig(A1, a["b"].ravel()) == sig(A2, b["b"].ravel()))
+nf = int(a["K"]["f"][0, 0].ravel()[0])
+A1c, A2c = a["A"].tocsc(), b["A"].tocsc()
+print("free columns identical:", (A1c[:, :nf] != A2c[:, :nf]).nnz == 0)

@@ -1,0 +1,2 @@
+start 1795458995.131774514 end 1795459018.270871648 wall 23.139 exit 14 loadavg_before 21.60 loadavg_after 23.12 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0
+status_line status: NUMERICAL DIFFICULTIES (max rel error 2.0e-06, within 100x the 1e-06 red

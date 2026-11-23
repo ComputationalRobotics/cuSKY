@@ -1,0 +1,2 @@
+start 1795464491.592715835 end 1795464528.517163188 wall 36.924 exit 17 loadavg_before 27.84 loadavg_after 25.10 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0
+status_line status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 415281, 1379.7 GB) 

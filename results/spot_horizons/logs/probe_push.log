@@ -1,0 +1,110 @@
+csp_construct execution time: 5.3048e-05 s
+Generate cI execution time: 0.00653629 s
+Assign Constraints execution time: 0.00015064 s
+Record Monomials execution time: 0.000345046 s
+Construct C execution time: 0.000164802 s
+Generate tI execution time: 0.012684 s
+18765  68007
+18765  108827
+18765  108827  35680  9652
+SOS Conversion execution time: 0.0203306 s
+PushT_N005                       m=   18765 n=    166872 nnz=    244878 f=   9653 #psd=   232 max=  91 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (0.8s)
+csp_construct execution time: 0.000149087 s
+Generate cI execution time: 0.000467932 s
+Assign Constraints execution time: 0.000322315 s
+Record Monomials execution time: 0.000694629 s
+Construct C execution time: 0.000606485 s
+Generate tI execution time: 0.0299223 s
+43376  178108
+43376  269524
+43376  269524  77220  20812
+SOS Conversion execution time: 0.0461925 s
+PushT_N010                       m=   43376 n=    428163 nnz=    597837 f=  20813 #psd=   472 max= 105 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (0.4s)
+csp_construct execution time: 0.000508245 s
+Generate cI execution time: 0.00138355 s
+Assign Constraints execution time: 0.00078855 s
+Record Monomials execution time: 0.00144139 s
+Construct C execution time: 0.00287322 s
+Generate tI execution time: 0.0637977 s
+91081  384333
+91081  574869
+91081  574869  157210  42102
+SOS Conversion execution time: 0.10247 s
+PushT_N020                       m=   91081 n=    919928 nnz=   1268862 f=  42103 #psd=   957 max= 105 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (0.8s)
+csp_construct execution time: 0.00274112 s
+Generate cI execution time: 0.00773779 s
+Assign Constraints execution time: 0.00347173 s
+Record Monomials execution time: 0.00341434 s
+Construct C execution time: 0.0174378 s
+Generate tI execution time: 0.167918 s
+234196  1003008
+234196  1490904
+234196  1490904  397180  105972
+SOS Conversion execution time: 0.31028 s
+PushT_N050                       m=  234196 n=   2395223 nnz=   3281937 f= 105973 #psd=  2412 max= 105 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (2.1s)
+csp_construct execution time: 0.00849032 s
+Generate cI execution time: 0.022973 s
+Assign Constraints execution time: 0.00783489 s
+Record Monomials execution time: 0.0057216 s
+Construct C execution time: 0.0445895 s
+Generate tI execution time: 0.268301 s
+377311  1621683
+377311  2406939
+377311  2406939  637150  169842
+SOS Conversion execution time: 0.539634 s
+PushT_N080                       m=  377311 n=   3870518 nnz=   5295012 f= 169843 #psd=  3867 max= 105 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (3.5s)
+csp_construct execution time: 0.000463064 s
+Generate cI execution time: 0.00110453 s
+Assign Constraints execution time: 0.00073339 s
+Record Monomials execution time: 0.000694797 s
+Construct C execution time: 0.00120658 s
+Generate tI execution time: 0.0183045 s
+27481  92200
+27481  145656
+27481  145656  53971  16735
+SOS Conversion execution time: 0.0300149 s
+PushBox_N020                     m=   27481 n=    247246 nnz=    328982 f=  16736 #psd=   873 max=  45 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (0.3s)
+csp_construct execution time: 0.00191485 s
+Generate cI execution time: 0.00478555 s
+Assign Constraints execution time: 0.00320428 s
+Record Monomials execution time: 0.00162637 s
+Construct C execution time: 0.00859209 s
+Generate tI execution time: 0.0439102 s
+69031  233350
+69031  368046
+69031  368046  131911  40195
+SOS Conversion execution time: 0.0794137 s
+PushBox_N050                     m=   69031 n=    623026 nnz=    826952 f=  40196 #psd=  2193 max=  45 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (0.6s)
+csp_construct execution time: 0.00705072 s
+Generate cI execution time: 0.0192883 s
+Assign Constraints execution time: 0.0111436 s
+Record Monomials execution time: 0.00318659 s
+Construct C execution time: 0.0342524 s
+Generate tI execution time: 0.0953904 s
+138281  468600
+138281  738696
+138281  738696  261811  79295
+SOS Conversion execution time: 0.204536 s
+PushBox_N100                     m=  138281 n=   1249326 nnz=   1656902 f=  79296 #psd=  4393 max=  45 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (1.3s)
+csp_construct execution time: 0.028945 s
+Generate cI execution time: 0.0969172 s
+Assign Constraints execution time: 0.0411012 s
+Record Monomials execution time: 0.00624996 s
+Construct C execution time: 0.13373 s
+Generate tI execution time: 0.208415 s
+276781  939100
+276781  1479996
+276781  1479996  521611  157495
+SOS Conversion execution time: 0.499186 s
+PushBox_N200                     m=  276781 n=   2501926 nnz=   3316802 f= 157496 #psd=  8793 max=  45 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (2.8s)
+csp_construct execution time: 0.0658941 s
+Generate cI execution time: 0.231142 s
+Assign Constraints execution time: 0.0905513 s
+Record Monomials execution time: 0.00935497 s
+Construct C execution time: 0.293007 s
+Generate tI execution time: 0.304256 s
+415281  1409600
+415281  2221296
+415281  2221296  781411  235695
+SOS Conversion execution time: 0.90166 s
+PushBox_N300                     m=  415281 n=   3754526 nnz=   4976702 f= 235696 #psd= 13193 max=  45 {'relax_mode': 'SOS', 'cs_mode': 'MD', 'ts_mode': 'NON', 'ts_mom_mode': 'NON', 'ts_eq_mode': 'NON'} (4.7s)

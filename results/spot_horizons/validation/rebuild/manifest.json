@@ -1,0 +1,26 @@
+[
+ {
+  "file": "PushBox_inst01_CS-MF_TS-MF.mat",
+  "problem": "PushBox",
+  "instance": 1,
+  "cs_mode": "MF",
+  "ts_mode": "MF",
+  "kappa": 2,
+  "init_state": {
+   "th_init": 1.9774672421670179,
+   "sx_init": 0.1472839245032645,
+   "sy_init": 0.29672220974697605
+  },
+  "pop_vars": 424,
+  "pop_ineq": 572,
+  "pop_eq": 425,
+  "m": 30526,
+  "n_x": 92061,
+  "nnz_A": 182747,
+  "K_f": 22870,
+  "n_psd": 11456,
+  "max_psd": 9,
+  "obj_scale": 39.0,
+  "bara_duplicates": 0
+ }
+]
