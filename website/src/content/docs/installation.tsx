@@ -25,7 +25,7 @@ export default function Installation() {
 
       <H2 slug={S} id="access" />
       <Callout kind="private" title="The repository is private">
-        Cloning <code>yukuan-wei/cuSKY</code> needs an invitation from its owner. There is no binary release or package, so cuSKY is built from source.
+        Cloning <code>ComputationalRobotics/cuSKY</code> needs an invitation from its owner. There is no binary release or package, so cuSKY is built from source.
       </Callout>
       <Tabs label="Clone with" tabs={[
         { id: "ssh", label: "SSH", content: <CodeBlock caption="SSH (a key registered with GitHub)" code={`git clone ${REPO.ssh}`} /> },

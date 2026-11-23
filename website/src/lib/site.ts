@@ -1,10 +1,12 @@
 // Facts used across the site, in one place. Sources: the repository's README.md, NOTICE and CITATION.cff, and the
 // group website (computationalrobotics.seas.harvard.edu, read 2026-11-16) for the authors' listed positions and links.
 
+// The repository was created as yukuan-wei/cuSKY and transferred to ComputationalRobotics/cuSKY (GitHub's notice on the
+// push of 2026-11-16: "This repository moved. Please use the new location"); the old URL redirects.
 export const REPO = {
-  url: "https://github.com/yukuan-wei/cuSKY",
-  ssh: "git@github.com:yukuan-wei/cuSKY.git",
-  https: "https://github.com/yukuan-wei/cuSKY.git",
+  url: "https://github.com/ComputationalRobotics/cuSKY",
+  ssh: "git@github.com:ComputationalRobotics/cuSKY.git",
+  https: "https://github.com/ComputationalRobotics/cuSKY.git",
   visibility: "private" as const,
   // the commit verified on GitHub on 2026-11-16 (git ls-remote = local HEAD; a fresh clone matched its tree)
   verifiedCommit: "d557558484f7328d0e597584f62f5d5466aa3159",

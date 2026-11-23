@@ -42,7 +42,7 @@ export default function Download() {
                 <p className="mt-1">There is no tagged release, binary package or installer. The source is in the private GitHub repository; its verified state is commit <code className="font-mono text-xs">{REPO.verifiedCommit.slice(0, 12)}</code> ({REPO.verifiedOn}).</p>
               </div>
             </div>
-            <Callout kind="private" title="Access">Viewing or cloning <a className="link" href={REPO.url}>yukuan-wei/cuSKY</a> needs an invitation from the repository&apos;s owner. The links to files on this site open on GitHub and need the same access.</Callout>
+            <Callout kind="private" title="Access">Viewing or cloning <a className="link" href={REPO.url}>ComputationalRobotics/cuSKY</a> needs an invitation from the repository&apos;s owner. The links to files on this site open on GitHub and need the same access.</Callout>
           </div>
         </section>
 

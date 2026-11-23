@@ -162,7 +162,7 @@ export default function Home() {
         <div>
           <SectionTitle eyebrow="Get started" title="Build from source"
             lead={<>cuSKY builds with GCC 12.2, CUDA 12.9 and OpenBLAS on Linux, for NVIDIA GPUs of compute capability 8.0 or 9.0. A fresh clone was built and validated with these commands on an H200 node.</>} />
-          <div className="mt-6"><Callout kind="private" title="Private repository">Cloning needs access to yukuan-wei/cuSKY on GitHub. There is no binary release.</Callout></div>
+          <div className="mt-6"><Callout kind="private" title="Private repository">Cloning needs access to ComputationalRobotics/cuSKY on GitHub. There is no binary release.</Callout></div>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3"><MoreLink href="/download/">Getting started</MoreLink><MoreLink href="/docs/installation/">Installation guide</MoreLink></div>
         </div>
         <Tabs label="Quick start" tabs={[

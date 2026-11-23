@@ -15,7 +15,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const PORT = 3100, BASE = `http://localhost:${PORT}`;
 const P75 = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const H73 = JSON.parse(fs.readFileSync(path.join(WEB, "data/historical73.json"), "utf8"));
-const REPO = "https://github.com/yukuan-wei/cuSKY";
+const REPO = "https://github.com/ComputationalRobotics/cuSKY";
 const PAGES = ["/", "/features/", "/benchmarks/", "/docs/", "/docs/introduction/", "/docs/installation/", "/docs/usage/", "/docs/configuration/",
   "/docs/accuracy/", "/docs/reproducibility/", "/download/", "/research/", "/about/", "/faq/", "/changelog/"];
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, tablet: { width: 834, height: 1112 }, mobile: { width: 390, height: 844 } };
@@ -77,7 +77,7 @@ try {
     }
   }
   check(`internal links: ${internal.size} targets resolve (pages and anchors)`, badInternal.length === 0, badInternal.slice(0, 8).join(" | "));
-  const gh = [...external].filter((u) => u.includes("github.com/yukuan-wei"));
+  const gh = [...external].filter((u) => /github\.com\/(yukuan-wei|ComputationalRobotics)\//i.test(u)); // old links fail
   check(`GitHub links: ${gh.length} distinct, all to ${REPO}`, gh.length > 0 && gh.every((u) => u === REPO || u.startsWith(REPO + "/") || u === REPO + ".git"), gh.filter((u) => !u.startsWith(REPO)).join(" "));
   fs.writeFileSync(path.join(OUTDIR, "external-links.txt"), [...external].sort().join("\n") + "\n");
   const downloads = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "SHA256SUMS"];

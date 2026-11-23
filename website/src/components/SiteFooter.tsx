@@ -32,8 +32,9 @@ export default function SiteFooter() {
           <h2 className="eyebrow mb-4">Links</h2>
           <ul className="space-y-2 text-sm">
             <li>
-              <a className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink" href={REPO.url} data-testid="footer-github">
-                <GitHubIcon size={14} /> yukuan-wei/cuSKY <span className="text-ink-3">(private)</span>
+              <a className="inline-flex items-start gap-1.5 text-ink-2 hover:text-ink" href={REPO.url} data-testid="footer-github">
+                <GitHubIcon size={14} className="mt-[3px] shrink-0" />
+                <span>ComputationalRobotics/<wbr />cuSKY <span className="text-ink-3">(private)</span></span>
               </a>
             </li>
             <li><a className="text-ink-2 hover:text-ink" href={GROUP.url}>Harvard Computational Robotics Group</a></li>
