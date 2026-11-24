@@ -5,13 +5,14 @@
 // 1 + sum_i |b_i| (err1, err2) and 1 + sum_ij |C_ij| (err3, err4), Z = C - A*(y), recomputed from the original data
 // (tools/dimacs_check.py). Only results judged by it are exported.
 //
-// Sources (read-only; paths relative to the repository root). The 75-instance numbers come from the campaign's saved
-// solutions rechecked with the exact-sum checker (results/dimacs_checker_fix_2026-11-23/recheck/plato75; the same values
-// as the checker's current default) and the campaign's analysis rerun on them, unchanged (bench/plato75/analyze.py,
-// plato_page_compare.py); its views A_sum-D_sum are this site's views A-D:
-//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_analysis.json   the 75-instance analysis
-//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_runs.csv        every timed run with its check
-//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/err6_in_cone/plato75_analysis.json  the err6 sensitivity
+// Sources (read-only; paths relative to the repository root). The 75-instance numbers come from results/plato75_current
+// (bench/plato75_current/build.sh): cuSKY build d11's runs (results/structured_direct_ipm, configuration A: -mixed 0,
+// CUSKY_DIRECT_ONLY=1, -tol 1e-4/1e-6/1e-8) and cuLoRADS 1.1.0's runs (results/plato75), every saved solution checked
+// with the exact-sum checker, and the unchanged analysis (bench/plato75/analyze.py, plato_page_compare.py); its views
+// A_sum-D_sum are this site's views A-D:
+//   results/plato75_current/analysis/plato75_analysis.json       the 75-instance analysis
+//   results/plato75_current/analysis/plato75_runs.csv            every timed run with its check
+//   results/plato75_current/err6_in_cone/plato75_analysis.json   the err6 sensitivity
 //   results/structured_direct_ipm/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
 //   results/plato_h200_final/summary_final.csv       the historical 73-instance campaign (bench/summarize_final.py)
 // Outputs:
@@ -33,7 +34,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, "..");
 const ROOT = path.resolve(WEB, "..");
 const P75 = path.join(ROOT, "results/plato75");
-const COR = path.join(ROOT, "results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected");
+const COR = path.join(ROOT, "results/plato75_current");
 const SRC = {
   analysis: path.join(COR, "analysis/plato75_analysis.json"),
   runs: path.join(COR, "analysis/plato75_runs.csv"),
@@ -75,10 +76,10 @@ const runs = parseCSV(fs.readFileSync(SRC.runs, "utf8"));
 
 // the site's views: the analysis's sum-normalized views (A_sum-D_sum), named A-D
 const VIEWS = {
-  A: { src: "A_sum", mem: "A", title: "PLATO-style: each solver's default", threshold: null, cusky: "S8", culorads: "L5" },
+  A: { src: "A_sum", mem: "A", title: "PLATO-style: each solver's default tolerance", threshold: null, cusky: "S8", culorads: "L5" },
   B: { src: "B_sum", mem: "B", title: "Accuracy-qualified at 1e-4", threshold: 1e-4, cusky: "S4", culorads: "L4" },
   C: { src: "C_sum", mem: "C", title: "Accuracy-qualified at 1e-6", threshold: 1e-6, cusky: "S6", culorads: "L6" },
-  D: { src: "D_sum", mem: "D", title: "Accuracy-qualified at 1e-8", threshold: 1e-8, cusky: "S8D", culorads: "L8" },
+  D: { src: "D_sum", mem: "D", title: "Accuracy-qualified at 1e-8", threshold: 1e-8, cusky: "S8", culorads: "L8" },
 };
 for (const [v, d] of Object.entries(VIEWS)) {
   const s = A.views[d.src];
@@ -87,16 +88,16 @@ for (const [v, d] of Object.entries(VIEWS)) {
 }
 const DIMACS_ERROR = "max_j |err_j| of the six DIMACS errors, err1 and err2 divided by 1 + sum_i |b_i|, err3 and err4 by 1 + sum_ij |C_ij| (the full symmetric matrices), with Z = C - A*(y), recomputed from the original problem data (tools/dimacs_check.py)";
 const CONFIGS = {
-  S8: { solver: "cuSKY", tolerance: "1e-8 (BRISK's default)", options: "-mixed 0" },
-  S8D: { solver: "cuSKY", tolerance: "1e-8 (BRISK's default)", options: "-mixed 0", note: "S8 re-run next to L8 on one GPU; deterministic, its solution is S8's" },
+  S8: { solver: "cuSKY", tolerance: "1e-8 (BRISK's default)", options: "-mixed 0 -tol 1e-8" },
   S4: { solver: "cuSKY", tolerance: "1e-4", options: "-mixed 0 -tol 1e-4" },
-  S6: { solver: "cuSKY", tolerance: "1e-6", options: "-mixed 0 -acc low" },
+  S6: { solver: "cuSKY", tolerance: "1e-6", options: "-mixed 0 -tol 1e-6" },
   L5: { solver: "cuLoRADS", tolerance: "1e-5 (cuLoRADS's default, PLATO's setting)", options: "(none)" },
   L4: { solver: "cuLoRADS", tolerance: "1e-4", options: "--phase2Tol 1e-4" },
   L6: { solver: "cuLoRADS", tolerance: "1e-6", options: "--phase2Tol 1e-6" },
   L8: { solver: "cuLoRADS", tolerance: "1e-8", options: "--phase2Tol 1e-8" },
 };
 const CUSKY_ENV = "CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000";
+const CUSKY_ENV_75 = CUSKY_ENV + " CUSKY_DIRECT_ONLY=1";   // the 75-instance runs: BRISK's primal-dual direct IPM
 
 // the protocol's cell rule, applied to the per-run records
 const byCfg = new Map();
@@ -229,10 +230,10 @@ SRC.pagecmp = PCMP;
 const plato75 = {
   experiment: "plato75",
   title: "cuSKY vs cuLoRADS 1.1.0 on the 75 PLATO sparse-SDP instances",
-  dates: "2026-11-15 to 2026-11-16",
-  hardware: { gpu: "NVIDIA H200 (141 GB), driver 610.57.04, CUDA 12.9.1", host: "2 x Intel Xeon Platinum 8480CL; each run pinned to the same 12 cores on the GPU's NUMA node", nodes: Object.keys(A.audits.nodes).length },
+  dates: "2026-11-15 to 2026-11-23",
+  hardware: { gpu: "NVIDIA H200 (141 GB), driver 610.57.04, CUDA 12.9.1", host: "2 x Intel Xeon Platinum 8480CL; each run pinned to 12 cores on the GPU's NUMA node", nodes: Object.keys(A.audits.nodes).length },
   solvers: {
-    cusky: { name: "cuSKY", build: "bin/cusky-b33 (BRISK 1.6.5 + the GPU layer)", environment: CUSKY_ENV },
+    cusky: { name: "cuSKY", build: "bin/cusky-d11 (BRISK 1.6.5 + the GPU layer)", environment: CUSKY_ENV_75 },
     culorads: { name: "cuLoRADS 1.1.0", build: "the released Linux x86-64 binary, in an Ubuntu 22.04 container" },
   },
   rules: {

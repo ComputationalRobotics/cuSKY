@@ -28,18 +28,13 @@ export default function Reproducibility() {
         <tbody>
           <tr><td>Inputs</td><td><code>bench/plato75/make_manifest.py</code>: download, verify and describe the instances</td></tr>
           <tr><td>cuLoRADS</td><td><code>bench/plato75/culorads/*.sbatch</code>: the release, its container (pulled by digest) and smoke tests</td></tr>
-          <tr><td>The campaign</td><td><code>bench/plato75/campaign.sbatch</code>: parallel single-GPU jobs claiming instances from <code>queue.txt</code>; the configurations and limits are in <code>campaign.conf</code></td></tr>
-          <tr><td>Checks</td><td><code>parse_runs.py</code>, then <code>check_all.sbatch</code>: <code>tools/dimacs_check.py</code> on every saved solution</td></tr>
-          <tr><td>Analysis</td><td><code>analyze.py</code>, <code>plots.py</code>, <code>make_tables.py</code>, <code>report_facts.py</code>; the scoring rules are in <code>scoring.py</code>, tested by <code>test_scoring.py</code></td></tr>
+          <tr><td>The runs</td><td>parallel single-GPU jobs claiming instances from a queue: cuSKY by <code>bench/structured_direct_ipm/campaign.sbatch</code> (configuration A of its <code>campaign.conf</code>), cuLoRADS by <code>bench/plato75/campaign.sbatch</code> (<code>campaign.conf</code>); the same limits and repeat rule</td></tr>
+          <tr><td>Checks</td><td><code>check_all.sbatch</code> in each directory: <code>tools/dimacs_check.py</code> on every saved solution</td></tr>
+          <tr><td>Analysis</td><td><code>bench/plato75_current/build.sh</code>: both solvers&apos; runs and checks, then <code>bench/plato75/analyze.py</code> and <code>plato_page_compare.py</code>; the scoring rules are in <code>scoring.py</code>, tested by <code>test_scoring.py</code></td></tr>
           <tr><td>This website&apos;s data</td><td><code>website/scripts/export-data.mjs</code> (<code>npm run data</code>), checked against the analysis</td></tr>
         </tbody>
       </table>
-      <CodeBlock caption="recompute the analysis from the checks" code={`export PLATO75_CHECKS=$HOME/cuSKY/results/plato75/checks_final
-python3 bench/plato75/analyze.py
-python3 bench/plato75/plots.py
-python3 bench/plato75/make_tables.py      # also refreshes the appendix of docs/RESULTS_PLATO75.md
-python3 bench/plato75/report_facts.py
-python3 bench/plato75/plato_page_compare.py
+      <CodeBlock caption="recompute the analysis from the runs and checks" code={`bash bench/plato75_current/build.sh     # results/plato75_current/{analysis,err6_in_cone}
 cd website && npm run data && npm run verify:data`} />
       <p>The step-by-step procedure, with the cluster paths to change, is in <a href={blob("bench/README.md")}>bench/README.md</a> and <a href={blob("results/plato75/README.md")}>results/plato75/README.md</a>.</p>
 
@@ -48,7 +43,7 @@ cd website && npm run data && npm run verify:data`} />
         <li><strong>75-instance comparison ({P75.dates}):</strong> {P75.hardware.gpu}; {P75.hardware.host}.</li>
         <li><strong>73-instance comparison ({H73.dates}):</strong> {H73.hardware.gpu}; {H73.hardware.host}.</li>
       </ul>
-      <p>One run used one GPU at a time; both solvers in a comparison ran on the same GPUs and the same cores.</p>
+      <p>One run used one GPU at a time, with 12 cores pinned on the GPU&apos;s NUMA node; every node of a comparison was of the same type.</p>
 
       <H2 slug={S} id="configs" />
       <table>
@@ -87,7 +82,7 @@ cd website && npm run data && npm run verify:data`} />
           <li>Only cuSKY and cuLoRADS were compared; PLATO&apos;s other codes were not run.</li>
         </ul>
       </Callout>
-      <p>The raw results: <a href={tree("results/plato75")}>results/plato75</a> (private repository).</p>
+      <p>The raw results: <a href={tree("results/plato75_current")}>results/plato75_current</a> (private repository).</p>
     </>
   );
 }

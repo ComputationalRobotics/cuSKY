@@ -96,7 +96,7 @@ export default function Features() {
           <div className="space-y-4">
             <SectionTitle id="fp64" eyebrow="Numerics" title="FP64 throughout the GPU paths" />
             <p className="leading-relaxed text-ink-2"><code className="font-mono text-[0.9em]">-mixed 0</code> makes every factorization FP64; BRISK&apos;s default would pick FP32 factors from Schur order 1,000. The GPU paths were validated with FP64 factors, and the CUDA kernels are compiled without fused multiply–adds (<code className="font-mono text-[0.9em]">-fmad=false</code>).</p>
-            <p className="leading-relaxed text-ink-2">cuSKY is deterministic. In the 75-instance campaign every repeated run of a configuration, including the 1e-8 runs repeated next to another solver, reached the same iteration count, status and objective (to 10 digits). A fresh clone&apos;s build reproduced the campaign&apos;s logs line for line on four instances, times aside.</p>
+            <p className="leading-relaxed text-ink-2">cuSKY is deterministic. In the 75-instance benchmark every repeated run of a configuration reached the same iteration count, status and objective (to 10 digits). A fresh clone&apos;s build reproduced the benchmark&apos;s cuSKY logs line for line on three instances, times aside.</p>
           </div>
         </section>
 

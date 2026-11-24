@@ -163,7 +163,7 @@ export default function Dashboard() {
               options={[{ value: "plato75", label: "75 instances · vs cuLoRADS" }, { value: "historical73", label: "73 instances · vs BRISK (historical)" }]} />
           </Field>
           <Field label="Accuracy" tip={exp === "plato75"
-            ? "PLATO-style: each solver's default, results flagged by their DIMACS error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed DIMACS error is at most the threshold."
+            ? "PLATO-style: each solver at its default tolerance, results flagged by their DIMACS error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed DIMACS error is at most the threshold."
             : "The historical campaign ran both solvers at 1e-8 (BRISK's default) and 1e-6 (-acc low). 1e-4 was not run."}>
             <Segmented label="Accuracy" testid="ctl-accuracy" value={eff} onChange={setSetting}
               options={exp === "plato75"

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
-import { HEAD, P75 } from "@/lib/data";
-import { hours, ratio } from "@/lib/format";
+import { HEAD } from "@/lib/data";
+import { ratio } from "@/lib/format";
 import { REPO, blob } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Changelog" };
 
 export default function Changelog() {
-  const gpuh = P75.audits.gpuHours.cuSKY + P75.audits.gpuHours.cuLoRADS;
   const ENTRIES: { date: string; title: string; items: string[] }[] = [
-    { date: "2026-11-24", title: "The DIMACS error", items: [
+    { date: "2026-11-24", title: "The DIMACS error; current results", items: [
+      "The 75-instance benchmark shows cuSKY build d11, BRISK's direct interior-point method (CUSKY_DIRECT_ONLY=1): solved 75 / 73 / 69 of 75 at 1e-4 / 1e-6 / 1e-8.",
       "The checker's default and this site's only accuracy measure is the DIMACS error: the largest of the six DIMACS errors, normalized by 1 + Σ|b_i| and 1 + Σ|C_ij|, the measure cuSKY prints and stops on. Every view, count and time on the site is judged by it.",
     ] },
     { date: "2026-11-23", title: "Structured Direct IPM and a corrected checker", items: [
@@ -24,12 +24,11 @@ export default function Changelog() {
       "A fresh clone built, passed the GPU unit tests and reproduced the campaign's logs on four instances; build.sh now links the unit tests with the CUDA library path.",
     ] },
     { date: "2026-11-15/16", title: "75-instance comparison with cuLoRADS 1.1.0", items: [
-      `All 75 PLATO sparse-SDP instances on H200 nodes, four accuracy views, every solution checked independently (${hours(gpuh)} of GPU time).`,
-      `PLATO-style SGM₁₀ ${ratio(HEAD.A.sgmRatio)} lower than cuLoRADS's.`,
+      "All 75 PLATO sparse-SDP instances on H200 nodes, four accuracy views, every solution checked independently.",
     ] },
     { date: "2026-11-13/14", title: "Final 73-instance campaign against BRISK 1.6.5", items: [
       `Total time ${ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} and SGM₁₀ ${ratio(HEAD.h8.sgm.brisk / HEAD.h8.sgm.cusky)} lower at 1e-8; ${ratio(HEAD.h6.sum.brisk / HEAD.h6.sum.cusky)} and ${ratio(HEAD.h6.sgm.brisk / HEAD.h6.sgm.cusky)} at 1e-6.`,
-      "The build of both campaigns (b33); it identifies itself as cuSKY 0.1 in its logs. There is no release.",
+      "The build of this campaign (b33); it identifies itself as cuSKY 0.1 in its logs. There is no release.",
     ] },
     { date: "2026-11-13", title: "Stage 5 and round 2", items: [
       "Short instances: a cold-start rule keeps small dense work on the CPU until CUDA is worth starting.",

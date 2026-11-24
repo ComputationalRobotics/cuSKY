@@ -60,7 +60,7 @@ export default function Benchmarks() {
       <div className="container-page space-y-20 py-12">
         <section aria-labelledby="methodology" className="space-y-10">
           <SectionTitle id="methodology" eyebrow="Methodology" title="How the numbers are made"
-            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the report with every finding is <a className="link" href={blob("docs/RESULTS_PLATO75.md")}>RESULTS_PLATO75.md</a>.</>} />
+            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the results with their sources are in <a className="link" href={blob("results/plato75_current/README.md")}>results/plato75_current</a>.</>} />
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Shifted geometric mean</h3>
@@ -71,7 +71,7 @@ export default function Benchmarks() {
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Failures, flags and time-outs</h3>
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
-                <li><strong className="text-ink">PLATO-style view.</strong> Each solver at its default. A result is flagged <em>a</em> when its DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
+                <li><strong className="text-ink">PLATO-style view.</strong> Each solver at its default tolerance. A result is flagged <em>a</em> when its DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
                 <li><strong className="text-ink">Accuracy-qualified views.</strong> Each solver set to 1e-4, 1e-6 or 1e-8. A result counts as solved only if the run ended within the limit and its independently recomputed DIMACS error is at most the threshold; otherwise it counts {int(P75.rules.penalty)} s. Solver status messages are not used.</li>
                 <li><strong className="text-ink">Time-outs.</strong> Each solver&apos;s own limit was {int(P75.rules.solverTimeLimit)} s, PLATO&apos;s GPU limit; a time-out counts {int(P75.rules.penalty)} s. Counted at 3,600 s instead, cuLoRADS&apos;s view-A SGM₁₀ is {secs(A.sgmTimeout3600?.culorads)} instead of {secs(A.sgm.culorads)}.</li>
                 <li><strong className="text-ink">Repeats.</strong> {P75.rules.cell}.</li>
@@ -111,13 +111,13 @@ export default function Benchmarks() {
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
                 <li><strong className="text-ink">Each solver&apos;s best setting, chosen afterwards.</strong> With the fastest qualifying configuration per instance, cuLoRADS reaches 1e-4 on {oracles[0].cuLoRADS_solved} of 75 instances and cuSKY on {oracles[0].cuSKY_solved}.</li>
                 <li><strong className="text-ink">The err6 rule.</strong> The DIMACS definition introduces err6 only for X and Z in the cone; the protocol counts it always. Counted only there, {cuskySameErr6 ? "cuSKY's numbers do not change; " : ""}cuLoRADS&apos;s view-A SGM₁₀ becomes {secs(sens.A.sgm.culorads)} (ratio {ratio(sens.A.sgm.culorads / sens.A.sgm.cusky)} instead of {ratio(A.sgmRatio)}), and it qualifies on {qual("B", "sens")} / {qual("C", "sens")} / {qual("D", "sens")} instances at 1e-4 / 1e-6 / 1e-8 instead of {qual("B", "main")} / {qual("C", "main")} / {qual("D", "main")}.</li>
-                <li><strong className="text-ink">Audits.</strong> cuSKY&apos;s repeated runs {(P75.audits.determinismMismatches as unknown[]).length === 0 ? "all agreed" : "did not all agree"} in iterations, status and objective; cuLoRADS&apos;s saved duals were rescaled by an exactly identified power of ten in {(P75.audits.dualScale as Record<string, number>)["True"] ?? 0} of {Object.values(P75.audits.dualScale as Record<string, number>).reduce((a, b) => a + b, 0)} runs. The campaign used {hours(P75.audits.gpuHours.cuSKY + P75.audits.gpuHours.cuLoRADS)} of H200 time ({hours(P75.audits.gpuHours.cuSKY)} cuSKY, {hours(P75.audits.gpuHours.cuLoRADS)} cuLoRADS).</li>
+                <li><strong className="text-ink">Audits.</strong> cuSKY&apos;s repeated runs {(P75.audits.determinismMismatches as unknown[]).length === 0 ? "all agreed" : "did not all agree"} in iterations, status and objective; cuLoRADS&apos;s saved duals were rescaled by an exactly identified power of ten in {(P75.audits.dualScale as Record<string, number>)["True"] ?? 0} of {Object.values(P75.audits.dualScale as Record<string, number>).reduce((a, b) => a + b, 0)} runs. The benchmark used {hours(P75.audits.gpuHours.cuSKY + P75.audits.gpuHours.cuLoRADS)} of H200 time ({hours(P75.audits.gpuHours.cuSKY)} cuSKY, {hours(P75.audits.gpuHours.cuLoRADS)} cuLoRADS).</li>
               </ul>
             </div>
           </div>
           <Callout kind="warn" title="Reading the results">
             {cuskyFirst ? "cuSKY ranks first in every view. " : ""}On the solvers&apos; own reported times, cuLoRADS&apos;s low-rank method is faster on {A.reported.culoradsFaster.length} of
-            the {A.reported.bothSolved} instances both solve at the defaults, up to {ratio(A.reported.culoradsFaster[0].ratio)} ({A.reported.culoradsFaster[0].instance}); end to end,
+            the {A.reported.bothSolved} instances both solve at the default tolerances, up to {ratio(A.reported.culoradsFaster[0].ratio)} ({A.reported.culoradsFaster[0].instance}); end to end,
             reading the input and start-up remove most of that advantage. Choose the time measure in the dashboard to see both.
           </Callout>
         </section>
@@ -166,7 +166,7 @@ export default function Benchmarks() {
           </ul>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <MoreLink href={tree("bench/plato75")}>The benchmark scripts (GitHub)</MoreLink>
-            <MoreLink href={tree("results/plato75")}>The raw results (GitHub)</MoreLink>
+            <MoreLink href={tree("results/plato75_current")}>The raw results (GitHub)</MoreLink>
             <MoreLink href="/docs/reproducibility/">How to reproduce</MoreLink>
           </div>
           <p className="text-xs text-ink-3">GitHub links need access to the private repository.</p>

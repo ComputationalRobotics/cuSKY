@@ -11,7 +11,7 @@ const REPO_DOCS = [
   ["README.md", "the project, requirements, building and running"],
   ["docs/CONFIGURATION.md", "every switch of the GPU layer"],
   ["docs/BENCHMARK_PLATO75.md", "the 75-instance benchmark's protocol"],
-  ["docs/RESULTS_PLATO75.md", "the 75-instance benchmark's report"],
+  ["results/plato75_current/README.md", "the 75-instance benchmark's results and sources"],
   ["docs/RESULTS.md", "the development stages and the historical campaign"],
   ["docs/THIRD_PARTY.md", "third-party software and licenses"],
   ["third_party/brisk-1.6.5/OPTIONS.md", "BRISK's options"],

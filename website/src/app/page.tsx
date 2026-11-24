@@ -58,10 +58,10 @@ export default function Home() {
           {/* at a glance: the 75-instance comparison */}
           <aside className="card animate-rise p-6 [animation-delay:120ms]" aria-label="Results at a glance">
             <p className="eyebrow">At a glance · 75 PLATO instances · H200</p>
-            <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, each at its default setting.</p>
+            <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, each at its default tolerance.</p>
             <dl className="mt-5 space-y-4">
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, each solver&apos;s default</span></dt>
+                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, each solver&apos;s default tolerance</span></dt>
                 <dd className="shrink-0 text-right">
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink"><Swatch series="cusky" /> {secs(A.sgm.cusky)}</span>
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink-2"><Swatch series="culorads" /> {secs(A.sgm.culorads)}</span>
@@ -75,7 +75,7 @@ export default function Home() {
                 </dd>
               </div>
               <div className="flex items-end justify-between gap-4">
-                <dt className="text-sm text-ink-2">Failures and time-outs at the defaults</dt>
+                <dt className="text-sm text-ink-2">Failures and time-outs at the default tolerances</dt>
                 <dd className="shrink-0 text-right text-[1.02rem]">
                   <span className="flex items-center justify-end gap-2 text-ink"><Swatch series="cusky" /> {HEAD.failsAtDefaults.cusky}</span>
                   <span className="flex items-center justify-end gap-2 text-ink-2"><Swatch series="culorads" /> {HEAD.failsAtDefaults.culoradsF} + {HEAD.failsAtDefaults.culoradsT} time-out</span>
@@ -109,14 +109,14 @@ export default function Home() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-sans text-base font-semibold">75 PLATO instances · cuSKY vs {CULORADS.name} {CULORADS.version}</h3>
-              <span className="chip">2026-11-15/16 · current</span>
+              <span className="chip">{P75.dates} · current</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, each solver at its default setting.`} />
+              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, each solver at its default tolerance.`} />
               <Stat value={`${solved("C", "cusky")} vs ${solved("C", "culorads")}`} label="instances solved to 1e-6" note="DIMACS error ≤ 1e-6, each solver set to that tolerance." />
               <Stat value={`${solved("B", "cusky")} · ${solved("C", "cusky")} · ${solved("D", "cusky")}`} label="cuSKY solved at 1e-4 · 1e-6 · 1e-8" note={`cuLoRADS: ${solved("B", "culorads")} · ${solved("C", "culorads")} · ${solved("D", "culorads")}, of 75.`} />
               <Stat value={`${rep.culoradsFaster.length} of ${rep.bothSolved}`} label="faster for cuLoRADS by the solvers' own times"
-                note={`Of the instances both solve at the defaults, up to ${ratio(repTop.ratio)} (${repTop.instance}), at DIMACS errors of ${repErrRange}. End to end it is faster on ${A.fasterCount.culorads}.`} />
+                note={`Of the instances both solve at the default tolerances, up to ${ratio(repTop.ratio)} (${repTop.instance}), at DIMACS errors of ${repErrRange}. End to end it is faster on ${A.fasterCount.culorads}.`} />
             </div>
           </div>
           <div className="space-y-4">
@@ -134,7 +134,7 @@ export default function Home() {
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <MoreLink href="/benchmarks/">Open the interactive dashboard</MoreLink>
-          <MoreLink href={blob("docs/RESULTS_PLATO75.md")}>Read the full report on GitHub</MoreLink>
+          <MoreLink href={blob("results/plato75_current/README.md")}>Read the results on GitHub</MoreLink>
         </div>
       </section>
 
