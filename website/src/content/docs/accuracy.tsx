@@ -18,7 +18,7 @@ export default function Accuracy() {
       <H2 slug={S} id="dimacs" />
       <p>
         The accuracy of an approximate solution (X, y, Z) is measured by six relative errors, defined for the 7th DIMACS Implementation Challenge and used by
-        <a href={PLATO.url}> PLATO</a>. With the dual slack taken as Z = C − 𝒜*(y), as the definition prescribes for codes that do not return their own Z:
+        <a href={PLATO.url}> PLATO</a>. With the dual slack taken as Z = C − A*(y), as the definition prescribes for codes that do not return their own Z:
       </p>
       <TeX display tex={String.raw`\begin{aligned}
 \mathrm{err}_1 &= \frac{\lVert \mathcal{A}(X) - b\rVert_2}{1+\lVert b\rVert}, &
@@ -29,7 +29,7 @@ export default function Accuracy() {
 \mathrm{err}_6 &= \frac{\langle X,Z\rangle}{1+\lvert\langle C,X\rangle\rvert+\lvert b^{\top}y\rvert}.
 \end{aligned}`} />
       <p>
-        λ<sub>min</sub> is the smallest eigenvalue over all semidefinite blocks and the smallest LP component. With Z = C − 𝒜*(y), err3 is zero. err5 is signed;
+        λ<sub>min</sub> is the smallest eigenvalue over all semidefinite blocks and the smallest LP component. With Z = C − A*(y), err3 is zero. err5 is signed;
         a negative gap is no better than a positive one, so the accuracy of a solution is <TeX tex={String.raw`\max_j\lvert\mathrm{err}_j\rvert`} />.
         The definition introduces err6 only for X and Z in the cone; the benchmarks count it always, as BRISK&apos;s own test does.
       </p>
@@ -54,8 +54,8 @@ export default function Accuracy() {
 
       <H2 slug={S} id="feasibility" />
       <ul>
-        <li><strong>Primal feasibility:</strong> err1 measures the equations 𝒜(X) = b, err2 how far X is from positive semidefinite.</li>
-        <li><strong>Dual feasibility:</strong> err3 measures 𝒜*(y) + Z = C, err4 how far Z is from positive semidefinite.</li>
+        <li><strong>Primal feasibility:</strong> err1 measures the equations A(X) = b, err2 how far X is from positive semidefinite.</li>
+        <li><strong>Dual feasibility:</strong> err3 measures A*(y) + Z = C, err4 how far Z is from positive semidefinite.</li>
         <li><strong>Objective gap:</strong> err5 compares the primal and dual objectives.</li>
         <li><strong>Complementarity:</strong> err6 measures ⟨X, Z⟩, which is zero at an optimal pair.</li>
       </ul>
@@ -70,8 +70,24 @@ export default function Accuracy() {
       <CodeBlock caption="check a cuSKY solution" code={`bin/cusky problem.dat-s -mixed 0 -x sol.X -y sol.y
 python3 tools/dimacs_check.py problem.dat-s --brisk sol --out check.json`} />
       <p>
+        <strong>Revision of 2026-11-23.</strong> Earlier, the checker summed ⟨C,X⟩, each A<sub>i</sub>(X) − b<sub>i</sub> and the entries of C − A*(y) as running sums in input order.
+        On dense constraints with cancellation, that rounding exceeded the quantity being measured. The revision computes ⟨C,X⟩, every A<sub>i</sub>(X) − b<sub>i</sub> and b′y exactly,
+        rounded once: each product is split exactly (TwoProduct) and the terms are added with <code>math.fsum</code>. It accumulates C − A*(y) in extended precision, with an a-posteriori error bound.
+        Rechecking all 789 PLATO75 solutions of the cuSKY and cuLoRADS campaigns changed exactly one verdict: cuSKY&apos;s biomedP at 1e-8 under node3,
+        from 6.9e-8 to 2.4e-9, which now passes (<a href={tree("results/dimacs_checker_fix_2026-11-23")}>results/dimacs_checker_fix_2026-11-23</a>).
+        The numbers on this site come from the revised checker.
+      </p>
+      <p>
         An audit on 2026-11-16 compared the checker with both solvers&apos; printed errors on every campaign run: its sum-normalized values reproduce cuSKY&apos;s on all 225 solutions,
         and cuLoRADS&apos;s wherever cuLoRADS computes the same quantity (<a href={tree("results/plato75/dimacs_audit")}>results/plato75/dimacs_audit</a>).
+      </p>
+
+      <H2 slug={S} id="convention" />
+      <p>
+        The primary convention, used for every solver and every result on this site, reconstructs the dual slack from the original data and the returned y:
+        Z := C − A*(y). Then err3 = 0 by construction, and dual feasibility is judged by err4, the most negative eigenvalue of that Z.
+        This is not a test of the solver&apos;s own internal slack, which may differ after presolve and postsolve.
+        A split free variable&apos;s reconstructed slack c<sub>f</sub> − A<sub>f</sub>′y must be 0, and its size counts in err4.
       </p>
 
       <H2 slug={S} id="stability" />

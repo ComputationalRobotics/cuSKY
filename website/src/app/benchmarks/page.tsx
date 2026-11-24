@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Dashboard from "@/components/bench/Dashboard";
+import StructuredAB from "@/components/bench/StructuredAB";
+import { ST75 } from "@/lib/structured";
 import TeX from "@/components/TeX";
 import { Callout, MoreLink, PageHeader, SectionTitle } from "@/components/ui";
 import { DownloadIcon } from "@/components/Icons";
@@ -11,11 +13,13 @@ import { CULORADS, PLATO, blob, tree } from "@/lib/site";
 export const metadata: Metadata = { title: "Benchmarks" };
 
 const DOWNLOADS = [
+  { file: "structured75_instances.csv", what: "75 instances × 3 accuracies × 2 arms of the structured Direct-IPM comparison: times, statuses, max DIMACS errors in both normalizations, the path's use" },
+  { file: "structured75.json", what: "the same with the summaries and source checksums" },
   { file: "plato75_instances.csv", what: "75 instances × 8 views, both solvers: counted and raw times, flags, max DIMACS errors, GPU memory, statuses" },
   { file: "plato75.json", what: "the same with the view summaries, configurations, the oracle table, audits and source checksums" },
   { file: "historical73_instances.csv", what: "73 instances × 2 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
   { file: "historical73.json", what: "the same with the campaign's summaries" },
-  { file: "SHA256SUMS", what: "checksums of the four files" },
+  { file: "SHA256SUMS", what: "checksums of the six files" },
 ];
 
 export default function Benchmarks() {
@@ -31,6 +35,22 @@ export default function Benchmarks() {
 
       <div className="container-page py-12">
         <Dashboard />
+      </div>
+
+      <div className="container-page space-y-8 py-12">
+        <section aria-labelledby="structured" className="space-y-8">
+          <SectionTitle id="structured" eyebrow="Structured Direct IPM" title="The structured Newton path on the 75 instances"
+            lead={<>Every instance was solved at 1e-4, 1e-6 and 1e-8 twice on the same H200: with the structured path off (A, the general Direct IPM)
+              and on (B, <code className="font-mono text-[0.9em]">CUSKY_STRUCT=1</code>){ST75.build ? <>, cuSKY build {ST75.build.tag}</> : null}. Both arms ran in direct-only mode, and
+              everything else was identical. Accuracy is judged as on the dashboard, by the independent checker with Z = C − A*(y), in both normalizations.</>} />
+          <StructuredAB />
+          <Callout title="What the structured path does on these instances">
+            The path changes a run only where BRISK factors a sparse Schur complement and the detector finds a chain whose order costs fewer flops, or the
+            factor is large enough for the GPU. Elsewhere B runs the general Direct IPM, and differences are timing noise.
+            How the path works: <Link className="link" href="/features/#structured">features</Link>; the data:
+            {" "}<a className="link" href="/data/structured75_instances.csv">structured75_instances.csv</a>.
+          </Callout>
+        </section>
       </div>
 
       <div className="container-page space-y-20 py-12">

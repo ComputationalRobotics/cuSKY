@@ -9,6 +9,11 @@ export const metadata: Metadata = { title: "Changelog" };
 export default function Changelog() {
   const gpuh = P75.audits.gpuHours.cuSKY + P75.audits.gpuHours.cuLoRADS;
   const ENTRIES: { date: string; title: string; items: string[] }[] = [
+    { date: "2026-11-23", title: "Structured Direct IPM and a corrected checker", items: [
+      "An optional, automatically detected Newton path (CUSKY_STRUCT=1, build d11). It detects chains of blocks in a sparse Schur complement, takes the structured elimination order where it costs fewer flops, and factors large sparse Schur complements on the GPU (multifrontal, BRISK's pivot rule). Every solve is validated against the full matrix, with a CPU fallback. Off, the solver is unchanged.",
+      "The 75 instances solved at 1e-4, 1e-6 and 1e-8 with the path off and on (the benchmarks page).",
+      "The DIMACS checker computes the objectives and residuals exactly (rounded once). Rechecking every earlier solution changed one verdict: cuSKY's biomedP at 1e-8 under node3, which now passes.",
+    ] },
     { date: "2026-11-16", title: "This website (local preview)", items: ["A research website for local review, built from the validated results; not deployed."] },
     { date: "2026-11-16", title: "Repository and audit", items: [
       `The private repository yukuan-wei/cuSKY (now ComputationalRobotics/cuSKY), verified at commit ${REPO.verifiedCommit.slice(0, 12)}.`,

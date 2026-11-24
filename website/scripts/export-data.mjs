@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 // Converts the validated benchmark outputs into the website's data files. Run from website/: `npm run data`.
 //
-// Sources (read-only; paths relative to the repository root):
-//   results/plato75/analysis/plato75_analysis.json   the 75-instance analysis (bench/plato75/analyze.py, from checks_final/)
-//   results/plato75/analysis/plato75_runs.csv        every timed run with its independent check
-//   results/plato75/dimacs_audit/err6_in_cone/plato75_analysis.json   the err6 sensitivity analysis
+// Sources (read-only; paths relative to the repository root). Since 2026-11-23 the 75-instance numbers come from the
+// DIMACS checker's revision of 2026-11-23 (exact sums): the campaign's saved solutions rechecked in full
+// (results/dimacs_checker_fix_2026-11-23/recheck/plato75, the old results kept in results/plato75/checks_final) and the
+// campaign's analysis rerun on them, unchanged (bench/plato75/analyze.py, plato_page_compare.py):
+//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_analysis.json   the 75-instance analysis
+//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_runs.csv        every timed run with its check
+//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/err6_in_cone/plato75_analysis.json  the err6 sensitivity
+//   results/structured_direct_ipm/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
 //   results/plato_h200_final/summary_final.csv       the historical 73-instance campaign (bench/summarize_final.py)
 // Outputs:
 //   data/plato75.json, data/historical73.json          read by the pages (one source for every number on the site)
@@ -24,10 +28,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, "..");
 const ROOT = path.resolve(WEB, "..");
 const P75 = path.join(ROOT, "results/plato75");
+const COR = path.join(ROOT, "results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected");
 const SRC = {
-  analysis: path.join(P75, "analysis/plato75_analysis.json"),
-  runs: path.join(P75, "analysis/plato75_runs.csv"),
-  err6: path.join(P75, "dimacs_audit/err6_in_cone/plato75_analysis.json"),
+  analysis: path.join(COR, "analysis/plato75_analysis.json"),
+  runs: path.join(COR, "analysis/plato75_runs.csv"),
+  err6: path.join(COR, "err6_in_cone/plato75_analysis.json"),
   hist: path.join(ROOT, "results/plato_h200_final/summary_final.csv"),
 };
 const PENALTY = 10800, SHIFT = 10, WALL_LIMIT = 4500;
@@ -128,9 +133,9 @@ const cellFields = (x, v, s) => ({
 });
 
 let checked = 0;
-// the norms the two normalizations divide by, from the checker's record of each instance (checks_final/S8)
+// the norms the two normalizations divide by, from the checker's record of each instance (the recheck's S8)
 const normsOf = (inst) => {
-  const f = path.join(P75, "checks_final/S8", inst + ".json");
+  const f = path.join(ROOT, "results/dimacs_checker_fix_2026-11-23/recheck/plato75/S8", inst + ".json");
   const n = JSON.parse(fs.readFileSync(f, "utf8")).problem_summary;
   return { bMax: n.b_max, bSum: n.b_1, cMax: n.C_max, cSum: n.C_1 };
 };
@@ -210,7 +215,7 @@ const sens = Object.fromEntries(Object.keys(VIEWS).map((v) => [v, {
 }]));
 
 // our cuLoRADS times (H200, L5, the solver's reported time) against PLATO's published B200 times
-const PCMP = path.join(P75, "analysis/plato_page_compare.csv");
+const PCMP = path.join(COR, "analysis/plato_page_compare.csv");
 const pc = parseCSV(fs.readFileSync(PCMP, "utf8")).filter((r) => num(r.plato_culorads_time) >= 1 && num(r.our_L5_reported) != null && num(r.ratio_ours_over_plato) != null);
 const pr = pc.map((r) => num(r.ratio_ours_over_plato)).sort((a, b) => a - b);
 const q = (p) => { const x = (pr.length - 1) * p, lo = Math.floor(x), hi = Math.ceil(x); return pr[lo] + (pr[hi] - pr[lo]) * (x - lo); };
@@ -307,6 +312,57 @@ for (const [k, s] of Object.entries(settings)) for (const r of s.rows)
                brisk_runs: r.brisk.runs, cusky_time_s: r.cusky.time, cusky_status: r.cusky.status, cusky_max_dimacs_sum: r.cusky.err, cusky_runs: r.cusky.runs, note: r.note });
 fs.writeFileSync(path.join(WEB, "public/data/historical73_instances.csv"), toCSV(Object.keys(hflat[0]), hflat));
 fs.writeFileSync(path.join(WEB, "public/data/historical73.json"), JSON.stringify({ ...generated, ...historical73 }, null, 1));
-const outs = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json"];
+// ------------------------------------------- the structured Direct-IPM A/B campaign: PLATO75 rows ONLY (never the trajectory SDPs)
+const SDI = path.join(ROOT, "results/structured_direct_ipm");
+SRC.structCells = path.join(SDI, "cells.csv"); SRC.structSummary = path.join(SDI, "summary.json"); SRC.structBuilds = path.join(SDI, "builds.json");
+const scellsAll = parseCSV(fs.readFileSync(SRC.structCells, "utf8"));
+const scells = scellsAll.filter((r) => r.set === "plato");
+for (const r of scells) if (/push/i.test(r.name) || /push/i.test(r.input) || /spot_horizons/i.test(r.input)) fail(`a trajectory SDP among the PLATO rows: ${r.name}`);
+const instSet = new Set(instances.map((i) => i.instance));
+for (const r of scells) if (!instSet.has(r.name)) fail(`structured: not a PLATO75 instance: ${r.name}`);
+if (new Set(scells.map((r) => r.name)).size !== 75) fail(`structured: ${new Set(scells.map((r) => r.name)).size} PLATO instances, expected 75`);
+const ssum = JSON.parse(fs.readFileSync(SRC.structSummary, "utf8")).summary.filter((x) => x.set === "plato");
+const B_ = (v) => v === "True";
+const sinst = {};
+for (const r of scells) {
+  ((sinst[r.name] ??= {})[r.tol] ??= {})[r.arm] = {
+    attempted: B_(r.attempted), time: round(num(r.time_s)), solver: round(num(r.solver_time_s)), runs: num(r.nrep), ended: B_(r.ended_normally),
+    status: r.status || null, node3: num(r.max_node3), sum: num(r.max_sum), qNode3: B_(r.qualified_node3), qSum: B_(r.qualified_sum),
+    chain: B_(r.struct_found), order: B_(r.order_taken), gpu: num(r.gpu_factorizations) || 0, rssGB: round(num(r.peak_rss_gb), 4), gpuMiB: num(r.gpumem_peak_mib), iters: num(r.iterations),
+  };
+}
+// the summary's counts and SGMs recomputed here from the cells (the protocol's rules), and compared
+for (const x of ssum) {
+  const rows = scells.filter((r) => r.tol === x.tol && r.arm === x.arm && B_(r.attempted));
+  for (const nm of ["node3", "sum"]) {
+    const q = rows.filter((r) => B_(r[`qualified_${nm}`])).length;
+    if (q !== x[`qualified_${nm}`]) fail(`structured: ${x.tol} ${x.arm} ${nm}: ${q} qualified in the cells, ${x[`qualified_${nm}`]} in the summary`);
+    const g = sgm(rows.map((r) => (B_(r[`qualified_${nm}`]) ? num(r.time_s) : PENALTY)));
+    if (!close(g, x[`sgm10_${nm}`], 1e-9)) fail(`structured: ${x.tol} ${x.arm} ${nm}: SGM10 ${g} vs ${x[`sgm10_${nm}`]}`);
+  }
+}
+const sbuilds = fs.existsSync(SRC.structBuilds) ? JSON.parse(fs.readFileSync(SRC.structBuilds, "utf8")) : null;
+const structured75 = {
+  title: "The structured Direct-IPM path on PLATO75: baseline (A, the path off) against improved (B, CUSKY_STRUCT=1)",
+  build: sbuilds ? { tag: sbuilds.campaign_build.tag, sha256: sbuilds.campaign_build.sha256 } : null,
+  hardware: { gpu: "one NVIDIA H200 (141 GB)", host: "12 cores on the GPU's NUMA node; both arms of a cell on the same GPU, one after the other" },
+  rules: { shift: SHIFT, penalty: PENALTY, solverTimeLimit: 3600, wallLimit: WALL_LIMIT,
+           cell: "the median wall time of 1 run, or of 3 when the first took less than 60 s; qualified at t when the run ended normally and the independently recomputed max |DIMACS| <= t (Z = C - A*(y), checker revision 2026-11-23)" },
+  summary: ssum,
+  instances: Object.entries(sinst).sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => ({ instance: k, family: (instances.find((i) => i.instance === k) || {}).family, cells: v })),
+  source: { cells: { file: rel(SRC.structCells), sha256: sha256(SRC.structCells) }, summary: { file: rel(SRC.structSummary), sha256: sha256(SRC.structSummary) } },
+};
+fs.writeFileSync(path.join(WEB, "data/structured75.json"), JSON.stringify({ ...generated, ...structured75 }));
+const sflat = [];
+for (const i of structured75.instances) for (const t of ["S4", "S6", "S8"]) for (const a of ["A", "B"]) {
+  const c = (i.cells[t] || {})[a]; if (!c) continue;
+  sflat.push({ instance: i.instance, family: i.family, tolerance: t, arm: a, time_s: c.time, solver_time_s: c.solver, runs: c.runs, ended_normally: c.ended, status: c.status,
+               max_dimacs_node3: c.node3, max_dimacs_sum: c.sum, qualified_node3: c.qNode3, qualified_sum: c.qSum, chain_found: c.chain, structured_order: c.order,
+               gpu_factorizations: c.gpu, peak_rss_gb: c.rssGB, gpu_mem_mib: c.gpuMiB, iterations: c.iters });
+}
+fs.writeFileSync(path.join(WEB, "public/data/structured75_instances.csv"), toCSV(Object.keys(sflat[0]), sflat));
+fs.writeFileSync(path.join(WEB, "public/data/structured75.json"), JSON.stringify({ ...generated, ...structured75 }, null, 1));
+
+const outs = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "structured75_instances.csv", "structured75.json"];
 fs.writeFileSync(path.join(WEB, "public/data/SHA256SUMS"), outs.map((f) => `${sha256(path.join(WEB, "public/data", f))}  ${f}`).join("\n") + "\n");
 console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells equal the analysis's), 73 historical instances x 2 settings; wrote data/ and public/data/`);

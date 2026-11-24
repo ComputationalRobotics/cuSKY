@@ -56,6 +56,14 @@ try {
         const links = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")));
         links.forEach((h) => (/^https?:/.test(h) ? external.add(h) : internal.add(h.startsWith("#") ? p + h : h)));
         anchors.set(p, await page.$$eval("[id]", (els) => els.map((e) => e.id)));
+        // (2026-11-23) the scope rules of the structured Direct-IPM update, on the rendered page (text, titles, alt and aria
+        // labels, meta tags): no trajectory benchmark, no group-name text; Harvard and the logo kept
+        const rendered = await page.evaluate(() => [document.title, document.body.innerText,
+          ...[...document.querySelectorAll("[alt],[aria-label],[title]")].map((e) => [e.getAttribute("alt"), e.getAttribute("aria-label"), e.getAttribute("title")].join(" ")),
+          ...[...document.querySelectorAll("meta")].map((m) => m.getAttribute("content") || "")].join("\n"));
+        check(`scope ${slug(p)}: no trajectory benchmark (PushT, PushBox)`, !/push\s*-?\s*(t|box)\b/i.test(rendered));
+        check(`branding ${slug(p)}: no "Computational Robotics Group" text`, !/Computational Robotics Group/i.test(rendered));
+        if (p === "/" || p === "/about/") check(`branding ${slug(p)}: Harvard kept`, /Harvard/.test(rendered));
         const katexErr = await page.$$eval(".katex-error", (e) => e.length);
         if (katexErr) errors.push(`${katexErr} KaTeX errors`);
       }
@@ -80,7 +88,7 @@ try {
   const gh = [...external].filter((u) => /github\.com\/(yukuan-wei|ComputationalRobotics)\//i.test(u)); // old links fail
   check(`GitHub links: ${gh.length} distinct, all to ${REPO}`, gh.length > 0 && gh.every((u) => u === REPO || u.startsWith(REPO + "/") || u === REPO + ".git"), gh.filter((u) => !u.startsWith(REPO)).join(" "));
   fs.writeFileSync(path.join(OUTDIR, "external-links.txt"), [...external].sort().join("\n") + "\n");
-  const downloads = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "SHA256SUMS"];
+  const downloads = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "structured75_instances.csv", "structured75.json", "SHA256SUMS"];
   for (const f of downloads) { const r = await lp.request.get(`${BASE}/data/${f}`); check(`download /data/${f}`, r.status() === 200 && (await r.body()).length > 100, `HTTP ${r.status()}`); }
   const nf = await lp.request.get(`${BASE}/does-not-exist/`); check("unknown path gives the 404 page", nf.status() === 404 && (await nf.text()).includes("This page does not exist"));
 

@@ -33,7 +33,7 @@ export default function Home() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgb(var(--crimson)/0.07),transparent_60%),radial-gradient(40rem_24rem_at_-10%_110%,rgb(var(--s-culorads)/0.05),transparent_60%)]" />
         <div className="container-page relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div className="animate-rise">
-            <p className="eyebrow">{GROUP.name} · Research software</p>
+            <p className="eyebrow">Harvard SEAS · Research software</p>
             <h1 className="mt-6 flex items-center gap-4 font-serif text-[3.6rem] font-semibold leading-none tracking-tight sm:text-[5.2rem]">
               <Mark size={64} className="hidden shrink-0 sm:block" />
               <span><span className="text-crimson">cu</span>SKY</span>
@@ -42,7 +42,7 @@ export default function Home() {
             <p className="mt-5 max-w-2xl text-[1.04rem] leading-relaxed text-ink-2">{PROJECT.summary}</p>
             <div className="mt-6 text-[0.95rem] text-ink-2">
               <p className="font-medium text-ink" data-testid="author-line">{AUTHORS.map((a) => a.name).join(" · ")}</p>
-              <p className="mt-1">{GROUP.name}, {GROUP.school}</p>
+              <p className="mt-1">{GROUP.school}, {GROUP.affiliation}</p>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={REPO.url} className="btn-primary" data-testid="hero-github"><GitHubIcon size={16} /> View source on GitHub</a>
@@ -95,7 +95,7 @@ export default function Home() {
         <div className="container-page flex flex-col items-start gap-6 py-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-full overflow-hidden"><GroupLogo height={34} /></div>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-2">
-            cuSKY is a research project of the <a className="link" href={GROUP.url}>{GROUP.name}</a> at the {GROUP.school}.
+            cuSKY is a research project at the {GROUP.school}, {GROUP.affiliation} (<a className="link" href={GROUP.url}>research group website</a>).
             It is built on <a className="link" href={BRISK.repo}>BRISK {BRISK.version}</a>, {BRISK.author}&apos;s interior-point solver.
           </p>
         </div>

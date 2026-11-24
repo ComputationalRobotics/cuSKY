@@ -13,13 +13,16 @@ export const REPO = {
   verifiedOn: "2026-11-16",
 };
 
+// (2026-11-23: the group's name is not shown on the site; the affiliation is the school and the university, and the
+// group's website is linked as "research group website")
 export const GROUP = {
-  name: "Harvard Computational Robotics Group",
+  affiliation: "Harvard University",
+  linkLabel: "Research group website",
   school: "Harvard John A. Paulson School of Engineering and Applied Sciences",
   url: "https://computationalrobotics.seas.harvard.edu/",
   seas: "https://seas.harvard.edu/",
   address: "150 Western Ave, Allston, MA 02134", // the group website's footer
-  logo: { src: "/brand/computational-robotics-logo.jpg", width: 2286, height: 299, alt: "Computational Robotics, the Harvard Computational Robotics Group's logo" },
+  logo: { src: "/brand/computational-robotics-logo.jpg", width: 2286, height: 299, alt: "Computational Robotics logo" },
 };
 
 export type Author = { name: string; position?: string; link?: { href: string; label: string } };

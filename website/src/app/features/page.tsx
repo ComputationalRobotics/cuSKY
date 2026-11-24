@@ -13,6 +13,7 @@ const COMPONENTS = [
   { part: "Dense block algebra", gpu: "BRISK's large dense kernels on the n × n blocks: products, triangular solves, Cholesky, inverse, tridiagonalization, the eigensolver and the pattern product", when: "CUSKY_DENSE=1, from block order CUSKY_DENSE_MINN = 1,000 (the benchmarks: 1,024)" },
   { part: "Sparse-Z products", gpu: "(Z⁻¹ F_p R)′ for blocks whose Z BRISK keeps as a sparse Cholesky factor: a kernel that reproduces BRISK's sums, then one DGEMM with a device copy of Z⁻¹", when: "CUSKY_ZSP=1, from order CUSKY_ZSP_MINN = 1,024" },
   { part: "Step lengths", gpu: "the Lanczos operator L⁻¹ D L⁻ᵀ of BRISK's step-length computation", when: "with CUSKY_DENSE=1 (CUSKY_DENSE_LZ=0 keeps it on the CPU)" },
+  { part: "Sparse Schur factorization, solves and products (structured path)", gpu: "the numeric factorization of BRISK's sparse supernodal Cholesky by the multifrontal method, level by level of its tree (cuBLAS trsm, syrk and gemm; BRISK's tiny-pivot rule in a diagonal-block kernel), the triangular solves and the products with M used by BRISK's residual checks", when: "CUSKY_STRUCT=1 (off by default), for sparse factors of at least 1e11 flops and 1e8 flops per supernode; smaller ones stay on the CPU" },
 ];
 
 const MATRIX: [string, string, string][] = [
@@ -26,6 +27,7 @@ const MATRIX: [string, string, string][] = [
   ["BRISK's single-precision Schur factor (-mixed -1/1)", "BRISK's option", "not validated with the GPU paths"],
   ["High precision (-prec), bounds and certificates (-bound, -certify)", "BRISK's code", "not tested with cuSKY"],
   ["Matrix-free IPM, first-order engine, low-rank and Burer–Monteiro methods", "BRISK's CPU code", "no GPU path; CUSKY_MFTRY_GPU only changes when BRISK tries the matrix-free method first"],
+  ["Structure-aware sparse Newton path (CUSKY_STRUCT=1)", "Optional, off by default", "detected automatically on the Schur pattern; every solve validated against the full M; any failure falls back to BRISK's CPU factorization"],
   ["One GPU per solve", "Supported", "CUSKY_DEVICE selects it; no multi-GPU"],
   ["Deterministic results", "Yes", "repeated runs reached the same iterations, status and objective (the 75-instance campaign's audit)"],
 ];
@@ -69,7 +71,7 @@ export default function Features() {
             {[
               ["Input and presolve (CPU)", "The problem is read and reduced by BRISK's presolve: symmetry, facial reduction, chordal decomposition, dependent rows, free variables, the dual form."],
               ["Schur assembly (GPU or CPU)", "M is assembled on the GPU when BRISK's work estimate is large; then it can stay in device memory."],
-              ["Schur factorization (GPU)", "M is factored by cuSOLVER in FP64; the right-hand side goes to the device and Δy comes back."],
+              ["Schur factorization (GPU)", "A dense M is factored by cuSOLVER in FP64. A sparse M is factored by BRISK's supernodal Cholesky on the CPU, or, with the structured path, by its GPU multifrontal form."],
               ["Newton direction (GPU and CPU)", "ΔX and ΔZ follow from Δy through BRISK's block algebra, its large dense kernels on the GPU."],
               ["Step and update (GPU and CPU)", "Step lengths use a Lanczos process whose operator runs on the device; the iterate is updated and BRISK's stopping rules are checked on the CPU."],
               ["Postsolve and output (CPU)", "Presolve is undone, the six DIMACS errors are measured on the problem as read, and X, y, Z and the status are returned."],
@@ -117,8 +119,23 @@ export default function Features() {
               ["A device error in the GPU assembly", "BRISK assembles that M and every later one."],
               ["A device error in the Lanczos operator", "BRISK's CPU operator is used for the rest of the run."],
               ["A device that is broken for good", "the run stops at the backend's next call with a clear message."],
+              ["The structured path's GPU factorization", "a device error, too little device memory or a non-positive pivot hands the same values to BRISK's CPU factorization; a solve that misses its target on a GPU factor is repeated on a CPU factor, and the GPU path is switched off if the CPU factor proves better."],
             ].map(([a, b]) => (<li key={a} className="card px-5 py-3.5"><span className="font-semibold text-ink">{a}:</span> {b}</li>))}
           </ul>
+        </section>
+
+        <section aria-labelledby="structured" className="space-y-8">
+          <SectionTitle id="structured" eyebrow="Structured Newton path" title="An optional, automatically detected path for sparse Newton systems"
+            lead="With CUSKY_STRUCT=1, cuSKY looks at the coupling of the Newton (Schur complement) system before factoring it, and moves BRISK's sparse factorization to the GPU when the factor is large enough. Off, the solver is the general Direct IPM, bit for bit." />
+          <div className="grid gap-4 text-sm leading-relaxed text-ink-2 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Detection", "M = A W Aᵀ couples two constraints exactly when they share a PSD block or an LP column. Each block and column is a clique of M's pattern. A breadth-first search over these cliques finds chains of levels; constraints in an outlying number of cliques form a small border. Every other constraint must be interior to one level or on the interface of two adjacent ones, and every clique is checked against that. Nothing is inferred from file or instance names."],
+              ["Order", "The structured order eliminates each interior first (AMD inside it), then the interfaces in cyclic-reduction order, then the border: the factorization is then the exact Schur condensation S = H_RR − Σ F_jᵀ D_j⁻¹ F_j by factors and triangular solves, followed by block cyclic reduction. It is used only when its symbolic flop count is below BRISK's own order's; otherwise BRISK's order is kept."],
+              ["GPU factorization", "The numeric factorization of BRISK's supernodal analysis runs multifrontally on the GPU, level by level of the tree. Small fronts share one kernel; large ones use cuBLAS on four streams, with BRISK's tiny-pivot rule in the diagonal blocks. The assembled values are pinned and uploaded once per factorization. The factor reaches the host only if CPU code reads it."],
+              ["Validation and fallback", "Every solve is checked by BRISK's residual test against the full assembled M, with PCG refinement. The products with M for that test also run on the GPU, guarded against changed values. Any GPU failure hands the same values to BRISK's CPU factorization, and every decision is counted in the log."],
+            ].map(([t, d]) => (<div key={t} className="card p-5"><p className="font-semibold text-ink">{t}</p><p className="mt-2">{d}</p></div>))}
+          </div>
+          <p className="text-sm text-ink-3">The structured path is general-purpose and off by default. On the 75 PLATO instances its effect is reported on <Link className="link" href="/benchmarks/#structured">the benchmarks page</Link>; where it does not apply, the run is the general Direct IPM.</p>
         </section>
 
         <section aria-labelledby="prepost" className="grid gap-10 lg:grid-cols-2">

@@ -13,9 +13,9 @@ export default function SiteFooter() {
           <p className="max-w-md text-sm leading-relaxed text-ink-2">{PROJECT.subtitle}. {AUTHOR_LINE}.</p>
           <div className="max-w-full overflow-hidden"><GroupLogo height={26} /></div>
           <p className="text-sm text-ink-3">
-            {GROUP.name}
-            <br />
             {GROUP.school}
+            <br />
+            {GROUP.affiliation}
             <br />
             {GROUP.address}
           </p>
@@ -37,7 +37,7 @@ export default function SiteFooter() {
                 <span>ComputationalRobotics/<wbr />cuSKY <span className="text-ink-3">(private)</span></span>
               </a>
             </li>
-            <li><a className="text-ink-2 hover:text-ink" href={GROUP.url}>Harvard Computational Robotics Group</a></li>
+            <li><a className="text-ink-2 hover:text-ink" href={GROUP.url}>{GROUP.linkLabel}</a></li>
             <li><a className="text-ink-2 hover:text-ink" href={GROUP.seas}>Harvard SEAS</a></li>
             <li><a className="text-ink-2 hover:text-ink" href={BRISK.repo}>BRISK by {BRISK.author}</a></li>
             <li><a className="text-ink-2 hover:text-ink" href={blob("LICENSE")}>License: {PROJECT.license}</a></li>

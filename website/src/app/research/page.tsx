@@ -71,6 +71,9 @@ export default function Research() {
               <li><strong>Low-rank problems with large blocks.</strong> When n ≥ 5,000 and the solution has low rank, O(n³) block operations dominate; low-rank methods solve their core faster.</li>
               <li><strong>CPU phases.</strong> Presolve, postsolve, setup and part of BRISK&apos;s remaining work run on the CPU, about a third of the time on PLATO.</li>
               <li><strong>Stopping test.</strong> cuSKY stops on BRISK&apos;s sum-normalized errors, which are more lenient than the official ones.</li>
+              <li><strong>The structured Newton path.</strong> It applies only to sparse Schur complements, which few PLATO instances have; most use the dense path.
+                It changes the order only where the detected chain&apos;s order costs fewer flops. It does not yet cover BRISK&apos;s other sparse systems, such as the
+                signed system of free variables used in polishing, and its GPU factorization serves only large factors.</li>
             </ul>
             <Callout title="Future directions, not implemented">A GPU matrix-free interior-point method, PCG for the Newton system on the GPU, stronger preconditioners, and hybrid methods that switch between matrix-free and factored Schur complements.</Callout>
           </div>
@@ -80,7 +83,7 @@ export default function Research() {
           <SectionTitle id="publications" eyebrow="Publications" title="Papers" />
           <div className="space-y-4 text-[1.02rem] leading-relaxed text-ink-2">
             <p className="card p-5" data-testid="no-publication">There is no cuSKY publication yet. This page will list it when one exists.</p>
-            <p>The group&apos;s other research is on the <a className="link" href={GROUP.url}>{GROUP.name}</a>&apos;s website.</p>
+            <p>The group&apos;s other research is on its <a className="link" href={GROUP.url}>research group website</a>.</p>
           </div>
         </section>
 

@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(WEB, "..");
-const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75/analysis/plato75_analysis.json"), "utf8"));
+// (the corrected analysis: the campaign's solutions rechecked with the checker revision of 2026-11-23; see export-data.mjs)
+const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_analysis.json"), "utf8"));
 const W = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const H = JSON.parse(fs.readFileSync(path.join(WEB, "data/historical73.json"), "utf8"));
 let n = 0, bad = 0;
