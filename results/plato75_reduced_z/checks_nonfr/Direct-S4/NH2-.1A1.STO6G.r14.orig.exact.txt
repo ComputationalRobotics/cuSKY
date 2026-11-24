@@ -1,0 +1,1 @@
+exact_recheck: NH2-.1A1.STO6G.r14.dat-s: CX 6.271140373414487e+01 (checker rel diff 2.2e-15), ||rp|| 2.852e-04 (checker 2.852e-04); native E 1.408e-04 (checker 0.00014081855990065925), Rd 6.478e-03 (checker 0.006477653755430325, double bound 5.7e-12); recon E 2.956e-05; 1 s

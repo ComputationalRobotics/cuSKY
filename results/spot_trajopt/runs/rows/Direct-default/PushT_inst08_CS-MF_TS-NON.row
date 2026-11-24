@@ -1,0 +1,2 @@
+start 1795459243.322862166 end 1795459287.486037503 wall 44.163 exit 0 loadavg_before 32.66 loadavg_after 34.43 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0
+status_line status: OPTIMAL   iterations: 39

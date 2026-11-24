@@ -1,0 +1,350 @@
+run_queue (structured Direct IPM): job 63205909 start 2026-11-23T18:43:27-05:00 on holygpu8a12502.rc.fas.harvard.edu; queue /n/home00/yukuanwei/cuSKY/bench/structured_direct_ipm/queue_plato.txt; runs /n/home00/yukuanwei/cuSKY/results/structured_direct_ipm/runs; solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/structured_direct_ipm_solutions; limits 3600/4500 s; resume 0
+18:44:02 B_S8 theta102 r1: start
+18:44:15 B_S8 theta102 r1: start 1795477442.399881154 end 1795477455.414729018 wall 13.015 exit 0 loadavg_before 14.54 loadavg_after 13.82 gpumem_b
+18:44:15 A_S8 theta102 r1: start
+18:44:28 A_S8 theta102 r1: start 1795477455.770504139 end 1795477468.565335170 wall 12.795 exit 0 loadavg_before 13.82 loadavg_after 13.58 gpumem_b
+18:44:28 B_S8 theta102 r2: start
+18:44:41 B_S8 theta102 r2: start 1795477468.895256936 end 1795477481.547810495 wall 12.653 exit 0 loadavg_before 12.97 loadavg_after 12.93 gpumem_b
+18:44:41 A_S8 theta102 r2: start
+18:44:54 A_S8 theta102 r2: start 1795477481.884734722 end 1795477494.535496279 wall 12.651 exit 0 loadavg_before 12.93 loadavg_after 12.35 gpumem_b
+18:44:54 B_S8 theta102 r3: start
+18:45:07 B_S8 theta102 r3: start 1795477494.922494410 end 1795477507.573928567 wall 12.651 exit 0 loadavg_before 12.35 loadavg_after 11.61 gpumem_b
+18:45:07 A_S8 theta102 r3: start
+18:45:20 A_S8 theta102 r3: start 1795477507.908312389 end 1795477520.554147697 wall 12.646 exit 0 loadavg_before 11.61 loadavg_after 12.43 gpumem_b
+18:45:21 A_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start
+18:45:34 A_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start 1795477521.102835615 end 1795477533.966976185 wall 12.864 exit 0 loadavg_before 12.43 loadavg_after 12.92 gpumem_b
+18:45:34 B_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start
+18:45:47 B_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start 1795477534.279281259 end 1795477546.976350838 wall 12.697 exit 0 loadavg_before 12.92 loadavg_after 12.01 gpumem_b
+18:45:47 A_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start
+18:45:59 A_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start 1795477547.326375530 end 1795477559.595899271 wall 12.270 exit 0 loadavg_before 12.01 loadavg_after 13.79 gpumem_b
+18:45:59 B_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start
+18:46:12 B_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start 1795477559.948616572 end 1795477572.286113076 wall 12.337 exit 0 loadavg_before 13.79 loadavg_after 14.83 gpumem_b
+18:46:12 A_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start
+18:46:25 A_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start 1795477572.644051485 end 1795477584.816397457 wall 12.172 exit 0 loadavg_before 14.83 loadavg_after 14.13 gpumem_b
+18:46:25 B_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start
+18:46:37 B_S6 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start 1795477585.181001037 end 1795477597.668265128 wall 12.487 exit 0 loadavg_before 14.13 loadavg_after 13.92 gpumem_b
+18:46:38 A_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r1: start
+18:46:50 A_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r1: start 1795477598.166271857 end 1795477610.648298274 wall 12.482 exit 0 loadavg_before 13.92 loadavg_after 13.41 gpumem_b
+18:46:50 B_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r1: start
+18:47:03 B_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r1: start 1795477610.990615593 end 1795477623.177821834 wall 12.187 exit 0 loadavg_before 13.41 loadavg_after 13.47 gpumem_b
+18:47:03 A_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r2: start
+18:47:15 A_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r2: start 1795477623.555530238 end 1795477635.203934923 wall 11.648 exit 0 loadavg_before 13.47 loadavg_after 13.94 gpumem_b
+18:47:15 B_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r2: start
+18:47:27 B_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r2: start 1795477635.556349400 end 1795477647.134900151 wall 11.579 exit 0 loadavg_before 13.94 loadavg_after 13.69 gpumem_b
+18:47:27 A_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r3: start
+18:47:39 A_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r3: start 1795477647.485110579 end 1795477659.128681017 wall 11.644 exit 0 loadavg_before 13.69 loadavg_after 13.02 gpumem_b
+18:47:39 B_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r3: start
+18:47:51 B_S6 NH3_1-A1_STO-6GN10r16g1T2_5 r3: start 1795477659.442225231 end 1795477671.076348803 wall 11.634 exit 0 loadavg_before 13.02 loadavg_after 13.78 gpumem_b
+18:47:51 B_S4 G48_mb r1: start
+18:48:07 B_S4 G48_mb r1: start 1795477671.684718149 end 1795477687.215967789 wall 15.531 exit 0 loadavg_before 13.78 loadavg_after 12.58 gpumem_b
+18:48:07 A_S4 G48_mb r1: start
+18:48:23 A_S4 G48_mb r1: start 1795477687.520260670 end 1795477703.006779214 wall 15.487 exit 0 loadavg_before 12.58 loadavg_after 11.70 gpumem_b
+18:48:23 B_S4 G48_mb r2: start
+18:48:34 B_S4 G48_mb r2: start 1795477703.359492727 end 1795477714.354933408 wall 10.995 exit 0 loadavg_before 11.70 loadavg_after 10.80 gpumem_b
+18:48:34 A_S4 G48_mb r2: start
+18:48:45 A_S4 G48_mb r2: start 1795477714.660698718 end 1795477725.729466011 wall 11.069 exit 0 loadavg_before 10.80 loadavg_after 10.46 gpumem_b
+18:48:46 B_S4 G48_mb r3: start
+18:48:57 B_S4 G48_mb r3: start 1795477726.100196900 end 1795477737.126360744 wall 11.026 exit 0 loadavg_before 10.46 loadavg_after 9.92 gpumem_ba
+18:48:57 A_S4 G48_mb r3: start
+18:49:08 A_S4 G48_mb r3: start 1795477737.432331452 end 1795477748.505757041 wall 11.073 exit 0 loadavg_before 9.92 loadavg_after 9.63 gpumem_bas
+18:49:08 B_S4 broyden25 r1: start
+18:49:20 B_S4 broyden25 r1: start 1795477749.019278622 end 1795477760.778977194 wall 11.760 exit 0 loadavg_before 9.58 loadavg_after 10.22 gpumem_ba
+18:49:21 A_S4 broyden25 r1: start
+18:49:31 A_S4 broyden25 r1: start 1795477761.124031588 end 1795477771.727857149 wall 10.604 exit 0 loadavg_before 10.22 loadavg_after 10.26 gpumem_b
+18:49:31 B_S4 broyden25 r2: start
+18:49:43 B_S4 broyden25 r2: start 1795477772.044216791 end 1795477783.205898230 wall 11.162 exit 0 loadavg_before 10.26 loadavg_after 9.84 gpumem_ba
+18:49:43 A_S4 broyden25 r2: start
+18:49:54 A_S4 broyden25 r2: start 1795477783.557471310 end 1795477793.965012757 wall 10.408 exit 0 loadavg_before 9.84 loadavg_after 11.26 gpumem_ba
+18:49:54 B_S4 broyden25 r3: start
+18:50:05 B_S4 broyden25 r3: start 1795477794.293856775 end 1795477805.535970149 wall 11.242 exit 0 loadavg_before 11.26 loadavg_after 12.46 gpumem_b
+18:50:05 A_S4 broyden25 r3: start
+18:50:17 A_S4 broyden25 r3: start 1795477805.854182844 end 1795477816.898424682 wall 11.044 exit 0 loadavg_before 12.46 loadavg_after 13.54 gpumem_b
+18:50:17 B_S8 G59mc r1: start
+18:50:33 B_S8 G59mc r1: start 1795477817.408234841 end 1795477832.800134179 wall 15.392 exit 0 loadavg_before 13.54 loadavg_after 13.04 gpumem_b
+18:50:33 A_S8 G59mc r1: start
+18:50:49 A_S8 G59mc r1: start 1795477833.228752543 end 1795477848.991304687 wall 15.763 exit 0 loadavg_before 13.04 loadavg_after 12.20 gpumem_b
+18:50:49 B_S8 G59mc r2: start
+18:50:58 B_S8 G59mc r2: start 1795477849.362740907 end 1795477858.789484736 wall 9.427 exit 0 loadavg_before 12.20 loadavg_after 11.82 gpumem_ba
+18:50:59 A_S8 G59mc r2: start
+18:51:08 A_S8 G59mc r2: start 1795477859.132256456 end 1795477868.091525717 wall 8.959 exit 0 loadavg_before 11.82 loadavg_after 12.16 gpumem_ba
+18:51:08 B_S8 G59mc r3: start
+18:51:17 B_S8 G59mc r3: start 1795477868.446475840 end 1795477877.501461387 wall 9.055 exit 0 loadavg_before 12.16 loadavg_after 11.14 gpumem_ba
+18:51:17 A_S8 G59mc r3: start
+18:51:27 A_S8 G59mc r3: start 1795477877.869731029 end 1795477887.015646126 wall 9.146 exit 0 loadavg_before 11.14 loadavg_after 10.65 gpumem_ba
+18:51:27 B_S6 tiger_texture r1: start
+18:51:37 B_S6 tiger_texture r1: start 1795477887.565840779 end 1795477897.130988674 wall 9.565 exit 10 loadavg_before 10.65 loadavg_after 10.09 gpumem_b
+18:51:37 A_S6 tiger_texture r1: start
+18:51:47 A_S6 tiger_texture r1: start 1795477897.469028990 end 1795477907.101500292 wall 9.632 exit 10 loadavg_before 10.09 loadavg_after 9.62 gpumem_ba
+18:51:47 B_S6 tiger_texture r2: start
+18:51:56 B_S6 tiger_texture r2: start 1795477907.463591976 end 1795477916.212184560 wall 8.749 exit 10 loadavg_before 9.62 loadavg_after 9.21 gpumem_bas
+18:51:56 A_S6 tiger_texture r2: start
+18:52:05 A_S6 tiger_texture r2: start 1795477916.570728084 end 1795477925.393542600 wall 8.823 exit 10 loadavg_before 9.21 loadavg_after 8.95 gpumem_bas
+18:52:05 B_S6 tiger_texture r3: start
+18:52:14 B_S6 tiger_texture r3: start 1795477925.734611509 end 1795477934.556172108 wall 8.822 exit 10 loadavg_before 8.95 loadavg_after 8.65 gpumem_bas
+18:52:14 A_S6 tiger_texture r3: start
+18:52:23 A_S6 tiger_texture r3: start 1795477934.931966255 end 1795477943.713915283 wall 8.782 exit 10 loadavg_before 8.65 loadavg_after 9.44 gpumem_bas
+18:52:24 B_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start
+18:52:33 B_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start 1795477944.272743071 end 1795477953.103864657 wall 8.831 exit 0 loadavg_before 9.44 loadavg_after 9.32 gpumem_base
+18:52:33 A_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start
+18:52:42 A_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: start 1795477953.480344360 end 1795477962.297892635 wall 8.818 exit 0 loadavg_before 9.32 loadavg_after 8.97 gpumem_base
+18:52:42 B_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start
+18:52:51 B_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start 1795477962.674590715 end 1795477970.886373814 wall 8.212 exit 0 loadavg_before 8.97 loadavg_after 9.83 gpumem_base
+18:52:51 A_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start
+18:52:59 A_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: start 1795477971.257341361 end 1795477979.674559236 wall 8.417 exit 0 loadavg_before 9.83 loadavg_after 10.50 gpumem_bas
+18:52:59 B_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start
+18:53:08 B_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start 1795477980.061070682 end 1795477988.290384565 wall 8.229 exit 0 loadavg_before 10.50 loadavg_after 11.02 gpumem_ba
+18:53:08 A_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start
+18:53:17 A_S4 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: start 1795477988.657350792 end 1795477996.914390262 wall 8.257 exit 0 loadavg_before 11.02 loadavg_after 10.40 gpumem_ba
+18:53:17 B_S6 CH2_1A1_STO-6GN8r14g1T2 r1: start
+18:53:25 B_S6 CH2_1A1_STO-6GN8r14g1T2 r1: start 1795477997.507568623 end 1795478005.036489283 wall 7.529 exit 0 loadavg_before 10.40 loadavg_after 11.09 gpumem_ba
+18:53:25 A_S6 CH2_1A1_STO-6GN8r14g1T2 r1: start
+18:53:33 A_S6 CH2_1A1_STO-6GN8r14g1T2 r1: start 1795478005.325456625 end 1795478012.843988848 wall 7.519 exit 0 loadavg_before 11.09 loadavg_after 12.29 gpumem_ba
+18:53:33 B_S6 CH2_1A1_STO-6GN8r14g1T2 r2: start
+18:53:40 B_S6 CH2_1A1_STO-6GN8r14g1T2 r2: start 1795478013.162808297 end 1795478020.383018737 wall 7.220 exit 0 loadavg_before 12.29 loadavg_after 13.73 gpumem_ba
+18:53:40 A_S6 CH2_1A1_STO-6GN8r14g1T2 r2: start
+18:53:48 A_S6 CH2_1A1_STO-6GN8r14g1T2 r2: start 1795478020.688133252 end 1795478027.984458352 wall 7.296 exit 0 loadavg_before 13.73 loadavg_after 14.07 gpumem_ba
+18:53:48 B_S6 CH2_1A1_STO-6GN8r14g1T2 r3: start
+18:53:55 B_S6 CH2_1A1_STO-6GN8r14g1T2 r3: start 1795478028.354755718 end 1795478035.587572886 wall 7.233 exit 0 loadavg_before 14.07 loadavg_after 13.92 gpumem_ba
+18:53:55 A_S6 CH2_1A1_STO-6GN8r14g1T2 r3: start
+18:54:03 A_S6 CH2_1A1_STO-6GN8r14g1T2 r3: start 1795478035.883869111 end 1795478043.152553010 wall 7.269 exit 0 loadavg_before 13.92 loadavg_after 14.65 gpumem_ba
+18:54:03 B_S4 reimer5 r1: start
+18:54:11 B_S4 reimer5 r1: start 1795478043.737289197 end 1795478051.060314242 wall 7.323 exit 0 loadavg_before 14.36 loadavg_after 14.81 gpumem_ba
+18:54:11 A_S4 reimer5 r1: start
+18:54:18 A_S4 reimer5 r1: start 1795478051.405401175 end 1795478058.603922068 wall 7.199 exit 0 loadavg_before 14.81 loadavg_after 15.39 gpumem_ba
+18:54:18 B_S4 reimer5 r2: start
+18:54:26 B_S4 reimer5 r2: start 1795478058.985638537 end 1795478066.117264653 wall 7.132 exit 0 loadavg_before 14.71 loadavg_after 14.02 gpumem_ba
+18:54:26 A_S4 reimer5 r2: start
+18:54:33 A_S4 reimer5 r2: start 1795478066.459586336 end 1795478073.382882503 wall 6.923 exit 0 loadavg_before 14.02 loadavg_after 13.13 gpumem_ba
+18:54:33 B_S4 reimer5 r3: start
+18:54:40 B_S4 reimer5 r3: start 1795478073.760019436 end 1795478080.748123235 wall 6.988 exit 0 loadavg_before 12.72 loadavg_after 13.23 gpumem_ba
+18:54:41 A_S4 reimer5 r3: start
+18:54:48 A_S4 reimer5 r3: start 1795478081.124692544 end 1795478088.145845935 wall 7.021 exit 0 loadavg_before 13.23 loadavg_after 12.57 gpumem_ba
+18:54:48 B_S4 tiger_texture r1: start
+18:54:56 B_S4 tiger_texture r1: start 1795478088.702899878 end 1795478096.174974643 wall 7.472 exit 0 loadavg_before 12.57 loadavg_after 11.80 gpumem_ba
+18:54:56 A_S4 tiger_texture r1: start
+18:55:04 A_S4 tiger_texture r1: start 1795478096.537637933 end 1795478104.148812065 wall 7.611 exit 0 loadavg_before 11.80 loadavg_after 11.06 gpumem_ba
+18:55:04 B_S4 tiger_texture r2: start
+18:55:11 B_S4 tiger_texture r2: start 1795478104.499131013 end 1795478111.250296319 wall 6.751 exit 0 loadavg_before 11.06 loadavg_after 10.66 gpumem_ba
+18:55:11 A_S4 tiger_texture r2: start
+18:55:18 A_S4 tiger_texture r2: start 1795478111.557433391 end 1795478118.295452042 wall 6.738 exit 0 loadavg_before 10.66 loadavg_after 10.53 gpumem_ba
+18:55:18 B_S4 tiger_texture r3: start
+18:55:25 B_S4 tiger_texture r3: start 1795478118.681350815 end 1795478125.330353500 wall 6.649 exit 0 loadavg_before 10.53 loadavg_after 10.00 gpumem_ba
+18:55:25 A_S4 tiger_texture r3: start
+18:55:32 A_S4 tiger_texture r3: start 1795478125.695804283 end 1795478132.410648805 wall 6.715 exit 0 loadavg_before 10.00 loadavg_after 9.68 gpumem_bas
+18:55:32 B_S4 G55mc r1: start
+18:55:44 B_S4 G55mc r1: start 1795478132.993921884 end 1795478144.732427112 wall 11.739 exit 0 loadavg_before 9.68 loadavg_after 8.41 gpumem_bas
+18:55:45 A_S4 G55mc r1: start
+18:55:57 A_S4 G55mc r1: start 1795478145.102091930 end 1795478156.925923950 wall 11.824 exit 0 loadavg_before 8.41 loadavg_after 8.87 gpumem_bas
+18:55:57 B_S4 G55mc r2: start
+18:56:03 B_S4 G55mc r2: start 1795478157.292079297 end 1795478163.290639436 wall 5.999 exit 0 loadavg_before 8.87 loadavg_after 8.80 gpumem_base
+18:56:03 A_S4 G55mc r2: start
+18:56:09 A_S4 G55mc r2: start 1795478163.675206032 end 1795478169.607703420 wall 5.932 exit 0 loadavg_before 8.80 loadavg_after 9.96 gpumem_base
+18:56:09 B_S4 G55mc r3: start
+18:56:16 B_S4 G55mc r3: start 1795478169.962388212 end 1795478175.865557594 wall 5.903 exit 0 loadavg_before 9.96 loadavg_after 9.48 gpumem_base
+18:56:16 A_S4 G55mc r3: start
+18:56:22 A_S4 G55mc r3: start 1795478176.219978909 end 1795478182.143013211 wall 5.923 exit 0 loadavg_before 9.48 loadavg_after 10.08 gpumem_bas
+18:56:22 B_S6 fap09 r1: start
+18:56:28 B_S6 fap09 r1: start 1795478182.813787825 end 1795478188.501191770 wall 5.687 exit 0 loadavg_before 10.08 loadavg_after 10.16 gpumem_ba
+18:56:28 A_S6 fap09 r1: start
+18:56:34 A_S6 fap09 r1: start 1795478188.886192885 end 1795478194.616726328 wall 5.731 exit 0 loadavg_before 10.23 loadavg_after 11.49 gpumem_ba
+18:56:34 B_S6 fap09 r2: start
+18:56:40 B_S6 fap09 r2: start 1795478195.001307866 end 1795478200.574425070 wall 5.573 exit 0 loadavg_before 11.49 loadavg_after 12.33 gpumem_ba
+18:56:40 A_S6 fap09 r2: start
+18:56:46 A_S6 fap09 r2: start 1795478200.960883877 end 1795478206.525733250 wall 5.565 exit 0 loadavg_before 12.33 loadavg_after 11.98 gpumem_ba
+18:56:46 B_S6 fap09 r3: start
+18:56:52 B_S6 fap09 r3: start 1795478206.911314831 end 1795478212.530641347 wall 5.619 exit 0 loadavg_before 11.98 loadavg_after 11.82 gpumem_ba
+18:56:52 A_S6 fap09 r3: start
+18:56:58 A_S6 fap09 r3: start 1795478212.926563673 end 1795478218.572881511 wall 5.646 exit 0 loadavg_before 11.82 loadavg_after 11.36 gpumem_ba
+18:56:59 A_S4 1zc.1024 r1: start
+18:57:05 A_S4 1zc.1024 r1: start 1795478219.133670810 end 1795478224.852549506 wall 5.719 exit 0 loadavg_before 11.17 loadavg_after 11.64 gpumem_ba
+18:57:05 B_S4 1zc.1024 r1: start
+18:57:11 B_S4 1zc.1024 r1: start 1795478225.233909090 end 1795478230.875094247 wall 5.641 exit 0 loadavg_before 11.64 loadavg_after 11.42 gpumem_ba
+18:57:11 A_S4 1zc.1024 r2: start
+18:57:16 A_S4 1zc.1024 r2: start 1795478231.206495949 end 1795478236.366880237 wall 5.160 exit 0 loadavg_before 11.42 loadavg_after 11.23 gpumem_ba
+18:57:16 B_S4 1zc.1024 r2: start
+18:57:22 B_S4 1zc.1024 r2: start 1795478236.727543657 end 1795478241.936247266 wall 5.209 exit 0 loadavg_before 11.23 loadavg_after 11.77 gpumem_ba
+18:57:22 A_S4 1zc.1024 r3: start
+18:57:27 A_S4 1zc.1024 r3: start 1795478242.293767996 end 1795478247.513898306 wall 5.220 exit 0 loadavg_before 11.77 loadavg_after 11.23 gpumem_ba
+18:57:27 B_S4 1zc.1024 r3: start
+18:57:33 B_S4 1zc.1024 r3: start 1795478247.891740360 end 1795478253.153174105 wall 5.261 exit 0 loadavg_before 11.23 loadavg_after 10.81 gpumem_ba
+18:57:33 B_S4 NH2-.1A1.STO6G.r14 r1: start
+18:57:38 B_S4 NH2-.1A1.STO6G.r14 r1: start 1795478253.751424377 end 1795478258.675020467 wall 4.924 exit 0 loadavg_before 10.81 loadavg_after 10.83 gpumem_ba
+18:57:38 A_S4 NH2-.1A1.STO6G.r14 r1: start
+18:57:44 A_S4 NH2-.1A1.STO6G.r14 r1: start 1795478258.972610169 end 1795478263.879045251 wall 4.906 exit 0 loadavg_before 10.60 loadavg_after 10.31 gpumem_ba
+18:57:44 B_S4 NH2-.1A1.STO6G.r14 r2: start
+18:57:49 B_S4 NH2-.1A1.STO6G.r14 r2: start 1795478264.210145186 end 1795478268.903295393 wall 4.693 exit 0 loadavg_before 10.31 loadavg_after 11.01 gpumem_ba
+18:57:49 A_S4 NH2-.1A1.STO6G.r14 r2: start
+18:57:54 A_S4 NH2-.1A1.STO6G.r14 r2: start 1795478269.251878874 end 1795478273.932471830 wall 4.681 exit 0 loadavg_before 11.01 loadavg_after 11.57 gpumem_ba
+18:57:54 B_S4 NH2-.1A1.STO6G.r14 r3: start
+18:57:59 B_S4 NH2-.1A1.STO6G.r14 r3: start 1795478274.257087783 end 1795478278.950915690 wall 4.694 exit 0 loadavg_before 11.57 loadavg_after 12.64 gpumem_ba
+18:57:59 A_S4 NH2-.1A1.STO6G.r14 r3: start
+18:58:04 A_S4 NH2-.1A1.STO6G.r14 r3: start 1795478279.310200977 end 1795478283.992111922 wall 4.682 exit 0 loadavg_before 12.64 loadavg_after 12.91 gpumem_ba
+18:58:04 B_S8 taha1a r1: start
+18:58:09 B_S8 taha1a r1: start 1795478284.493335195 end 1795478289.221839354 wall 4.729 exit 0 loadavg_before 12.91 loadavg_after 14.12 gpumem_ba
+18:58:09 A_S8 taha1a r1: start
+18:58:14 A_S8 taha1a r1: start 1795478289.574107021 end 1795478294.076031225 wall 4.502 exit 0 loadavg_before 14.12 loadavg_after 14.43 gpumem_ba
+18:58:14 B_S8 taha1a r2: start
+18:58:19 B_S8 taha1a r2: start 1795478294.450635287 end 1795478298.930076243 wall 4.479 exit 0 loadavg_before 14.43 loadavg_after 14.16 gpumem_ba
+18:58:19 A_S8 taha1a r2: start
+18:58:23 A_S8 taha1a r2: start 1795478299.288722383 end 1795478303.713006741 wall 4.424 exit 0 loadavg_before 14.16 loadavg_after 14.16 gpumem_ba
+18:58:24 B_S8 taha1a r3: start
+18:58:28 B_S8 taha1a r3: start 1795478304.093153248 end 1795478308.487949338 wall 4.395 exit 0 loadavg_before 13.58 loadavg_after 13.58 gpumem_ba
+18:58:28 A_S8 taha1a r3: start
+18:58:33 A_S8 taha1a r3: start 1795478308.856091440 end 1795478313.253135214 wall 4.397 exit 0 loadavg_before 13.22 loadavg_after 13.22 gpumem_ba
+18:58:33 B_S6 hand r1: start
+18:58:39 B_S6 hand r1: start 1795478313.813316076 end 1795478318.837977443 wall 5.025 exit 0 loadavg_before 12.64 loadavg_after 12.67 gpumem_ba
+18:58:39 A_S6 hand r1: start
+18:58:44 A_S6 hand r1: start 1795478319.194511322 end 1795478324.142857368 wall 4.948 exit 0 loadavg_before 12.67 loadavg_after 11.97 gpumem_ba
+18:58:44 B_S6 hand r2: start
+18:58:48 B_S6 hand r2: start 1795478324.522411607 end 1795478328.403748658 wall 3.881 exit 0 loadavg_before 11.97 loadavg_after 11.97 gpumem_ba
+18:58:48 A_S6 hand r2: start
+18:58:52 A_S6 hand r2: start 1795478328.769596368 end 1795478332.770006854 wall 4.000 exit 0 loadavg_before 11.97 loadavg_after 11.57 gpumem_ba
+18:58:52 B_S6 hand r3: start
+18:58:57 B_S6 hand r3: start 1795478333.060869546 end 1795478337.083431426 wall 4.023 exit 0 loadavg_before 11.57 loadavg_after 11.61 gpumem_ba
+18:58:57 A_S6 hand r3: start
+18:59:01 A_S6 hand r3: start 1795478337.450739221 end 1795478341.507661226 wall 4.057 exit 0 loadavg_before 11.61 loadavg_after 11.96 gpumem_ba
+18:59:01 B_S4 taha1a r1: start
+18:59:05 B_S4 taha1a r1: start 1795478342.078739102 end 1795478345.663777218 wall 3.585 exit 0 loadavg_before 11.96 loadavg_after 12.77 gpumem_ba
+18:59:05 A_S4 taha1a r1: start
+18:59:09 A_S4 taha1a r1: start 1795478345.946587773 end 1795478349.441630712 wall 3.495 exit 0 loadavg_before 12.77 loadavg_after 13.10 gpumem_ba
+18:59:09 B_S4 taha1a r2: start
+18:59:13 B_S4 taha1a r2: start 1795478349.809508030 end 1795478353.186973171 wall 3.377 exit 0 loadavg_before 13.10 loadavg_after 13.10 gpumem_ba
+18:59:13 A_S4 taha1a r2: start
+18:59:17 A_S4 taha1a r2: start 1795478353.552684110 end 1795478356.906927264 wall 3.354 exit 0 loadavg_before 13.10 loadavg_after 13.10 gpumem_ba
+18:59:17 B_S4 taha1a r3: start
+18:59:20 B_S4 taha1a r3: start 1795478357.305524002 end 1795478360.680080665 wall 3.375 exit 0 loadavg_before 13.10 loadavg_after 14.05 gpumem_ba
+18:59:20 A_S4 taha1a r3: start
+18:59:24 A_S4 taha1a r3: start 1795478361.030539512 end 1795478364.397122714 wall 3.367 exit 0 loadavg_before 14.05 loadavg_after 14.45 gpumem_ba
+18:59:24 B_S6 rabmo r1: start
+18:59:28 B_S6 rabmo r1: start 1795478364.944037232 end 1795478368.114548289 wall 3.171 exit 0 loadavg_before 14.45 loadavg_after 14.45 gpumem_ba
+18:59:28 A_S6 rabmo r1: start
+18:59:31 A_S6 rabmo r1: start 1795478368.479577505 end 1795478371.749623464 wall 3.270 exit 0 loadavg_before 14.45 loadavg_after 13.77 gpumem_ba
+18:59:32 B_S6 rabmo r2: start
+18:59:35 B_S6 rabmo r2: start 1795478372.119057345 end 1795478375.331834526 wall 3.213 exit 0 loadavg_before 13.77 loadavg_after 13.79 gpumem_ba
+18:59:35 A_S6 rabmo r2: start
+18:59:38 A_S6 rabmo r2: start 1795478375.630748367 end 1795478378.640359209 wall 3.010 exit 0 loadavg_before 13.79 loadavg_after 13.79 gpumem_ba
+18:59:38 B_S6 rabmo r3: start
+18:59:42 B_S6 rabmo r3: start 1795478378.937049779 end 1795478382.068042042 wall 3.131 exit 0 loadavg_before 13.00 loadavg_after 13.00 gpumem_ba
+18:59:42 A_S6 rabmo r3: start
+18:59:45 A_S6 rabmo r3: start 1795478382.426057210 end 1795478385.610412278 wall 3.184 exit 0 loadavg_before 13.00 loadavg_after 12.44 gpumem_ba
+18:59:46 B_S4 chs_5000 r1: start
+18:59:49 B_S4 chs_5000 r1: start 1795478386.168485621 end 1795478389.643509239 wall 3.475 exit 0 loadavg_before 12.44 loadavg_after 12.81 gpumem_ba
+18:59:49 A_S4 chs_5000 r1: start
+18:59:53 A_S4 chs_5000 r1: start 1795478389.970076851 end 1795478393.244651530 wall 3.275 exit 0 loadavg_before 12.81 loadavg_after 12.81 gpumem_ba
+18:59:53 B_S4 chs_5000 r2: start
+18:59:56 B_S4 chs_5000 r2: start 1795478393.609988343 end 1795478396.735321787 wall 3.125 exit 0 loadavg_before 12.81 loadavg_after 12.50 gpumem_ba
+18:59:56 A_S4 chs_5000 r2: start
+19:00:00 A_S4 chs_5000 r2: start 1795478397.043790896 end 1795478399.895359169 wall 2.852 exit 0 loadavg_before 12.50 loadavg_after 12.70 gpumem_ba
+19:00:00 B_S4 chs_5000 r3: start
+19:00:03 B_S4 chs_5000 r3: start 1795478400.185364085 end 1795478403.484677788 wall 3.299 exit 0 loadavg_before 12.70 loadavg_after 12.70 gpumem_ba
+19:00:03 A_S4 chs_5000 r3: start
+19:00:06 A_S4 chs_5000 r3: start 1795478403.805296319 end 1795478406.713913191 wall 2.909 exit 0 loadavg_before 14.17 loadavg_after 14.17 gpumem_ba
+19:00:07 B_S4 vibra4 r1: start
+19:00:10 B_S4 vibra4 r1: start 1795478407.236173691 end 1795478409.953408178 wall 2.717 exit 0 loadavg_before 14.17 loadavg_after 14.80 gpumem_ba
+19:00:10 A_S4 vibra4 r1: start
+19:00:13 A_S4 vibra4 r1: start 1795478410.498440813 end 1795478413.091616171 wall 2.593 exit 0 loadavg_before 14.80 loadavg_after 14.80 gpumem_ba
+19:00:13 B_S4 vibra4 r2: start
+19:00:15 B_S4 vibra4 r2: start 1795478413.454054779 end 1795478415.785322317 wall 2.331 exit 0 loadavg_before 14.80 loadavg_after 14.57 gpumem_ba
+19:00:16 A_S4 vibra4 r2: start
+19:00:18 A_S4 vibra4 r2: start 1795478416.095471769 end 1795478418.475817483 wall 2.380 exit 0 loadavg_before 14.57 loadavg_after 14.57 gpumem_ba
+19:00:18 B_S4 vibra4 r3: start
+19:00:21 B_S4 vibra4 r3: start 1795478418.835984710 end 1795478421.162773759 wall 2.327 exit 0 loadavg_before 13.88 loadavg_after 13.88 gpumem_ba
+19:00:21 A_S4 vibra4 r3: start
+19:00:23 A_S4 vibra4 r3: start 1795478421.492129019 end 1795478423.811333856 wall 2.319 exit 0 loadavg_before 13.88 loadavg_after 13.49 gpumem_ba
+19:00:24 B_S6 e_moment_quadknap_17_100_0.5_2_2 r1: start
+19:00:26 B_S6 e_moment_quadknap_17_100_0.5_2_2 r1: start 1795478424.299165866 end 1795478426.440064504 wall 2.141 exit 0 loadavg_before 13.49 loadavg_after 13.49 gpumem_ba
+19:00:26 A_S6 e_moment_quadknap_17_100_0.5_2_2 r1: start
+19:00:28 A_S6 e_moment_quadknap_17_100_0.5_2_2 r1: start 1795478426.793560603 end 1795478428.605382770 wall 1.812 exit 0 loadavg_before 13.49 loadavg_after 13.49 gpumem_ba
+19:00:28 B_S6 e_moment_quadknap_17_100_0.5_2_2 r2: start
+19:00:30 B_S6 e_moment_quadknap_17_100_0.5_2_2 r2: start 1795478428.997187866 end 1795478430.762267947 wall 1.765 exit 0 loadavg_before 13.29 loadavg_after 13.29 gpumem_ba
+19:00:31 A_S6 e_moment_quadknap_17_100_0.5_2_2 r2: start
+19:00:33 A_S6 e_moment_quadknap_17_100_0.5_2_2 r2: start 1795478431.137884265 end 1795478432.911610167 wall 1.774 exit 0 loadavg_before 13.29 loadavg_after 13.29 gpumem_ba
+19:00:33 B_S6 e_moment_quadknap_17_100_0.5_2_2 r3: start
+19:00:35 B_S6 e_moment_quadknap_17_100_0.5_2_2 r3: start 1795478433.299520863 end 1795478435.056341895 wall 1.757 exit 0 loadavg_before 13.29 loadavg_after 12.63 gpumem_ba
+19:00:35 A_S6 e_moment_quadknap_17_100_0.5_2_2 r3: start
+19:00:37 A_S6 e_moment_quadknap_17_100_0.5_2_2 r3: start 1795478435.435931043 end 1795478437.254441956 wall 1.819 exit 0 loadavg_before 12.63 loadavg_after 12.63 gpumem_ba
+19:00:37 B_S6 taha1b r1: start
+19:00:39 B_S6 taha1b r1: start 1795478437.823653074 end 1795478439.112630782 wall 1.289 exit 0 loadavg_before 12.63 loadavg_after 12.82 gpumem_ba
+19:00:39 A_S6 taha1b r1: start
+19:00:40 A_S6 taha1b r1: start 1795478439.456864249 end 1795478440.686175426 wall 1.229 exit 0 loadavg_before 12.82 loadavg_after 12.82 gpumem_ba
+19:00:40 B_S6 taha1b r2: start
+19:00:42 B_S6 taha1b r2: start 1795478441.003423367 end 1795478442.202874353 wall 1.199 exit 0 loadavg_before 12.82 loadavg_after 12.82 gpumem_ba
+19:00:42 A_S6 taha1b r2: start
+19:00:43 A_S6 taha1b r2: start 1795478442.518765956 end 1795478443.667537654 wall 1.149 exit 0 loadavg_before 12.82 loadavg_after 12.82 gpumem_ba
+19:00:43 B_S6 taha1b r3: start
+19:00:45 B_S6 taha1b r3: start 1795478443.937354207 end 1795478445.138979622 wall 1.202 exit 0 loadavg_before 12.51 loadavg_after 12.51 gpumem_ba
+19:00:45 A_S6 taha1b r3: start
+19:00:46 A_S6 taha1b r3: start 1795478445.488891374 end 1795478446.640268988 wall 1.151 exit 0 loadavg_before 12.51 loadavg_after 12.51 gpumem_ba
+19:00:47 B_S6 hamming_8_3_4 r1: start
+19:00:48 B_S6 hamming_8_3_4 r1: start 1795478447.241663154 end 1795478447.939682147 wall 0.698 exit 0 loadavg_before 12.51 loadavg_after 12.51 gpumem_ba
+19:00:48 A_S6 hamming_8_3_4 r1: start
+19:00:49 A_S6 hamming_8_3_4 r1: start 1795478448.247987145 end 1795478448.954566737 wall 0.707 exit 0 loadavg_before 12.51 loadavg_after 12.07 gpumem_ba
+19:00:49 B_S6 hamming_8_3_4 r2: start
+19:00:50 B_S6 hamming_8_3_4 r2: start 1795478449.230623144 end 1795478449.862592830 wall 0.632 exit 0 loadavg_before 12.07 loadavg_after 12.07 gpumem_ba
+19:00:50 A_S6 hamming_8_3_4 r2: start
+19:00:50 A_S6 hamming_8_3_4 r2: start 1795478450.156771143 end 1795478450.784438294 wall 0.628 exit 0 loadavg_before 12.07 loadavg_after 12.07 gpumem_ba
+19:00:50 B_S6 hamming_8_3_4 r3: start
+19:00:51 B_S6 hamming_8_3_4 r3: start 1795478451.040145866 end 1795478451.681749745 wall 0.642 exit 0 loadavg_before 12.07 loadavg_after 12.07 gpumem_ba
+19:00:51 A_S6 hamming_8_3_4 r3: start
+19:00:52 A_S6 hamming_8_3_4 r3: start 1795478451.942691529 end 1795478452.576835807 wall 0.634 exit 0 loadavg_before 12.07 loadavg_after 12.07 gpumem_ba
+19:00:52 A_S8 ros_2000 r1: start
+19:00:53 A_S8 ros_2000 r1: start 1795478453.053763699 end 1795478453.731811485 wall 0.678 exit 0 loadavg_before 12.07 loadavg_after 12.07 gpumem_ba
+19:00:53 B_S8 ros_2000 r1: start
+19:00:54 B_S8 ros_2000 r1: start 1795478454.074947179 end 1795478454.785283076 wall 0.710 exit 0 loadavg_before 12.55 loadavg_after 12.55 gpumem_ba
+19:00:55 A_S8 ros_2000 r2: start
+19:00:55 A_S8 ros_2000 r2: start 1795478455.089159876 end 1795478455.707899149 wall 0.619 exit 0 loadavg_before 12.55 loadavg_after 12.55 gpumem_ba
+19:00:55 B_S8 ros_2000 r2: start
+19:00:56 B_S8 ros_2000 r2: start 1795478455.981279648 end 1795478456.629111331 wall 0.648 exit 0 loadavg_before 12.55 loadavg_after 12.55 gpumem_ba
+19:00:56 A_S8 ros_2000 r3: start
+19:00:57 A_S8 ros_2000 r3: start 1795478456.975842205 end 1795478457.584581099 wall 0.609 exit 0 loadavg_before 12.55 loadavg_after 12.55 gpumem_ba
+19:00:57 B_S8 ros_2000 r3: start
+19:00:58 B_S8 ros_2000 r3: start 1795478457.896776280 end 1795478458.526179413 wall 0.629 exit 0 loadavg_before 12.55 loadavg_after 12.55 gpumem_ba
+19:00:58 A_S6 neu1 r1: start
+19:00:59 A_S6 neu1 r1: start 1795478459.007577290 end 1795478459.411148118 wall 0.404 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_ba
+19:00:59 B_S6 neu1 r1: start
+19:01:00 B_S6 neu1 r1: start 1795478459.710528815 end 1795478460.089437308 wall 0.379 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_ba
+19:01:00 A_S6 neu1 r2: start
+19:01:00 A_S6 neu1 r2: start 1795478460.401604371 end 1795478460.704508420 wall 0.303 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_ba
+19:01:00 B_S6 neu1 r2: start
+19:01:01 B_S6 neu1 r2: start 1795478461.000748415 end 1795478461.307202870 wall 0.306 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_ba
+19:01:01 A_S6 neu1 r3: start
+19:01:02 A_S6 neu1 r3: start 1795478461.574908595 end 1795478461.879210051 wall 0.304 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_ba
+19:01:02 B_S6 neu1 r3: start
+19:01:02 B_S6 neu1 r3: start 1795478462.160286680 end 1795478462.462632505 wall 0.302 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_ba
+19:01:02 B_S6 neu2g r1: start
+19:01:03 B_S6 neu2g r1: start 1795478462.954572428 end 1795478463.305423617 wall 0.351 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_ba
+19:01:03 A_S6 neu2g r1: start
+19:01:04 A_S6 neu2g r1: start 1795478463.675384509 end 1795478464.014543791 wall 0.339 exit 0 loadavg_before 11.94 loadavg_after 11.87 gpumem_ba
+19:01:04 B_S6 neu2g r2: start
+19:01:04 B_S6 neu2g r2: start 1795478464.364850590 end 1795478464.660499782 wall 0.296 exit 0 loadavg_before 11.87 loadavg_after 11.87 gpumem_ba
+19:01:04 A_S6 neu2g r2: start
+19:01:05 A_S6 neu2g r2: start 1795478464.994532121 end 1795478465.280427438 wall 0.286 exit 0 loadavg_before 11.87 loadavg_after 11.87 gpumem_ba
+19:01:05 B_S6 neu2g r3: start
+19:01:06 B_S6 neu2g r3: start 1795478465.577447305 end 1795478465.869034725 wall 0.292 exit 0 loadavg_before 11.87 loadavg_after 11.87 gpumem_ba
+19:01:06 A_S6 neu2g r3: start
+19:01:06 A_S6 neu2g r3: start 1795478466.183786075 end 1795478466.471800992 wall 0.288 exit 0 loadavg_before 11.87 loadavg_after 11.87 gpumem_ba
+19:01:06 A_S4 neu1g r1: start
+19:01:07 A_S4 neu1g r1: start 1795478467.011234282 end 1795478467.342634909 wall 0.331 exit 0 loadavg_before 11.87 loadavg_after 11.87 gpumem_ba
+19:01:07 B_S4 neu1g r1: start
+19:01:08 B_S4 neu1g r1: start 1795478467.643905058 end 1795478467.978367721 wall 0.334 exit 0 loadavg_before 11.87 loadavg_after 11.87 gpumem_ba
+19:01:08 A_S4 neu1g r2: start
+19:01:08 A_S4 neu1g r2: start 1795478468.275368203 end 1795478468.553277419 wall 0.278 exit 0 loadavg_before 11.87 loadavg_after 11.87 gpumem_ba
+19:01:08 B_S4 neu1g r2: start
+19:01:09 B_S4 neu1g r2: start 1795478468.881070628 end 1795478469.158086391 wall 0.277 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:09 A_S4 neu1g r3: start
+19:01:09 A_S4 neu1g r3: start 1795478469.480669884 end 1795478469.761788782 wall 0.281 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:10 B_S4 neu1g r3: start
+19:01:10 B_S4 neu1g r3: start 1795478470.123081220 end 1795478470.399504259 wall 0.276 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:10 B_S8 neu3 r1: start
+19:01:11 B_S8 neu3 r1: start 1795478471.004524514 end 1795478471.229740727 wall 0.225 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:11 A_S8 neu3 r1: start
+19:01:11 A_S8 neu3 r1: start 1795478471.596857400 end 1795478471.826295324 wall 0.229 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:12 B_S8 neu3 r2: start
+19:01:12 B_S8 neu3 r2: start 1795478472.113565922 end 1795478472.314530375 wall 0.201 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:12 A_S8 neu3 r2: start
+19:01:12 A_S8 neu3 r2: start 1795478472.620515035 end 1795478472.821045696 wall 0.201 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:13 B_S8 neu3 r3: start
+19:01:13 B_S8 neu3 r3: start 1795478473.093167501 end 1795478473.289991257 wall 0.197 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+19:01:13 A_S8 neu3 r3: start
+19:01:13 A_S8 neu3 r3: start 1795478473.548861104 end 1795478473.748653345 wall 0.200 exit 0 loadavg_before 11.48 loadavg_after 11.48 gpumem_ba
+run_queue: job 63205909 done 2026-11-23T19:01:14-05:00 (174 runs)

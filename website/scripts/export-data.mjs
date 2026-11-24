@@ -1,20 +1,29 @@
 #!/usr/bin/env node
 // Converts the validated benchmark outputs into the website's data files. Run from website/: `npm run data`.
 //
-// Sources (read-only; paths relative to the repository root):
-//   results/plato75/analysis/plato75_analysis.json   the 75-instance analysis (bench/plato75/analyze.py, from checks_final/)
-//   results/plato75/analysis/plato75_runs.csv        every timed run with its independent check
-//   results/plato75/dimacs_audit/err6_in_cone/plato75_analysis.json   the err6 sensitivity analysis
+// The DIMACS error on this site (2026-11-24) is the checker's default: max_j |err_j| of the six DIMACS errors with
+// 1 + sum_i |b_i| (err1, err2) and 1 + sum_ij |C_ij| (err3, err4), Z = C - A*(y), recomputed from the original data
+// (tools/dimacs_check.py). Only results judged by it are exported.
+//
+// Sources (read-only; paths relative to the repository root). The 75-instance numbers come from the campaign's saved
+// solutions rechecked with the exact-sum checker (results/dimacs_checker_fix_2026-11-23/recheck/plato75; the same values
+// as the checker's current default) and the campaign's analysis rerun on them, unchanged (bench/plato75/analyze.py,
+// plato_page_compare.py); its views A_sum-D_sum are this site's views A-D:
+//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_analysis.json   the 75-instance analysis
+//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_runs.csv        every timed run with its check
+//   results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/err6_in_cone/plato75_analysis.json  the err6 sensitivity
+//   results/structured_direct_ipm/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
 //   results/plato_h200_final/summary_final.csv       the historical 73-instance campaign (bench/summarize_final.py)
 // Outputs:
 //   data/plato75.json, data/historical73.json          read by the pages (one source for every number on the site)
 //   public/data/*.json, public/data/*.csv, public/data/SHA256SUMS   the downloads offered on the site
 //
-// The analysis exports per-instance cells for views A-D and A_sum. The cells of B_sum, C_sum and D_sum are derived here
-// from the per-run records by the protocol's rule (bench/plato75/scoring.py, analyze.py: the median run by counted time;
-// solved iff the run ended normally within the limit and its recomputed max |DIMACS| <= the threshold). The same
-// derivation is applied to B, C and D and must reproduce the analysis's own cells exactly, and the derived B_sum-D_sum
-// cells must reproduce the analysis's view summaries; otherwise the script stops.
+// Every per-instance cell is derived here from the per-run records by the protocol's rule (bench/plato75/scoring.py,
+// analyze.py: the median run by counted time; view A: PLATO's flags from the DIMACS error; views B-D: solved iff the run
+// ended normally within the limit and its DIMACS error <= the threshold; GPU memory and RSS the largest over the runs).
+// The derived view-A cells must equal the analysis's A_sum cells, the derived B-D cells must reproduce the analysis's
+// B_sum-D_sum summaries, and the memory of every cell must equal the analysis's record of the same runs; otherwise the
+// script stops.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -24,10 +33,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, "..");
 const ROOT = path.resolve(WEB, "..");
 const P75 = path.join(ROOT, "results/plato75");
+const COR = path.join(ROOT, "results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected");
 const SRC = {
-  analysis: path.join(P75, "analysis/plato75_analysis.json"),
-  runs: path.join(P75, "analysis/plato75_runs.csv"),
-  err6: path.join(P75, "dimacs_audit/err6_in_cone/plato75_analysis.json"),
+  analysis: path.join(COR, "analysis/plato75_analysis.json"),
+  runs: path.join(COR, "analysis/plato75_runs.csv"),
+  err6: path.join(COR, "err6_in_cone/plato75_analysis.json"),
   hist: path.join(ROOT, "results/plato_h200_final/summary_final.csv"),
 };
 const PENALTY = 10800, SHIFT = 10, WALL_LIMIT = 4500;
@@ -63,16 +73,19 @@ const A = JSON.parse(fs.readFileSync(SRC.analysis, "utf8"));
 const E6 = JSON.parse(fs.readFileSync(SRC.err6, "utf8"));
 const runs = parseCSV(fs.readFileSync(SRC.runs, "utf8"));
 
+// the site's views: the analysis's sum-normalized views (A_sum-D_sum), named A-D
 const VIEWS = {
-  A: { title: "PLATO-style: each solver's default", threshold: null, norm: "node3", cusky: "S8", culorads: "L5" },
-  B: { title: "Accuracy-qualified at 1e-4", threshold: 1e-4, norm: "node3", cusky: "S4", culorads: "L4" },
-  C: { title: "Accuracy-qualified at 1e-6", threshold: 1e-6, norm: "node3", cusky: "S6", culorads: "L6" },
-  D: { title: "Accuracy-qualified at 1e-8", threshold: 1e-8, norm: "node3", cusky: "S8D", culorads: "L8" },
-  A_sum: { title: "PLATO-style, sum-normalized errors", threshold: null, norm: "sum", cusky: "S8", culorads: "L5" },
-  B_sum: { title: "1e-4, sum-normalized errors", threshold: 1e-4, norm: "sum", cusky: "S4", culorads: "L4" },
-  C_sum: { title: "1e-6, sum-normalized errors", threshold: 1e-6, norm: "sum", cusky: "S6", culorads: "L6" },
-  D_sum: { title: "1e-8, sum-normalized errors", threshold: 1e-8, norm: "sum", cusky: "S8D", culorads: "L8" },
+  A: { src: "A_sum", mem: "A", title: "PLATO-style: each solver's default", threshold: null, cusky: "S8", culorads: "L5" },
+  B: { src: "B_sum", mem: "B", title: "Accuracy-qualified at 1e-4", threshold: 1e-4, cusky: "S4", culorads: "L4" },
+  C: { src: "C_sum", mem: "C", title: "Accuracy-qualified at 1e-6", threshold: 1e-6, cusky: "S6", culorads: "L6" },
+  D: { src: "D_sum", mem: "D", title: "Accuracy-qualified at 1e-8", threshold: 1e-8, cusky: "S8D", culorads: "L8" },
 };
+for (const [v, d] of Object.entries(VIEWS)) {
+  const s = A.views[d.src];
+  if (s.normalization !== "sum" || s.cusky_config !== d.cusky || s.culorads_config !== d.culorads || s.threshold !== d.threshold)
+    fail(`view ${v}: the analysis's ${d.src} is ${s.normalization}, ${s.cusky_config}/${s.culorads_config}, ${s.threshold}`);
+}
+const DIMACS_ERROR = "max_j |err_j| of the six DIMACS errors, err1 and err2 divided by 1 + sum_i |b_i|, err3 and err4 by 1 + sum_ij |C_ij| (the full symmetric matrices), with Z = C - A*(y), recomputed from the original problem data (tools/dimacs_check.py)";
 const CONFIGS = {
   S8: { solver: "cuSKY", tolerance: "1e-8 (BRISK's default)", options: "-mixed 0" },
   S8D: { solver: "cuSKY", tolerance: "1e-8 (BRISK's default)", options: "-mixed 0", note: "S8 re-run next to L8 on one GPU; deterministic, its solution is S8's" },
@@ -98,94 +111,83 @@ function failed(cfg, r) {
   if (CONFIGS[cfg].solver === "cuSKY") return ![0, 10, 13, 14, 15].includes(ex);
   return ex !== 0 || r.status !== "Problem Solved";
 }
+// PLATO's flag of one result (bench/plato75/scoring.py plato_flag): "" accurate, a > 1e-4, f > 1e-2 or failed, t time-out
+function platoFlag(e, bad, tout) {
+  if (tout) return "t";
+  if (bad || e == null || !Number.isFinite(e) || e > 1e-2) return "f";
+  return e > 1e-4 ? "a" : "";
+}
 // timekey: "inner_wall_s" (end to end, the primary) or "solver_time_s" (reported); the median run is chosen separately
 // for each time measure, as analyze.py's cell() does
-function deriveCell(cfg, inst, thr, norm, timekey = "inner_wall_s") {
+function deriveCell(cfg, inst, thr, timekey = "inner_wall_s") {
   const rs = byCfg.get(cfg + "|" + inst) || [];
   if (!rs.length) return null;
   const per = rs.map((r) => {
-    const valid = r.check_valid === "True";
-    const e = valid ? num(norm === "node3" ? r.max_dimacs_official : r.max_dimacs_sum) : null;
+    const e = r.check_valid === "True" ? num(r.max_dimacs_sum) : null;
     const t = num(r[timekey]) ?? num(r.wall_s);
-    const ok = !timedOut(r) && !failed(cfg, r) && e != null && Number.isFinite(e) && e <= thr;
-    return { r, e, t, ok, flag: ok ? "ok" : timedOut(r) ? "t" : "unsolved", counted: ok ? t : PENALTY };
+    let flag, counted;
+    if (thr == null) {
+      flag = platoFlag(e, failed(cfg, r), timedOut(r)); counted = flag === "f" || flag === "t" ? PENALTY : t;
+    } else {
+      const ok = !timedOut(r) && !failed(cfg, r) && e != null && Number.isFinite(e) && e <= thr;
+      flag = ok ? "ok" : timedOut(r) ? "t" : "unsolved"; counted = ok ? t : PENALTY;
+    }
+    return { r, e, t, flag, counted };
   });
   per.sort((a, b) => a.counted - b.counted || (a.t ?? 1e18) - (b.t ?? 1e18));
   const m = per[Math.floor(per.length / 2)];
-  return { time: m.counted, raw: m.t, flag: m.flag, err: m.e, mem: num(m.r.gpumem_used_mib), runs: per.length, status: m.r.status, repeat: m.r.repeat };
-}
-function deriveBoth(cfg, inst, thr, norm) {
-  const e = deriveCell(cfg, inst, thr, norm), r = deriveCell(cfg, inst, thr, norm, "solver_time_s");
-  return e && { ...e, reported: r.time, reportedRaw: r.raw };
+  const mx = (k) => Math.max(...per.map((x) => num(x.r[k]) || 0));
+  return { time: m.counted, raw: m.t, flag: m.flag, err: m.e, mem: mx("gpumem_used_mib"), rssKB: mx("max_rss_kb"), runs: per.length,
+           status: m.r.status, iters: num(m.r.iterations), repeat: m.r.repeat };
 }
 
 const SOLVERS = { cusky: "cuSKY", culorads: "cuLoRADS" };
-const cellFields = (x, v, s) => ({
-  time: x[`${v}_${s}_time`], raw: x[`${v}_${s}_raw_time`], flag: x[`${v}_${s}_flag`], err: x[`${v}_${s}_maxerr`],
-  mem: x[`${v}_${s}_gpumem_mib`], rssMiB: x[`${v}_${s}_rss_kb`] != null ? round(x[`${v}_${s}_rss_kb`] / 1024, 5) : null,
-  iters: x[`${v}_${s}_iterations`], runs: x[`${v}_${s}_runs`], status: x[`${v}_${s}_status`],
-  reported: x[`${v}_${s}_reported_time`], reportedRaw: x[`${v}_${s}_reported_raw_time`], objErr: x[`${v}_${s}_objerr`],
-});
-
 let checked = 0;
-// the norms the two normalizations divide by, from the checker's record of each instance (checks_final/S8)
-const normsOf = (inst) => {
-  const f = path.join(P75, "checks_final/S8", inst + ".json");
-  const n = JSON.parse(fs.readFileSync(f, "utf8")).problem_summary;
-  return { bMax: n.b_max, bSum: n.b_1, cMax: n.C_max, cSum: n.C_1 };
-};
 const instances = A.instances.map((x) => {
   const cells = {};
-  for (const v of Object.keys(VIEWS)) {
+  for (const [v, d] of Object.entries(VIEWS)) {
     cells[v] = {};
     for (const s of Object.keys(SOLVERS)) {
-      if (x[`${v}_${s}_time`] !== undefined) {
-        cells[v][s] = cellFields(x, v, s);
-        if (VIEWS[v].threshold != null) {        // B, C, D: the derivation must reproduce the analysis
-          const d = deriveBoth(VIEWS[v][s], x.instance, VIEWS[v].threshold, VIEWS[v].norm);
-          const c = cells[v][s];
-          if (!d || d.flag !== c.flag || !close(d.time, c.time) || !close(d.raw, c.raw) || !close(d.err ?? NaN, c.err ?? NaN) && !(d.err == null && c.err == null)
-              || !close(d.reported, c.reported) || !close(d.reportedRaw, c.reportedRaw))
-            fail(`derived cell differs from the analysis: ${x.instance} ${v} ${s}: ${JSON.stringify(d)} vs ${JSON.stringify(c)}`);
-          checked++;
-        }
-      } else {
-        const d = deriveBoth(VIEWS[v][s], x.instance, VIEWS[v].threshold, VIEWS[v].norm);
-        cells[v][s] = d && { time: d.time, raw: d.raw, flag: d.flag, err: d.err, mem: d.mem, runs: d.runs, status: d.status,
-                             reported: d.reported, reportedRaw: d.reportedRaw, derived: true };
+      const e = deriveCell(d[s], x.instance, d.threshold), r = deriveCell(d[s], x.instance, d.threshold, "solver_time_s");
+      if (!e) fail(`no runs: ${x.instance} ${v} ${s}`);
+      const c = { time: e.time, raw: e.raw, flag: e.flag, err: e.err, mem: e.mem, rssMiB: round(e.rssKB / 1024, 5), iters: e.iters, runs: e.runs,
+                  status: e.status, reported: r.time, reportedRaw: r.raw };
+      // the largest memory over the runs does not depend on the normalization: the analysis's record of the same runs
+      if (!close(c.mem, x[`${d.mem}_${s}_gpumem_mib`]) || !close(e.rssKB, x[`${d.mem}_${s}_rss_kb`]))
+        fail(`memory differs from the analysis: ${x.instance} ${v} ${s}: ${c.mem} MiB, ${e.rssKB} kB vs ${x[`${d.mem}_${s}_gpumem_mib`]}, ${x[`${d.mem}_${s}_rss_kb`]}`);
+      if (d.threshold == null) {      // view A: the analysis's own A_sum cells
+        const p = `${d.src}_${s}_`;
+        if (c.flag !== x[p + "flag"] || !close(c.time, x[p + "time"]) || !close(c.raw, x[p + "raw_time"]) || !(close(c.err, x[p + "maxerr"]) || (c.err == null && x[p + "maxerr"] == null))
+            || c.runs !== x[p + "runs"] || !close(c.reported, x[p + "reported_time"]) || !close(c.reportedRaw, x[p + "reported_raw_time"]))
+          fail(`derived cell differs from the analysis: ${x.instance} ${v} ${s}: ${JSON.stringify(c)}`);
+        checked++;
       }
+      cells[v][s] = c;
     }
   }
   return {
     instance: x.instance, family: x.family, m: x.m, nMax: x.psd_max, nSum: x.psd_sum, blocks: x.psd_blocks, lp: x.lp_size,
     format: x.input_format === "sdpa" ? "SDPA (.dat-s)" : x.input_format === "sedumi" ? "SeDuMi (.mat)" : x.input_format,
     reference: { objective: x.reference_objective_brisk, status: x.reference_status, agreement: x.reference_agreement },
-    norms: normsOf(x.instance),
     cells,
   };
 });
 
-// the derived B_sum-D_sum cells must reproduce the analysis's view summaries
-for (const v of ["B_sum", "C_sum", "D_sum"]) {
-  const s = A.views[v];
+// the derived cells must reproduce the analysis's view summaries (counts, SGMs over both time measures)
+for (const [v, d] of Object.entries(VIEWS)) {
+  const s = A.views[d.src];
   for (const k of Object.keys(SOLVERS)) {
-    const ts = instances.map((i) => i.cells[v][k].time);
-    const solved = instances.filter((i) => i.cells[v][k].flag === "ok").length;
-    const g = sgm(ts);
-    if (solved !== s[`${k}_solved`] || !close(g, s[`${k}_sgm10`], 1e-9))
-      fail(`${v} ${k}: derived solved ${solved}, SGM ${g} vs the analysis ${s[`${k}_solved`]}, ${s[`${k}_sgm10`]}`);
-    const gr = sgm(instances.map((i) => i.cells[v][k].reported));
-    if (!close(gr, s[`${k}_sgm10_reported`], 1e-9)) fail(`${v} ${k}: derived reported-time SGM ${gr} vs the analysis ${s[`${k}_sgm10_reported`]}`);
+    const g = sgm(instances.map((i) => i.cells[v][k].time)), gr = sgm(instances.map((i) => i.cells[v][k].reported));
+    if (!close(g, s[`${k}_sgm10`], 1e-9) || !close(gr, s[`${k}_sgm10_reported`], 1e-9)) fail(`${v} ${k}: SGMs ${g}, ${gr} vs the analysis ${s[`${k}_sgm10`]}, ${s[`${k}_sgm10_reported`]}`);
+    const flags = {}; for (const i of instances) flags[i.cells[v][k].flag] = (flags[i.cells[v][k].flag] || 0) + 1;
+    for (const [fl, n] of Object.entries(s[`${k}_flags`])) if (flags[fl] !== n) fail(`${v} ${k}: ${flags[fl]} cells flagged "${fl}", the analysis ${n}`);
+    if (d.threshold != null && flags.ok !== s[`${k}_solved`]) fail(`${v} ${k}: derived solved ${flags.ok} vs the analysis ${s[`${k}_solved`]}`);
+    checked++;
   }
 }
-// and every view's SGMs must follow from the exported cells
-for (const v of Object.keys(VIEWS)) for (const k of Object.keys(SOLVERS)) {
-  const g = sgm(instances.map((i) => i.cells[v][k].time));
-  if (!close(g, A.views[v][`${k}_sgm10`], 1e-9)) fail(`${v} ${k}: SGM from the cells ${g} vs the analysis ${A.views[v][`${k}_sgm10`]}`);
-}
 
-const pickView = (s) => ({
-  key: s.key, title: s.title, threshold: s.threshold, normalization: s.normalization === "official" ? "node3" : "sum",
+const pickView = (s, v) => ({
+  key: v, title: VIEWS[v].title, threshold: s.threshold,
   configs: { cusky: s.cusky_config, culorads: s.culorads_config },
   sgm: { cusky: s.cusky_sgm10, culorads: s.culorads_sgm10 }, sgmReported: { cusky: s.cusky_sgm10_reported, culorads: s.culorads_sgm10_reported },
   sgmRatio: s.culorads_sgm10 / s.cusky_sgm10, sgmRatioReported: s.culorads_sgm10_reported / s.cusky_sgm10_reported,
@@ -202,15 +204,19 @@ const pickView = (s) => ({
               medianSpeedup: s.reported_median_speedup_cusky_over_culorads },
   families: s.families,
 });
-const views = Object.fromEntries(Object.keys(VIEWS).map((v) => [v, pickView(A.views[v])]));
-const sens = Object.fromEntries(Object.keys(VIEWS).map((v) => [v, {
-  sgm: { cusky: E6.views[v].cusky_sgm10, culorads: E6.views[v].culorads_sgm10 },
-  solved: { cusky: E6.views[v].cusky_solved ?? null, culorads: E6.views[v].culorads_solved ?? null },
-  flags: { cusky: E6.views[v].cusky_flags ?? null, culorads: E6.views[v].culorads_flags ?? null },
+const views = Object.fromEntries(Object.keys(VIEWS).map((v) => [v, pickView(A.views[VIEWS[v].src], v)]));
+const sens = Object.fromEntries(Object.entries(VIEWS).map(([v, d]) => [v, {
+  sgm: { cusky: E6.views[d.src].cusky_sgm10, culorads: E6.views[d.src].culorads_sgm10 },
+  solved: { cusky: E6.views[d.src].cusky_solved ?? null, culorads: E6.views[d.src].culorads_solved ?? null },
+  flags: { cusky: E6.views[d.src].cusky_flags ?? null, culorads: E6.views[d.src].culorads_flags ?? null },
 }]));
+// each solver's best configuration per instance (the analysis's oracle), judged by the DIMACS error
+const oracle = Object.fromEntries(Object.entries(A.oracle).filter(([k, o]) => o.normalization === "sum").map(([k, o]) => [String(o.threshold),
+  { threshold: o.threshold, instances: o.instances, cuSKY_sgm10: o.cuSKY_sgm10, cuLoRADS_sgm10: o.cuLoRADS_sgm10, cuSKY_solved: o.cuSKY_solved, cuLoRADS_solved: o.cuLoRADS_solved }]));
+if (Object.keys(oracle).length !== 3) fail(`oracle: ${Object.keys(oracle)}`);
 
 // our cuLoRADS times (H200, L5, the solver's reported time) against PLATO's published B200 times
-const PCMP = path.join(P75, "analysis/plato_page_compare.csv");
+const PCMP = path.join(COR, "analysis/plato_page_compare.csv");
 const pc = parseCSV(fs.readFileSync(PCMP, "utf8")).filter((r) => num(r.plato_culorads_time) >= 1 && num(r.our_L5_reported) != null && num(r.ratio_ours_over_plato) != null);
 const pr = pc.map((r) => num(r.ratio_ours_over_plato)).sort((a, b) => a - b);
 const q = (p) => { const x = (pr.length - 1) * p, lo = Math.floor(x), hi = Math.ceil(x); return pr[lo] + (pr[hi] - pr[lo]) * (x - lo); };
@@ -232,14 +238,15 @@ const plato75 = {
   rules: {
     shift: SHIFT, penalty: PENALTY, solverTimeLimit: 3600, wallLimit: WALL_LIMIT, repeatBelowS: 60,
     cell: "the median run: of three runs when the first took under 60 s, otherwise the single run",
-    flags: { "": "accurate (max DIMACS error <= 1e-4)", a: "max DIMACS error > 1e-4: counts its time", f: "max DIMACS error > 1e-2 or a failed run: 10,800 s", t: "time-out: 10,800 s" },
+    flags: { "": "accurate (DIMACS error <= 1e-4)", a: "DIMACS error > 1e-4: counts its time", f: "DIMACS error > 1e-2 or a failed run: 10,800 s", t: "time-out: 10,800 s" },
+    dimacsError: DIMACS_ERROR,
   },
   configs: CONFIGS, views, sensitivityErr6InCone: sens, platoPage,
-  oracle: A.oracle, breakdown: A.cusky_breakdown, optionalS8p: A.optional_S8p,
+  oracle, breakdown: A.cusky_breakdown,
   audits: { gpuHours: A.audits.gpu_hours_by_solver, determinismMismatches: A.audits.cusky_determinism_mismatches, dualScale: A.audits.culorads_dual_scale_consistency, runsPerConfig: A.audits.runs_per_config },
   instances,
   source: Object.fromEntries(["analysis", "runs", "err6", "pagecmp"].map((k) => [k, { file: rel(SRC[k]), sha256: sha256(SRC[k]) }])),
-  checks: { derivedCellsMatchingAnalysis: checked, note: "B-D cells re-derived from the runs equal the analysis's; B_sum-D_sum summaries reproduced" },
+  checks: { derivedCellsMatchingAnalysis: checked, note: "cells derived from the runs: view A equal to the analysis's cells, views B-D reproducing its summaries; every cell's memory equal to its record" },
 };
 
 // ------------------------------------------------------------------------------------- historical 73 instances
@@ -274,7 +281,7 @@ const historical73 = {
   dates: "2026-11-13 20:23 to 2026-11-14 02:22",
   hardware: { gpu: "one NVIDIA H200 (141 GB)", host: "12 cores of an Intel Xeon Platinum 8480CL on the GPU's NUMA node; both solvers on the same node and cores" },
   solvers: { brisk: { name: "BRISK 1.6.5", build: "bin/brisk-ref-b6, its default flags (CPU)" }, cusky: { name: "cuSKY", build: "bin/cusky-b33 with -mixed 0", environment: CUSKY_ENV } },
-  rules: { shift: SHIFT, time: "the median of 2 or 3 runs; sums and SGMs over all 73 instances (no penalties)", errors: "the largest DIMACS error with BRISK's (sum) normalization", missing: "prob_2_4_0 and prob_2_4_1 (then only MATLAB generators)" },
+  rules: { shift: SHIFT, time: "the median of 2 or 3 runs; sums and SGMs over all 73 instances (no penalties)", errors: "the DIMACS error as the solvers print it (1 + sum|b_i|, 1 + sum|C_ij|)", missing: "prob_2_4_0 and prob_2_4_1 (then only MATLAB generators)" },
   settings, unavailable: ["1e-4 (not run in this campaign)", "GPU memory (not recorded in this campaign)"],
   source: { file: rel(SRC.hist), sha256: sha256(SRC.hist) },
 };
@@ -291,7 +298,7 @@ const toCSV = (head, rows) => [head.join(","), ...rows.map((r) => head.map((h) =
 const flat = [];
 for (const i of instances) for (const v of Object.keys(VIEWS)) {
   const row = { instance: i.instance, family: i.family, m: i.m, n_max: i.nMax, n_sum: i.nSum, psd_blocks: i.blocks, lp_size: i.lp, view: v,
-                threshold: VIEWS[v].threshold ?? "", normalization: VIEWS[v].norm };
+                threshold: VIEWS[v].threshold ?? "" };
   for (const s of Object.keys(SOLVERS)) {
     const c = i.cells[v][s] || {};
     Object.assign(row, { [`${s}_config`]: VIEWS[v][s], [`${s}_counted_time_s`]: c.time, [`${s}_time_s`]: c.raw, [`${s}_reported_time_s`]: c.reportedRaw,
@@ -303,10 +310,75 @@ fs.writeFileSync(path.join(WEB, "public/data/plato75_instances.csv"), toCSV(Obje
 fs.writeFileSync(path.join(WEB, "public/data/plato75.json"), JSON.stringify({ ...generated, ...plato75 }, null, 1));
 const hflat = [];
 for (const [k, s] of Object.entries(settings)) for (const r of s.rows)
-  hflat.push({ accuracy: k, instance: r.instance, family: r.family, brisk_time_s: r.brisk.time, brisk_status: r.brisk.status, brisk_max_dimacs_sum: r.brisk.err,
-               brisk_runs: r.brisk.runs, cusky_time_s: r.cusky.time, cusky_status: r.cusky.status, cusky_max_dimacs_sum: r.cusky.err, cusky_runs: r.cusky.runs, note: r.note });
+  hflat.push({ accuracy: k, instance: r.instance, family: r.family, brisk_time_s: r.brisk.time, brisk_status: r.brisk.status, brisk_max_dimacs: r.brisk.err,
+               brisk_runs: r.brisk.runs, cusky_time_s: r.cusky.time, cusky_status: r.cusky.status, cusky_max_dimacs: r.cusky.err, cusky_runs: r.cusky.runs, note: r.note });
 fs.writeFileSync(path.join(WEB, "public/data/historical73_instances.csv"), toCSV(Object.keys(hflat[0]), hflat));
 fs.writeFileSync(path.join(WEB, "public/data/historical73.json"), JSON.stringify({ ...generated, ...historical73 }, null, 1));
-const outs = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json"];
+// ------------------------------------------- the structured Direct-IPM A/B campaign: PLATO75 rows ONLY (never the trajectory SDPs)
+const SDI = path.join(ROOT, "results/structured_direct_ipm");
+SRC.structCells = path.join(SDI, "cells.csv"); SRC.structSummary = path.join(SDI, "summary.json"); SRC.structBuilds = path.join(SDI, "builds.json");
+const scellsAll = parseCSV(fs.readFileSync(SRC.structCells, "utf8"));
+const scells = scellsAll.filter((r) => r.set === "plato");
+for (const r of scells) if (/push/i.test(r.name) || /push/i.test(r.input) || /spot_horizons/i.test(r.input)) fail(`a trajectory SDP among the PLATO rows: ${r.name}`);
+const instSet = new Set(instances.map((i) => i.instance));
+for (const r of scells) if (!instSet.has(r.name)) fail(`structured: not a PLATO75 instance: ${r.name}`);
+if (new Set(scells.map((r) => r.name)).size !== 75) fail(`structured: ${new Set(scells.map((r) => r.name)).size} PLATO instances, expected 75`);
+const ssum = JSON.parse(fs.readFileSync(SRC.structSummary, "utf8")).summary.filter((x) => x.set === "plato");
+const B_ = (v) => v === "True";
+const sinst = {};
+for (const r of scells) {
+  ((sinst[r.name] ??= {})[r.tol] ??= {})[r.arm] = {
+    attempted: B_(r.attempted), time: round(num(r.time_s)), solver: round(num(r.solver_time_s)), runs: num(r.nrep), ended: B_(r.ended_normally),
+    status: r.status || null, err: num(r.max_sum), qualified: B_(r.qualified_sum),
+    chain: B_(r.struct_found), order: B_(r.order_taken), gpu: num(r.gpu_factorizations) || 0, rssGB: round(num(r.peak_rss_gb), 4), gpuMiB: num(r.gpumem_peak_mib), iters: num(r.iterations),
+  };
+}
+// qualified = ended normally and DIMACS error (the sum-normalized max, the analysis's max_sum / qualified_sum) <= t.
+// The summary's counts and SGMs recomputed here from the cells (the protocol's rules), and compared
+for (const x of ssum) {
+  const rows = scells.filter((r) => r.tol === x.tol && r.arm === x.arm && B_(r.attempted));
+  const q = rows.filter((r) => B_(r.qualified_sum)).length;
+  if (q !== x.qualified_sum) fail(`structured: ${x.tol} ${x.arm}: ${q} qualified in the cells, ${x.qualified_sum} in the summary`);
+  for (const r of rows) {
+    const t = { S4: 1e-4, S6: 1e-6, S8: 1e-8 }[r.tol], e = num(r.max_sum);
+    if (B_(r.qualified_sum) !== (B_(r.ended_normally) && e != null && e <= t)) fail(`structured: ${r.name} ${r.tol} ${r.arm}: qualified ${r.qualified_sum} vs error ${e}`);
+  }
+  const g = sgm(rows.map((r) => (B_(r.qualified_sum) ? num(r.time_s) : PENALTY)));
+  if (!close(g, x.sgm10_sum, 1e-9)) fail(`structured: ${x.tol} ${x.arm}: SGM10 ${g} vs ${x.sgm10_sum}`);
+  const other = (nm) => scells.find((r) => r.tol === x.tol && r.arm === (x.arm === "A" ? "B" : "A") && r.name === nm);
+  const both = rows.filter((r) => B_(r.qualified_sum) && B_((other(r.name) || {}).qualified_sum));
+  if (both.length !== x.common_feasible_sum || !close(both.length ? sgm(both.map((r) => num(r.time_s))) : null, x.common_feasible_sgm10_sum, 1e-9))
+    fail(`structured: ${x.tol} ${x.arm}: common-feasible ${both.length} vs ${x.common_feasible_sum}`);
+}
+const ssumOut = ssum.map((x) => ({
+  tol: x.tol, arm: x.arm, planned: x.planned, attempted: x.attempted, missing: x.missing, ended_normally: x.ended_normally, direct_only_failures: x.direct_only_failures,
+  timeouts: x.timeouts, median_time_s: x.median_time_s, qualified: x.qualified_sum, sgm10: x.sgm10_sum, common_feasible: x.common_feasible_sum,
+  common_feasible_sgm10: x.common_feasible_sgm10_sum, chain_found: x.chain_found, order_taken: x.order_taken, gpu_factorized: x.gpu_factorized,
+  median_peak_rss_gb: x.median_peak_rss_gb, max_gpumem_peak_mib: x.max_gpumem_peak_mib,
+}));
+const sbuilds = fs.existsSync(SRC.structBuilds) ? JSON.parse(fs.readFileSync(SRC.structBuilds, "utf8")) : null;
+const structured75 = {
+  title: "The structured Direct-IPM path on PLATO75: baseline (A, the path off) against improved (B, CUSKY_STRUCT=1)",
+  build: sbuilds ? { tag: sbuilds.campaign_build.tag, sha256: sbuilds.campaign_build.sha256 } : null,
+  hardware: { gpu: "one NVIDIA H200 (141 GB)", host: "12 cores on the GPU's NUMA node; both arms of a cell on the same GPU, one after the other" },
+  rules: { shift: SHIFT, penalty: PENALTY, solverTimeLimit: 3600, wallLimit: WALL_LIMIT,
+           cell: "the median wall time of 1 run, or of 3 when the first took less than 60 s; qualified at t when the run ended normally and its DIMACS error <= t",
+           dimacsError: DIMACS_ERROR },
+  summary: ssumOut,
+  instances: Object.entries(sinst).sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => ({ instance: k, family: (instances.find((i) => i.instance === k) || {}).family, cells: v })),
+  source: { cells: { file: rel(SRC.structCells), sha256: sha256(SRC.structCells) }, summary: { file: rel(SRC.structSummary), sha256: sha256(SRC.structSummary) } },
+};
+fs.writeFileSync(path.join(WEB, "data/structured75.json"), JSON.stringify({ ...generated, ...structured75 }));
+const sflat = [];
+for (const i of structured75.instances) for (const t of ["S4", "S6", "S8"]) for (const a of ["A", "B"]) {
+  const c = (i.cells[t] || {})[a]; if (!c) continue;
+  sflat.push({ instance: i.instance, family: i.family, tolerance: t, arm: a, time_s: c.time, solver_time_s: c.solver, runs: c.runs, ended_normally: c.ended, status: c.status,
+               max_dimacs: c.err, qualified: c.qualified, chain_found: c.chain, structured_order: c.order,
+               gpu_factorizations: c.gpu, peak_rss_gb: c.rssGB, gpu_mem_mib: c.gpuMiB, iterations: c.iters });
+}
+fs.writeFileSync(path.join(WEB, "public/data/structured75_instances.csv"), toCSV(Object.keys(sflat[0]), sflat));
+fs.writeFileSync(path.join(WEB, "public/data/structured75.json"), JSON.stringify({ ...generated, ...structured75 }, null, 1));
+
+const outs = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "structured75_instances.csv", "structured75.json"];
 fs.writeFileSync(path.join(WEB, "public/data/SHA256SUMS"), outs.map((f) => `${sha256(path.join(WEB, "public/data", f))}  ${f}`).join("\n") + "\n");
-console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells equal the analysis's), 73 historical instances x 2 settings; wrote data/ and public/data/`);
+console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells and summaries checked against the analysis), 73 historical instances x 2 settings; wrote data/ and public/data/`);

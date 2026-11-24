@@ -5,7 +5,7 @@ export type SearchEntry = { title: string; href: string; group: string; text: st
 const PAGES: SearchEntry[] = [
   { title: "Home", href: "/", group: "Pages", text: "cuSKY overview GPU semidefinite programming results authors" },
   { title: "Features and architecture", href: "/features/", group: "Pages", text: "GPU Schur assembly factorization dense block algebra sparse-Z dispatch fallback architecture diagram presolve postsolve formats" },
-  { title: "Algorithmic scope", href: "/features/#scope", group: "Features", text: "direct IPM not matrix-free MFIPM PCG preconditioners hybrid future" },
+  { title: "Method", href: "/features/#method", group: "Features", text: "direct IPM Schur complement GPU FP64 structured path" },
   { title: "Architecture diagram", href: "/features/#architecture", group: "Features", text: "pipeline CPU GPU data movement Newton direction iteration" },
   { title: "Benchmark dashboard", href: "/benchmarks/", group: "Pages", text: "SGM cuLoRADS BRISK 75 instances 73 instances charts table export CSV JSON" },
   { title: "Benchmark methodology", href: "/benchmarks/#methodology", group: "Benchmarks", text: "shifted geometric mean shift penalty 10800 timeout DIMACS tolerance accuracy-qualified hardware" },
@@ -14,8 +14,8 @@ const PAGES: SearchEntry[] = [
   { title: "Example output", href: "/download/#example", group: "Get started", text: "theta3 control1 log expected output" },
   { title: "Research and citation", href: "/research/", group: "Pages", text: "SDP formulation direct IPM motivation GPU publications BibTeX cite BRISK" },
   { title: "Cite cuSKY", href: "/research/#cite", group: "Research", text: "BibTeX citation software CITATION.cff" },
-  { title: "About and team", href: "/about/", group: "Pages", text: "authors Yukuan Wei Shucheng Kang Haoran Sun Heng Yang Harvard Computational Robotics Group acknowledgments" },
-  { title: "FAQ", href: "/faq/", group: "Pages", text: "questions private repository release GPU memory deterministic normalization" },
+  { title: "About and team", href: "/about/", group: "Pages", text: "authors Yukuan Wei Shucheng Kang Haoran Sun Heng Yang Harvard SEAS Harvard University acknowledgments" },
+  { title: "FAQ", href: "/faq/", group: "Pages", text: "questions private repository release GPU memory deterministic DIMACS error" },
   { title: "Changelog", href: "/changelog/", group: "Pages", text: "history stages campaigns repository" },
   { title: "Documentation", href: "/docs/", group: "Pages", text: "documentation index" },
 ];

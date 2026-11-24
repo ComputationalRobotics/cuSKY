@@ -1,0 +1,6 @@
+cuSKY: dense Schur complement m = 135750 on NVIDIA H200 (device 0): 147.52 GB allocated, 1.6 of 150.1 GB free
+cuSKY asm: CUDA error out of memory at /n/home00/yukuanwei/cuSKY/gpu/cusky_asm.cu:163
+cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 135750, peak device memory in use 148.75 GB
+cuSKY summary: uploads 24 (1775.76 GB, 31.579 s, 56.2 GB/s; page-locking 5.017 s), device assemblies 0, mirror (and host copies) 1.088 s
+cuSKY summary: FP64 Cholesky 24 (0 failed) 475.949 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 1.501 s
+cuSKY summary: solves 143 calls / 225 columns 13.268 s, products 297 calls / 297 columns 19.331 s, triangular 0 0.000 s

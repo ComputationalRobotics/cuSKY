@@ -1,0 +1,1 @@
+exact_recheck: neu2.dat-s: CX -6.040186462107397e+02 (checker rel diff 0.0e+00), ||rp|| 1.981e-08 (checker 1.981e-08); native E 4.935e-09 (checker 4.934673479090971e-09), Rd 5.435e-11 (checker 5.435023591414623e-11, double bound 4.2e-12); recon E 4.917e-09; 0 s

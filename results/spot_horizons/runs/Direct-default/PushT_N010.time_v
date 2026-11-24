@@ -1,0 +1,24 @@
+Command exited with non-zero status 14
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 4500 env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,60,61,62,63,64,65,66,67 /n/home00/yukuanwei/cuSKY/bin/cusky-d9 /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N010.mat -threads 12 -v -timelimit 3600 -mixed 0 -x /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_solutions/Direct-default/PushT_N010.X -y /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_solutions/Direct-default/PushT_N010.y -z /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_solutions/Direct-default/PushT_N010.Zr"
+	User time (seconds): 900.07
+	System time (seconds): 5.61
+	Percent of CPU this job got: 687%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:11.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6563012
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2100998
+	Voluntary context switches: 89884
+	Involuntary context switches: 3292
+	Swaps: 0
+	File system inputs: 2576
+	File system outputs: 38240
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 14

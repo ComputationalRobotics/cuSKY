@@ -1,23 +1,28 @@
 // Facts used across the site, in one place. Sources: the repository's README.md, NOTICE and CITATION.cff, and the
 // group website (computationalrobotics.seas.harvard.edu, read 2026-11-16) for the authors' listed positions and links.
 
+// The repository was created as yukuan-wei/cuSKY and transferred to ComputationalRobotics/cuSKY (GitHub's notice on the
+// push of 2026-11-16: "This repository moved. Please use the new location"); the old URL redirects.
 export const REPO = {
-  url: "https://github.com/yukuan-wei/cuSKY",
-  ssh: "git@github.com:yukuan-wei/cuSKY.git",
-  https: "https://github.com/yukuan-wei/cuSKY.git",
+  url: "https://github.com/ComputationalRobotics/cuSKY",
+  ssh: "git@github.com:ComputationalRobotics/cuSKY.git",
+  https: "https://github.com/ComputationalRobotics/cuSKY.git",
   visibility: "private" as const,
   // the commit verified on GitHub on 2026-11-16 (git ls-remote = local HEAD; a fresh clone matched its tree)
   verifiedCommit: "d557558484f7328d0e597584f62f5d5466aa3159",
   verifiedOn: "2026-11-16",
 };
 
+// (2026-11-23: the group's name is not shown on the site; the affiliation is the school and the university, and the
+// group's website is linked as "research group website")
 export const GROUP = {
-  name: "Harvard Computational Robotics Group",
+  affiliation: "Harvard University",
+  linkLabel: "Research group website",
   school: "Harvard John A. Paulson School of Engineering and Applied Sciences",
   url: "https://computationalrobotics.seas.harvard.edu/",
   seas: "https://seas.harvard.edu/",
   address: "150 Western Ave, Allston, MA 02134", // the group website's footer
-  logo: { src: "/brand/computational-robotics-logo.jpg", width: 2286, height: 299, alt: "Computational Robotics, the Harvard Computational Robotics Group's logo" },
+  logo: { src: "/brand/computational-robotics-logo.jpg", width: 2286, height: 299, alt: "Computational Robotics logo" },
 };
 
 export type Author = { name: string; position?: string; link?: { href: string; label: string } };
@@ -51,7 +56,7 @@ export const BRISK = {
 };
 
 export const CULORADS = { name: "cuLoRADS", version: "1.1.0", repo: "https://github.com/COPT-Public/cuLoRADS" };
-export const PLATO = { name: "Mittelmann's sparse-SDP benchmark (PLATO)", url: "https://plato.asu.edu/ftp/sparse_sdp.html", node3: "https://plato.asu.edu/dimacs/node3.html" };
+export const PLATO = { name: "Mittelmann's sparse-SDP benchmark (PLATO)", url: "https://plato.asu.edu/ftp/sparse_sdp.html" };
 
 export const blob = (path: string) => `${REPO.url}/blob/main/${path}`;
 export const tree = (path: string) => `${REPO.url}/tree/main/${path}`;

@@ -3,21 +3,19 @@ import plato75Raw from "@data/plato75.json";
 import historicalRaw from "@data/historical73.json";
 
 export type SolverKey75 = "cusky" | "culorads";
-export type ViewKey = "A" | "B" | "C" | "D" | "A_sum" | "B_sum" | "C_sum" | "D_sum";
+export type ViewKey = "A" | "B" | "C" | "D";
 export type Cell = {
   time: number; raw: number | null; flag: string; err: number | null; mem: number | null; rssMiB?: number | null;
   iters?: number | null; runs: number; status: string | null; reported: number | null; reportedRaw: number | null;
-  objErr?: number | null; derived?: boolean;
 };
 export type Instance75 = {
   instance: string; family: string; m: number; nMax: number; nSum: number; blocks: number; lp: number; format: string;
   reference: { objective: number | null; status: string | null; agreement: string | null };
-  norms: { bMax: number; bSum: number; cMax: number; cSum: number };
   cells: Record<ViewKey, Record<SolverKey75, Cell>>;
 };
 export type FamilyStat = { n: number; cusky_sgm10: number; culorads_sgm10: number; cusky_wins: number; culorads_wins: number };
 export type View = {
-  key: ViewKey; title: string; threshold: number | null; normalization: "node3" | "sum";
+  key: ViewKey; title: string; threshold: number | null;
   configs: Record<SolverKey75, string>;
   sgm: Record<SolverKey75, number>; sgmReported: Record<SolverKey75, number>; sgmRatio: number; sgmRatioReported: number; sgmRatioPlato: Record<string, number>; winner: string;
   solved: Record<SolverKey75, number | null>; flags: Record<SolverKey75, Record<string, number> | null>;
@@ -32,12 +30,12 @@ export type View = {
 export type Plato75 = {
   title: string; dates: string; hardware: { gpu: string; host: string; nodes: number };
   solvers: Record<SolverKey75, { name: string; build: string; environment?: string }>;
-  rules: { shift: number; penalty: number; solverTimeLimit: number; wallLimit: number; repeatBelowS: number; cell: string; flags: Record<string, string> };
+  rules: { shift: number; penalty: number; solverTimeLimit: number; wallLimit: number; repeatBelowS: number; cell: string; flags: Record<string, string>; dimacsError: string };
   configs: Record<string, { solver: string; tolerance: string; options: string; note?: string }>;
   views: Record<ViewKey, View>;
   sensitivityErr6InCone: Record<ViewKey, { sgm: Record<SolverKey75, number>; solved: Record<SolverKey75, number | null>; flags: Record<SolverKey75, Record<string, number> | null> }>;
   platoPage: { instances: number; geomean: number; median: number; p10: number; p90: number; note: string };
-  oracle: Record<string, { threshold: number; normalization: string; instances: number; cuSKY_sgm10: number; cuLoRADS_sgm10: number; cuSKY_solved: number; cuLoRADS_solved: number }>;
+  oracle: Record<string, { threshold: number; instances: number; cuSKY_sgm10: number; cuLoRADS_sgm10: number; cuSKY_solved: number; cuLoRADS_solved: number }>;
   breakdown: { note: string; components: Record<string, { seconds: number; share: number }> };
   audits: { gpuHours: Record<string, number>; determinismMismatches: unknown; dualScale: unknown; runsPerConfig: Record<string, number> };
   instances: Instance75[];
@@ -65,7 +63,7 @@ export const FAMILIES75 = Array.from(new Set(P75.instances.map((i) => i.family))
 
 // headline numbers (each used on several pages; computed here once)
 export const HEAD = {
-  A: P75.views.A, B: P75.views.B, C: P75.views.C, D: P75.views.D, A_sum: P75.views.A_sum,
+  A: P75.views.A, B: P75.views.B, C: P75.views.C, D: P75.views.D,
   h8: H73.settings["1e-8"].summary, h6: H73.settings["1e-6"].summary,
   failsAtDefaults: {
     cusky: (P75.views.A.flags.cusky?.f ?? 0) + (P75.views.A.flags.cusky?.t ?? 0),

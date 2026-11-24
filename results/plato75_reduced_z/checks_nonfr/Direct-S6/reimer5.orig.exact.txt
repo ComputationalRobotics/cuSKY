@@ -1,0 +1,1 @@
+exact_recheck: reimer5.dat-s: CX -1.518351624567855e+01 (checker rel diff 2.1e-15), ||rp|| 1.084e-08 (checker 1.083e-08); native E 7.423e-04 (checker 0.0007422680736638198), Rd 1.868e-06 (checker 1.8675220640052716e-06, double bound 9.9e-14); recon E 6.818e-09; 1 s

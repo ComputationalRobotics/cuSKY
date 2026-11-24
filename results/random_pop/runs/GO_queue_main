@@ -1,0 +1,14 @@
+Pilot validated 2026-11-19 ~18:37 EST (n = 10 all groups; n = 20 groups done so far; n = 30 S4 scaled):
+- both formulations load in both solvers (SeDuMi .mat; cuSKY d8 BRISK reader, cuLoRADS 1.1.0 "Transposing A to match b")
+- conventions: cuSKY moment <C,X> and SOS f0 - <C,X> agree with f_local (n=10 S8: 1.8e-9 / 1.7e-8 relative); cuLoRADS
+  minimizes c'x (scaled n=10 L8 f = -500.44531 vs f_local -500.44532); alpha^4 conversion of the scaled variant checked
+- checker: dimacs_check.py on cuSKY X/y/Zr/Zn (SeDuMi x-vector format, native Z read) and cuLoRADS .out.mat; cuLoRADS dual
+  rescaling exact powers of ten, consistent with the log in all 15 checked runs; tightness.py rank / x_hat / f(x_hat)
+- logs and memory: nvidia-smi peak (n=30 moment 47,517 MiB for a 47.3 GB Schur complement), /usr/bin/time RSS, inner times
+- implementation and hardware: bin/cusky-d8 (sha 148170d8...), direct-only banner in all 103 cuSKY logs, no other engine,
+  no CPU fallback; NVIDIA H200 143,771 MiB, driver 610.57.04, AMD EPYC 9374F hosts (seas_gpu)
+- determinism: n=30 S4 verification log identical to the timed log (compare_logs.py)
+Found and handled: cuLoRADS prints "Problem Solved" even with its own errors far above tol (solver success redefined as
+its own printed errors <= phase2Tol); the near-limit pilot's first decision rule mistook the GPU assembly's designed
+out-of-memory fallback for a fatal error (corrected: nearlimit_decide.sh, GPU_FITS); n=10 cuSKY CPU-path runs are slow
+on some shared nodes (host threading; documented, diagnosed separately).

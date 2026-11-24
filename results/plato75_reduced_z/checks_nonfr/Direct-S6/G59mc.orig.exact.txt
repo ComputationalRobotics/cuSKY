@@ -1,0 +1,1 @@
+exact_recheck: G59mc.dat-s: CX -1.462463655188309e+04 (checker rel diff 1.0e-15), ||rp|| 3.603e-12 (checker 3.603e-12); native E 5.702e-07 (checker 5.701684442569577e-07), Rd 1.379e-12 (checker 1.379601928690636e-12, double bound 6.2e-13); recon E 5.702e-07; 22 s

@@ -1,0 +1,1 @@
+exact_recheck: vibra5.dat-s: CX -1.658822625176807e+02 (checker rel diff 0.0e+00), ||rp|| 2.864e-05 (checker 2.864e-05); native E 7.825e-05 (checker 7.825120168160251e-05), Rd 1.399e-12 (checker 1.4203983406679432e-12, double bound 1.2e-11); recon E 7.825e-05; 5 s

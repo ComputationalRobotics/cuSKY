@@ -1,0 +1,1 @@
+exact_recheck: chs_5000.dat-s: CX 4.927530837399617e-06 (checker rel diff 8.6e-16), ||rp|| 1.452e-06 (checker 1.452e-06); native E 5.003e-05 (checker 5.00278868350483e-05), Rd 2.328e-06 (checker 2.3277138554265465e-06, double bound 9.4e-14); recon E 2.171e-05; 30 s

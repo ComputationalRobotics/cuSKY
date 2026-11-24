@@ -1,0 +1,609 @@
+{
+ "inputs": [
+  {
+   "set": "plato",
+   "name": "1dc.1024",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/1dc.1024.dat-s",
+   "sha256": "7c20ea2b27200660aa6909cd05e9e9d5b35158e65cac83a823dfe4e581b32646",
+   "bytes": 11635423
+  },
+  {
+   "set": "plato",
+   "name": "1et.2048",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/1et.2048.dat-s",
+   "sha256": "e6a80757fe01db21044e91753832e873f33f10c27d95689c38077870703d381d",
+   "bytes": 46688182
+  },
+  {
+   "set": "plato",
+   "name": "1tc.2048",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/1tc.2048.dat-s",
+   "sha256": "b53e5e1627d124df4ef101505bbfc9afb38ae6069668d4dc60fcc6dce7defc03",
+   "bytes": 46580907
+  },
+  {
+   "set": "plato",
+   "name": "1zc.1024",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/1zc.1024.dat-s",
+   "sha256": "b8f1e9e9704b207fd06ee78fd083c62ab4a4e8bfadcfcf3c134982fd2719f7c4",
+   "bytes": 11420895
+  },
+  {
+   "set": "plato",
+   "name": "AlH_1-Sigma+_STO-6GN14r20g1T2_5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/AlH_1-Sigma+_STO-6GN14r20g1T2_5.dat-s",
+   "sha256": "fd4da35ff84e4534d0162a651b0bfbe092144690d3dbb9162b7da2db371afad9",
+   "bytes": 35577624
+  },
+  {
+   "set": "plato",
+   "name": "BH2_2A1_STO-6GN7r14g1T2",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/BH2_2A1_STO-6GN7r14g1T2.dat-s",
+   "sha256": "b4e608144fcb85f63cf4a19490d55190ee575ea553c3b033ff12f4e935d71435",
+   "bytes": 5759990
+  },
+  {
+   "set": "plato",
+   "name": "Bex2_1_5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/Bex2_1_5.dat-s",
+   "sha256": "a4b4c436a4e1f2a4680852b35c9cc757edf84136c54f277a56e9896bc66fae5b",
+   "bytes": 12561952
+  },
+  {
+   "set": "plato",
+   "name": "Bst_jcbpaf2",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/Bst_jcbpaf2.dat-s",
+   "sha256": "479d7ba3a144c6f39371e20ec0d0b63c5578c902ff3f236ba998e136bc356e28",
+   "bytes": 13088007
+  },
+  {
+   "set": "plato",
+   "name": "CH2_1A1_STO-6GN8r14g1T2",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/CH2_1A1_STO-6GN8r14g1T2.dat-s",
+   "sha256": "41b0931272b4a69c52aaeab3900926b98380cbb33ea00d38539b8a53e48c4638",
+   "bytes": 5760102
+  },
+  {
+   "set": "plato",
+   "name": "G40_mb",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G40_mb.dat-s",
+   "sha256": "51377cd22498a63de78192f5a3464a49b8686e3accb2970dff111034642aa63c",
+   "bytes": 84481562
+  },
+  {
+   "set": "plato",
+   "name": "G48_mb",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48_mb.dat-s",
+   "sha256": "827c3bc55c7b8ed2592f85d8baaf125d780875258f288a27d73e3c3a98176808",
+   "bytes": 186288972
+  },
+  {
+   "set": "plato",
+   "name": "G48mc",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48mc.dat-s",
+   "sha256": "133a2918c571661b546bed4c01a6bd7062ed6ecdd951601e8ad34677c309cdb9",
+   "bytes": 560053
+  },
+  {
+   "set": "plato",
+   "name": "G55mc",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G55mc.dat-s",
+   "sha256": "c3c8dc462fbf05f6a606f2d40bc3a56fef8d85e0f34809bc67629fc36df65ed0",
+   "bytes": 1040116
+  },
+  {
+   "set": "plato",
+   "name": "G59mc",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G59mc.dat-s",
+   "sha256": "42216981a63ebd85c9a74675890ea3ce4609973d26623fb33b700e7e8445da2a",
+   "bytes": 1669332
+  },
+  {
+   "set": "plato",
+   "name": "G60_mb",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G60_mb.dat-s",
+   "sha256": "58c3e1473c988d04ad776f61af78473abd5e9b896b63b10b512356972258b967",
+   "bytes": 1022809071
+  },
+  {
+   "set": "plato",
+   "name": "G60mc",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G60mc.dat-s",
+   "sha256": "8b766ba2abe6c297b43da46bf73328afad1ecf3df5464f01adb8e9068714eb1b",
+   "bytes": 1047336675
+  },
+  {
+   "set": "plato",
+   "name": "H3O+_1-A1_STO-6GN10r16g1T2_5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/H3O+_1-A1_STO-6GN10r16g1T2_5.dat-s",
+   "sha256": "ac77d20a8f79fe0164f43d547aed32ac9f95bf99c589fa685e3c359665ed685f",
+   "bytes": 11371810
+  },
+  {
+   "set": "plato",
+   "name": "NH2-.1A1.STO6G.r14",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/NH2-.1A1.STO6G.r14.dat-s",
+   "sha256": "8f449d5299918ac3a7883078f8015dd7755b925e783ff8588983c7802d01e77c",
+   "bytes": 5769464
+  },
+  {
+   "set": "plato",
+   "name": "NH3_1-A1_STO-6GN10r16g1T2_5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/NH3_1-A1_STO-6GN10r16g1T2_5.dat-s",
+   "sha256": "ca2c4217d57e1f4cb89fbd61db18f15c8df6bef92d37866cd19d8914e22f8d0d",
+   "bytes": 11371599
+  },
+  {
+   "set": "plato",
+   "name": "NH4+.1A1.STO6GN.r18",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/NH4+.1A1.STO6GN.r18.dat-s",
+   "sha256": "1f43940e2cc09b212c2d8237b791bce8e2f2cdc2da11f040a41da5fa5aeb2ced",
+   "bytes": 20738224
+  },
+  {
+   "set": "plato",
+   "name": "biggs",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/biggs.dat-s",
+   "sha256": "1260dec0f608a830db48a1ff55b01e6b9c8a093761ea03ab70f2edad61a4bfbf",
+   "bytes": 596316
+  },
+  {
+   "set": "plato",
+   "name": "biomedP",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/biomedP.dat-s",
+   "sha256": "380e7c528d6cb55b329131a4fd3e1ae04ad5302f96e8de46aaed5db060483654",
+   "bytes": 453115435
+  },
+  {
+   "set": "plato",
+   "name": "broyden25",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/broyden25.dat-s",
+   "sha256": "e0a67797023fa5b9c524e5fd003ca4f3da1d9b370b8ba2fd8ba052ccc22c445f",
+   "bytes": 5931679
+  },
+  {
+   "set": "plato",
+   "name": "buck5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/buck5.dat-s",
+   "sha256": "2266d91b91aee16875b644277a746177a003191440a8d4effcf1c3245f892e54",
+   "bytes": 1875120
+  },
+  {
+   "set": "plato",
+   "name": "cancer_100",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/cancer_100.dat-s",
+   "sha256": "7f0827b2100694284fde92d74c34b8b1f1b0c0de42559c2dbe1f99ef18d55750",
+   "bytes": 4504786
+  },
+  {
+   "set": "plato",
+   "name": "checker_1.5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/checker_1.5.dat-s",
+   "sha256": "7c684e87d0fe1a4b4b5aff4510d1890176da062c16e71e865d6fcec9a9326117",
+   "bytes": 591012
+  },
+  {
+   "set": "plato",
+   "name": "chs_5000",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/chs_5000.dat-s",
+   "sha256": "7680d0950130c3f8d1de3155cbbaa2f9b539818bb3fa52c868a77c34e1c3543d",
+   "bytes": 13838154
+  },
+  {
+   "set": "plato",
+   "name": "cnhil10",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/cnhil10.dat-s",
+   "sha256": "645e64f5536ba164b8dadc1a5f16bc474c2807cf5f59412c8b867ce371c0ce44",
+   "bytes": 1093992
+  },
+  {
+   "set": "plato",
+   "name": "cphil12",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/cphil12.dat-s",
+   "sha256": "aa2d3eed78dae46d9e22a77106848aee784887201ed35aa9423d2c4e72d02e6e",
+   "bytes": 3002811
+  },
+  {
+   "set": "plato",
+   "name": "diamond_patch",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/diamond_patch.dat-s",
+   "sha256": "a09c5eb9efbd9900828fb4144d079553f935d2faec4b32dbe6f1b38b21c1f695",
+   "bytes": 2865622
+  },
+  {
+   "set": "plato",
+   "name": "e_moment_quadknap_17_100_0.5_2_2",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/e_moment_quadknap_17_100_0.5_2_2.dat-s",
+   "sha256": "7ca9e3dd2fadbb0bece43d6ec12118d4c1e718fb1b17265c8c9aeed88386bc89",
+   "bytes": 1332023
+  },
+  {
+   "set": "plato",
+   "name": "e_moment_stable_17_0.5_2_2",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/e_moment_stable_17_0.5_2_2.dat-s",
+   "sha256": "4bb43ebbc7e684fb3d72e7a9cbcc06bcc70de8d22c0b1d5d6652e5a55925566c",
+   "bytes": 1092152
+  },
+  {
+   "set": "plato",
+   "name": "fap09",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/fap09.dat-s",
+   "sha256": "ed5a9da3c6272b116685e4659608f570633ae7d6af8144cf8ed8fcf70f2785f3",
+   "bytes": 3827380
+  },
+  {
+   "set": "plato",
+   "name": "foot",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/foot.dat-s",
+   "sha256": "248e96c7f1e21c4e9dcf390b1b4481918bd200f1996633ce8d0eb73cdc5d481e",
+   "bytes": 134208875
+  },
+  {
+   "set": "plato",
+   "name": "hamming_8_3_4",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/hamming_8_3_4.mat",
+   "sha256": "ecf39b3df37fd0484202c1543a29e64ee8b81a11e4934d8be96cef96b3ea6816",
+   "bytes": 624904
+  },
+  {
+   "set": "plato",
+   "name": "hamming_9_5_6",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/hamming_9_5_6.mat",
+   "sha256": "1bb3913d11035bec6340d8e5c26e7402727f2c3a6c049135217a7f036cc82b58",
+   "bytes": 2517000
+  },
+  {
+   "set": "plato",
+   "name": "hand",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/hand.dat-s",
+   "sha256": "20fc5f9c0469c5b6e0bbb2ce602e6ed6b506572079d152c9a47b874c75fea0ae",
+   "bytes": 45086898
+  },
+  {
+   "set": "plato",
+   "name": "ice_2.0",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/ice_2.0.dat-s",
+   "sha256": "525dafca055d189857c84b5e37507614efc3b3924e62c124c590275568ef2de0",
+   "bytes": 1220990
+  },
+  {
+   "set": "plato",
+   "name": "inc_1200",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/inc_1200.dat-s",
+   "sha256": "45fc4a16547fcee814d1765c7211edd9d8b381ab9409d7886e2bec0e8796ea9e",
+   "bytes": 28002397
+  },
+  {
+   "set": "plato",
+   "name": "mater-6",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/mater-6.dat-s",
+   "sha256": "4c8496bbaff42a602f2cdd17201731b1bfd38dd3ccb5796a45937d532c1c3886",
+   "bytes": 28822709
+  },
+  {
+   "set": "plato",
+   "name": "neosfbr25",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neosfbr25.dat-s",
+   "sha256": "d7ecbc53deefc240d7417a225b47c20d9a5366447c812f45cbcfc0ffdc0ddd1e",
+   "bytes": 27525673
+  },
+  {
+   "set": "plato",
+   "name": "neosfbr30e8",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neosfbr30e8.dat-s",
+   "sha256": "5cff017089458aa93870672fb0e0d8c26546931c71d37a63e3f8b91b8d8f366b",
+   "bytes": 57972558
+  },
+  {
+   "set": "plato",
+   "name": "neu1",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu1.dat-s",
+   "sha256": "eb13324223f196d9347d766bfc54ee97c15a8f814d52d4fee1ea3afe3e7458f4",
+   "bytes": 1346490
+  },
+  {
+   "set": "plato",
+   "name": "neu1g",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu1g.dat-s",
+   "sha256": "1e396df2751097ae58aa2b014a5ef2aecdcad7830c6789bb6be160753885a2bd",
+   "bytes": 1374951
+  },
+  {
+   "set": "plato",
+   "name": "neu2",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu2.dat-s",
+   "sha256": "988017053668d1d411a1fcaeb06044774f69371f8cc479aaaf4d31e16beafff1",
+   "bytes": 1346490
+  },
+  {
+   "set": "plato",
+   "name": "neu2c",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu2c.dat-s",
+   "sha256": "954e3851daf64ec6d82e548b35d5afb8a212191d497db31ac3d398bf3ae6f4af",
+   "bytes": 6361945
+  },
+  {
+   "set": "plato",
+   "name": "neu2g",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu2g.dat-s",
+   "sha256": "4173057e8435e7a3dd2553b9b5db4ed16c398336b7f14f1149625275019af658",
+   "bytes": 1374951
+  },
+  {
+   "set": "plato",
+   "name": "neu3",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu3.dat-s",
+   "sha256": "755469f5cea135c5e27e3a199cc04599e40594c6a9cd7fb8419bb95c2a61e325",
+   "bytes": 3721644
+  },
+  {
+   "set": "plato",
+   "name": "neu3g",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu3g.dat-s",
+   "sha256": "d9d198f07c62143406593334fbaae0edf680da941e6fca25b59ea850dd2ec0cc",
+   "bytes": 4632182
+  },
+  {
+   "set": "plato",
+   "name": "p_auss2_3.0",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/p_auss2_3.0.dat-s",
+   "sha256": "006688142ffe8a88f337d1b48c8df4b690b9e9f23a87acf4c84af7a7d87a04d5",
+   "bytes": 1373316
+  },
+  {
+   "set": "plato",
+   "name": "prob_2_4_0",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/prob_2_4_0.dat-s",
+   "sha256": "a0a7903c998c7cc5597c6f95be7a46ff2819143c004ee54e04a23d796151596a",
+   "bytes": 619225614
+  },
+  {
+   "set": "plato",
+   "name": "prob_2_4_1",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/prob_2_4_1.dat-s",
+   "sha256": "6c5976da7967821f93ad8dabe77f594a022337558bc6889538066517656de7ff",
+   "bytes": 619225145
+  },
+  {
+   "set": "plato",
+   "name": "rabmo",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/rabmo.dat-s",
+   "sha256": "594bdfb960f3b493161dfbeda63432259d541d19be9904e2a6577f2fb3e470db",
+   "bytes": 2599535
+  },
+  {
+   "set": "plato",
+   "name": "reimer5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/reimer5.dat-s",
+   "sha256": "fe35d38c856354de6ea526829f9964d58a9a86997634f926bcdd3eaaf54f53b4",
+   "bytes": 31548788
+  },
+  {
+   "set": "plato",
+   "name": "rendl1_2000_1e-6",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/rendl1_2000_1e-6.dat-s",
+   "sha256": "2e5358d2060b59c83e86b3f7ae6b868866c9dc64f82fab8fa023b4255a77363e",
+   "bytes": 151129107
+  },
+  {
+   "set": "plato",
+   "name": "ros_2000",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/ros_2000.dat-s",
+   "sha256": "5a9541c71e796435fa51e4e5cf72954718ca85eed78f0f2c7ea6ebb5457b6ac3",
+   "bytes": 2190945
+  },
+  {
+   "set": "plato",
+   "name": "rose15",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/rose15.dat-s",
+   "sha256": "125b4b1b79be081f4fc77f00ab9bd725221524bce34cdfe18fb51b737137392d",
+   "bytes": 456029
+  },
+  {
+   "set": "plato",
+   "name": "sensor_1000",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/sensor_1000.dat-s",
+   "sha256": "c4fc76c73eda4f8d5dc9658ce958f78b18f61b1ee2719aae803d9d32bb9d10d1",
+   "bytes": 1316362
+  },
+  {
+   "set": "plato",
+   "name": "shmup4",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/shmup4.dat-s",
+   "sha256": "b97dd573542952fc40080eec7150f8d54d2cc5066d729e71c9ad83d839bedcd4",
+   "bytes": 2588550
+  },
+  {
+   "set": "plato",
+   "name": "shmup5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/shmup5.dat-s",
+   "sha256": "d80ccfb3c659c20dc733901b376482b0ebbfffc356c773affa2f10b333db77ce",
+   "bytes": 5854391
+  },
+  {
+   "set": "plato",
+   "name": "spar060-020-1_LS",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/spar060-020-1_LS.dat-s",
+   "sha256": "a3c34307f9c980e2decae1d670e7beff6c9b3fd87d3f54873666978cf4149963",
+   "bytes": 1120606
+  },
+  {
+   "set": "plato",
+   "name": "swissroll",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/swissroll.dat-s",
+   "sha256": "e6ff3bccd3f7ab5954d557f6cafb23f50cb4fa26c114be48ac2cc4a7edeb3e21",
+   "bytes": 12288277
+  },
+  {
+   "set": "plato",
+   "name": "taha1a",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/taha1a.dat-s",
+   "sha256": "9643b03d17bea5236d0993b52ac444c383c44717c0c6273ac9cc378179ccc726",
+   "bytes": 7137175
+  },
+  {
+   "set": "plato",
+   "name": "taha1b",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/taha1b.dat-s",
+   "sha256": "671b3baa4bb8547036640ace9271a83aa15a1de39214a52160894cd8b517169d",
+   "bytes": 4514252
+  },
+  {
+   "set": "plato",
+   "name": "taha1c",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/taha1c.dat-s",
+   "sha256": "5ce69d75142dfab068c01215425db625dd7a6f8db5fcf6add725759f38b22320",
+   "bytes": 28584956
+  },
+  {
+   "set": "plato",
+   "name": "theta12",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/theta12.dat-s",
+   "sha256": "0053f902173813d597e38e5f266fb66b1053a8a2debad19df8ff541ef3dc9394",
+   "bytes": 3261150
+  },
+  {
+   "set": "plato",
+   "name": "theta102",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/theta102.dat-s",
+   "sha256": "90fff0e9a4c1bb195b2cbd57a207f5af4f06238363e7776f8fa3ec9fef337bb5",
+   "bytes": 2867142
+  },
+  {
+   "set": "plato",
+   "name": "theta123",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/theta123.dat-s",
+   "sha256": "749c531edfb60d19cf26e40faf880e2540705521da6820be8d6107de7e651497",
+   "bytes": 5036242
+  },
+  {
+   "set": "plato",
+   "name": "tiger_texture",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/tiger_texture.dat-s",
+   "sha256": "627f45387cefc36ebc175efb0b1c6ff2bf26f735f4bc2450ab3f990828d06109",
+   "bytes": 697088
+  },
+  {
+   "set": "plato",
+   "name": "torusg3-15",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/torusg3-15.mat",
+   "sha256": "ffbfe5a1c770fc402970c046ef303d64304c732f345769f733d47c0557a54b81",
+   "bytes": 136708488
+  },
+  {
+   "set": "plato",
+   "name": "trto4",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/trto4.dat-s",
+   "sha256": "2d8090d765b4751b1117419b0b4af253ba0e05c3e1670bc8c97678cb0995ea36",
+   "bytes": 355291
+  },
+  {
+   "set": "plato",
+   "name": "trto5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/trto5.dat-s",
+   "sha256": "2e9121db50d279bf047b15f022a2a412c7ea646e567ffc90eb32eac3f8cc9ae2",
+   "bytes": 1004638
+  },
+  {
+   "set": "plato",
+   "name": "vibra4",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/vibra4.dat-s",
+   "sha256": "d67f32ab4d48c2c86a6e0174032c0249542127d77ea2229d33588f3133acd468",
+   "bytes": 680048
+  },
+  {
+   "set": "plato",
+   "name": "vibra5",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/vibra5.dat-s",
+   "sha256": "9097be55292271510f0933e3abbae53c43563f2a04f21b0fa4962927715bb819",
+   "bytes": 1875196
+  },
+  {
+   "set": "plato",
+   "name": "yalsdp",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/yalsdp.dat-s",
+   "sha256": "96cafc0599a1ecba35637d275113e79d951f4bca4e66d7be47fb50944d8573b1",
+   "bytes": 39453522
+  },
+  {
+   "set": "traj",
+   "name": "PushBox_N020",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N020.mat",
+   "sha256": "1f20894383a78e05a79879b8522bf5c215ae7ed32692e2657f3162f1660b4510",
+   "bytes": 764070
+  },
+  {
+   "set": "traj",
+   "name": "PushBox_N050",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N050.mat",
+   "sha256": "b104ef151177e0266dd28028e586baea25ab104efe1f82380cb01c3078ebe187",
+   "bytes": 1912658
+  },
+  {
+   "set": "traj",
+   "name": "PushBox_N100",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N100.mat",
+   "sha256": "8956d29551b71410165bd17a9a6b986c8fc689a405fd137e5c57ea5daf9904a9",
+   "bytes": 3830842
+  },
+  {
+   "set": "traj",
+   "name": "PushBox_N200",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N200.mat",
+   "sha256": "4a621f8feb8b390b8b57c29569a681610f5c1a2b4b6a42648cf91e07e7b034f4",
+   "bytes": 7669412
+  },
+  {
+   "set": "traj",
+   "name": "PushBox_N300",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N300.mat",
+   "sha256": "1ae766e6438485270c2b34f0c446516446213ff17403d43df8ac6dc3f6093d19",
+   "bytes": 11507589
+  },
+  {
+   "set": "traj",
+   "name": "PushT_N005",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N005.mat",
+   "sha256": "feb3bbf16db603595e79810d33f4c538a3df2329178425e4c5418bc66fa81f28",
+   "bytes": 530742
+  },
+  {
+   "set": "traj",
+   "name": "PushT_N010",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N010.mat",
+   "sha256": "9238578efb1778b5c64dda9e78523d2c7af48e753048f79516ee34364e471944",
+   "bytes": 1318513
+  },
+  {
+   "set": "traj",
+   "name": "PushT_N020",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N020.mat",
+   "sha256": "258d588e228f3b11908e2ee41230d4606163dcb5ac51087a4afb46c430279d90",
+   "bytes": 2816999
+  },
+  {
+   "set": "traj",
+   "name": "PushT_N050",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N050.mat",
+   "sha256": "98f673a43023344cca44bd751ccab9542bd19b0b79878b69a06b6599151ab399",
+   "bytes": 7301349
+  },
+  {
+   "set": "traj",
+   "name": "PushT_N080",
+   "path": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N080.mat",
+   "sha256": "ff82abafa4be5cb48607111e403c142a88e92137bad8753ae561209dae282c3f",
+   "bytes": 11787015
+  }
+ ],
+ "checker": {
+  "path": "tools/dimacs_check.py",
+  "sha256": "ec828e9da3ad5125412f3a1516ae7006822324d2ad4f0f5d054d932b44b3dfba",
+  "environment": "~/cusky-bench-env",
+  "packages": {
+   "python": "3.11.16",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1"
+  }
+ }
+}

@@ -1,0 +1,64 @@
+node holy8a24401.rc.fas.harvard.edu start 2026-11-23T18:27:15-05:00
+ec828e9da3ad5125412f3a1516ae7006822324d2ad4f0f5d054d932b44b3dfba  /n/home00/yukuanwei/cuSKY/tools/dimacs_check.py
+2026-11-23T18:27:15-05:00
+A_S6 PushT_N080: no solution
+A_S4 PushBox_N300: no solution
+A_S8 PushBox_N300: no solution
+18:28:10 A_S4 PushBox_N200: dimacs_check: max |DIMACS| 8.59e-06: 2.51e-06 0.00e+00 0.00e+00 1.06e-10 7.43e-10 8.59e-06 | BRISK-normalized max 8.59e-06 | <C,X> -1.1985108356e+01 b'y -1.1985108375e+01 | free: ||c_f - A_f'y|| 1.31e
+18:28:21 B_S6 PushBox_N200: dimacs_check: max |DIMACS| 3.16e-08: 4.70e-13 3.03e-08 0.00e+00 1.04e-09 3.16e-08 3.16e-08 | BRISK-normalized max 3.16e-08 | <C,X> -1.1986280153e+01 b'y -1.1986280943e+01 | free: ||c_f - A_f'y|| 1.22e
+18:28:36 B_S6 PushT_N080: dimacs_check: max |DIMACS| 9.48e-07: 5.03e-12 9.48e-07 0.00e+00 2.17e-11 -4.48e-10 -4.82e-10 | BRISK-normalized max 1.03e-07 | <C,X> -6.1991745317e+00 b'y -6.1991745257e+00 | free: ||c_f - A_f'y|| 3.7
+18:28:41 B_S4 PushT_N080: dimacs_check: max |DIMACS| 1.97e-05: 9.21e-06 0.00e+00 0.00e+00 9.32e-11 5.98e-09 -1.97e-05 | BRISK-normalized max 1.97e-05 | <C,X> -6.1987403856e+00 b'y -6.1987404656e+00 | free: ||c_f - A_f'y|| 1.38
+18:28:41 B_S8 PushT_N080: dimacs_check: max |DIMACS| 9.48e-07: 5.03e-12 9.48e-07 0.00e+00 2.17e-11 -4.48e-10 -4.82e-10 | BRISK-normalized max 1.03e-07 | <C,X> -6.1991745317e+00 b'y -6.1991745257e+00 | free: ||c_f - A_f'y|| 3.7
+A_S4 PushT_N080: no solution
+A_S8 PushT_N080: no solution
+B_S4 PushT_N050: not finished
+A_S6 PushT_N050: no solution
+A_S4 PushT_N050: not finished
+B_S6 PushT_N050: not finished
+B_S8 PushT_N050: not finished
+A_S4 PushBox_N100: not finished
+A_S8 PushT_N050: not finished
+B_S4 PushBox_N100: not finished
+B_S6 PushBox_N100: not finished
+A_S8 PushBox_N100: not finished
+A_S6 PushBox_N100: not finished
+B_S8 PushBox_N100: not finished
+B_S4 PushT_N020: not finished
+A_S6 PushT_N020: not finished
+A_S4 PushT_N020: not finished
+B_S6 PushT_N020: not finished
+B_S8 PushT_N020: not finished
+A_S4 PushBox_N050: not finished
+A_S8 PushT_N020: not finished
+B_S4 PushBox_N050: not finished
+B_S6 PushBox_N050: not finished
+A_S8 PushBox_N050: not finished
+A_S6 PushBox_N050: not finished
+B_S8 PushBox_N050: not finished
+B_S4 PushT_N010: not finished
+A_S6 PushT_N010: not finished
+A_S4 PushT_N010: not finished
+B_S6 PushT_N010: not finished
+B_S8 PushT_N010: not finished
+A_S4 PushBox_N020: not finished
+A_S8 PushT_N010: not finished
+B_S4 PushBox_N020: not finished
+B_S6 PushBox_N020: not finished
+A_S8 PushBox_N020: not finished
+A_S6 PushBox_N020: not finished
+B_S8 PushBox_N020: not finished
+B_S4 PushT_N005: not finished
+A_S6 PushT_N005: not finished
+A_S4 PushT_N005: not finished
+B_S6 PushT_N005: not finished
+B_S8 PushT_N005: not finished
+A_S8 PushT_N005: not finished
+18:28:59 B_S4 PushBox_N200: dimacs_check: max |DIMACS| 8.68e-05: 1.30e-07 0.00e+00 0.00e+00 1.04e-09 8.68e-05 8.66e-05 | BRISK-normalized max 8.68e-05 | <C,X> -1.1984112620e+01 b'y -1.1986280943e+01 | free: ||c_f - A_f'y|| 1.22e
+18:29:23 A_S8 PushBox_N200: dimacs_check: max |DIMACS| 2.35e-07: 9.93e-13 2.35e-07 0.00e+00 8.65e-12 9.15e-10 9.23e-10 | BRISK-normalized max 2.65e-08 | <C,X> -1.1985050309e+01 b'y -1.1985050332e+01 | free: ||c_f - A_f'y|| 1.15e
+18:29:25 A_S6 PushBox_N200: dimacs_check: max |DIMACS| 2.35e-07: 9.93e-13 2.35e-07 0.00e+00 8.65e-12 9.15e-10 9.23e-10 | BRISK-normalized max 2.65e-08 | <C,X> -1.1985050309e+01 b'y -1.1985050332e+01 | free: ||c_f - A_f'y|| 1.15e
+18:30:01 B_S8 PushBox_N200: dimacs_check: max |DIMACS| 3.16e-08: 4.70e-13 3.03e-08 0.00e+00 1.04e-09 3.16e-08 3.16e-08 | BRISK-normalized max 3.16e-08 | <C,X> -1.1986280153e+01 b'y -1.1986280943e+01 | free: ||c_f - A_f'y|| 1.22e
+18:30:57 B_S8 PushBox_N300: dimacs_check: max |DIMACS| 2.18e-07: 1.15e-12 2.18e-07 0.00e+00 4.54e-12 7.09e-10 7.24e-10 | BRISK-normalized max 2.44e-08 | <C,X> -1.1985078162e+01 b'y -1.1985078180e+01 | free: ||c_f - A_f'y|| 6.83e
+18:30:57 B_S6 PushBox_N300: dimacs_check: max |DIMACS| 2.18e-07: 1.15e-12 2.18e-07 0.00e+00 4.54e-12 7.09e-10 7.24e-10 | BRISK-normalized max 2.44e-08 | <C,X> -1.1985078162e+01 b'y -1.1985078180e+01 | free: ||c_f - A_f'y|| 6.83e
+A_S6 PushBox_N300: no solution
+18:30:58 B_S4 PushBox_N300: dimacs_check: max |DIMACS| 1.11e-05: 2.02e-06 0.00e+00 0.00e+00 4.84e-11 4.36e-10 1.11e-05 | BRISK-normalized max 1.11e-05 | <C,X> -1.1985206503e+01 b'y -1.1985206514e+01 | free: ||c_f - A_f'y|| 6.86e
+check_all: done 2026-11-23T18:30:58-05:00

@@ -1,0 +1,10 @@
+# x3: identity (structured off) and the structured path's timing; one verified run with the two-level blocking
+id_x3_PushT5|x3||/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N005.mat|
+gb_PushT5|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N005.mat|
+gb_broyden25|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/broyden25.dat-s|
+gv_PushT10|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERIFY=1 CUSKY_SPGPU_CHECK=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N010.mat|
+gb_PushT10|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N010.mat|
+gb_PushT20|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N020.mat|
+gb_PushBox200|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N200.mat|
+gb_PushBox300|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N300.mat|
+gb_PushT50|x3|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N050.mat|

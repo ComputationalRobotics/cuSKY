@@ -1,0 +1,27 @@
+ed2ec9234d751bb6e9ea51b06d13af000f78f147a8523d5fe35a9aee91b5c7e0  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202021/scripts/campaign.conf
+6a7d685403a3444212421e84e2201de0fa2be57c5ada3a2f81542a7712644274  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202021/scripts/campaign.sh
+5e818fbec658a26fe51ab338381640d334bcd17918c58738c55368bec8cf2d08  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202021/scripts/run_one.sh
+campaign (random POP): job 62202021 start 2026-11-19T18:20:14-05:00 on holygpu8a16601.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/random_pop/runs; queues /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt; limits 3600/4500 s; budget 60 GPU-h (randpop); resume 0
+18:21:06 group T4_n10_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 1): S4|randpop_n10_s1_sos L4|randpop_n10_s1_moment S4|randpop_n10_s1_moment
+18:23:33 group T4_n10_raw done: S4 randpop_n10_s1_sos 0.282 s; L4 randpop_n10_s1_moment 140.476 s; S4 randpop_n10_s1_moment 0.610 s; load 7.70; 0.27 GPU-h used
+18:23:33 group T4_n20_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 7): S4|randpop_n20_s1_sos L4|randpop_n20_s1_moment S4|randpop_n20_s1_moment
+18:36:44 group T4_n20_raw done: S4 randpop_n20_s1_sos 2.903 s; L4 randpop_n20_s1_moment 761.792 s; S4 randpop_n20_s1_moment 3.859 s; load 12.59; 1.15 GPU-h used
+18:36:45 group T8_n30_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_pilot.txt position 17): L8|randpop_n30_s1_moment S8|randpop_n30_s1_moment S8|randpop_n30_s1_sos
+18:51:58 group T8_n30_raw done: L8 randpop_n30_s1_moment 490.324 s; S8 randpop_n30_s1_moment 145.867 s; S8 randpop_n30_s1_sos 32.445 s; load 8.13; 2.34 GPU-h used
+18:51:58 group T4_n40_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 6): L4|randpop_n40_s1_scaled_moment
+18:54:54 group T4_n40_scaled done: L4 randpop_n40_s1_scaled_moment 59.188 s; load 6.08; 2.59 GPU-h used
+18:54:55 group T4_n25_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 9): S4|randpop_n25_s1_moment S4|randpop_n25_s1_sos L4|randpop_n25_s1_moment
+19:01:50 group T4_n25_raw done: S4 randpop_n25_s1_moment 11.945 s; S4 randpop_n25_s1_sos 8.601 s; L4 randpop_n25_s1_moment 330.750 s; load 13.62; 3.17 GPU-h used
+19:01:50 group T6_n50_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 15): L6|randpop_n50_s1_moment
+19:08:38 group T6_n50_raw done: L6 randpop_n50_s1_moment 407.225 s; load 4.35; 3.73 GPU-h used
+19:08:38 group T6_n35_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 20): S6|randpop_n35_s1_scaled_sos L6|randpop_n35_s1_scaled_moment
+19:12:09 group T6_n35_scaled done: S6 randpop_n35_s1_scaled_sos 70.759 s; L6 randpop_n35_s1_scaled_moment 67.925 s; load 7.46; 4.03 GPU-h used
+19:12:09 group T6_n15_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 23): L6|randpop_n15_s1_moment S6|randpop_n15_s1_moment S6|randpop_n15_s1_sos
+19:16:35 group T6_n15_raw done: L6 randpop_n15_s1_moment 250.771 s; S6 randpop_n15_s1_moment 1.580 s; S6 randpop_n15_s1_sos 1.423 s; load 7.25; 4.39 GPU-h used
+19:16:35 group T8_n60_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 26): L8|randpop_n60_s1_scaled_moment
+19:26:10 group T8_n60_scaled done: L8 randpop_n60_s1_scaled_moment 574.296 s; load 7.12; 5.19 GPU-h used
+19:26:10 group T8_n40_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 30): L8|randpop_n40_s1_scaled_moment
+19:27:29 group T8_n40_scaled done: L8 randpop_n40_s1_scaled_moment 78.860 s; load 7.37; 5.30 GPU-h used
+19:27:29 group T8_n35_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_main.txt position 31): L8|randpop_n35_s1_moment S8|randpop_n35_s1_sos
+19:39:24 group T8_n35_raw done: L8 randpop_n35_s1_moment 432.081 s; S8 randpop_n35_s1_sos 140.450 s; load 6.98; 6.30 GPU-h used
+campaign: job 62202021 done 2026-11-19T19:39:25-05:00 (11 groups)

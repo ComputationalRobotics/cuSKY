@@ -1,0 +1,62 @@
+{
+ "summary": {
+  "Direct-default": {
+   "cells": 1,
+   "valid": 1,
+   "bitwise_vs_d8": 0,
+   "pass_red_native": 0,
+   "pass_redcap_native": 0,
+   "pass_red_recon": 0,
+   "pass_orig_lifted": 0,
+   "pass_orig_recon": 0,
+   "threshold": 1e-08,
+   "nonfr_instances": 55,
+   "nonfr_native_pass": 20,
+   "fr_instances_in_lift": 20,
+   "fr_lifted_pass_lift_csv": 5,
+   "combined_75_new": 20,
+   "combined_75_lifted": 25,
+   "combined_75_recon": 54,
+   "fr_queue_instances": 9
+  },
+  "Direct-S4": {
+   "cells": 7,
+   "valid": 7,
+   "bitwise_vs_d8": 0,
+   "pass_red_native": 5,
+   "pass_redcap_native": 5,
+   "pass_red_recon": 7,
+   "pass_orig_lifted": 2,
+   "pass_orig_recon": 7,
+   "threshold": 0.0001,
+   "nonfr_instances": 55,
+   "nonfr_native_pass": 35,
+   "fr_instances_in_lift": 20,
+   "fr_lifted_pass_lift_csv": 4,
+   "combined_75_new": 40,
+   "combined_75_lifted": 39,
+   "combined_75_recon": 70,
+   "fr_queue_instances": 9
+  },
+  "Direct-S6": {
+   "cells": 1,
+   "valid": 1,
+   "bitwise_vs_d8": 0,
+   "pass_red_native": 0,
+   "pass_redcap_native": 0,
+   "pass_red_recon": 1,
+   "pass_orig_lifted": 1,
+   "pass_orig_recon": 1,
+   "threshold": 1e-06,
+   "nonfr_instances": 55,
+   "nonfr_native_pass": 32,
+   "fr_instances_in_lift": 20,
+   "fr_lifted_pass_lift_csv": 4,
+   "combined_75_new": 32,
+   "combined_75_lifted": 36,
+   "combined_75_recon": 67,
+   "fr_queue_instances": 9
+  }
+ },
+ "cells": 9
+}

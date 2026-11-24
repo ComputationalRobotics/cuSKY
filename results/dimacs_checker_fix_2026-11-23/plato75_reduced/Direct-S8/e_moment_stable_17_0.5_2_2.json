@@ -1,0 +1,277 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/e_moment_stable_17_0.5_2_2.red.dat-s",
+ "problem_sha256": "b52350f2f5ce9d508060fee3953830b59009af4109ff5b7a007e18a01384186e",
+ "problem_summary": {
+  "m": 1139,
+  "psd_blocks": 18,
+  "psd_max": 18,
+  "psd_sum": 324,
+  "psd_sizes": "18x18",
+  "lp_size": 342,
+  "free_size": 0,
+  "nnz_C": 3,
+  "nnz_A": 9231,
+  "duplicates_coalesced": 0,
+  "b_max": 2.0,
+  "b_1": 131.0,
+  "C_max": 1.0,
+  "C_1": 3.0
+ },
+ "seconds_read": 0.010129213333129883,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/e_moment_stable_17_0.5_2_2.red",
+ "valid": true,
+ "CX": -0.1984342222200264,
+ "by": -0.19843422230527868,
+ "dimacs": [
+  2.0964908437100155e-10,
+  0.0,
+  0.0,
+  4.908601986109418e-12,
+  6.103099958613003e-11,
+  9.525975398386482e-11
+ ],
+ "max_abs_dimacs": 2.0964908437100155e-10,
+ "dimacs_brisk_norm": [
+  4.764751917522762e-12,
+  0.0,
+  0.0,
+  2.454300993054709e-12,
+  6.103099958613003e-11,
+  9.525975398386482e-11
+ ],
+ "max_abs_dimacs_brisk_norm": 9.525975398386482e-11,
+ "lmin_X": 1.1103652696671916e-11,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 4.692167681831294e-15,
+ "lmax_abs_X": 7.315956633037908,
+ "lmin_Z": -9.817203972218837e-12,
+ "lmin_Z_block": 6,
+ "eig_rounding_Z": 1.3242069771517866e-22,
+ "lmax_abs_Z": 1.1571261973141842,
+ "XZ": 1.3306534437330448e-10,
+ "XZ_abs_sum": 1.2383579001608178,
+ "rp_norm2": 6.289472531130046e-10,
+ "rp_max_abs": 3.5816550859442024e-11,
+ "AX_rounding_scale": 2.4738526513315125e-15,
+ "Zr_rounding_bound_fro": 6.315252502110645e-18,
+ "trace_X": 434.9662381512327,
+ "y_norm2": 0.4167633301565449,
+ "norms": {
+  "b_max": 2.0,
+  "b_1": 131.0,
+  "C_max": 1.0,
+  "C_1": 3.0
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "seconds_check": 0.003756999969482422,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   2.0964908437100155e-10,
+   0.0,
+   1.052248869795593e-10,
+   0.0,
+   6.103099958613003e-11,
+   3.3005253936847483e-09
+  ],
+  "max_abs_dimacs": 3.3005253936847483e-09,
+  "dimacs_brisk_norm": [
+   4.764751917522762e-12,
+   0.0,
+   5.261244348977965e-11,
+   0.0,
+   6.103099958613003e-11,
+   3.3005253936847483e-09
+  ],
+  "max_abs_dimacs_brisk_norm": 3.3005253936847483e-09,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   1.052248869795593e-10,
+   -4.908601986109418e-12,
+   0.0,
+   3.2052656397008837e-09
+  ],
+  "lmin_Z": 0.0,
+  "lmin_Z_block": 19,
+  "eig_rounding_Z": 0.0,
+  "lmax_abs_Z": 1.1571261973258753,
+  "err4_rounding_bound": 0.0,
+  "psd_pass": true,
+  "psd_margin_over_rounding": null,
+  "XZ": 4.610399772792684e-09,
+  "XZ_abs_sum": 1.2383579041712822,
+  "Rd_fro": 2.104497739591186e-10,
+  "Rd_fro_blocks": [
+   4.96030808655438e-11,
+   4.9603207508560035e-11,
+   4.960318379429929e-11,
+   4.960312653280104e-11,
+   4.960314432149701e-11,
+   4.960314741127135e-11,
+   4.9603088725183673e-11,
+   4.9603108121991465e-11,
+   4.960310082286315e-11,
+   4.960313377643415e-11,
+   4.9603135981652045e-11,
+   4.9603126566035806e-11,
+   4.960314439084474e-11,
+   4.9603148896609717e-11,
+   4.9603105514788646e-11,
+   4.960315364350387e-11,
+   4.9603151919340803e-11,
+   4.960315491670759e-11,
+   7.924433153587509e-13
+  ],
+  "Rd_max_abs": 1.1691652637355054e-11,
+  "Rd_rounding_bound_fro": 6.315252502110645e-18,
+  "Zn_fro": 1.2455486243946121,
+  "Zr_fro": 1.245548624372402,
+  "Rd_rel_to_Zr_fro": 1.689615080785453e-10,
+  "Rd_over_1_plus_Cmax": 1.052248869795593e-10,
+  "Rd_over_1_plus_C1": 5.261244348977965e-11,
+  "C_fro": 1.7320508075688772,
+  "Rd_over_1_plus_Cfro": 7.702996348973023e-11,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/e_moment_stable_17_0.5_2_2.red.Zn",
+   "file_lines": 3078,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 11,
+    "x": "X of the point in hand"
+   },
+   "x_native": true,
+   "x_polished": false,
+   "complementarity": {
+    "captured_point_reduced": 4.610399740798132e-09,
+    "returned_x_reduced": 4.610399740798132e-09
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 3,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 4,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 5,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 6,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 7,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 8,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 9,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 10,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 11,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 12,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 13,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 14,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 15,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 16,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 17,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 18,
+     "n": 18,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 19,
+     "n": 342,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/e_moment_stable_17_0.5_2_2.red.Zn"
+ },
+ "seconds_total": 0.07116150856018066
+}

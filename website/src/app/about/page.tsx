@@ -12,7 +12,7 @@ export default function About() {
   return (
     <>
       <PageHeader eyebrow="About" title="The cuSKY project"
-        lead={<>cuSKY is a research project of the {GROUP.name} at the {GROUP.school}. It accelerates the interior-point method of BRISK, by {BRISK.author}, on NVIDIA GPUs.</>} />
+        lead={<>cuSKY is a research project at the {GROUP.school}, {GROUP.affiliation}. It accelerates the interior-point method of BRISK, by {BRISK.author}, on NVIDIA GPUs.</>} />
       <div className="container-page space-y-20 py-14">
         <section aria-labelledby="team" className="space-y-8">
           <SectionTitle id="team" eyebrow="Team" title="Authors" lead="In the order of the project's citation." />
@@ -33,11 +33,11 @@ export default function About() {
         </section>
 
         <section aria-labelledby="affiliation" className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionTitle id="affiliation" eyebrow="Affiliation" title={GROUP.name} />
+          <SectionTitle id="affiliation" eyebrow="Affiliation" title="Harvard SEAS" />
           <div className="space-y-5 text-[1.02rem] leading-relaxed text-ink-2">
             <div className="max-w-full overflow-hidden"><GroupLogo height={40} /></div>
-            <p>{GROUP.name}<br />{GROUP.school}<br />{GROUP.address}</p>
-            <MoreLink href={GROUP.url}>The group&apos;s website</MoreLink>
+            <p>{GROUP.school}<br />{GROUP.affiliation}<br />{GROUP.address}</p>
+            <MoreLink href={GROUP.url}>The research group&apos;s website</MoreLink>
           </div>
         </section>
 
@@ -45,9 +45,9 @@ export default function About() {
           <SectionTitle id="project" eyebrow="Project" title="Status, license and contact" />
           <dl className="grid gap-x-8 gap-y-5 text-[0.98rem] sm:grid-cols-[10rem_1fr]">
             <dt className="font-semibold text-ink">Status</dt><dd className="text-ink-2">{PROJECT.status}</dd>
-            <dt className="font-semibold text-ink">Repository</dt><dd className="text-ink-2"><a className="link inline-flex items-center gap-1.5" href={REPO.url}><GitHubIcon size={14} /> yukuan-wei/cuSKY</a>, private; access by invitation of its owner.</dd>
+            <dt className="font-semibold text-ink">Repository</dt><dd className="text-ink-2"><a className="link inline-flex items-center gap-1.5" href={REPO.url}><GitHubIcon size={14} /> ComputationalRobotics/cuSKY</a>, private; access by invitation of its owner.</dd>
             <dt className="font-semibold text-ink">License</dt><dd className="text-ink-2">{PROJECT.license} (<a className="link" href={blob("LICENSE")}>LICENSE</a>, <a className="link" href={blob("NOTICE")}>NOTICE</a>). BRISK is Apache-2.0; its AMD ordering is BSD 3-clause.</dd>
-            <dt className="font-semibold text-ink">Contact</dt><dd className="text-ink-2">Through the <a className="link" href={GROUP.url}>{GROUP.name}</a>; collaborators with access can use the repository&apos;s issue tracker.</dd>
+            <dt className="font-semibold text-ink">Contact</dt><dd className="text-ink-2">Through the <a className="link" href={GROUP.url}>{GROUP.linkLabel.toLowerCase()}</a>; collaborators with access can use the repository&apos;s issue tracker.</dd>
           </dl>
         </section>
 

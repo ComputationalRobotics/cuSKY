@@ -1,0 +1,86 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/checker_1.5.dat-s",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final/Direct-S4/verify/checker_1.5",
+ "checker": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/checks/final/Direct-S4/checker_1.5.json",
+ "native_z_file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final/Direct-S4/verify/checker_1.5.Zn",
+ "m": 3970,
+ "nnz": 19721,
+ "trace_bound_rhs": 0.0,
+ "trace_bound_rows": [],
+ "CX_exact": 3303.912030966335,
+ "CX_checker": 3303.912030966343,
+ "CX_rel_diff": 2.4775031051786983e-15,
+ "by_exact": 3303.884499234987,
+ "by_checker": 3303.884499234987,
+ "rp_norm2_exact": 3.6264518257358345e-12,
+ "rp_norm2_checker": 3.6264518257358345e-12,
+ "rp_max_abs_exact": 2.4447111002245947e-13,
+ "b_max_used": 1.0,
+ "b_1_used": 3970.0,
+ "err1_node3_exact": 1.8132259128679173e-12,
+ "recon": {
+  "dimacs": [
+   1.8132259128679173e-12,
+   0.0,
+   0.0,
+   0.0,
+   4.165922074048792e-06,
+   4.165922076926194e-06
+  ],
+  "dimacs_brisk_norm": [
+   9.132339022250906e-16,
+   0.0,
+   0.0,
+   0.0,
+   4.165922074048792e-06,
+   4.165922076926194e-06
+  ],
+  "max_abs_dimacs": 4.165922076926194e-06,
+  "lmin_Z_checker": 8.684488900113323e-09,
+  "Zr_double_vs_ld_fro": 4.3600501712727646e-14,
+  "XZ_ld": 0.027531731367078916,
+  "XZ_checker": 0.027531731367253134,
+  "note": "lambda_min of the checker's double Zr; its distance to the extended-precision Zr (Frobenius) bounds the error of that eigenvalue"
+ },
+ "eig_rounding_X": 2.222635436667259e-09,
+ "lmin_X": 7.932112483827313e-09,
+ "native_z": {
+  "dimacs": [
+   1.8132259128679173e-12,
+   0.0,
+   2.136855510795699e-14,
+   0.0,
+   4.165922074048792e-06,
+   4.165922442049978e-06
+  ],
+  "dimacs_brisk_norm": [
+   9.132339022250906e-16,
+   0.0,
+   1.1601890138334932e-15,
+   0.0,
+   4.165922074048792e-06,
+   4.165922442049978e-06
+  ],
+  "max_abs_dimacs": 4.165922442049978e-06,
+  "max_abs_dimacs_brisk_norm": 4.165922442049978e-06,
+  "Rd_fro_ld": 3.911787530016909e-11,
+  "Rd_fro_checker": 3.911718974652702e-11,
+  "Rd_ld_rounding_bound": 1.6032540004415657e-15,
+  "Rd_double_rounding_bound": 3.2834641929043266e-12,
+  "XZ_ld": 0.02753173378010771,
+  "XZ_checker": 0.027531733780211426,
+  "lmin_Z": 8.68507937336531e-09,
+  "eig_rounding_Z": 1.5635372028344689e-09,
+  "checker_dimacs": [
+   1.8132259128679173e-12,
+   0.0,
+   2.136818061699429e-14,
+   0.0,
+   4.165922075287356e-06,
+   4.165922442065666e-06
+  ],
+  "checker_max_abs_dimacs": 4.165922442065666e-06
+ },
+ "seconds_read": 10.544502258300781,
+ "seconds_total": 13.453926801681519
+}

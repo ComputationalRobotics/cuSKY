@@ -1,0 +1,102 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N005.mat",
+ "problem_sha256": "feb3bbf16db603595e79810d33f4c538a3df2329178425e4c5418bc66fa81f28",
+ "problem_summary": {
+  "m": 18765,
+  "psd_blocks": 232,
+  "psd_max": 91,
+  "psd_sum": 4145,
+  "psd_sizes": "6x91,4x78,5x66,9x55,3x36,9x28,7,3x13,2x7,12,2x10,7,2x12,2x10,7,13,2x12,2x10,13,2x12,3x10,13,2x12,2x10,2x7,13,2x12,2x10,3x7,3x13,3x12,11,2x10,3x12,11,2x10,13,2x12,11,4x10,13,2x12,11,4x10,13,4x12,11,3x10,13,4x12,11,3x10,7,4x13,2x12,2x11,2x10,2x8,13,12,2x11,2x10,2x8,13,11,3x10,8,13,11,2x10,2x8,13,2x12,11,3x10,13,2x12,11,3x10,7,3x13,11,7,11,7,2x13,11,10,2x8,2x13,11,10,8,2x13,3x11,10,2x13,3x11,10,7,3x13,2x7,13,11,8,13,11,8,2x13,3x11,8,2x7,2x13,3x11,8,2x7",
+  "lp_size": 0,
+  "free_size": 9653,
+  "nnz_C": 1,
+  "nnz_A": 144508,
+  "duplicates_coalesced": 100370,
+  "b_max": 20.0,
+  "b_1": 109.4,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 1.3721189498901367,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_solutions/Direct-default/PushT_N005",
+ "valid": true,
+ "CX": -6.459613689280136,
+ "by": -6.459613692020673,
+ "dimacs": [
+  6.621842015208105e-14,
+  0.0,
+  0.0,
+  3.040330785863813e-13,
+  1.9688856366810792e-10,
+  1.9693797629872624e-10
+ ],
+ "max_abs_dimacs": 1.9693797629872624e-10,
+ "dimacs_brisk_norm": [
+  1.2595895137624112e-14,
+  0.0,
+  0.0,
+  3.040330785863813e-13,
+  1.9688856366810792e-10,
+  1.9693797629872624e-10
+ ],
+ "max_abs_dimacs_brisk_norm": 1.9693797629872624e-10,
+ "lmin_X": 2.3827269356188947e-14,
+ "lmin_X_block": 6,
+ "eig_rounding_X": 7.632243153316761e-12,
+ "lmax_abs_X": 377.7205211129493,
+ "lmin_Z": -6.080661571727626e-13,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 14.880973474718822,
+ "XZ": 2.7412244721152e-09,
+ "XZ_abs_sum": 8082.698905765531,
+ "rp_norm2": 1.3905868231937021e-12,
+ "rp_max_abs": 1.125945126843332e-12,
+ "AX_rounding_scale": 5.603319414110555e-13,
+ "Zr_rounding_bound_fro": 5.115324619563054e-17,
+ "trace_X": 21697.52291957955,
+ "y_norm2": 22.089857182535837,
+ "norms": {
+  "b_max": 20.0,
+  "b_1": 109.4,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "free": {
+  "n": 9653,
+  "dual_residual_norm2": 1.2014043609365591e-11,
+  "dual_residual_max_abs": 6.080661571727626e-13,
+  "xz_free": -1.279681920357075e-08,
+  "x_free_norm2": 2248.4607556061246,
+  "x_free_max_abs": 1232.2061641058424,
+  "lmin_Z_cones": -5.878007304837278e-13,
+  "XZ_cones": 1.553804367568595e-08,
+  "zero_slack": {
+   "dimacs": [
+    6.621842015208105e-14,
+    0.0,
+    6.007021804682796e-12,
+    2.939003652418639e-13,
+    1.9688856366810792e-10,
+    1.1163007292028199e-09
+   ],
+   "dimacs_brisk_norm": [
+    1.2595895137624112e-14,
+    0.0,
+    6.007021804682796e-12,
+    2.939003652418639e-13,
+    1.9688856366810792e-10,
+    1.1163007292028199e-09
+   ],
+   "max_abs_dimacs": 1.1163007292028199e-09,
+   "max_abs_dimacs_brisk_norm": 1.1163007292028199e-09,
+   "convention": "z_f := 0 (dual cone {0}): c_f - A_f'y in err3 (2-norm); err4 and err6 over the LP and PSD blocks"
+  },
+  "note": "primary (top level): Z := C - A*(y) on every variable, z_f = c_f - A_f'y must be 0: max|z_f| in err4 (the split pair's lambda_min), x_f'z_f in err6, err3 = 0; zero_slack: the convention z_f := 0"
+ },
+ "seconds_check": 0.05276942253112793,
+ "seconds_total": 1.502460241317749
+}

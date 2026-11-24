@@ -1,0 +1,8 @@
+run_queue (SPOT TrajOpt): job 63166901 start 2026-11-23T15:01:44-05:00 on holygpu8a12304.rc.fas.harvard.edu; queue /n/home00/yukuanwei/cuSKY/bench/spot_horizons/queue_push.txt; runs /n/home00/yukuanwei/cuSKY/results/spot_horizons/runs; solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_solutions; limits 3600/4500 s; resume 0
+15:02:10 Direct-default PushT_N005: start
+15:02:37 Direct-default PushT_N005: start 1795464130.626382905 end 1795464157.556642243 wall 26.930 exit 0 loadavg_before 12.53 loadavg_after 15.22 gpumem_b
+15:02:37 Direct-default PushBox_N020: start
+15:02:48 Direct-default PushBox_N020: start 1795464157.945580730 end 1795464168.477601590 wall 10.532 exit 10 loadavg_before 15.22 loadavg_after 15.06 gpumem_
+15:02:48 Direct-default PushT_N020: start
+15:08:29 Direct-default PushT_N020: start 1795464168.805761093 end 1795464508.849400197 wall 340.044 exit 14 loadavg_before 15.06 loadavg_after 14.34 gpumem
+run_queue: job 63166901 done 2026-11-23T15:08:29-05:00 (3 items)

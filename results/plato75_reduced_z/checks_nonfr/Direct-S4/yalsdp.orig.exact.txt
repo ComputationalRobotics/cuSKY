@@ -1,0 +1,1 @@
+exact_recheck: yalsdp.dat-s: CX -1.792114690775043e+00 (checker rel diff 3.7e-16), ||rp|| 3.856e-15 (checker 5.261e-15); native E 3.421e-05 (checker 3.421206755927286e-05), Rd 6.842e-05 (checker 6.842413511854571e-05, double bound 3.0e-11); recon E 1.967e-06; 1 s

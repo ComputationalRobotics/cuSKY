@@ -1,0 +1,2 @@
+start 1795458953.195216301 end 1795458994.768531651 wall 41.573 exit 14 loadavg_before 14.42 loadavg_after 21.60 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0
+status_line status: NUMERICAL DIFFICULTIES (max rel error 5.8e-02)   iterations: 37

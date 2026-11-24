@@ -20,7 +20,7 @@ if "dimacs" not in new: print(sys.argv[1], "FAILED", new.get("reason")); sys.exi
 a, b = new["dimacs_brisk_norm"], old["dimacs_Z_from_y"]
 rel = max(abs(x - y) / max(abs(x), abs(y), 1e-300) for x, y in zip(a, b))
 print(f"{sys.argv[1].split('cand8_')[1][:-5]:16s} old/new BRISK-normalized max rel diff {rel:.1e}  CX {new['CX']:.12e} vs {old['CX']:.12e}  "
-      f"official max {new['max_abs_dimacs']:.2e} vs BRISK-norm max {new['max_abs_dimacs_brisk_norm']:.2e}  read {new['seconds_read']:.1f} s check {new['seconds_check']:.1f} s")
+      f"official max {new.get('max_abs_dimacs_node3', new['max_abs_dimacs']):.2e} vs BRISK-norm max {new['max_abs_dimacs_brisk_norm']:.2e}  read {new['seconds_read']:.1f} s check {new['seconds_check']:.1f} s")
 PYEOF
 done
 for n in hamming_9_5_6 torusg3-15; do for v in ref8 cand8; do

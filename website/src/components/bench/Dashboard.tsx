@@ -3,7 +3,7 @@ import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "r
 import { H73, P75 } from "@/lib/data";
 import {
   PENALTY, rowsFor, SETTINGS, SOLVERS, summarize, viewKey, OUTCOME_LABEL,
-  type Experiment, type Norm, type Outcome, type Row, type Selection, type Setting, type TimeMeasure,
+  type Experiment, type Outcome, type Row, type Selection, type Setting, type TimeMeasure,
 } from "@/lib/bench-model";
 import { int, mib, ratio, sci, secs } from "@/lib/format";
 import InfoTip from "../InfoTip";
@@ -97,7 +97,6 @@ const STATUS_FILTERS: Record<Experiment, { value: string; label: string; f: (r: 
 export default function Dashboard() {
   const [exp, setExp] = useState<Experiment>("plato75");
   const [setting, setSetting] = useState<Setting>("A");
-  const [norm, setNorm] = useState<Norm>("node3");
   const [time, setTime] = useState<TimeMeasure>("e2e");
   const [q, setQ] = useState("");
   const [family, setFamily] = useState("all");
@@ -108,9 +107,9 @@ export default function Dashboard() {
   const changeExp = (e: Experiment) => { setExp(e); setSetting(SETTINGS[e][0].key); setStatus("all"); setFamily("all"); setPicked(null); };
   // (a setting of the other experiment never reaches the model, even for one render)
   const eff: Setting = SETTINGS[exp].some((x) => x.key === setting) ? setting : SETTINGS[exp][0].key;
-  const sel: Selection = { exp, setting: eff, norm: exp === "plato75" ? norm : "sum", time: exp === "plato75" ? time : "e2e" };
+  const sel: Selection = { exp, setting: eff, time: exp === "plato75" ? time : "e2e" };
   const names: Names = { a: SOLVERS[exp].a.name, b: SOLVERS[exp].b.name, bSeries: SOLVERS[exp].b.series };
-  const all = useMemo(() => rowsFor(sel), [exp, eff, norm, time]); // eslint-disable-line react-hooks/exhaustive-deps
+  const all = useMemo(() => rowsFor(sel), [exp, eff, time]); // eslint-disable-line react-hooks/exhaustive-deps
   const families = useMemo(() => Array.from(new Set(all.map((r) => r.family))).sort(), [all]);
   const sf = STATUS_FILTERS[exp].find((s) => s.value === status) ?? STATUS_FILTERS[exp][0];
   const rows = useMemo(() => all.filter((r) => (family === "all" || r.family === family) && sf.f(r) && (!q.trim() || r.instance.toLowerCase().includes(q.trim().toLowerCase()))),
@@ -129,18 +128,18 @@ export default function Dashboard() {
     return [...rows].sort((x, y) => { const a = val(x), b = val(y); return (a < b ? -1 : a > b ? 1 : 0) * sort.dir; });
   }, [rows, sort]);
 
-  const thresholds = exp === "plato75" ? (eff === "A" ? [1e-4, 1e-2] : [P75.views[viewKey(eff, norm)].threshold as number]) : [];
-  const view = exp === "plato75" ? P75.views[viewKey(eff, norm)] : null;
+  const thresholds = exp === "plato75" ? (eff === "A" ? [1e-4, 1e-2] : [P75.views[viewKey(eff)].threshold as number]) : [];
+  const view = exp === "plato75" ? P75.views[viewKey(eff)] : null;
   const hist = exp === "historical73" ? H73.settings[eff as "1e-8" | "1e-6"] : null;
   const isA = exp === "plato75" && eff === "A";
   const kinds = exp === "plato75"
     ? [{ key: "ok" as const, label: "solved", color: C.ok }, ...(isA ? [{ key: "inaccurate" as const, label: "error > 1e-4 (a)", color: C.warn }] : []), { key: "failed" as const, label: isA ? "failed or > 1e-2 (f)" : "not solved", color: C.bad }, { key: "timeout" as const, label: "time-out", color: C.ink3 }]
     : [{ key: "ok" as const, label: "OPTIMAL", color: C.ok }, { key: "reduced" as const, label: "reduced accuracy", color: C.warn }, { key: "numerical" as const, label: "numerical difficulties", color: C.bad }];
 
-  const exportName = `cusky-benchmark_${exp}_${eff}${exp === "plato75" ? `_${norm}_${time}` : ""}${filtered ? "_filtered" : ""}`;
+  const exportName = `cusky-benchmark_${exp}_${eff}${exp === "plato75" ? `_${time}` : ""}${filtered ? "_filtered" : ""}`;
   const meta = () => ({
     experiment: exp === "plato75" ? P75.title : H73.title, setting: SETTINGS[exp].find((x) => x.key === eff)?.label,
-    normalization: exp === "plato75" ? (norm === "node3" ? "node3 (official): 1 + max|b_i|, 1 + max|C_ij|" : "sum: 1 + sum|b_i|, 1 + sum|C_ij|") : H73.rules.errors,
+    dimacsError: exp === "plato75" ? P75.rules.dimacsError : H73.rules.errors,
     timeMeasure: exp === "plato75" ? (time === "e2e" ? "end-to-end process wall time" : "the solver's own reported time") : H73.rules.time,
     penaltySeconds: exp === "plato75" ? PENALTY : null, filters: { search: q, family, status }, instances: rows.length,
     source: exp === "plato75" ? P75.source : H73.source,
@@ -164,7 +163,7 @@ export default function Dashboard() {
               options={[{ value: "plato75", label: "75 instances · vs cuLoRADS" }, { value: "historical73", label: "73 instances · vs BRISK (historical)" }]} />
           </Field>
           <Field label="Accuracy" tip={exp === "plato75"
-            ? "PLATO-style: each solver's default, results flagged by their error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed max DIMACS error is at most the threshold."
+            ? "PLATO-style: each solver's default, results flagged by their DIMACS error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed DIMACS error is at most the threshold."
             : "The historical campaign ran both solvers at 1e-8 (BRISK's default) and 1e-6 (-acc low). 1e-4 was not run."}>
             <Segmented label="Accuracy" testid="ctl-accuracy" value={eff} onChange={setSetting}
               options={exp === "plato75"
@@ -173,9 +172,6 @@ export default function Dashboard() {
           </Field>
           {exp === "plato75" && (
             <>
-              <Field label="Error normalization" tip="node3 (the 7th DIMACS Challenge's definition, which PLATO cites) divides by 1 + max|b_i| and 1 + max|C_ij|. Both solvers print errors divided by 1 + Σ|b_i| and 1 + Σ|C_ij| instead, which is more lenient.">
-                <Segmented label="Error normalization" testid="ctl-norm" value={norm} onChange={setNorm} options={[{ value: "node3", label: "Official (node3)" }, { value: "sum", label: "Sum" }]} />
-              </Field>
               <Field label="Time" tip="End to end: the solver process's wall time (for cuLoRADS inside its container, excluding the container's start). Reported: each solver's own printed time, as PLATO lists; cuLoRADS's excludes reading the input and its start-up.">
                 <Segmented label="Time measure" testid="ctl-time" value={time} onChange={setTime} options={[{ value: "e2e", label: "End to end" }, { value: "reported", label: "Solver-reported" }]} />
               </Field>
@@ -211,7 +207,7 @@ export default function Dashboard() {
       {/* the selection in words */}
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-2">
         <span className="chip">{exp === "plato75" ? `${P75.dates} · current` : "2026-11-13/14 · historical"}</span>
-        <span>{exp === "plato75" ? `${view?.title}; ${norm === "node3" ? "official (node3)" : "sum-normalized"} errors; ${time === "e2e" ? "end-to-end" : "solver-reported"} times. Configurations: cuSKY ${view?.configs.cusky}, cuLoRADS ${view?.configs.culorads}.` : `${hist?.label}. Median of 2–3 runs; sums and SGMs over all 73 instances without penalties.`}</span>
+        <span>{exp === "plato75" ? `${view?.title}; ${time === "e2e" ? "end-to-end" : "solver-reported"} times. Configurations: cuSKY ${view?.configs.cusky}, cuLoRADS ${view?.configs.culorads}.` : `${hist?.label}. Median of 2–3 runs; sums and SGMs over all 73 instances without penalties.`}</span>
       </div>
 
       {/* summary */}
@@ -230,7 +226,7 @@ export default function Dashboard() {
             <p className="flex justify-between gap-3"><span className="text-ink-2">{names.a}</span><span className="pnum font-semibold text-ink" data-testid="solved-a">{isA ? `${s.outcomes.a.ok} / ${s.outcomes.a.inaccurate + s.outcomes.a.failed + s.outcomes.a.timeout}` : s.outcomes.a.ok} <span className="font-normal text-ink-3">of {s.n}</span></span></p>
             <p className="flex justify-between gap-3"><span className="text-ink-2">{names.b}</span><span className="pnum font-semibold text-ink" data-testid="solved-b">{isA ? `${s.outcomes.b.ok} / ${s.outcomes.b.inaccurate + s.outcomes.b.failed + s.outcomes.b.timeout}` : s.outcomes.b.ok} <span className="font-normal text-ink-3">of {s.n}</span></span></p>
           </div>
-          <p className="mt-3 text-xs text-ink-3">{isA ? "flags: a (error > 1e-4), f (> 1e-2 or failed), t (time-out)" : exp === "plato75" ? `recomputed max DIMACS error ≤ ${sci(thresholds[0], 0)}` : "the solvers' own statuses"}</p>
+          <p className="mt-3 text-xs text-ink-3">{isA ? "flags: a (error > 1e-4), f (> 1e-2 or failed), t (time-out)" : exp === "plato75" ? `recomputed DIMACS error ≤ ${sci(thresholds[0], 0)}` : "the solvers' own statuses"}</p>
         </div>
         <div className="card p-5" data-testid="sum-total">
           <p className="text-sm font-medium text-ink">Total counted time</p>
@@ -259,7 +255,7 @@ export default function Dashboard() {
           <RuntimeScatter rows={rows} names={names} penalty={PENALTY} onPick={(i) => { setPicked(i); document.getElementById(`row-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }} />
           <SpeedupHistogram rows={rows} names={names} />
           <Profile rows={rows} names={names} />
-          <AccuracyRuntime rows={rows} names={names} thresholds={thresholds} normLabel={exp === "plato75" ? (norm === "node3" ? "official normalization" : "sum normalization") : "BRISK's sum normalization"} />
+          <AccuracyRuntime rows={rows} names={names} thresholds={thresholds} errNote={exp === "plato75" ? "recomputed independently" : "as the solvers print it"} />
           <Memory rows={rows} names={names} height={Math.max(330, new Set(rows.map((r) => r.family)).size * 44 + 30)} />
           <Families rows={rows} names={names} />
         </div>
@@ -270,7 +266,7 @@ export default function Dashboard() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
             <h3 id="table-title" className="font-sans text-[0.98rem] font-semibold text-ink">All instances</h3>
-            <p className="text-xs text-ink-3">Times are the median run&apos;s; {exp === "plato75" ? "an unsolved result shows its own time and counts the penalty" : "errors as BRISK prints them (sum normalization)"}. Click a column to sort.</p>
+            <p className="text-xs text-ink-3">Times are the median run&apos;s; {exp === "plato75" ? "an unsolved result shows its own time and counts the penalty" : "DIMACS errors as the solvers print them"}. Click a column to sort.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-ghost py-2" data-testid="export-csv"

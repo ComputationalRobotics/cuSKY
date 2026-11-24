@@ -1,0 +1,1 @@
+exact_recheck: G55mc.dat-s: CX -2.207889355781421e+04 (checker rel diff 1.6e-16), ||rp|| 4.226e-13 (checker 4.226e-13); native E 6.195e-07 (checker 6.19521987902977e-07), Rd 1.687e-12 (checker 1.6867558575120842e-12, double bound 6.1e-13); recon E 6.195e-07; 22 s

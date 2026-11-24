@@ -1,0 +1,48 @@
+plato: 225 cells; A vs history identical 212, differ 13, not comparable 0; with the -ddmaxn2 budget masked identical 225, differ 0; B vs A identical 225, differ 0, missing 0
+traj: 30 cells; A vs history identical 10, differ 0, not comparable 20; with the -ddmaxn2 budget masked identical 10, differ 0; B vs A identical 3, differ 27, missing 0
+
+A vs history, differing cells even with the -ddmaxn2 budget masked:
+
+A vs history, cells differing only in the printed -ddmaxn2 budget (the jobs' memory: 240G then, 400G now):
+  plato biomedP S8
+  plato diamond_patch S4
+  plato ice_2.0 S8
+  plato NH4+.1A1.STO6GN.r18 S8
+  plato inc_1200 S8
+  plato swissroll S6
+  plato swissroll S8
+  plato buck5 S6
+  plato checker_1.5 S8
+  plato NH2-.1A1.STO6G.r14 S8
+  plato tiger_texture S8
+  plato trto5 S6
+  plato trto4 S6
+
+B vs A, differing cells:
+  traj PushBox_N300 S4: first difference at cleaned line 15: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 415281, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    235696 split free-variable pai
+  traj PushBox_N300 S6: first difference at cleaned line 15: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 415281, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    235696 split free-variable pai
+  traj PushBox_N300 S8: first difference at cleaned line 15: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 415281, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    235696 split free-variable pai
+  traj PushT_N080 S4: first difference at cleaned line 19: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 377311, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    169843 split free-variable pai
+  traj PushT_N080 S6: first difference at cleaned line 19: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 377311, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    169843 split free-variable pai
+  traj PushT_N080 S8: first difference at cleaned line 19: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 377311, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    169843 split free-variable pai
+  traj PushBox_N200 S4: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky (analysis from the routing check), 87442634 nonzeros in L, 3.1e+10 flops, 2064 supernodes |   b: Schur pattern: sparse Cholesky (analysis from the routing check), 82
+  traj PushBox_N200 S6: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky (analysis from the routing check), 87442634 nonzeros in L, 3.1e+10 flops, 2064 supernodes |   b: Schur pattern: sparse Cholesky (analysis from the routing check), 82
+  traj PushBox_N200 S8: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky (analysis from the routing check), 87442634 nonzeros in L, 3.1e+10 flops, 2064 supernodes |   b: Schur pattern: sparse Cholesky (analysis from the routing check), 82
+  traj PushT_N050 S4: first difference at cleaned line 19: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 234196, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    105973 split free-variable pai
+  traj PushT_N050 S6: first difference at cleaned line 19: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 234196, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    105973 split free-variable pai
+  traj PushT_N050 S8: first difference at cleaned line 19: |   a: status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 234196, <t>) exceeds half the memory limit (<t>) and neither the sparse nor the envelope facto |   b:    105973 split free-variable pai
+  traj PushBox_N100 S4: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 43053710 nonzeros in L, 1.5e+10 flops (dense would be 8.8e+14), 1032 supernodes |   b: Schur pattern: sparse Cholesky, 40896107 nonzeros in L, 1.4e+10 flops (dense 
+  traj PushBox_N100 S6: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 43053710 nonzeros in L, 1.5e+10 flops (dense would be 8.8e+14), 1032 supernodes |   b: Schur pattern: sparse Cholesky, 40896107 nonzeros in L, 1.4e+10 flops (dense 
+  traj PushBox_N100 S8: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 43053710 nonzeros in L, 1.5e+10 flops (dense would be 8.8e+14), 1032 supernodes |   b: Schur pattern: sparse Cholesky, 40896107 nonzeros in L, 1.4e+10 flops (dense 
+  traj PushT_N020 S4: first difference at cleaned line 20: |   a: Schur pattern: sparse Cholesky, 274897241 nonzeros in L, 1.8e+12 flops (dense would be 2.5e+14), 170 supernodes |   b: Schur pattern: sparse Cholesky, 101693640 nonzeros in L, 1.4e+11 flops (dense
+  traj PushT_N020 S6: first difference at cleaned line 20: |   a: Schur pattern: sparse Cholesky, 274897241 nonzeros in L, 1.8e+12 flops (dense would be 2.5e+14), 170 supernodes |   b: Schur pattern: sparse Cholesky, 101693640 nonzeros in L, 1.4e+11 flops (dense
+  traj PushT_N020 S8: first difference at cleaned line 20: |   a: Schur pattern: sparse Cholesky, 274897241 nonzeros in L, 1.8e+12 flops (dense would be 2.5e+14), 170 supernodes |   b: Schur pattern: sparse Cholesky, 101693640 nonzeros in L, 1.4e+11 flops (dense
+  traj PushBox_N050 S4: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 21600224 nonzeros in L, 7.7e+09 flops (dense would be 1.1e+14), 514 supernodes |   b: Schur pattern: sparse Cholesky, 20388629 nonzeros in L, 6.8e+09 flops (dense w
+  traj PushBox_N050 S6: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 21600224 nonzeros in L, 7.7e+09 flops (dense would be 1.1e+14), 514 supernodes |   b: Schur pattern: sparse Cholesky, 20388629 nonzeros in L, 6.8e+09 flops (dense w
+  traj PushBox_N050 S8: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 21600224 nonzeros in L, 7.7e+09 flops (dense would be 1.1e+14), 514 supernodes |   b: Schur pattern: sparse Cholesky, 20388629 nonzeros in L, 6.8e+09 flops (dense w
+  traj PushT_N010 S4: first difference at cleaned line 12: |   a: Schur pattern: sparse Cholesky, 110409034 nonzeros in L, 7.1e+11 flops (dense would be 2.7e+13), 71 supernodes |   b: Schur pattern: sparse Cholesky, 46111640 nonzeros in L, 6.1e+10 flops (dense w
+  traj PushT_N010 S6: first difference at cleaned line 12: |   a: Schur pattern: sparse Cholesky, 110409034 nonzeros in L, 7.1e+11 flops (dense would be 2.7e+13), 71 supernodes |   b: Schur pattern: sparse Cholesky, 46111640 nonzeros in L, 6.1e+10 flops (dense w
+  traj PushT_N010 S8: first difference at cleaned line 12: |   a: Schur pattern: sparse Cholesky, 110409034 nonzeros in L, 7.1e+11 flops (dense would be 2.7e+13), 71 supernodes |   b: Schur pattern: sparse Cholesky, 46111640 nonzeros in L, 6.1e+10 flops (dense w
+  traj PushBox_N020 S4: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 8469909 nonzeros in L, 3.0e+09 flops (dense would be 6.9e+12), 204 supernodes |   b: Schur pattern: sparse Cholesky, 8049784 nonzeros in L, 2.7e+09 flops (dense wou
+  traj PushBox_N020 S6: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 8469909 nonzeros in L, 3.0e+09 flops (dense would be 6.9e+12), 204 supernodes |   b: Schur pattern: sparse Cholesky, 8049784 nonzeros in L, 2.7e+09 flops (dense wou
+  traj PushBox_N020 S8: first difference at cleaned line 18: |   a: Schur pattern: sparse Cholesky, 8469909 nonzeros in L, 3.0e+09 flops (dense would be 6.9e+12), 204 supernodes |   b: Schur pattern: sparse Cholesky, 8049784 nonzeros in L, 2.7e+09 flops (dense wou

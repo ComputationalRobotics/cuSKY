@@ -1,0 +1,13 @@
+node holy8a24402.rc.fas.harvard.edu start 2026-11-23T15:09:31-05:00
+ec828e9da3ad5125412f3a1516ae7006822324d2ad4f0f5d054d932b44b3dfba  /n/home00/yukuanwei/cuSKY/tools/dimacs_check.py
+Direct-default PushT_N050: no solution
+Direct-default PushT_N080: no solution
+Direct-default PushBox_N300: no solution
+15:09:33 Direct-default PushT_N005: dimacs_check: max |DIMACS| 1.97e-10: 6.62e-14 0.00e+00 0.00e+00 3.04e-13 1.97e-10 1.97e-10 | BRISK-normalized max 1.97e-10 | <C,X> -6.4596136893e+00 b'y -6.4596136920e+00 | free: ||c_f - A_f'y|| 1.20e-11 (max 6.08e-13), with z_f :
+15:09:34 Direct-default PushBox_N020: dimacs_check: max |DIMACS| 8.33e-08: 1.28e-12 8.33e-08 0.00e+00 1.95e-11 7.61e-10 7.59e-10 | BRISK-normalized max 1.02e-08 | <C,X> -1.1985477955e+01 b'y -1.1985477974e+01 | free: ||c_f - A_f'y|| 1.31e-09 (max 3.91e-11), with z_f :
+15:09:34 Direct-default PushT_N010: dimacs_check: max |DIMACS| 6.75e-06: 2.63e-12 6.75e-06 0.00e+00 3.63e-11 -1.09e-06 -1.09e-06 | BRISK-normalized max 1.09e-06 | <C,X> -6.1067758078e+00 b'y -6.1067614494e+00 | free: ||c_f - A_f'y|| 2.75e-09 (max 7.25e-11), with z_f
+15:09:35 Direct-default PushT_N020: dimacs_check: max |DIMACS| 1.33e-04: 1.33e-04 0.00e+00 0.00e+00 1.69e-11 -2.52e-05 -6.77e-06 | BRISK-normalized max 2.52e-05 | <C,X> -6.1263813146e+00 b'y -6.1260472291e+00 | free: ||c_f - A_f'y|| 1.65e-09 (max 3.39e-11), with z_f
+15:09:36 Direct-default PushBox_N050: dimacs_check: max |DIMACS| 4.27e-07: 7.48e-13 4.27e-07 0.00e+00 2.36e-11 2.59e-09 2.59e-09 | BRISK-normalized max 4.99e-08 | <C,X> -1.1985015394e+01 b'y -1.1985015459e+01 | free: ||c_f - A_f'y|| 1.95e-09 (max 4.73e-11), with z_f :
+15:09:42 Direct-default PushBox_N100: dimacs_check: max |DIMACS| 3.00e-07: 1.54e-12 3.00e-07 0.00e+00 1.33e-11 1.04e-09 1.05e-09 | BRISK-normalized max 3.42e-08 | <C,X> -1.1985025180e+01 b'y -1.1985025206e+01 | free: ||c_f - A_f'y|| 1.46e-09 (max 2.67e-11), with z_f :
+15:10:04 Direct-default PushBox_N200: dimacs_check: max |DIMACS| 2.35e-07: 9.93e-13 2.35e-07 0.00e+00 8.65e-12 9.15e-10 9.23e-10 | BRISK-normalized max 2.65e-08 | <C,X> -1.1985050309e+01 b'y -1.1985050332e+01 | free: ||c_f - A_f'y|| 1.15e-09 (max 1.73e-11), with z_f :
+check_all: done 2026-11-23T15:10:04-05:00

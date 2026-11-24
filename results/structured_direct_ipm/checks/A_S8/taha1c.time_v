@@ -1,0 +1,23 @@
+	Command being timed: "/n/home00/yukuanwei/cusky-bench-env/bin/python3 -I /n/home00/yukuanwei/cuSKY/tools/dimacs_check.py /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/taha1c.dat-s --brisk /n/netscratch/hankyang_lab/Lab/yukuanwei/structured_direct_ipm_solutions/A_S8/taha1c --out /n/home00/yukuanwei/cuSKY/results/structured_direct_ipm/checks/A_S8/taha1c.json"
+	User time (seconds): 1.57
+	System time (seconds): 0.15
+	Percent of CPU this job got: 87%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 257568
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 38995
+	Voluntary context switches: 240
+	Involuntary context switches: 81
+	Swaps: 0
+	File system inputs: 84912
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

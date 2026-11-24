@@ -1,0 +1,26 @@
+f476d54357aecb605e407d2b591c1318e0394c3f01381313bd9653e87fa8b6ab  /n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/functest/runs/env/62394884/scripts/campaign_functest.conf
+e1e36c89f5be9c562148c86f9d26c3ce0383241b6729ba9cc59327b2b069af70  /n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/functest/runs/env/62394884/scripts/check_reduced.sh
+dfec3cf8712897becec8a08ec259350ccd39fbe6eb33d368bf4049187f58257a  /n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/functest/runs/env/62394884/scripts/queue_functest.txt
+720eb3f76b4564e9163e3ad107103ed3e065c4be27ac45915958adf41ac7f89e  /n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/functest/runs/env/62394884/scripts/run_one.sh
+c492df331f0717c4bc303f80571c66fc3092427002610156d83a60a3f8a04142  /n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/functest/runs/env/62394884/scripts/verify_runs.sh
+verify_runs: job 62394884 start 2026-11-20T13:32:56-05:00 on holygpu7c26202.rc.fas.harvard.edu; queue /n/home00/yukuanwei/cuSKY/bench/plato75_reduced/queue_functest.txt; runs /n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/functest/runs; solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_functest; reference /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final; build cusky-d9
+13:33:39 Direct-S4 taha1b: 1.532 s, exit 0; log first difference at cleaned line 51:; X identical y identical Zr identical Zn identical; native True; reduced True	0/0	True
+13:33:41 Direct-S4 neu1: 0.500 s, exit 0; log first difference at cleaned line 51:; X identical y identical Zr identical Zn identical; native True; reduced True	0/0	True
+13:33:43 Direct-S4 e_moment_quadknap_17_100_0.5_2_2: 1.506 s, exit 0; log first difference at cleaned line 29:; X differ y differ Zr differ Zn differ; native True; reduced True	0/0	True
+13:33:52 Direct-S4 fap09: 8.162 s, exit 0; log first difference at cleaned line 56:; X identical y identical Zr identical Zn identical; native True; reduced True	0/0	True
+13:33:54 Direct-S6 spar060-020-1_LS: 0.804 s, exit 0; log first difference at cleaned line 49:; X identical y identical Zr identical Zn identical; native True; reduced True	0/0	True
+13:33:55 Direct-S4 neu3g: 0.405 s, exit 0; log first difference at cleaned line 36:; X identical y identical Zr identical Zn identical; native True; reduced True	0/0	True
+13:34:01 Direct-S4 cancer_100: 5.452 s, exit 0; log first difference at cleaned line 42:; X identical y identical Zr identical Zn identical; native True; reduced True	0/0	True
+13:34:46 Direct-default inc_1200: 43.825 s, exit 10; log first difference at cleaned line 24:; X differ y differ Zr differ Zn differ; native True; reduced True	0/0	True
+13:34:48 Direct-S4 e_moment_stable_17_0.5_2_2: 0.978 s, exit 0; log first difference at cleaned line 37:; X identical y identical Zr identical Zn identical; native True; reduced True	0/0	True
+verify_runs: job 62394884 done 2026-11-20T13:34:48-05:00 (9 items)
+13:34:51 Direct-S6 spar060-020-1_LS: dimacs_check: native Z: max |DIMACS| 6.86e-06: 1.35e-16 4.23e-16 6.86e-06 0.00e+00 7.01e-07 1.35e-06 | ||Rd||_F 1.373e-05 | lambda_min(Z) 6.974e-15
+13:34:51 Direct-S4 neu1: dimacs_check: native Z: max |DIMACS| 7.01e-07: 5.58e-08 2.06e-07 7.01e-07 0.00e+00 -8.47e-08 1.21e-07 | ||Rd||_F 1.402e-06 | lambda_min(Z) 1.798e-07
+13:34:51 Direct-S4 e_moment_quadknap_17_100_0.5_2_2: dimacs_check: native Z: max |DIMACS| 2.34e-03: 1.07e-12 0.00e+00 5.30e-05 0.00e+00 -2.73e-06 2.34e-03 | ||Rd||_F 1.203e-02 | lambda_min(Z) 4.708e-11
+13:34:51 Direct-S4 neu3g: dimacs_check: native Z: max |DIMACS| 5.82e-05: 1.44e-05 0.00e+00 5.83e-06 0.00e+00 2.18e-05 5.82e-05 | ||Rd||_F 1.165e-05 | lambda_min(Z) 6.701e-08
+13:34:52 Direct-S4 taha1b: dimacs_check: native Z: max |DIMACS| 2.08e-04: 2.53e-08 8.94e-07 1.40e-04 0.00e+00 1.55e-05 2.08e-04 | ||Rd||_F 4.197e-04 | lambda_min(Z) 5.233e-07
+13:34:52 Direct-S4 fap09: dimacs_check: native Z: max |DIMACS| 3.13e-05: 3.55e-12 0.00e+00 3.13e-05 0.00e+00 4.07e-06 9.83e-06 | ||Rd||_F 6.262e-05 | lambda_min(Z) 1.911e-14
+13:34:52 Direct-S4 cancer_100: dimacs_check: native Z: max |DIMACS| 1.84e-05: 6.01e-15 0.00e+00 1.82e-14 0.00e+00 1.84e-05 1.84e-05 | ||Rd||_F 2.511e-11 | lambda_min(Z) 6.451e-05
+13:34:53 Direct-S4 e_moment_stable_17_0.5_2_2: dimacs_check: native Z: max |DIMACS| 1.51e-05: 9.73e-07 0.00e+00 4.88e-07 0.00e+00 2.89e-07 1.51e-05 | ||Rd||_F 9.766e-07 | lambda_min(Z) 0.000e+00
+13:35:05 Direct-default inc_1200: dimacs_check: native Z: max |DIMACS| 2.75e-05: 2.75e-05 0.00e+00 7.11e-08 0.00e+00 2.30e-07 6.41e-06 | ||Rd||_F 1.421e-07 | lambda_min(Z) 3.951e-12
+check_reduced: done 2026-11-20T13:35:05-05:00

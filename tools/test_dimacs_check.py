@@ -101,15 +101,27 @@ def main():
     lminZr = min(np.linalg.eigvalsh(Zr[0])[0], np.linalg.eigvalsh(Zr[1])[0], Zr[2].min())
     e6r = sum(np.sum(X[k] * Zr[k]) for k in range(3)) / den
     close = lambda a, bb, t=1e-10: abs(a - bb) <= t * max(1.0, abs(bb))
-    ok(r["valid"] and r["dimacs"][2] == 0.0, "reconstructed: err3 = 0")
-    ok(all(close(a, bb) for a, bb in zip(r["dimacs"], [e1, e2, 0.0, max(0.0, -lminZr) / (1 + Cmax), e5, e6r])), "reconstructed: the six formulas")
+    ok(r["valid"] and r["dimacs"][2] == 0.0 and r["dimacs_node3"][2] == 0.0, "reconstructed: err3 = 0")
+    ok(all(close(a, bb) for a, bb in zip(r["dimacs_node3"], [e1, e2, 0.0, max(0.0, -lminZr) / (1 + Cmax), e5, e6r])), "reconstructed: the six formulas (node3)")
+    # the default since revision 2026-11-24: the sum normalization, ||b||_1 = sum |b_i|, ||C||_1 = sum |C_ij| (full matrices)
+    b1 = float(np.sum(np.abs(b))); C1 = float(sum(np.sum(np.abs(C[k])) for k in range(3)))
+    ok(close(nr["b_1"], b1, 1e-14) and close(nr["C_1"], C1, 1e-14), f"sum norms: ||b||_1 {nr['b_1']} = {b1}, ||C||_1 {nr['C_1']} = {C1}")
+    s1, sC = (1 + bmax) / (1 + b1), (1 + Cmax) / (1 + C1)
+    want_s = [e1 * s1, e2 * s1, 0.0, max(0.0, -lminZr) / (1 + C1), e5, e6r]
+    ok(r["normalization"] == "sum" and all(close(a, bb) for a, bb in zip(r["dimacs"], want_s)), "default (sum): the six formulas")
+    ok(close(r["max_abs_dimacs"], max(abs(v) for v in want_s)), "default (sum): max |err|")
+    ok(r["dimacs"] == r["dimacs_brisk_norm"] and r["max_abs_dimacs"] == r["max_abs_dimacs_brisk_norm"], "legacy keys dimacs_brisk_norm = dimacs")
+    ok(close(r["max_abs_dimacs_node3"], max(abs(v) for v in [e1, e2, 0.0, max(0.0, -lminZr) / (1 + Cmax), e5, e6r])), "node3: max |err|")
     nz = r["native_z"]
     ok(nz["valid"], "native: valid")
-    ok(all(close(a, bb) for a, bb in zip(nz["dimacs"], [e1, e2, e3, e4, e5, e6])), "native: the six formulas (err3 = ||Rd||_F/(1+||C||_max))")
+    ok(all(close(a, bb) for a, bb in zip(nz["dimacs_node3"], [e1, e2, e3, e4, e5, e6])), "native: the six formulas (node3: err3 = ||Rd||_F/(1+||C||_max))")
+    ok(nz["normalization"] == "sum" and all(close(a, bb) for a, bb in zip(nz["dimacs"], [e1 * s1, e2 * s1, e3 * sC, e4 * sC, e5, e6])),
+       "native: the six formulas (default, sum: err3 = ||Rd||_F/(1+||C||_1))")
     ok(close(nz["Rd_fro"], rdf, 1e-12), "native: ||Rd||_F recovered from the data")
     ok(nz["dimacs"][2] > 0, "native: nonzero err3 with a nonzero Rd")
-    ok(close(nz["dimacs_brisk_norm"][2], rdf / (1 + nr["C_1"])), "native: sum-normalized err3")
-    ok(close(nz["max_abs_dimacs"], max(abs(v) for v in [e1, e2, e3, e4, e5, e6])), "native: max |err|")
+    ok(close(nz["dimacs_brisk_norm"][2], rdf / (1 + nr["C_1"])), "native: sum-normalized err3 (legacy key)")
+    ok(close(nz["max_abs_dimacs_node3"], max(abs(v) for v in [e1, e2, e3, e4, e5, e6])), "native: max |err| (node3)")
+    ok(close(nz["max_abs_dimacs"], max(abs(v) for v in [e1 * s1, e2 * s1, e3 * sC, e4 * sC, e5, e6])), "native: max |err| (default, sum)")
     # Z equal to the reconstruction: native = reconstructed, err3 = 0
     zf0 = os.path.join(d, "sol0.Zn"); write_blocks(zf0, blocks, Zr); json.dump(dict(meta, file_lines=nlines(zf0)), open(zf0 + ".meta.json", "w"))
     Z0, zm0, _ = dc.read_native_z(zf0, zf0 + ".meta.json", P); r0 = dc.check(P, Xr, yr, Z0, zm0)
@@ -149,7 +161,8 @@ def main():
     subprocess.run([py, "-I", os.path.join(HERE, "dimacs_check.py"), prob, "--brisk", pre, "--native-z", zf, "--out", out, "--no-hash"],
                    check=True, capture_output=True)
     rc = json.load(open(out))
-    ok(rc["native_z"]["valid"] and close(rc["native_z"]["dimacs"][2], e3), "CLI: native check with the default metadata path")
+    ok(rc["native_z"]["valid"] and close(rc["native_z"]["dimacs_node3"][2], e3) and close(rc["native_z"]["dimacs"][2], e3 * sC),
+       "CLI: native check with the default metadata path (err3 in both normalizations)")
     # a malformed X: the whole check is invalid (and the native one with it)
     write_blocks(pre + "bad.X", blocks, X, ["9 1 1 1.0"]); np.savetxt(pre + "bad.y", y)
     subprocess.run([py, "-I", os.path.join(HERE, "dimacs_check.py"), prob, "--brisk", pre + "bad", "--native-z", zf, "--out", out, "--no-hash"],

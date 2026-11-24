@@ -1,0 +1,1 @@
+exact_recheck: e_moment_stable_17_0.5_2_2.dat-s: CX -1.984325326814284e-01 (checker rel diff 0.0e+00), ||rp|| 2.918e-06 (checker 2.918e-06); native E 1.273e+00 (checker 1.272956788188093), Rd 2.546e+00 (checker 2.545913576376186, double bound 1.4e-14); recon E 9.725e-07; 0 s

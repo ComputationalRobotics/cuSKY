@@ -1,0 +1,1 @@
+exact_recheck: mater-6.dat-s: CX 1.334965600542697e+02 (checker rel diff 0.0e+00), ||rp|| 8.142e-08 (checker 8.142e-08); native E 1.328e-05 (checker 1.3280583600409443e-05), Rd 2.656e-05 (checker 2.6561167200818886e-05, double bound 2.0e-10); recon E 3.593e-08; 33 s

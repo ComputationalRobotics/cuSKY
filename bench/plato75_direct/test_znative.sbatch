@@ -56,7 +56,7 @@ for nm in control1 theta1 arch0 mcp250-1 theta3 theta12; do
   ok "$(case "$s" in identical*) echo 1;; esac)" "Z1 $nm: the solve with the export = without ($s)"
   differ=$(cmp -s $O/$nm.Zn $O/$nm.Zr && echo same || echo differ)
   ok "$([ "$(J $nm "n.get('valid')")" = True ] && [ $differ = differ ] && consistent $nm && echo 1)" \
-     "Z2 $nm: native $(J $nm "n.get('valid')") ($(J $nm "m.get('source',{}).get('point')")), Zn vs -z $differ; ||Rd||_F/(1+||C||_F) $(J $nm "'%.3e' % n.get('Rd_over_1_plus_Cfro', -1)") vs the solver's dinf $(dinf $nm); err3 $(J $nm "'%.2e' % n['dimacs'][2]"), max native $(J $nm "'%.2e' % n['max_abs_dimacs']") vs reconstructed $(J $nm "'%.2e' % r['max_abs_dimacs']")"
+     "Z2 $nm: native $(J $nm "n.get('valid')") ($(J $nm "m.get('source',{}).get('point')")), Zn vs -z $differ; ||Rd||_F/(1+||C||_F) $(J $nm "'%.3e' % n.get('Rd_over_1_plus_Cfro', -1)") vs the solver's dinf $(dinf $nm); err3 $(J $nm "'%.2e' % n.get('dimacs_node3', n['dimacs'])[2]"), max native $(J $nm "'%.2e' % n.get('max_abs_dimacs_node3', n['max_abs_dimacs'])") vs reconstructed $(J $nm "'%.2e' % r.get('max_abs_dimacs_node3', r['max_abs_dimacs'])")"
 done
 echo "== Z3 points stopped early: the iterate's own Z"
 for nm in control1 theta3 G48mc; do
@@ -64,13 +64,13 @@ for nm in control1 theta3 G48mc; do
   e3=$(J early_$nm "n.get('dimacs',[0,0,-1])[2]")
   c=1; [ $nm != G48mc ] && { consistent early_$nm || c=0; }
   ok "$([ "$(J early_$nm "n.get('valid')")" = True ] && awk -v e=$e3 'BEGIN{exit !(e >= 1e-6)}' && [ $c = 1 ] && echo 1)" \
-     "Z3 $nm -maxit 4: native $(J early_$nm "n.get('valid')"); err3 native $e3 vs reconstructed $(J early_$nm "r['dimacs'][2]"); ||Rd||_F/(1+||C||_F) $(J early_$nm "'%.3e' % n.get('Rd_over_1_plus_Cfro', -1)") vs the solver's dinf $(dinf early_$nm)$([ $nm = G48mc ] && echo ' (symmetry-reduced: its dinf is of the reduced problem)')"
+     "Z3 $nm -maxit 4: native $(J early_$nm "n.get('valid')"); err3 native $e3 vs reconstructed $(J early_$nm "r.get('dimacs_node3', r['dimacs'])[2]"); ||Rd||_F/(1+||C||_F) $(J early_$nm "'%.3e' % n.get('Rd_over_1_plus_Cfro', -1)") vs the solver's dinf $(dinf early_$nm)$([ $nm = G48mc ] && echo ' (symmetry-reduced: its dinf is of the reduced problem)')"
 done
 echo "== Z4 a SeDuMi .mat input; the embedding's native free pairs; a symmetry reduction to LP pieces"
 for nm in torusg3-15 NH2-.1A1.STO6G.r14 hamming_9_5_6; do
   solve $nm $nm
   ok "$([ "$(J $nm "n.get('valid')")" = True ] && echo 1)" \
-     "Z4 $nm: native $(J $nm "n.get('valid')") $(J $nm "n.get('reason','')"); err3 $(J $nm "'%.2e' % n['dimacs'][2]"), max native $(J $nm "'%.2e' % n['max_abs_dimacs']") vs reconstructed $(J $nm "'%.2e' % r['max_abs_dimacs']"); maps: $(J $nm "m.get('maps','')" | cut -c1-90)"
+     "Z4 $nm: native $(J $nm "n.get('valid')") $(J $nm "n.get('reason','')"); err3 $(J $nm "'%.2e' % n.get('dimacs_node3', n['dimacs'])[2]"), max native $(J $nm "'%.2e' % n.get('max_abs_dimacs_node3', n['max_abs_dimacs'])") vs reconstructed $(J $nm "'%.2e' % r.get('max_abs_dimacs_node3', r['max_abs_dimacs'])"); maps: $(J $nm "m.get('maps','')" | cut -c1-90)"
 done
 echo "== Z5 stages this build does not map: unavailable, nothing written"
 for nm in hidden_symmetry23 truss1 swissroll; do
@@ -90,6 +90,6 @@ echo "== Z7 the moment form and the dual form (the original Z is the solved prob
 for nm in trto5 vibra4 fap09; do
   solve $nm $nm
   ok "$( { [ "$(J $nm "n.get('valid')")" = True ] || J $nm "n.get('reason','')" | grep -q 'polished'; } && echo 1)" \
-     "Z7 $nm: native $(J $nm "n.get('valid')") $(J $nm "n.get('reason','')" | cut -c1-120); err3 $(J $nm "'%.2e' % n['dimacs'][2]" 2>/dev/null), max native $(J $nm "'%.2e' % n['max_abs_dimacs']" 2>/dev/null) vs reconstructed $(J $nm "'%.2e' % r['max_abs_dimacs']"); maps: $(J $nm "m.get('maps','')" | cut -c1-80)"
+     "Z7 $nm: native $(J $nm "n.get('valid')") $(J $nm "n.get('reason','')" | cut -c1-120); err3 $(J $nm "'%.2e' % n.get('dimacs_node3', n['dimacs'])[2]" 2>/dev/null), max native $(J $nm "'%.2e' % n.get('max_abs_dimacs_node3', n['max_abs_dimacs'])" 2>/dev/null) vs reconstructed $(J $nm "'%.2e' % r.get('max_abs_dimacs_node3', r['max_abs_dimacs'])"); maps: $(J $nm "m.get('maps','')" | cut -c1-80)"
 done
 echo "test_znative: $pass passed, $fail failed ($(date -Is))"

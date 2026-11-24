@@ -70,6 +70,12 @@ cd website && npm run data && npm run verify:data`} />
         <Link href="/benchmarks/#methodology"> benchmark page</Link> and in <a href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>.
       </p>
 
+      <p>
+        The structured Direct-IPM comparison (A: the path off; B: <code>CUSKY_STRUCT=1</code>; the same build, GPU and settings otherwise) is reproduced by
+        {" "}<code>bench/structured_direct_ipm</code>: the queues, the runner that runs both arms of a cell back to back on one GPU, the checks and the analysis;
+        see <a href={tree("results/structured_direct_ipm")}>results/structured_direct_ipm</a> (its README gives every step and the build&apos;s checksum).
+      </p>
+
       <H2 slug={S} id="limitations" />
       <Callout kind="warn" title="Known limitations">
         <ul className="mt-1 list-disc space-y-1 pl-5">

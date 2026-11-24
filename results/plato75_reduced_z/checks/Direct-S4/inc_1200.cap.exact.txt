@@ -1,0 +1,1 @@
+exact_recheck: inc_1200.red.dat-s: CX -1.154573200063290e+00 (checker rel diff 1.2e-15), ||rp|| 3.360e-05 (checker 3.360e-05); native E 1.028e-03 (checker 0.001028458403621751), Rd 2.288e-05 (checker 2.287773509318834e-05, double bound 5.9e-13); recon E 2.404e-05; 5 s

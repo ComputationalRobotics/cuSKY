@@ -1,0 +1,440 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/NH3_1-A1_STO-6GN10r16g1T2_5.dat-s",
+ "problem_sha256": "ca2c4217d57e1f4cb89fbd61db18f15c8df6bef92d37866cd19d8914e22f8d0d",
+ "problem_summary": {
+  "m": 2964,
+  "psd_blocks": 22,
+  "psd_max": 736,
+  "psd_sum": 3162,
+  "psd_sizes": "4x8,2x28,64,2x28,64,128,2x64,56,2x224,56,2x736,2x224,154",
+  "lp_size": 0,
+  "free_size": 0,
+  "nnz_C": 850,
+  "nnz_A": 279048,
+  "duplicates_coalesced": 0,
+  "b_max": 25.81528095037287,
+  "b_1": 240.48004322243168,
+  "C_max": 45.00001,
+  "C_1": 896.00144
+ },
+ "seconds_read": 0.26346397399902344,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final/Direct-default/verify/NH3_1-A1_STO-6GN10r16g1T2_5",
+ "valid": true,
+ "CX": 67.92487322734671,
+ "by": 67.92487321087339,
+ "dimacs": [
+  5.04270079828238e-11,
+  0.0,
+  0.0,
+  1.319278457420903e-11,
+  1.2037524869862976e-10,
+  1.4493156246868797e-10
+ ],
+ "max_abs_dimacs": 1.4493156246868797e-10,
+ "dimacs_brisk_norm": [
+  5.599694154852235e-12,
+  0.0,
+  0.0,
+  6.765521160606622e-13,
+  1.2037524869862976e-10,
+  1.4493156246868797e-10
+ ],
+ "max_abs_dimacs_brisk_norm": 1.4493156246868797e-10,
+ "lmin_X": 2.0972052970790146e-12,
+ "lmin_X_block": 19,
+ "eig_rounding_X": 1.0999702407026736e-12,
+ "lmax_abs_X": 20.373085468346005,
+ "lmin_Z": -6.068682223414612e-10,
+ "lmin_Z_block": 22,
+ "eig_rounding_Z": 6.83918134922665e-19,
+ "lmax_abs_Z": 9.88086781536775,
+ "XZ": 1.9833847574735007e-08,
+ "XZ_abs_sum": 160.78837921677246,
+ "rp_norm2": 1.3522143865461158e-09,
+ "rp_max_abs": 3.534096985948682e-10,
+ "AX_rounding_scale": 3.5108996947822075e-14,
+ "Zr_rounding_bound_fro": 3.652498687558077e-15,
+ "trace_X": 124.73314327801083,
+ "y_norm2": 6.428066823631977,
+ "norms": {
+  "b_max": 25.81528095037287,
+  "b_1": 240.48004322243168,
+  "C_max": 45.00001,
+  "C_1": 896.00144
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "seconds_check": 0.36545538902282715,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   5.04270079828238e-11,
+   0.0,
+   7.452765598262106e-10,
+   0.0,
+   1.2037524869862976e-10,
+   7.006211472113232e-10
+  ],
+  "max_abs_dimacs": 7.452765598262106e-10,
+  "dimacs_brisk_norm": [
+   5.599694154852235e-12,
+   0.0,
+   3.82192577135342e-11,
+   0.0,
+   1.2037524869862976e-10,
+   7.006211472113232e-10
+  ],
+  "max_abs_dimacs_brisk_norm": 7.006211472113232e-10,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   7.452765598262106e-10,
+   -1.319278457420903e-11,
+   0.0,
+   5.556895847426352e-10
+  ],
+  "lmin_Z": 2.801281657424545e-12,
+  "lmin_Z_block": 22,
+  "eig_rounding_Z": 6.83938982509768e-19,
+  "lmax_abs_Z": 9.88086781597742,
+  "err4_rounding_bound": 1.4868235517987234e-20,
+  "psd_pass": true,
+  "psd_margin_over_rounding": 4095806.3936420484,
+  "XZ": 9.587982634512446e-08,
+  "XZ_abs_sum": 160.78837928321485,
+  "Rd_fro": 3.4282729204771287e-08,
+  "Rd_fro_blocks": [
+   1.7244055614082739e-09,
+   1.7244055417821222e-09,
+   1.7244053183812726e-09,
+   1.7244053746531543e-09,
+   3.2260676996788e-09,
+   3.22606721448753e-09,
+   4.877355387622664e-09,
+   3.226068374205145e-09,
+   3.2260681489076427e-09,
+   4.8773557000640234e-09,
+   6.89762267581842e-09,
+   4.877355189980418e-09,
+   4.877354935344421e-09,
+   4.562349832587169e-09,
+   9.124699496139871e-09,
+   9.124696845599428e-09,
+   4.562348725126078e-09,
+   1.653991810921409e-08,
+   1.6539917681502104e-08,
+   9.124697690276378e-09,
+   9.124697694680915e-09,
+   7.565798897552962e-09
+  ],
+  "Rd_max_abs": 6.096710569171091e-10,
+  "Rd_rounding_bound_fro": 3.652498687558077e-15,
+  "Zn_fro": 46.37234298257992,
+  "Zr_fro": 46.37234297132585,
+  "Rd_rel_to_Zr_fro": 7.392925827787023e-10,
+  "Rd_over_1_plus_Cmax": 7.452765598262106e-10,
+  "Rd_over_1_plus_C1": 3.82192577135342e-11,
+  "C_fro": 83.64209466539799,
+  "Rd_over_1_plus_Cfro": 4.0503167295535037e-10,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/3",
+   "native_z_available": true,
+   "z_kind": "native (the IPM's Z, mapped by exact maps)",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final/Direct-default/verify/NH3_1-A1_STO-6GN10r16g1T2_5.Zn",
+   "file_lines": 234338,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 17,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "x_native": true,
+   "x_polished": false,
+   "x_z_same_iterate": true,
+   "complementarity": {
+    "captured_point_reduced": 9.58798253528564e-08,
+    "returned_x_reduced": 9.58798253528564e-08,
+    "note": "<X, Z> on the solved problem P: the captured point's own X, and the returned X; the lift and the exact maps keep <X, Z>"
+   },
+   "lift": "",
+   "t_lift_s": 0.0,
+   "postsolve_problem_is_file": true,
+   "corrections": "none: no eigenvalue clipping, no regularization, no shift (Z~ symmetrized as (Z~ + Z~')/2 and scaled by cs, as BRISK writes X)",
+   "reduced": {
+    "available": true,
+    "z_file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final/Direct-default/verify/NH3_1-A1_STO-6GN10r16g1T2_5.Zn.reduced",
+    "z_lines": 234338,
+    "x_file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final/Direct-default/verify/NH3_1-A1_STO-6GN10r16g1T2_5.Zn.xcap.reduced",
+    "x_lines": 664922,
+    "blocks": [
+     {
+      "block": 1,
+      "n": 8,
+      "type": "sdp"
+     },
+     {
+      "block": 2,
+      "n": 8,
+      "type": "sdp"
+     },
+     {
+      "block": 3,
+      "n": 8,
+      "type": "sdp"
+     },
+     {
+      "block": 4,
+      "n": 8,
+      "type": "sdp"
+     },
+     {
+      "block": 5,
+      "n": 28,
+      "type": "sdp"
+     },
+     {
+      "block": 6,
+      "n": 28,
+      "type": "sdp"
+     },
+     {
+      "block": 7,
+      "n": 64,
+      "type": "sdp"
+     },
+     {
+      "block": 8,
+      "n": 28,
+      "type": "sdp"
+     },
+     {
+      "block": 9,
+      "n": 28,
+      "type": "sdp"
+     },
+     {
+      "block": 10,
+      "n": 64,
+      "type": "sdp"
+     },
+     {
+      "block": 11,
+      "n": 128,
+      "type": "sdp"
+     },
+     {
+      "block": 12,
+      "n": 64,
+      "type": "sdp"
+     },
+     {
+      "block": 13,
+      "n": 64,
+      "type": "sdp"
+     },
+     {
+      "block": 14,
+      "n": 56,
+      "type": "sdp"
+     },
+     {
+      "block": 15,
+      "n": 224,
+      "type": "sdp"
+     },
+     {
+      "block": 16,
+      "n": 224,
+      "type": "sdp"
+     },
+     {
+      "block": 17,
+      "n": 56,
+      "type": "sdp"
+     },
+     {
+      "block": 18,
+      "n": 736,
+      "type": "sdp"
+     },
+     {
+      "block": 19,
+      "n": 736,
+      "type": "sdp"
+     },
+     {
+      "block": 20,
+      "n": 224,
+      "type": "sdp"
+     },
+     {
+      "block": 21,
+      "n": 224,
+      "type": "sdp"
+     },
+     {
+      "block": 22,
+      "n": 154,
+      "type": "sdp"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 8,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 8,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 3,
+     "n": 8,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 4,
+     "n": 8,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 5,
+     "n": 28,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 6,
+     "n": 28,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 7,
+     "n": 64,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 8,
+     "n": 28,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 9,
+     "n": 28,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 10,
+     "n": 64,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 11,
+     "n": 128,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 12,
+     "n": 64,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 13,
+     "n": 64,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 14,
+     "n": 56,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 15,
+     "n": 224,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 16,
+     "n": 224,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 17,
+     "n": 56,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 18,
+     "n": 736,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 19,
+     "n": 736,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 20,
+     "n": 224,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 21,
+     "n": 224,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 22,
+     "n": 154,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_final/Direct-default/verify/NH3_1-A1_STO-6GN10r16g1T2_5.Zn",
+  "reduced_check": {
+   "blocks": 22,
+   "valid": true,
+   "lmin_Z_reduced": 2.801281657424545e-12,
+   "eig_rounding_Z_reduced": 6.83938982509768e-19,
+   "psd_pass_reduced": true,
+   "comp_captured_reduced": 9.587982536009344e-08,
+   "comp_captured_solver": 9.58798253528564e-08,
+   "comp_captured_rel_diff": 7.548028211166677e-11,
+   "comp_returned_reduced_solver": 9.58798253528564e-08,
+   "comp_returned_original": 9.587982634512446e-08,
+   "comp_returned_vs_captured_rel": 1.0273600540321415e-08
+  }
+ },
+ "seconds_total": 2.2144126892089844
+}

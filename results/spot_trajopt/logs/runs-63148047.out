@@ -1,0 +1,66 @@
+run_queue (SPOT TrajOpt): job 63148047 start 2026-11-23T13:31:34-05:00 on holygpu8a12501.rc.fas.harvard.edu; queue /n/home00/yukuanwei/cuSKY/bench/spot_trajopt/queue_main.txt; runs /n/home00/yukuanwei/cuSKY/results/spot_trajopt/runs; solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_trajopt_solutions; limits 3600/4500 s; resume 0
+13:32:02 Direct-default PushBox_inst01_CS-MF_TS-MF: start
+13:32:06 Direct-default PushBox_inst01_CS-MF_TS-MF: start 1795458722.530364811 end 1795458726.138245011 wall 3.608 exit 0 loadavg_before 4.22 loadavg_after 5.96 gpumem_base
+13:32:06 Direct-default PushBox_inst03_CS-MF_TS-MF: start
+13:32:10 Direct-default PushBox_inst03_CS-MF_TS-MF: start 1795458726.515972374 end 1795458730.224223074 wall 3.708 exit 0 loadavg_before 5.96 loadavg_after 7.57 gpumem_base
+13:32:10 Direct-default PushBox_inst06_CS-MF_TS-MF: start
+13:32:14 Direct-default PushBox_inst06_CS-MF_TS-MF: start 1795458730.598042776 end 1795458734.256058970 wall 3.658 exit 0 loadavg_before 7.57 loadavg_after 7.57 gpumem_base
+13:32:14 Direct-default PushBox_inst08_CS-MF_TS-MF: start
+13:32:18 Direct-default PushBox_inst08_CS-MF_TS-MF: start 1795458734.656792748 end 1795458738.267049986 wall 3.610 exit 0 loadavg_before 7.60 loadavg_after 7.60 gpumem_base
+13:32:18 Direct-default PushBox_inst10_CS-MF_TS-MF: start
+13:32:22 Direct-default PushBox_inst10_CS-MF_TS-MF: start 1795458738.647324652 end 1795458742.191347867 wall 3.544 exit 0 loadavg_before 7.60 loadavg_after 7.23 gpumem_base
+13:32:22 Direct-default PushBox_inst02_CS-MF_TS-MAX: start
+13:32:30 Direct-default PushBox_inst02_CS-MF_TS-MAX: start 1795458742.585757650 end 1795458749.878596306 wall 7.293 exit 10 loadavg_before 7.23 loadavg_after 7.62 gpumem_bas
+13:32:30 Direct-default PushBox_inst04_CS-MF_TS-MAX: start
+13:32:37 Direct-default PushBox_inst04_CS-MF_TS-MAX: start 1795458750.234072380 end 1795458757.608728518 wall 7.375 exit 10 loadavg_before 7.62 loadavg_after 9.09 gpumem_bas
+13:32:37 Direct-default PushBox_inst06_CS-MF_TS-MAX: start
+13:32:45 Direct-default PushBox_inst06_CS-MF_TS-MAX: start 1795458758.023858031 end 1795458765.347314632 wall 7.323 exit 10 loadavg_before 9.09 loadavg_after 9.92 gpumem_bas
+13:32:45 Direct-default PushBox_inst08_CS-MF_TS-MAX: start
+13:32:53 Direct-default PushBox_inst08_CS-MF_TS-MAX: start 1795458765.684771151 end 1795458772.882259954 wall 7.197 exit 10 loadavg_before 9.92 loadavg_after 11.13 gpumem_ba
+13:32:53 Direct-default PushBox_inst10_CS-MF_TS-MAX: start
+13:33:00 Direct-default PushBox_inst10_CS-MF_TS-MAX: start 1795458773.256650634 end 1795458780.500790008 wall 7.244 exit 10 loadavg_before 11.13 loadavg_after 11.64 gpumem_b
+13:33:00 Direct-default PushBox_inst02_CS-MF_TS-NON: start
+13:33:12 Direct-default PushBox_inst02_CS-MF_TS-NON: start 1795458780.866655655 end 1795458792.560601093 wall 11.694 exit 10 loadavg_before 11.64 loadavg_after 13.77 gpumem_
+13:33:12 Direct-default PushBox_inst03_CS-MF_TS-NON: start
+13:33:27 Direct-default PushBox_inst03_CS-MF_TS-NON: start 1795458792.895976520 end 1795458807.087070717 wall 14.191 exit 10 loadavg_before 13.77 loadavg_after 14.10 gpumem_
+13:33:27 Direct-default PushBox_inst05_CS-MF_TS-NON: start
+13:33:34 Direct-default PushBox_inst05_CS-MF_TS-NON: start 1795458807.484796761 end 1795458814.329168572 wall 6.844 exit 10 loadavg_before 14.10 loadavg_after 13.21 gpumem_b
+13:33:34 Direct-default PushBox_inst07_CS-MF_TS-NON: start
+13:33:47 Direct-default PushBox_inst07_CS-MF_TS-NON: start 1795458814.729023080 end 1795458827.562690956 wall 12.834 exit 10 loadavg_before 12.55 loadavg_after 12.71 gpumem_
+13:33:47 Direct-default PushBox_inst09_CS-MF_TS-NON: start
+13:34:01 Direct-default PushBox_inst09_CS-MF_TS-NON: start 1795458827.915168417 end 1795458841.255462513 wall 13.340 exit 10 loadavg_before 12.71 loadavg_after 10.56 gpumem_
+13:34:01 Direct-default PushT_inst02_CS-MF_TS-MF: start
+13:34:08 Direct-default PushT_inst02_CS-MF_TS-MF: start 1795458841.597163205 end 1795458848.122109840 wall 6.525 exit 0 loadavg_before 10.56 loadavg_after 10.03 gpumem_ba
+13:34:08 Direct-default PushT_inst04_CS-MF_TS-MF: start
+13:34:15 Direct-default PushT_inst04_CS-MF_TS-MF: start 1795458848.419771793 end 1795458854.859959406 wall 6.440 exit 0 loadavg_before 10.03 loadavg_after 8.95 gpumem_bas
+13:34:15 Direct-default PushT_inst06_CS-MF_TS-MF: start
+13:34:21 Direct-default PushT_inst06_CS-MF_TS-MF: start 1795458855.233545840 end 1795458861.619229368 wall 6.386 exit 0 loadavg_before 8.95 loadavg_after 9.43 gpumem_base
+13:34:21 Direct-default PushT_inst08_CS-MF_TS-MF: start
+13:34:28 Direct-default PushT_inst08_CS-MF_TS-MF: start 1795458861.942692514 end 1795458868.299050263 wall 6.356 exit 0 loadavg_before 9.43 loadavg_after 9.00 gpumem_base
+13:34:28 Direct-default PushT_inst09_CS-MF_TS-MF: start
+13:34:35 Direct-default PushT_inst09_CS-MF_TS-MF: start 1795458868.688710006 end 1795458875.169627850 wall 6.481 exit 0 loadavg_before 9.00 loadavg_after 11.19 gpumem_bas
+13:34:35 Direct-default PushT_inst10_CS-MF_TS-MF: start
+13:34:42 Direct-default PushT_inst10_CS-MF_TS-MF: start 1795458875.517318639 end 1795458881.863367020 wall 6.346 exit 0 loadavg_before 11.19 loadavg_after 10.77 gpumem_ba
+13:34:42 Direct-default PushT_inst02_CS-MF_TS-MAX: start
+13:35:06 Direct-default PushT_inst02_CS-MF_TS-MAX: start 1795458882.339248427 end 1795458905.835753179 wall 23.497 exit 14 loadavg_before 10.77 loadavg_after 11.17 gpumem_
+13:35:06 Direct-default PushT_inst04_CS-MF_TS-MAX: start
+13:35:30 Direct-default PushT_inst04_CS-MF_TS-MAX: start 1795458906.216164166 end 1795458930.399522054 wall 24.183 exit 14 loadavg_before 11.17 loadavg_after 12.43 gpumem_
+13:35:30 Direct-default PushT_inst05_CS-MF_TS-MAX: start
+13:35:54 Direct-default PushT_inst05_CS-MF_TS-MAX: start 1795458930.800918130 end 1795458954.181617333 wall 23.381 exit 14 loadavg_before 12.43 loadavg_after 14.42 gpumem_
+13:35:54 Direct-default PushT_inst08_CS-MF_TS-MAX: start
+13:36:20 Direct-default PushT_inst08_CS-MF_TS-MAX: start 1795458954.577781414 end 1795458980.488683537 wall 25.911 exit 10 loadavg_before 14.42 loadavg_after 19.11 gpumem_
+13:36:20 Direct-default PushT_inst09_CS-MF_TS-MAX: start
+13:37:03 Direct-default PushT_inst09_CS-MF_TS-MAX: start 1795458980.859399827 end 1795459023.320312311 wall 42.461 exit 14 loadavg_before 19.11 loadavg_after 23.99 gpumem_
+13:37:03 Direct-default PushT_inst02_CS-MF_TS-NON: start
+13:37:58 Direct-default PushT_inst02_CS-MF_TS-NON: start 1795459023.740093269 end 1795459077.858253884 wall 54.118 exit 14 loadavg_before 23.99 loadavg_after 30.63 gpumem_
+13:37:58 Direct-default PushT_inst04_CS-MF_TS-NON: start
+13:38:49 Direct-default PushT_inst04_CS-MF_TS-NON: start 1795459078.224904991 end 1795459129.450127025 wall 51.225 exit 14 loadavg_before 30.63 loadavg_after 32.90 gpumem_
+13:38:49 Direct-default PushT_inst05_CS-MF_TS-NON: start
+13:39:36 Direct-default PushT_inst05_CS-MF_TS-NON: start 1795459129.812485205 end 1795459176.469179274 wall 46.657 exit 10 loadavg_before 32.35 loadavg_after 31.51 gpumem_
+13:39:36 Direct-default PushT_inst06_CS-MF_TS-NON: start
+13:40:43 Direct-default PushT_inst06_CS-MF_TS-NON: start 1795459176.790764744 end 1795459242.970461778 wall 66.180 exit 10 loadavg_before 31.51 loadavg_after 32.66 gpumem_
+13:40:43 Direct-default PushT_inst08_CS-MF_TS-NON: start
+13:41:27 Direct-default PushT_inst08_CS-MF_TS-NON: start 1795459243.322862166 end 1795459287.486037503 wall 44.163 exit 0 loadavg_before 32.66 loadavg_after 34.43 gpumem_b
+13:41:27 Direct-default PushT_inst09_CS-MF_TS-NON: start
+13:42:14 Direct-default PushT_inst09_CS-MF_TS-NON: start 1795459287.793173953 end 1795459334.010072333 wall 46.217 exit 14 loadavg_before 34.43 loadavg_after 35.47 gpumem_
+run_queue: job 63148047 done 2026-11-23T13:42:14-05:00 (32 items)

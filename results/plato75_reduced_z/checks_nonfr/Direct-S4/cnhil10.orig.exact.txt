@@ -1,0 +1,1 @@
+exact_recheck: cnhil10.dat-s: CX 0.000000000000000e+00 (checker rel diff 0.0e+00), ||rp|| 5.935e-05 (checker 5.935e-05); native E 4.919e-05 (checker 4.9194542071319496e-05), Rd 1.475e-05 (checker 1.4752934050863829e-05, double bound 1.4e-15); recon E 2.862e-05; 0 s

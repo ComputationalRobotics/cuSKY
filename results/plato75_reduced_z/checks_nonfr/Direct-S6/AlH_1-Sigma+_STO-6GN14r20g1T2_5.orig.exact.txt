@@ -1,0 +1,1 @@
+exact_recheck: AlH_1-Sigma+_STO-6GN14r20g1T2_5.dat-s: CX 2.456822438525244e+02 (checker rel diff 5.6e-15), ||rp|| 5.899e-08 (checker 5.899e-08); native E 1.353e-06 (checker 1.3534190256591554e-06), Rd 1.245e-04 (checker 0.00012451456389483257, double bound 2.2e-11); recon E 2.791e-07; 6 s

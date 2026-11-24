@@ -1,0 +1,10 @@
+date	job	node	config	instance	wall_s	exit	log	X	y	Zr	Zn	ref_native	new_native	ref_source	new_source	red_problem	red_selfcheck	red_z
+13:33:39	62394884	holygpu7c26202	Direct-S4	taha1b	1.532	0	first difference at cleaned line 51:	identical	identical	identical	identical	True	True	the restoration candidate	the restoration candidate	True	0/0	True
+13:33:40	62394884	holygpu7c26202	Direct-S4	neu1	0.500	0	first difference at cleaned line 51:	identical	identical	identical	identical	True	True	the restoration candidate	the restoration candidate	True	0/0	True
+13:33:43	62394884	holygpu7c26202	Direct-S4	e_moment_quadknap_17_100_0.5_2_2	1.506	0	first difference at cleaned line 29:	differ	differ	differ	differ	True	True	the restoration candidate	the restoration candidate	True	0/0	True
+13:33:52	62394884	holygpu7c26202	Direct-S4	fap09	8.162	0	first difference at cleaned line 56:	identical	identical	identical	identical	True	True	the best iterate	the best iterate	True	0/0	True
+13:33:54	62394884	holygpu7c26202	Direct-S6	spar060-020-1_LS	0.804	0	first difference at cleaned line 49:	identical	identical	identical	identical	True	True	the restoration candidate	the restoration candidate	True	0/0	True
+13:33:55	62394884	holygpu7c26202	Direct-S4	neu3g	0.405	0	first difference at cleaned line 36:	identical	identical	identical	identical	True	True	the best iterate	the best iterate	True	0/0	True
+13:34:01	62394884	holygpu7c26202	Direct-S4	cancer_100	5.452	0	first difference at cleaned line 42:	identical	identical	identical	identical	True	True	the restoration candidate	the restoration candidate	True	0/0	True
+13:34:46	62394884	holygpu7c26202	Direct-default	inc_1200	43.825	10	first difference at cleaned line 24:	differ	differ	differ	differ	True	True	the solve's second point (the method's point before the polishes), which is the best iterate	the solve's second point (the method's point before the polishes), which is the best iterate	True	0/0	True
+13:34:48	62394884	holygpu7c26202	Direct-S4	e_moment_stable_17_0.5_2_2	0.978	0	first difference at cleaned line 37:	identical	identical	identical	identical	True	True	the best iterate	the best iterate	True	0/0	True

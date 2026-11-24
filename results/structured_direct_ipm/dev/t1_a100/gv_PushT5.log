@@ -1,0 +1,136 @@
+BRISK 1.6.5
+SeDuMi problem /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N005.mat: m = 18765, n = 166872; K.f = 9653, K.l = 0, K.q: 0, K.r: 0 (largest 0), K.s: 232 (largest 91)
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 232 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (232 block(s) checked, 196 by the fast test, 0.02s)
+presolve: free elimination not used (7168 of 9653 pairs eliminated, nonzeros 144508 -> 285332, estimated cost ratio 0.52)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem (problem in memory): m = 18765, 232 SDP blocks (max n = 91), 19306 LP variables, read 0.03s
+Schur routes: 10976 sparse-sparse, 53873 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   9653 split free-variable pairs: using the self-dual embedding
+cuSKY structure: chain found; m 18765, 19538 hyperedges, 3 components, 1 chains (up to 7 levels), border 1 (threshold 320 hyperedges), 5 interiors (5261 constraints, largest 1851), 6 interfaces (13503 constraints, widest 5143), reduced dimension 13504, isolated 0, violations 0, check failures 0, order ready, 0.34 s
+cuSKY structure: order structured: structured 1.74e+10 flops (16044213 in L), BRISK's 1.74e+10 flops (16044213 in L), factor 1.10, analysis 0.49 s
+Schur pattern: sparse Cholesky, 16044213 nonzeros in L, 1.7e+10 flops (dense would be 2.2e+12), 48 supernodes
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 -1.75315890e-01 -1.75315890e-01 1.16e+02 1.53e+02 9.67e-12 2.24e+00 0.000 0.000 0.000    3.07  kap/mu 1.0e+00
+  1 -9.31591922e+00 -5.35069145e+00 2.57e+01 3.38e+01 2.53e-01 1.68e+00 0.281 0.281 0.107    3.43  kap/mu 5.7e+00
+   [cuSKY sparse GPU plan: m 18765, 48 supernodes, 11 levels, 0 small / 48 large fronts, largest 1820 rows x 1820 columns, panels 0.21 GB, U arena 0.10 GB (0.12 GB without reuse), 22378 assembly tasks, 1.74e+10 flops, 0.00 s]
+   [cuSKY sparse GPU verify: factorization 3, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 9.32e-16 (supernode 13), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.047 s, GPU 0.600 s]
+  2 -2.05438655e+01 -1.89850281e+01 9.62e+00 1.27e+01 3.85e-02 8.34e-01 0.576 0.576 0.125    4.34  kap/mu 7.7e+00
+   [cuSKY sparse GPU verify: factorization 5, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 2.36e-15 (supernode 45), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.171 s]
+  3 -2.50977286e+01 -2.41275206e+01 5.02e+00 6.60e+00 1.93e-02 4.45e-01 0.540 0.540 0.137    4.84  kap/mu 8.5e+00
+   [cuSKY sparse GPU verify: factorization 7, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 5.26e-15 (supernode 14), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.048 s, GPU 0.169 s]
+  4 -2.37600154e+01 -2.32318753e+01 2.87e+00 3.77e+00 1.10e-02 2.44e-01 0.535 0.535 0.156    5.28  kap/mu 8.0e+00
+   [cuSKY sparse GPU verify: factorization 9, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 8.42e-15 (supernode 45), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.047 s, GPU 0.167 s]
+  5 -1.80420002e+01 -1.80693056e+01 5.75e-01 7.57e-01 7.36e-04 5.06e-02 0.900 0.900 0.119    5.82  kap/mu 3.6e+00
+   [cuSKY sparse GPU verify: factorization 11, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 9.66e-14 (supernode 47), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.174 s]
+  6 -1.25720355e+01 -1.25915022e+01 2.14e-01 2.81e-01 7.44e-04 2.16e-02 0.655 0.655 0.126    6.39  kap/mu 3.1e+00
+   [cuSKY sparse GPU verify: factorization 13, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 5.54e-13 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.173 s]
+  7 -8.95178282e+00 -8.96100156e+00 7.34e-02 9.66e-02 4.87e-04 8.20e-03 0.702 0.702 0.115    6.92  kap/mu 2.6e+00
+   [cuSKY sparse GPU verify: factorization 15, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 2.29e-12 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.050 s, GPU 0.174 s]
+  8 -7.20343070e+00 -7.20631052e+00 1.84e-02 2.42e-02 1.87e-04 2.15e-03 0.824 0.824 0.104    7.45  kap/mu 1.9e+00
+   [cuSKY sparse GPU verify: factorization 17, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 3.39e-11 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.050 s, GPU 0.171 s]
+  9 -6.71309079e+00 -6.71415087e+00 6.32e-03 8.32e-03 7.35e-05 7.36e-04 0.753 0.753 0.127    7.99  kap/mu 1.6e+00
+   [cuSKY sparse GPU verify: factorization 19, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 6.95e-11 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.170 s]
+ 10 -6.53981582e+00 -6.54024098e+00 2.50e-03 3.29e-03 3.02e-05 2.80e-04 0.707 0.707 0.124    8.50  kap/mu 1.5e+00
+   [cuSKY sparse GPU verify: factorization 21, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 1.21e-10 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.170 s]
+ 11 -6.49332829e+00 -6.49356620e+00 1.40e-03 1.84e-03 1.70e-05 1.49e-04 0.547 0.547 0.141    9.00  kap/mu 1.4e+00
+   [cuSKY sparse GPU verify: factorization 23, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 5.16e-10 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.048 s, GPU 0.170 s]
+ 12 -6.46976233e+00 -6.46989317e+00 7.74e-04 1.02e-03 9.39e-06 7.63e-05 0.566 0.566 0.141    9.50  kap/mu 1.3e+00
+   [cuSKY sparse GPU verify: factorization 25, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 1.95e-09 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.050 s, GPU 0.170 s]
+ 13 -6.46725135e+00 -6.46735851e+00 6.37e-04 8.38e-04 7.69e-06 5.97e-05 0.257 0.257 0.153   10.01  kap/mu 1.3e+00
+   [cuSKY sparse GPU verify: factorization 27, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 1.92e-09 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.170 s]
+ 14 -6.46413086e+00 -6.46421205e+00 4.87e-04 6.41e-04 5.83e-06 4.25e-05 0.340 0.340 0.153   10.53  kap/mu 1.2e+00
+   [cuSKY sparse GPU verify: factorization 29, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 6.10e-09 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.170 s]
+ 15 -6.45670875e+00 -6.45674224e+00 2.04e-04 2.68e-04 2.41e-06 1.56e-05 0.740 0.740 0.147   11.06  kap/mu 1.1e+00
+   [cuSKY sparse GPU verify: factorization 31, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 1.96e-08 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.171 s]
+ 16 -6.45600103e+00 -6.45600872e+00 5.16e-05 6.78e-05 5.53e-07 3.22e-06 0.915 0.915 0.132   11.60  kap/mu 1.1e+00
+   [cuSKY sparse GPU verify: factorization 33, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 7.60e-08 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.171 s]
+ 17 -6.45741381e+00 -6.45741686e+00 2.22e-05 2.92e-05 2.19e-07 1.14e-06 0.685 0.685 0.058   12.15  kap/mu 1.1e+00
+   [cuSKY sparse GPU verify: factorization 35, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 1.35e-06 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.171 s]
+ 18 -6.45830900e+00 -6.45831068e+00 1.36e-05 1.78e-05 1.21e-07 5.84e-07 0.513 0.513 0.045   12.65  kap/mu 1.0e+00
+   [cuSKY sparse GPU verify: factorization 37, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 2.60e-06 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.172 s]
+ 19 -6.45897676e+00 -6.45897746e+00 6.23e-06 8.19e-06 5.07e-08 2.29e-07 0.656 0.656 0.074   13.29  kap/mu 9.5e-01
+   [cuSKY sparse GPU verify: factorization 40, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 4.79e-06 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.173 s]
+ 20 -6.45938589e+00 -6.45938611e+00 2.24e-06 2.94e-06 1.58e-08 7.05e-08 0.736 0.736 0.059   14.03  kap/mu 9.2e-01
+   [cuSKY sparse GPU verify: factorization 43, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 8.51e-06 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.047 s, GPU 0.166 s]
+ 21 -6.45957882e+00 -6.45957886e+00 4.80e-07 6.31e-07 3.01e-09 1.33e-08 0.853 0.853 0.048   14.67  kap/mu 8.8e-01
+   [cuSKY sparse GPU verify: factorization 46, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 1.72e-05 (supernode 47), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.047 s, GPU 0.166 s]
+ 22 -6.45961311e+00 -6.45961311e+00 1.06e-07 1.39e-07 2.39e-10 2.52e-09 0.955 0.955 0.152   15.18  kap/mu 1.1e+00
+ 23 -6.45961357e+00 -6.45961357e+00 3.63e-08 4.77e-08 1.36e-12 7.74e-10 1.000 1.000 0.307   20.30  kap/mu 1.1e+00
+ 24 -6.45961371e+00 -6.45961371e+00 3.40e-09 4.47e-09 3.59e-12 7.13e-11 0.933 0.933 0.027   22.41  kap/mu 1.1e+00
+ 25 -6.45961370e+00 -6.45961370e+00 4.76e-10 6.26e-10 4.08e-12 9.97e-12 0.874 0.874 0.016   24.66  kap/mu 1.1e+00
+ 26 -6.45961369e+00 -6.45961369e+00 2.99e-11 3.93e-11 5.31e-12 6.24e-13 0.960 0.960 0.024   27.00  kap/mu 1.1e+00
+ 27 -6.45961369e+00 -6.45961369e+00 3.53e-11 3.90e-11 5.57e-12 6.19e-13 0.009 0.009 0.104   29.06  kap/mu 1.1e+00
+ 28 -6.45961370e+00 -6.45961369e+00 5.10e-10 3.88e-11 2.79e-10 6.16e-13 0.006 0.006 0.108   30.92  kap/mu 1.1e+00
+   (HSD: 36 centrality correctors accepted)
+   (HSD: 14 refinement passes)
+   (HSD: second-order passes kept in 0 iterations, worse than the first direction in 3)
+   double-double endgame skipped: too many constraints (m 18765, sum of the squared block orders 1.8e+05, 1 iterations within the budget; -ddmaxm 1200, -ddmaxn2 2e+08, -ddfactor 1)
+   [cuSKY sparse GPU verify: factorization 48, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 7.51e-09 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.054 s, GPU 0.158 s]
+   [cuSKY sparse GPU verify: factorization 50, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 5.64e-09 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.139 s]
+   [cuSKY sparse GPU verify: factorization 52, shift 0.0e+00, tinypiv 0.0e+00: max over columns of |L_gpu - L_cpu| / |L_cpu| = 7.74e-09 (supernode 46), tiny pivots GPU 0 CPU 0, columns dropped by one only 0, CPU rc 0, CPU 0.049 s, GPU 0.138 s]
+   square-root-metric polishing: score 1.05e-08 -> 1.90e-10 (solve residual 2.9e-10, step 1.00) accepted
+   (Schur regularized in 0 its; 0 Newton refinements; 130 PCG steps)
+   (Schur factor 14.649s, solves 5.213s in 195 calls)
+status: OPTIMAL   iterations: 28
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 6.4596136893e+00
+  primal obj <C,X> = -6.4596136893e+00   dual obj b'y = -6.4596136919e+00
+  DIMACS errors: 1.8e-14 0.0e+00 0.0e+00 1.0e-12 1.9e-10 1.9e-10
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 1.90e-10 pinf 2.73e-14 dinf 0.00e+00 compl 1.90e-10)
+direction: HKM
+(solver setup 2.839s)
+time: total 31.973s (read 0.030, presolve+analysis 0.189) | schur 6.498  chol/solve 19.124  dense 1.333  step 0.770  postsolve 0.005  setup 2.839  other 1.214
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   18,765 equality constraints, 232 semidefinite blocks (largest of order 91), 9653 free variables
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 28 iterations
+  Time:              31.97 s (presolve 0.19, solve and re-solves 31.78; reading the file 0.03 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = -6.4596136893e+00, dual b'y = -6.4596136919e+00
+  DIMACS errors:     pinf 1.8e-14, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 1.0e-12, gap 1.9e-10, compl 1.9e-10
+Solved to DIMACS error 1.9e-10
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+SeDuMi form: c'x = -6.459613689260e+00   b'y = -6.459613691910e+00
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY sparse GPU: 24 factorizations on the GPU (4.18e+11 flops), 0 not positive definite there (CPU decided), plan 0.000 s, upload 0.486 s, kernels 0.677 s, download 0.501 s; 221 solves (221 right-hand sides) 1.269 s, 1 graphs
+cuSKY sparse GPU: last plan m 18765, 48 supernodes, 11 levels, 0 small / 48 large fronts, largest front 1820 rows, widest 1820 columns, panels 0.21 GB, update arena 0.10 GB (0.12 GB without reuse), device peak 0.31 GB, 1 plans
+cuSKY sparse GPU: CPU factorization (no tree): 1
+cuSKY sparse GPU: GPU factorization wall s 6.28031
+cuSKY sparse GPU: probe largest eta (increment) 9.49196e-16
+cuSKY sparse GPU: probes 24
+cuSKY sparse GPU: re-checks of a solve on a CPU factor 3
+cuSKY sparse GPU: structured order taken 1
+cuSKY sparse GPU: verify: largest column-relative difference (sum) 3.45705e-05
+cuSKY profile: brisk_solve                     1 calls     31.777 s
+cuSKY profile: brisk_solve_impl                1 calls     31.777 s
+cuSKY profile: hsd_run                         1 calls     27.868 s
+cuSKY profile: schol_factor                   34 calls     13.915 s
+cuSKY profile: schur_factor                   25 calls      6.435 s
+cuSKY profile: schur_solve                   104 calls      4.175 s
+cuSKY profile: polish_xmetric                  1 calls      1.066 s
+cuSKY profile: sqrt_restore                    1 calls      1.040 s
+cuSKY profile: eig_outside_                    0 calls      0.000 s   (+ 5749 calls in parallel regions, 0.767 thread-s)
+cuSKY profile: sdp_maxstep_lam               928 calls      0.030 s   (+ 13174 calls in parallel regions, 0.725 thread-s)
+cuSKY profile: maxstep                       362 calls      0.749 s
+cuSKY profile: prod3                           0 calls      0.000 s   (+ 50960 calls in parallel regions, 0.057 thread-s)
+cuSKY profile: sym_eig                       696 calls      0.040 s
+cuSKY profile: measure_candidate               1 calls      0.024 s
+cuSKY profile: try_step                       56 calls      0.022 s
+cuSKY profile: remove_dependent_rows           1 calls      0.008 s
+cuSKY profile: postsolve                       1 calls      0.005 s
+cuSKY profile: facial_reduction                1 calls      0.005 s
+cuSKY profile: ps_lammin_tol                 661 calls      0.004 s
+cuSKY profile: cand_lammin                   197 calls      0.002 s
+cuSKY profile: lifted_faces                    1 calls      0.001 s
+cuSKY profile: zsp_setup                     233 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

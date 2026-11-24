@@ -1,0 +1,1 @@
+dimacs_check: max |DIMACS| 4.89e-08: 1.40e-13 4.02e-08 0.00e+00 8.93e-10 4.89e-08 4.89e-08 | BRISK-normalized max 4.89e-08 | <C,X> -1.9803735305e-01 b'y -1.9803742134e-01 | free: ||c_f - A_f'y|| 5.40e-08 (max 1.79e-09), with z_f := 0 max |DIMACS| 1.89e-06

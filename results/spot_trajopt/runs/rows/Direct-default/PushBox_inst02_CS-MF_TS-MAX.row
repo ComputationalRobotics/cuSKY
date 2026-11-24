@@ -1,0 +1,2 @@
+start 1795458742.585757650 end 1795458749.878596306 wall 7.293 exit 10 loadavg_before 7.23 loadavg_after 7.62 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0
+status_line status: SOLVED TO REDUCED ACCURACY (max rel error 2.2e-08)   iterations: 27

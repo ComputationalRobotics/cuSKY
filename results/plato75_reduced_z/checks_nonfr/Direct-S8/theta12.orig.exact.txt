@@ -1,0 +1,1 @@
+exact_recheck: theta12.dat-s: CX -9.280168006701246e+01 (checker rel diff 2.0e-14), ||rp|| 5.436e-16 (checker 4.441e-16); native E 2.468e-06 (checker 2.468232862071705e-06), Rd 4.936e-06 (checker 4.93646572414341e-06, double bound 5.3e-12); recon E 9.868e-08; 1 s

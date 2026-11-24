@@ -1,0 +1,145 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/tiger_texture.red.dat-s",
+ "problem_sha256": "e0b8f51eb337901d0b04f998ad6ace30508b371f07418d6762fefca67a01767f",
+ "problem_summary": {
+  "m": 1801,
+  "psd_blocks": 1,
+  "psd_max": 1201,
+  "psd_sum": 1201,
+  "psd_sizes": "1201",
+  "lp_size": 0,
+  "nnz_C": 10209,
+  "nnz_A": 5401,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1222.3055030799994,
+  "C_1": 3803.1889161399995
+ },
+ "seconds_read": 0.020605802536010742,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/tiger_texture.red",
+ "valid": true,
+ "CX": 344.3682967675446,
+ "by": 344.36795923696684,
+ "dimacs": [
+  1.130724332317003e-11,
+  0.0,
+  0.0,
+  0.0,
+  4.893618029246323e-07,
+  4.893626084192975e-07
+ ],
+ "max_abs_dimacs": 4.893626084192975e-07,
+ "dimacs_brisk_norm": [
+  1.130724332317003e-11,
+  0.0,
+  0.0,
+  0.0,
+  4.893618029246323e-07,
+  4.893626084192975e-07
+ ],
+ "max_abs_dimacs_brisk_norm": 4.893626084192975e-07,
+ "lmin_X": 3.1821493556335057e-10,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.3360660357758323e-10,
+ "lmax_abs_X": 501.0080350426656,
+ "lmin_Z": 5.636857942280638e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.350538067005432e-10,
+ "lmax_abs_Z": 881.4223449363722,
+ "XZ": 0.00033753113335972806,
+ "XZ_abs_sum": 4344.941242670247,
+ "rp_norm2": 2.261448664634006e-11,
+ "AX_rounding_scale": 4.813400271425395e-13,
+ "trace_X": 556.35119666326,
+ "y_norm2": 348.2731802064821,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1222.3055030799994,
+  "C_1": 3803.1889161399995
+ },
+ "seconds_check": 0.3645167350769043,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.130724332317003e-11,
+   0.0,
+   2.5029623600869006e-14,
+   0.0,
+   4.893618029246323e-07,
+   4.893629569379553e-07
+  ],
+  "max_abs_dimacs": 4.893629569379553e-07,
+  "dimacs_brisk_norm": [
+   1.130724332317003e-11,
+   0.0,
+   8.048726539593669e-15,
+   0.0,
+   4.893618029246323e-07,
+   4.893629569379553e-07
+  ],
+  "max_abs_dimacs_brisk_norm": 4.893629569379553e-07,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.5029623600869006e-14,
+   0.0,
+   0.0,
+   3.4851865774718e-13
+  ],
+  "lmin_Z": 5.641122834625514e-10,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.350538067005365e-10,
+  "lmax_abs_Z": 881.4223449363469,
+  "err4_rounding_bound": 1.9214644756254717e-13,
+  "psd_pass": true,
+  "psd_margin_over_rounding": 2.39992830314483,
+  "XZ": 0.00033753137374568226,
+  "XZ_abs_sum": 4344.941242670479,
+  "Rd_fro": 3.0618876290964087e-11,
+  "Rd_fro_blocks": [
+   3.0618876290964087e-11
+  ],
+  "Rd_max_abs": 2.489741746103391e-11,
+  "Zn_fro": 887.7005188293662,
+  "Zr_fro": 887.7005188293892,
+  "Rd_rel_to_Zr_fro": 3.4492349211805354e-14,
+  "Rd_over_1_plus_Cmax": 2.5029623600869006e-14,
+  "Rd_over_1_plus_C1": 8.048726539593669e-15,
+  "C_fro": 1222.7092936882405,
+  "Rd_over_1_plus_Cfro": 2.5021364509441028e-14,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/tiger_texture.red.Zn",
+   "file_lines": 12009,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 25,
+    "x": "X of the point in hand"
+   },
+   "x_native": true,
+   "x_polished": false,
+   "complementarity": {
+    "captured_point_reduced": 0.00033753137324765703,
+    "returned_x_reduced": 0.00033753137324765703
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 1201,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/tiger_texture.red.Zn"
+ },
+ "seconds_total": 1.2952775955200195
+}

@@ -1,0 +1,1 @@
+exact_recheck: cancer_100.dat-s: CX -2.762330218017268e+04 (checker rel diff 1.4e-14), ||rp|| 6.148e-11 (checker 6.148e-11); native E 7.935e+09 (checker 7935491409.428914), Rd 1.749e+10 (checker 17491346680.731937, double bound 1.6e-05); recon E 4.381e-05; 1 s

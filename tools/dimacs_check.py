@@ -6,9 +6,16 @@ No solver code is used. The same rules apply to every solver.
 Problem data (the input file both solvers read):
   * SDPA sparse (.dat-s, also .dat): min <C,X> s.t. <A_i,X> = b_i, X in K, with C = -F0, A_i = F_i, b = the file's
     c vector (the SDPA dual, BRISK's reading). Negative block sizes are diagonal (LP) blocks.
-  * SeDuMi MAT (.mat; v4/v5/v7 via scipy, v7.3 via h5py): A (m x N) or At (N x m), b, c, K with K.l and K.s
-    (K.f, K.q, K.r are rejected: no instance of the benchmark has them). min c'x s.t. A x = b, x in K; a PSD block is
+  * SeDuMi MAT (.mat; v4/v5/v7 via scipy, v7.3 via h5py): A (m x N) or At (N x m), b, c, K with K.f, K.l and K.s
+    (K.q, K.r are rejected: no instance has them). min c'x s.t. A x = b, x in K = R^f x R^l_+ x S^s_+ ...; a PSD block is
     vectorized column-major (n^2 entries) and symmetrized: <A_i,X> uses (A_i + A_i')/2 and <C,X> uses (C + C')/2.
+    Free variables (K.f, 2026-11-23): no cone constraint on x_f (err2 does not involve them); their dual cone is {0}.
+    The reconstructed convention below (Z := C - A*(y), err3 = 0, the same rule for every solver) defines Z on them too,
+    z_f = c_f - A_f'y, which must be 0: its violation enters err4 as max_j |z_f,j| (lambda_min of the split pair
+    (z_f, -z_f), as a solver that splits x_f = x+ - x- measures it: BRISK/cuSKY), and err6 = <X,Z> over all variables
+    (x_f'z_f included). The alternative convention z_f := 0 (the slack a solver with native free variables returns: the
+    residual c_f - A_f'y goes to err3 as a 2-norm, err4 and err6 over the cone blocks only) is reported under the key
+    free.zero_slack. The two agree when c_f = A_f'y; their err6 differ by x_f'z_f / (1 + |<C,X>| + |b'y|).
 
 Solutions:
   * --brisk PREFIX: the files PREFIX.X, PREFIX.y written by BRISK/cuSKY (-x, -y): lines "block i j value" (1-based).
@@ -19,24 +26,29 @@ Solutions:
     j = min(k,3); not always), so it is divided by 10^j, j identified from b'y_saved / (the log's dual objective)
     being an exact power of ten (fallback 10^min(k,3), flagged) and b'y / (the log's dual objective) is recorded as a cross-check ("dual_scale").
 
-Errors (plato.asu.edu/dimacs/node3.html: the 7th DIMACS Challenge definitions the PLATO page uses):
-  err1 = ||A(X) - b||_2 / (1 + ||b||_max)
-  err2 = max(0, -lambda_min,K(X)) / (1 + ||b||_max)
-  err3 = ||A*(y) + Z - C|| / (1 + ||C||_max)        = 0: Z := C - A*(y) for every solver (node3: codes without Z)
-  err4 = max(0, -lambda_min,K(Z)) / (1 + ||C||_max)
+Errors (the six DIMACS errors of the 7th DIMACS Challenge):
+  err1 = ||A(X) - b||_2 / (1 + ||b||_1)
+  err2 = max(0, -lambda_min,K(X)) / (1 + ||b||_1)
+  err3 = ||A*(y) + Z - C|| / (1 + ||C||_1)          = 0: Z := C - A*(y) for every solver
+  err4 = max(0, -lambda_min,K(Z)) / (1 + ||C||_1)
   err5 = (<C,X> - b'y) / (1 + |<C,X>| + |b'y|)
   err6 = <X,Z> / (1 + |<C,X>| + |b'y|)
-node3 writes ||a||_1 for "the absolute value of the largest component of a" (here ||a||_max); lambda_min,K is the
-smallest eigenvalue over the PSD blocks and the smallest LP component. The qualification measure is max_j |err_j|.
-Also reported: the same six errors with BRISK's normalization (sums of absolute values ||b||_1 and ||C||_1 over the
-full symmetric matrices, problem.c:1772 of BRISK 1.6.5) to compare with BRISK's log, and diagnostics: objectives,
-eigenvalue ranges, the rounding scale eps * n * max|lambda| of each eigenvalue computation, sum |X_ij Z_ij| (the
-rounding scale of <X,Z>), traces, the input's SHA-256.
+||b||_1 = sum_i |b_i| and ||C||_1 = sum_ij |C_ij| over the full symmetric matrices (LP and free parts as vectors): the
+sum normalization, BRISK's (problem.c:1772 of BRISK 1.6.5), so the values reproduce cuSKY's printed errors.
+lambda_min,K is the smallest eigenvalue over the PSD blocks and the smallest LP component. The DIMACS error of a point
+is max_j |err_j|. The sum normalization is the default since revision 2026-11-24: the keys dimacs and max_abs_dimacs
+(also in native_z and free.zero_slack) hold it, normalization = "sum" says so, and dimacs_brisk_norm /
+max_abs_dimacs_brisk_norm keep the same values under their earlier names. Until 2026-11-23 dimacs and max_abs_dimacs
+held the max-abs normalization of plato.asu.edu/dimacs/node3.html (||b||_max and ||C||_max, the largest absolute
+entries), which is still reported as dimacs_node3 / max_abs_dimacs_node3; a reader of both revisions takes the node3
+values as d.get("max_abs_dimacs_node3", d["max_abs_dimacs"]) (a file without the key normalization is the earlier
+layout). Also reported: diagnostics: objectives, eigenvalue ranges, the rounding scale eps * n * max|lambda| of each
+eigenvalue computation, sum |X_ij Z_ij| (the rounding scale of <X,Z>), traces, the input's SHA-256.
 
 Two dual-slack conventions (2026-11-18, the Direct-IPM experiment):
   * reconstructed (all earlier results; the top-level keys dimacs, max_abs_dimacs, ...): Z := C - A*(y), so err3 = 0;
   * native (--native-z, cuSKY only; key native_z): the solver's own Z of the returned iterate, as exported with its
-    metadata. Then err3 = ||C - A*(y) - Z||_F / (1 + ||C||_max) is evaluated from the data (Rd = C - A*(y) - Z, the full
+    metadata. Then err3 = ||C - A*(y) - Z||_F / (1 + ||C||_1) is evaluated from the data (Rd = C - A*(y) - Z, the full
     symmetric matrices, LP blocks as vectors), err4 and err6 use that Z, and err1, err2, err5 are unchanged. Z - Zr = -Rd
     exactly. The two conventions measure different notions of dual feasibility: a comparison of a native-Z result with
     a reconstructed-Z result (cuLoRADS, which has no Z) is asymmetric and is labelled so.
@@ -44,6 +56,19 @@ Two dual-slack conventions (2026-11-18, the Direct-IPM experiment):
   marked native, or with a malformed matrix file, native_z.valid is false and no native errors are given.
 The matrix readers fail closed on malformed files (wrong columns, out-of-range or non-integer block/index, off-diagonal
 LP entry, duplicated entry, non-finite value); a well-formed file reads exactly as before.
+
+Summation (2026-11-23; until then each sum was a running sum in input order, np.bincount, which on a dense problem with
+cancellation loses more than it measures: biomedP after facial reduction, ||A(X) - b||_2 = 1.39e-7 where the exact
+value is 2.8e-11):
+  * <C,X>, each A_i(X) - b_i and b'y are exact: every product is split into its rounded value and its rounding error
+    (Dekker's TwoProduct) and each constraint's terms are added with math.fsum, so each result is the exact value of
+    the data and the point, rounded once;
+  * C - A*(y) (the reconstructed Z, the native check's residual C - A*(y) - Z) is accumulated entry by entry in x87
+    extended precision (eps 1.1e-19), products included, and rounded once; an a posteriori bound of that rounding is
+    reported (Zr_rounding_bound_fro); <X,Z> is summed in extended precision.
+  * the eigenvalues (err2, err4) are LAPACK's in double precision, as before (eig_rounding_*: eps * n * max|lambda|).
+AX_rounding_scale keeps its meaning: eps * max_i sum_j |A_ij X_j|, the rounding a running sum would incur (the sums here
+are exact). Blocks of equal order are processed together (problems with thousands of small blocks).
 
 usage: dimacs_check.py PROBLEM (--brisk PREFIX [--native-z ZFILE [--native-z-meta META]] |
                                 --culorads FILE.out.mat [--dual-sign +1|-1] [--culorads-log LOG])
@@ -53,6 +78,38 @@ import argparse, hashlib, json, math, os, re, sys, time
 import numpy as np
 
 EPS = np.finfo(float).eps
+LD = np.longdouble
+EPS_LD = float(np.finfo(LD).eps)
+_SPLIT = 134217729.0                                       # 2^27 + 1: Dekker's splitting constant for doubles
+REVISION = "2026-11-24 (default: the sum normalization; exact sums, extended-precision C - A*(y), free variables)"
+NORMALIZATION = "sum"
+
+
+def two_prod(a, b):
+    """Dekker's TwoProduct, elementwise: (p, e) with p = fl(a*b) and a*b = p + e exactly (no fma needed; exact while
+    |a|, |b| < 2^995 and no partial product underflows: true for any data of the benchmarks)."""
+    p = a * b
+    c = _SPLIT * a; ah = c - (c - a); al = a - ah
+    c = _SPLIT * b; bh = c - (c - b); bl = b - bh
+    return p, ((ah * bh - p) + ah * bl + al * bh) + al * bl
+
+
+def _group_fsum(p, e, bounds, extra=None):
+    """For each group g (the slice bounds[g]:bounds[g+1] of the terms p and their errors e, plus extra[g] if given): the
+    exactly rounded sum (math.fsum)."""
+    out = np.empty(len(bounds) - 1)
+    for g in range(len(bounds) - 1):
+        a, b = bounds[g], bounds[g + 1]
+        t = p[a:b].tolist(); t += e[a:b].tolist()
+        if extra is not None: t.append(float(extra[g]))
+        out[g] = math.fsum(t)
+    return out
+
+
+def exact_dot(a, b):
+    """The exactly rounded sum of a_i * b_i (TwoProduct + math.fsum)."""
+    p, e = two_prod(np.asarray(a, float).ravel(), np.asarray(b, float).ravel())
+    return math.fsum(np.concatenate((p, e)).tolist())
 
 
 # ----------------------------------------------------------------------------------------------- problem readers
@@ -79,25 +136,81 @@ class Problem:
         nz = v != 0
         self.con, self.blk, self.i, self.j, self.v = con[nz].astype(np.int64), blk[nz].astype(np.int64), \
             lo[nz].astype(np.int64), hi[nz].astype(np.int64), v[nz].astype(float)
-        for k, (kind, n) in enumerate(blocks):
-            sel = self.blk == k
-            if kind == 'l' and np.any(self.i[sel] != self.j[sel]): raise ValueError(f"LP block {k + 1} has off-diagonal entries")
-            if sel.any() and (self.j[sel].max() >= n or self.i[sel].min() < 0): raise ValueError(f"block {k + 1}: index out of range")
+        # validation, vectorized (the problems have up to ~20,000 blocks): LP and free entries on the diagonal, indices
+        # inside their block, constraint numbers in range
+        self.kinds = np.array([kind for kind, n in blocks]) if blocks else np.zeros(0, dtype='<U1')
+        self.ns = np.array([n for kind, n in blocks], dtype=np.int64)
+        if self.con.size:
+            if self.blk.min() < 0 or self.blk.max() >= len(blocks): raise ValueError("block number out of range")
+            bk = self.kinds[self.blk]; bn = self.ns[self.blk]
+            bad = np.flatnonzero((bk != 's') & (self.i != self.j))
+            if bad.size: raise ValueError(f"{'LP' if bk[bad[0]] == 'l' else 'free'} block {self.blk[bad[0]] + 1} has off-diagonal entries")
+            bad = np.flatnonzero((self.j >= bn) | (self.i < 0))
+            if bad.size: raise ValueError(f"block {self.blk[bad[0]] + 1}: index out of range")
         if self.con.size and (self.con.max() >= m or self.con.min() < -1): raise ValueError("constraint index out of range")
+        if self.con.size > 1 and np.any(np.diff(self.con) < 0): raise ValueError("internal: entries not ordered by constraint")
+        # flat layout: block k occupies n (LP, free) or n*n (PSD: the full matrix, row-major) consecutive positions
+        sizes = np.where(self.kinds == 's', self.ns * self.ns, self.ns) if blocks else np.zeros(0, np.int64)
+        self.off = np.concatenate(([0], np.cumsum(sizes)))[:-1].astype(np.int64) if blocks else np.zeros(0, np.int64)
+        self.flat_size = int(sizes.sum()) if blocks else 0
+        if self.con.size:
+            bk = self.kinds[self.blk]; bn = self.ns[self.blk]; ob = self.off[self.blk]
+            self.offd = (bk == 's') & (self.i != self.j)
+            self.fidx = ob + np.where(bk == 's', self.i * bn + self.j, self.i)       # each entry's (upper) position
+            self.fidx_lo = (ob + self.j * bn + self.i)[self.offd]                     # the mirrored position
+        else:
+            self.offd = np.zeros(0, bool); self.fidx = np.zeros(0, np.int64); self.fidx_lo = np.zeros(0, np.int64)
+        self.cbounds = np.searchsorted(self.con, np.arange(-1, m + 1))                # C, then constraints 0..m-1
+        self.cone_pos = np.ones(self.flat_size, bool)                                 # positions of the LP and PSD blocks
+        for k in np.flatnonzero(self.kinds == 'f'): self.cone_pos[self.off[k]:self.off[k] + self.ns[k]] = False
+
+    # ---- the flat layout
+    def flat(self, B):
+        """Blocks (a list as the readers return: n x n arrays, vectors for LP and free) -> one flat double vector."""
+        if len(B) != len(self.blocks): raise ValueError(f"{len(B)} blocks, the problem has {len(self.blocks)}")
+        return np.concatenate([np.asarray(b, float).ravel() for b in B]) if B else np.zeros(0)
+
+    def unflat(self, v):
+        """A flat vector -> the list of blocks (views)."""
+        return [v[o:o + n * n].reshape(n, n) if kind == 's' else v[o:o + n]
+                for (kind, n), o in zip(self.blocks, self.off)]
+
+    # ---- exact sums with the point X
+    def _terms(self, xflat):
+        w = np.where(self.offd, 2.0 * self.v, self.v)                                 # an off-diagonal entry counts twice
+        return two_prod(w, xflat[self.fidx])
+
+    def residual(self, X):
+        """(<C,X>, A(X) - b, scale): exactly rounded (TwoProduct + math.fsum per constraint); scale_i = sum_j |A_ij X_j|
+        (index 0: of C)."""
+        p, e = self._terms(self.flat(X) if isinstance(X, list) else X)
+        s = _group_fsum(p, e, self.cbounds, np.concatenate(([0.0], -self.b)))
+        return s[0], s[1:], np.bincount(self.con + 1, weights=np.abs(p), minlength=self.m + 1)
+
+    def AX(self, X):
+        """(<C,X>, A(X), scale): exactly rounded (as residual, without b)."""
+        p, e = self._terms(self.flat(X) if isinstance(X, list) else X)
+        s = _group_fsum(p, e, self.cbounds)
+        return s[0], s[1:], np.bincount(self.con + 1, weights=np.abs(p), minlength=self.m + 1)
+
+    # ---- dense symmetric matrices from the data, accumulated in extended precision
+    def dense_ld(self, weights_of_con):
+        """sum over entries of w[con] * v on the flat layout (both triangles of a PSD block), in extended precision
+        (products included); with each position's number of terms and sum of their absolute values (for the rounding
+        bound). w is given per con: index 0 for C (con = -1), then constraints 0..m-1."""
+        w = np.asarray(weights_of_con, float)[self.con + 1]
+        t = w.astype(LD) * self.v.astype(LD)
+        acc = np.zeros(self.flat_size, LD)
+        np.add.at(acc, self.fidx, t); np.add.at(acc, self.fidx_lo, t[self.offd])
+        a = np.abs(w * self.v)
+        cnt = np.bincount(self.fidx, minlength=self.flat_size) + np.bincount(self.fidx_lo, minlength=self.flat_size)
+        ab = np.bincount(self.fidx, weights=a, minlength=self.flat_size) + np.bincount(self.fidx_lo, weights=a[self.offd], minlength=self.flat_size)
+        return acc, cnt, ab
 
     def dense(self, weights_of_con):
-        """Per block: the dense symmetric matrix (vector for LP) sum over entries w[con] * v, w given per con
-        (index 0 for C, i.e. con = -1, then constraints 0..m-1)."""
-        out = []
-        w = weights_of_con[self.con + 1] * self.v
-        for k, (kind, n) in enumerate(self.blocks):
-            sel = self.blk == k
-            if kind == 'l':
-                out.append(np.bincount(self.i[sel], weights=w[sel], minlength=n).astype(float))
-            else:
-                U = np.bincount(self.i[sel] * n + self.j[sel], weights=w[sel], minlength=n * n).reshape(n, n)
-                out.append(U + np.triu(U, 1).T)
-        return out
+        """Per block: the dense symmetric matrix (vector for LP and free blocks) sum over entries w[con] * v, accumulated
+        in extended precision and rounded once (w given per con: index 0 for C, i.e. con = -1, then constraints 0..m-1)."""
+        return self.unflat(self.dense_ld(weights_of_con)[0].astype(float))
 
     def C(self):
         w = np.zeros(self.m + 1); w[0] = 1.0
@@ -107,20 +220,13 @@ class Problem:
         w = np.concatenate(([0.0], np.asarray(y, float)))
         return self.dense(w)
 
-    def AX(self, X):
-        """(<C,X>, A(X)): sums of the entries' contributions, accumulated per constraint with math.fsum-quality
-        compensated summation (np.bincount accumulates in order; the rounding scale is reported separately)."""
-        contrib = np.empty(self.v.size)
-        for k, (kind, n) in enumerate(self.blocks):
-            sel = np.flatnonzero(self.blk == k)
-            if kind == 'l':
-                contrib[sel] = self.v[sel] * X[k][self.i[sel]]
-            else:
-                xv = X[k][self.i[sel], self.j[sel]]
-                contrib[sel] = self.v[sel] * xv * np.where(self.i[sel] != self.j[sel], 2.0, 1.0)
-        acc = np.bincount(self.con + 1, weights=contrib, minlength=self.m + 1)
-        scale = np.bincount(self.con + 1, weights=np.abs(contrib), minlength=self.m + 1)
-        return acc[0], acc[1:], scale
+    def zrecon_ld(self, y):
+        """C - A*(y) on the flat layout in extended precision, with the per-position term counts and sums of |terms|."""
+        return self.dense_ld(np.concatenate(([1.0], -np.asarray(y, float).ravel())))
+
+    def zrecon(self, y):
+        """C - A*(y) per block (rounded once from the extended-precision sums)."""
+        return self.unflat(self.zrecon_ld(y)[0].astype(float))
 
     def norms(self):
         Cv = self.v[self.con == -1]; off = (self.i != self.j)[self.con == -1]
@@ -130,8 +236,9 @@ class Problem:
 
     def summary(self):
         s = [n for kind, n in self.blocks if kind == 's']; l = sum(n for kind, n in self.blocks if kind == 'l')
+        f = sum(n for kind, n in self.blocks if kind == 'f')
         return dict(m=self.m, psd_blocks=len(s), psd_max=max(s) if s else 0, psd_sum=int(sum(s)),
-                    psd_sizes=_compact(s), lp_size=int(l), nnz_C=int(np.sum(self.con == -1)),
+                    psd_sizes=_compact(s), lp_size=int(l), free_size=int(f), nnz_C=int(np.sum(self.con == -1)),
                     nnz_A=int(np.sum(self.con >= 0)), duplicates_coalesced=self.duplicates, **self.norms())
 
 
@@ -222,12 +329,13 @@ def read_sedumi(path):
     import scipy.sparse as sp
     d = _mat_load(path)
     K = d["K"] or {}
-    for name in ("f", "q", "r"):
+    for name in ("q", "r"):
         x = np.asarray(K.get(name, np.zeros(0))).ravel()
         if x.size and np.any(x != 0): raise ValueError(f"{path}: K.{name} is not supported")
-    nl = int(np.asarray(K.get("l", [0])).ravel()[0]) if np.asarray(K.get("l", [0])).size else 0
+    one = lambda name: int(np.asarray(K.get(name, [0])).ravel()[0]) if np.asarray(K.get(name, [0])).size else 0
+    nf, nl = one("f"), one("l")
     ks = [int(s) for s in np.asarray(K.get("s", [])).ravel() if int(s) > 0]
-    N = nl + sum(n * n for n in ks)
+    N = nf + nl + sum(n * n for n in ks)
     b = np.asarray(d["b"].toarray() if sp.issparse(d["b"]) else d["b"], float).ravel()
     m = b.size
     A = d.get("At") if d.get("At") is not None else d.get("A")
@@ -242,16 +350,18 @@ def read_sedumi(path):
     con_l, blk_l, i_l, j_l, v_l = [], [], [], [], []
     blocks, off = [], 0
     def add(rows, cons, vals, k, kind, n):
-        if kind == 'l':
+        if kind in ('l', 'f'):
             con_l.append(cons); blk_l.append(np.full(rows.size, k)); i_l.append(rows); j_l.append(rows); v_l.append(vals)
         else:
             r, q = rows % n, rows // n                      # column-major
             con_l.append(cons); blk_l.append(np.full(rows.size, k)); i_l.append(np.minimum(r, q)); j_l.append(np.maximum(r, q))
             v_l.append(np.where(r != q, 0.5, 1.0) * vals)  # (A + A')/2 on the upper triangle
-    for k, (kind, n, size) in enumerate(([('l', nl, nl)] if nl else []) + [('s', n, n * n) for n in ks]):
+    # SeDuMi's order of x: K.f, K.l, then the PSD blocks; one pass over A's rows (sorted), not one scan per block
+    order = np.argsort(A.row, kind="stable"); Arow, Acol, Adat = A.row[order], A.col[order], A.data[order]
+    for k, (kind, n, size) in enumerate(([('f', nf, nf)] if nf else []) + ([('l', nl, nl)] if nl else []) + [('s', n, n * n) for n in ks]):
         blocks.append((kind, n))
-        sel = (A.row >= off) & (A.row < off + size)
-        add(A.row[sel] - off, A.col[sel], A.data[sel], k, kind, n)
+        a0, a1 = np.searchsorted(Arow, off), np.searchsorted(Arow, off + size)
+        add(Arow[a0:a1] - off, Acol[a0:a1], Adat[a0:a1], k, kind, n)
         cz = np.flatnonzero(c[off:off + size])
         add(cz, np.full(cz.size, -1), c[off:off + size][cz], k, kind, n)
         off += size
@@ -270,14 +380,15 @@ def read_brisk_blocks(path, blocks):
     that is not such a file for these blocks: a wrong number of columns, a non-integer or out-of-range block or index,
     an off-diagonal LP entry, an entry given twice, a non-finite value (2026-11-18; a valid file reads as before)."""
     a = np.loadtxt(path, ndmin=2) if os.path.getsize(path) else np.zeros((0, 4))
-    N = sum(n if kind == 'l' else n * n for kind, n in blocks)
+    N = sum(n if kind in ('l', 'f') else n * n for kind, n in blocks)
     if a.size and not np.all(np.isfinite(a)): raise ValueError(f"{path}: non-finite values")
     if a.size and a.shape[1] == 1:
         if a.shape[0] != N: raise ValueError(f"{path}: {a.shape[0]} values in one column, expected N = {N}")
-        # a SeDuMi input: BRISK writes x of the problem as read, one value per line ([x_l; vec(X_1); ...], column-major)
+        # a SeDuMi input: BRISK writes x of the problem as read, one value per line ([x_f; x_l; vec(X_1); ...],
+        # column-major; x_f = x+ - x- of its split free variables)
         x, out, o = a[:, 0], [], 0
         for kind, n in blocks:
-            if kind == 'l': out.append(x[o:o + n].copy()); o += n
+            if kind in ('l', 'f'): out.append(x[o:o + n].copy()); o += n
             else: M = x[o:o + n * n].reshape(n, n, order="F"); out.append((M + M.T) / 2); o += n * n
         return out
     if a.size and a.shape[1] != 4: raise ValueError(f"{path}: {a.shape[1]} columns ({a.shape[0]} lines, N = {N})")
@@ -285,14 +396,16 @@ def read_brisk_blocks(path, blocks):
         if np.any(a[:, :3] != np.round(a[:, :3])): raise ValueError(f"{path}: non-integer block or index")
         bk = a[:, 0].astype(np.int64)
         if bk.min() < 1 or bk.max() > len(blocks): raise ValueError(f"{path}: block number outside 1..{len(blocks)}")
+        a = a[np.argsort(bk, kind="stable")]                # one pass per block over its own lines (many-block problems)
+    bnd = np.searchsorted(a[:, 0], np.arange(1, len(blocks) + 2)) if a.size else np.zeros(len(blocks) + 1, np.int64)
     out = []
     for k, (kind, n) in enumerate(blocks):
-        sel = a[:, 0] == k + 1
+        sel = slice(bnd[k], bnd[k + 1])
         i = a[sel, 1].astype(np.int64) - 1; j = a[sel, 2].astype(np.int64) - 1; v = a[sel, 3]
         if i.size and (min(i.min(), j.min()) < 0 or max(i.max(), j.max()) >= n): raise ValueError(f"{path}: block {k + 1}: index outside 1..{n}")
-        if kind == 'l':
-            if np.any(i != j): raise ValueError(f"{path}: LP block {k + 1}: off-diagonal entry")
-            if np.unique(i).size != i.size: raise ValueError(f"{path}: LP block {k + 1}: an entry given twice")
+        if kind in ('l', 'f'):
+            if np.any(i != j): raise ValueError(f"{path}: {'LP' if kind == 'l' else 'free'} block {k + 1}: off-diagonal entry")
+            if np.unique(i).size != i.size: raise ValueError(f"{path}: {'LP' if kind == 'l' else 'free'} block {k + 1}: an entry given twice")
             x = np.zeros(n); x[i] = v; out.append(x)
         else:
             lo, hi = np.minimum(i, j), np.maximum(i, j)
@@ -332,6 +445,7 @@ def read_culorads(path, P, dual_sign):
         ps = d.get("primal_sdp")
         U = [np.asarray(u) for u in ps.ravel()] if ps is not None and ps.dtype == object else ([np.asarray(ps)] if ps is not None else [])
         xl = np.asarray(d.get("primal_lp", np.zeros(0)), float).ravel(); y = np.asarray(d["dual"], float).ravel()
+    if any(kind == 'f' for kind, n in P.blocks): raise ValueError(f"{path}: a problem with free variables (K.f): no cuLoRADS layout for them")
     s_blocks = [k for k, (kind, n) in enumerate(P.blocks) if kind == 's']
     l_blocks = [k for k, (kind, n) in enumerate(P.blocks) if kind == 'l']
     if len(U) != len(s_blocks): raise ValueError(f"{path}: {len(U)} factors for {len(s_blocks)} PSD blocks")
@@ -361,6 +475,40 @@ def eig_info(B):
     return float(w[0]), amax, float(EPS * B.shape[0] * amax)
 
 
+def eig_blocks(P, flat):
+    """{block index: (lambda_min, max|lambda|, eps * n * max|lambda|)} for the LP and PSD blocks of the flat vector (an LP
+    block: its smallest component, rounding 0; free blocks have no cone). PSD blocks of equal order are decomposed
+    together (LAPACK in double precision, as eig_info)."""
+    out = {}
+    for k in np.flatnonzero(P.kinds == 'l'):
+        o, n = P.off[k], P.ns[k]; v = flat[o:o + n]
+        out[int(k)] = ((float(np.min(v)) if n else 0.0), (float(np.max(np.abs(v))) if n else 0.0), 0.0)
+    sk = np.flatnonzero(P.kinds == 's')
+    for n in np.unique(P.ns[sk]):
+        ks = sk[P.ns[sk] == n]; step = max(1, int(2e7 // (n * n)))         # at most ~2e7 entries per batch
+        for c0 in range(0, ks.size, step):
+            kc = ks[c0:c0 + step]
+            w = np.linalg.eigvalsh(flat[P.off[kc][:, None] + np.arange(n * n)[None, :]].reshape(kc.size, n, n))
+            amax = np.max(np.abs(w), axis=1)
+            for t, k in enumerate(kc): out[int(k)] = (float(w[t, 0]), float(amax[t]), float(EPS * n * amax[t]))
+    return out
+
+
+def _lmin_of(d):
+    """(lambda_min, its block, that block's rounding scale, the largest |lambda|) over the blocks of eig_blocks' result."""
+    if not d: return None, None, 0.0, 0.0
+    k = min(d, key=lambda q: d[q][0])
+    return d[k][0], k, d[k][2], max(v[1] for v in d.values())
+
+
+def _errkeys(es, e3):
+    """The result keys of one set of six errors: es in the sum normalization (the default: dimacs, max_abs_dimacs, and
+    the same values under the earlier names dimacs_brisk_norm, max_abs_dimacs_brisk_norm), e3 in node3's max-abs one."""
+    ms, m3 = max(abs(v) for v in es), max(abs(v) for v in e3)
+    return dict(dimacs=list(es), max_abs_dimacs=ms, dimacs_node3=list(e3), max_abs_dimacs_node3=m3,
+                dimacs_brisk_norm=list(es), max_abs_dimacs_brisk_norm=ms)
+
+
 def check(P, X, y, Zn=None, zmeta=None):
     t0 = time.time()
     y = np.asarray(y, float).ravel()
@@ -368,79 +516,103 @@ def check(P, X, y, Zn=None, zmeta=None):
     finite = all(np.all(np.isfinite(B)) for B in X) and np.all(np.isfinite(y))
     if not finite: return dict(valid=False, reason="non-finite values in the solution")
     nr = P.norms()
-    CX, AXv, AXscale = P.AX(X)
-    rp = AXv - P.b
-    by = math.fsum(y * P.b)
-    Cd = P.C(); Ay = P.Aty(y)
-    Z = [Cd[k] - Ay[k] for k in range(len(P.blocks))]
-    del Ay
-    lx, lz, xz, xz_abs = [], [], [], 0.0
-    for k in range(len(P.blocks)):
-        lx.append(eig_info(X[k])); lz.append(eig_info(Z[k]))
-        prod = X[k] * Z[k]
-        xz.append(float(np.sum(prod))); xz_abs += float(np.sum(np.abs(prod)))
-    XZ = math.fsum(xz)
-    lminX = min(v[0] for v in lx); lminZ = min(v[0] for v in lz)
+    xflat = P.flat(X)
+    CX, rp, AXscale = P.residual(xflat)                     # exact (one rounding each)
+    by = exact_dot(y, P.b)
+    zld, cnt, ab = P.zrecon_ld(y)                           # Zr = C - A*(y), extended precision
+    zflat = zld.astype(float)
+    cone = P.cone_pos
+    zf = zld[~cone]                                         # free variables: z_f = c_f - A_f'y (its cone is {0})
+    fr = float(np.sqrt(np.sum(zf * zf))) if zf.size else 0.0
+    frmax = float(np.max(np.abs(zf))) if zf.size else 0.0
+    zr_bound = EPS_LD * math.sqrt(float(np.sum(((cnt + 1.0) * ab) ** 2)))
+    del cnt, ab
+    lx = eig_blocks(P, xflat); lz = eig_blocks(P, zflat)
+    XZc = float(np.sum(xflat[cone].astype(LD) * zld[cone]))          # over the LP and PSD blocks
+    XZ = float(np.sum(xflat.astype(LD) * zld))                        # over all variables (x_f'z_f included)
+    xz_abs = float(np.sum(np.abs(xflat * zflat)))
+    lminX, kx, rX, amX = _lmin_of(lx); lminZc, kzc, rZ, amZ = _lmin_of(lz)
+    # Z := C - A*(y) on every variable: a free variable's z_f must be 0; as the split pair (z_f, -z_f) its smallest
+    # "eigenvalue" is -|z_f|, so lambda_min over the dual cone includes -max|z_f|
+    lminZ, kz = lminZc, kzc
+    if zf.size and (lminZ is None or -frmax < lminZ):
+        lminZ, kz = -frmax, int(np.flatnonzero(P.kinds == 'f')[0]); rZ = 0.0
     den = 1.0 + abs(CX) + abs(by)
-    def errs(bn, cn):
-        return [float(np.linalg.norm(rp)) / (1 + bn), max(0.0, -lminX) / (1 + bn), 0.0,
-                max(0.0, -lminZ) / (1 + cn), (CX - by) / den, XZ / den]
-    e = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
-    kx = int(np.argmin([v[0] for v in lx])); kz = int(np.argmin([v[0] for v in lz]))
-    res = dict(valid=True, CX=float(CX), by=float(by), dimacs=e, max_abs_dimacs=max(abs(v) for v in e),
-               dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
-               lmin_X=lminX, lmin_X_block=kx + 1, eig_rounding_X=lx[kx][2], lmax_abs_X=max(v[1] for v in lx),
-               lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=lz[kz][2], lmax_abs_Z=max(v[1] for v in lz),
-               XZ=XZ, XZ_abs_sum=xz_abs, rp_norm2=float(np.linalg.norm(rp)), AX_rounding_scale=float(EPS * np.max(AXscale)),
-               trace_X=float(sum(np.trace(B) if B.ndim == 2 else np.sum(B) for B in X)), y_norm2=float(np.linalg.norm(y)),
-               norms=nr, seconds_check=time.time() - t0)
+    rpn = float(np.linalg.norm(rp))
+    nz0 = lambda v: v if v is not None else 0.0
+    def errs(bn, cn, e3, lz_, xz_):
+        return [rpn / (1 + bn), max(0.0, -nz0(lminX)) / (1 + bn), e3 / (1 + cn), max(0.0, -nz0(lz_)) / (1 + cn), (CX - by) / den, xz_ / den]
+    e3 = errs(nr["b_max"], nr["C_max"], 0.0, lminZ, XZ); eb = errs(nr["b_1"], nr["C_1"], 0.0, lminZ, XZ)
+    res = dict(valid=True, CX=float(CX), by=float(by), normalization=NORMALIZATION, **_errkeys(eb, e3),
+               lmin_X=lminX, lmin_X_block=(kx + 1 if kx is not None else None), eig_rounding_X=rX, lmax_abs_X=amX,
+               lmin_Z=lminZ, lmin_Z_block=(kz + 1 if kz is not None else None), eig_rounding_Z=rZ, lmax_abs_Z=amZ,
+               XZ=XZ, XZ_abs_sum=xz_abs, rp_norm2=rpn, rp_max_abs=float(np.max(np.abs(rp))) if rp.size else 0.0,
+               AX_rounding_scale=float(EPS * np.max(AXscale)) if AXscale.size else 0.0, Zr_rounding_bound_fro=zr_bound,
+               trace_X=float(sum(np.trace(B) if B.ndim == 2 else np.sum(B) for (kind, n), B in zip(P.blocks, X) if kind != 'f')),
+               y_norm2=float(np.linalg.norm(y)), norms=nr, checker_revision=REVISION,
+               summation="exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>")
+    if not cone.all():
+        xf = xflat[~cone]
+        zs = dict(normalization=NORMALIZATION, **_errkeys(errs(nr["b_1"], nr["C_1"], fr, lminZc, XZc), errs(nr["b_max"], nr["C_max"], fr, lminZc, XZc)))
+        zs.update(convention="z_f := 0 (dual cone {0}): c_f - A_f'y in err3 (2-norm); err4 and err6 over the LP and PSD blocks")
+        res["free"] = dict(n=int(zf.size), dual_residual_norm2=fr, dual_residual_max_abs=frmax, xz_free=float(XZ - XZc),
+                           x_free_norm2=float(np.linalg.norm(xf)), x_free_max_abs=float(np.max(np.abs(xf))),
+                           lmin_Z_cones=lminZc, XZ_cones=XZc, zero_slack=zs,
+                           note="primary (top level): Z := C - A*(y) on every variable, z_f = c_f - A_f'y must be 0: max|z_f| in err4 "
+                                "(the split pair's lambda_min), x_f'z_f in err6, err3 = 0; zero_slack: the convention z_f := 0")
+    res["seconds_check"] = time.time() - t0
     if Zn is not None:
-        cfro = math.sqrt(sum(float(np.sum(B * B)) for B in Cd))
-        res["native_z"] = check_native(P, X, y, Zn, Z, dict(CX=CX, by=by, rp=rp, lx=lx, lz=lz, xz=XZ, den=den, nr=nr, C_fro=cfro), zmeta)
+        cm = P.con == -1
+        cfro = math.sqrt(float(np.sum(P.v[cm] ** 2 * np.where(P.offd[cm], 2.0, 1.0))))
+        res["native_z"] = check_native(P, xflat, Zn, zld, dict(CX=CX, by=by, rpn=rpn, lminX=lminX, lz=lz, XZ=XZ, den=den, nr=nr,
+                                                               C_fro=cfro, zr_bound=zr_bound), zmeta)
         res["seconds_check"] = time.time() - t0
     return res
 
 
-def check_native(P, X, y, Zn, Zr, s, zmeta):
+def check_native(P, xflat, Zn, zld, s, zmeta):
     """The six errors with a solver's own dual slack Z (cuSKY's native Z, 2026-11-18): the X terms (err1, err2) and err5
     are those above; err3 = ||C - A*(y) - Z||_F / (1 + ||C||_max) is the dual equality residual Rd = C - A*(y) - Z,
-    evaluated here from the data (node3's ||A^T y + Z - C||_F; the Frobenius norm of the full symmetric matrices, LP
-    blocks as vectors); err4 = max(0, -lambda_min(Z)) / (1 + ||C||_max); err6 = <X,Z> / (1 + |<C,X>| + |b'y|). The
-    reconstructed slack Zr = C - A*(y) of the main check has Rd = 0 by construction, so Z - Zr = -Rd: the two
-    conventions differ exactly by the dual residual, and err3, err4 and err6 measure different things under them."""
+    evaluated here from the data (the definition's ||A^T y + Z - C||_F; the Frobenius norm of the full symmetric matrices, LP
+    blocks as vectors; C - A*(y) in extended precision since 2026-11-23); err4 = max(0, -lambda_min(Z)) / (1 + ||C||_max);
+    err6 = <X,Z> / (1 + |<C,X>| + |b'y|). The reconstructed slack Zr = C - A*(y) of the main check has Rd = 0 by
+    construction, so Z - Zr = -Rd: the two conventions differ exactly by the dual residual, and err3, err4 and err6 measure
+    different things under them."""
     if len(Zn) != len(P.blocks): return dict(valid=False, reason=f"native Z has {len(Zn)} blocks, the problem {len(P.blocks)}")
+    if np.any(P.kinds == 'f'): return dict(valid=False, reason="free variables (K.f): a split free variable's native Z is not mapped")
     for k, (kind, n) in enumerate(P.blocks):
         want = (n,) if kind == 'l' else (n, n)
         if Zn[k].shape != want: return dict(valid=False, reason=f"native Z block {k + 1} has shape {Zn[k].shape}, expected {want}")
         if not np.all(np.isfinite(Zn[k])): return dict(valid=False, reason=f"native Z block {k + 1}: non-finite values")
     nr, den = s["nr"], s["den"]
-    lz, xz, rd2, rdmax, zn2, zr2, rdk = [], [], 0.0, 0.0, 0.0, 0.0, []
-    xz_abs = 0.0
-    for k in range(len(P.blocks)):
-        lz.append(eig_info(Zn[k]))
-        prod = X[k] * Zn[k]; xz.append(float(np.sum(prod))); xz_abs += float(np.sum(np.abs(prod)))
-        R = Zr[k] - Zn[k]                                   # Rd = C - A*(y) - Z
-        f2 = float(np.sum(R * R)); rd2 += f2; rdk.append(math.sqrt(f2))
-        rdmax = max(rdmax, float(np.max(np.abs(R))) if R.size else 0.0)
-        zn2 += float(np.sum(Zn[k] * Zn[k])); zr2 += float(np.sum(Zr[k] * Zr[k]))
-    XZn = math.fsum(xz); lminZ = min(v[0] for v in lz); rd = math.sqrt(rd2)
+    znf = P.flat(Zn)
+    R = zld - znf.astype(LD)                                # Rd = C - A*(y) - Z
+    r2 = R * R
+    rdk = [float(v) for v in np.sqrt(np.add.reduceat(r2, P.off).astype(float))] if P.off.size else []
+    rd = float(np.sqrt(np.sum(r2))); rdmax = float(np.max(np.abs(R))) if R.size else 0.0
+    del R, r2
+    lzn = eig_blocks(P, znf)
+    XZn = float(np.sum(xflat.astype(LD) * znf.astype(LD)))
+    xz_abs = float(np.sum(np.abs(xflat * znf)))
+    zr = zld.astype(float); zn2 = float(np.sum(znf * znf)); zr2 = float(np.sum(zr * zr)); del zr
+    lminZ, kz, rz, amz = _lmin_of(lzn)
+    lminX = s["lminX"] if s["lminX"] is not None else 0.0
     def errs(bn, cn):
-        return [float(np.linalg.norm(s["rp"])) / (1 + bn), max(0.0, -min(v[0] for v in s["lx"])) / (1 + bn), rd / (1 + cn),
+        return [s["rpn"] / (1 + bn), max(0.0, -lminX) / (1 + bn), rd / (1 + cn),
                 max(0.0, -lminZ) / (1 + cn), (s["CX"] - s["by"]) / den, XZn / den]
-    e = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
-    kz = int(np.argmin([v[0] for v in lz]))
+    e3 = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
     # the reconstructed-Z errors of the main check, for the differences (same X, y; err3 = 0 there by construction)
-    lminZr = min(v[0] for v in s["lz"])
-    er = [float(np.linalg.norm(s["rp"])) / (1 + nr["b_max"]), max(0.0, -min(v[0] for v in s["lx"])) / (1 + nr["b_max"]), 0.0,
-          max(0.0, -lminZr) / (1 + nr["C_max"]), (s["CX"] - s["by"]) / den, s["xz"] / den]
+    lminZr = _lmin_of(s["lz"])[0]
+    rec = lambda bn, cn: [s["rpn"] / (1 + bn), max(0.0, -lminX) / (1 + bn), 0.0, max(0.0, -lminZr) / (1 + cn), (s["CX"] - s["by"]) / den, s["XZ"] / den]
+    er, er3 = rec(nr["b_1"], nr["C_1"]), rec(nr["b_max"], nr["C_max"])
     out = dict(valid=True, convention="native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
-               dimacs=e, max_abs_dimacs=max(abs(v) for v in e), dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
-               dimacs_minus_reconstructed=[a - b for a, b in zip(e, er)],
-               lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=lz[kz][2], lmax_abs_Z=max(v[1] for v in lz),
-               err4_rounding_bound=lz[kz][2] / (1 + nr["C_max"]),
-               psd_pass=bool(lminZ >= -10.0 * lz[kz][2]), psd_margin_over_rounding=(lminZ / lz[kz][2] if lz[kz][2] > 0 else None),
+               normalization=NORMALIZATION, **_errkeys(eb, e3),
+               dimacs_minus_reconstructed=[a - b for a, b in zip(eb, er)], dimacs_node3_minus_reconstructed=[a - b for a, b in zip(e3, er3)],
+               lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=rz, lmax_abs_Z=amz,
+               err4_rounding_bound=rz / (1 + nr["C_1"]), err4_node3_rounding_bound=rz / (1 + nr["C_max"]),
+               psd_pass=bool(lminZ >= -10.0 * rz), psd_margin_over_rounding=(lminZ / rz if rz > 0 else None),
                XZ=XZn, XZ_abs_sum=xz_abs,
-               Rd_fro=rd, Rd_fro_blocks=rdk, Rd_max_abs=rdmax,
+               Rd_fro=rd, Rd_fro_blocks=rdk, Rd_max_abs=rdmax, Rd_rounding_bound_fro=s["zr_bound"],
                Zn_fro=math.sqrt(zn2), Zr_fro=math.sqrt(zr2), Rd_rel_to_Zr_fro=rd / max(math.sqrt(zr2), 1e-300),
                Rd_over_1_plus_Cmax=rd / (1 + nr["C_max"]), Rd_over_1_plus_C1=rd / (1 + nr["C_1"]),
                C_fro=s.get("C_fro"), Rd_over_1_plus_Cfro=(rd / (1 + s["C_fro"]) if s.get("C_fro") is not None else None),
@@ -544,7 +716,7 @@ def basis_check(meta, P, X, Zn, y=None):
     t0 = time.time(); worst = dict(lift_identity=0.0, formula=0.0, off_face=0.0, orientation=0.0, identity_blocks=0.0, lp_selection=0.0)
     Zrec = None
     if y is not None:
-        Cd = P.C(); Ay = P.Aty(np.asarray(y, float).ravel()); Zrec = [Cd[k] - Ay[k] for k in range(len(P.blocks))]; del Ay
+        Zrec = P.zrecon(np.asarray(y, float).ravel())         # C - A*(y), extended precision, rounded once
     split = dict(Rd_on_face_fro2=0.0, Rd_off_face_fro2=0.0, Rd_reduced_TtRdT_fro2=0.0)
     blocks = []
     rel = lambda a, s: float(a) / s if s > 0 else float(a)
@@ -699,11 +871,13 @@ def main():
     if a.out: json.dump(res, open(a.out, "w"), indent=1)
     if "native_z" in res:
         nz = res["native_z"]
-        print("dimacs_check: native Z: " + (f"max |DIMACS| {nz['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in nz["dimacs"])
+        print("dimacs_check: native Z: " + (f"DIMACS error {nz['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in nz["dimacs"])
               + f" | ||Rd||_F {nz['Rd_fro']:.3e} | lambda_min(Z) {nz['lmin_Z']:.3e}" if nz.get("valid") else f"INVALID ({nz.get('reason')})"))
     if "dimacs" in res:
-        print(f"dimacs_check: max |DIMACS| {res['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in res["dimacs"])
-              + f" | BRISK-normalized max {res['max_abs_dimacs_brisk_norm']:.2e} | <C,X> {res['CX']:.10e} b'y {res['by']:.10e}"
+        print(f"dimacs_check: DIMACS error {res['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in res["dimacs"])
+              + f" | node3 (max-abs) normalization {res['max_abs_dimacs_node3']:.2e} | <C,X> {res['CX']:.10e} b'y {res['by']:.10e}"
+              + (f" | free: ||c_f - A_f'y|| {res['free']['dual_residual_norm2']:.2e} (max {res['free']['dual_residual_max_abs']:.2e}),"
+                 f" with z_f := 0 DIMACS error {res['free']['zero_slack']['max_abs_dimacs']:.2e}" if "free" in res else "")
               + (f" | dual /10^{res['dual_scale']['k']} (b'y_saved/log dobj {res['dual_scale']['alpha_by_saved_over_log_dobj']:.6g},"
                  f" consistent {res['dual_scale']['consistent']})" if res.get("dual_scale", {}).get("k") is not None else ""))
     elif a.summary:

@@ -1,0 +1,20 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu1.dat-s",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/neu1",
+ "m": 3003,
+ "nnz": 31882,
+ "CX_exact": -7.149765224312432e-10,
+ "CX_bincount": -7.149765224312432e-10,
+ "CX_rel_diff": 0.0,
+ "by_exact": -4.759029281764526e-09,
+ "by_numpy": -4.759042937507729e-09,
+ "rp_norm2_exact": 7.344824489617268e-10,
+ "rp_norm2_bincount": 7.344832722464055e-10,
+ "rp_max_abs_exact": 2.341539124599761e-10,
+ "rp_diff_norm2": 5.2350877264352836e-15,
+ "b_max": 125.0,
+ "err1_node3_exact": 5.82922578541053e-12,
+ "product_error_abs_sum": 0.0,
+ "seconds_read": 0.13290977478027344,
+ "seconds_total": 0.14137482643127441
+}

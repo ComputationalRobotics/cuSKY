@@ -1,0 +1,182 @@
+{
+ "problem": "/n/home00/yukuanwei/cuadmm-data/random_pop/mat/randpop_n35_s1_sos.mat",
+ "problem_sha256": "baf371830c38e931c848c63eae8dbf68ea8040f8d99e98e92cba635db862a8da",
+ "problem_summary": {
+  "m": 82250,
+  "psd_blocks": 1,
+  "psd_max": 666,
+  "psd_sum": 666,
+  "psd_sizes": "666",
+  "lp_size": 0,
+  "nnz_C": 1,
+  "nnz_A": 222110,
+  "duplicates_coalesced": 221445,
+  "b_max": 3.934798275116089,
+  "b_1": 6790.379129167269,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 1.0193049907684326,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/random_pop_solutions/S4/verify/randpop_n35_s1_sos",
+ "valid": true,
+ "CX": 393530.4034962103,
+ "by": 393532.18833995634,
+ "dimacs": [
+  1.5373948411621064e-14,
+  2.38300673595472e-05,
+  0.0,
+  0.0,
+  -2.267724952039699e-06,
+  -2.267724951981921e-06
+ ],
+ "max_abs_dimacs": 2.38300673595472e-05,
+ "dimacs_brisk_norm": [
+  1.1171123369855793e-17,
+  1.7315566259104273e-08,
+  0.0,
+  0.0,
+  -2.267724952039699e-06,
+  -2.267724951981921e-06
+ ],
+ "max_abs_dimacs_brisk_norm": 2.267724952039699e-06,
+ "lmin_X": -0.00011759657530179373,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 5.819598822483898e-08,
+ "lmax_abs_X": 393530.6770027667,
+ "lmin_Z": 8.114654603735253e-05,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.7349650202405165e-06,
+ "lmax_abs_Z": 18494275.444484282,
+ "XZ": -1.7848437460033892,
+ "XZ_abs_sum": 38157755.7904983,
+ "rp_norm2": 7.586733410339136e-14,
+ "AX_rounding_scale": 8.738130297030417e-11,
+ "trace_X": 397233.1351922742,
+ "y_norm2": 8033289.4765799865,
+ "norms": {
+  "b_max": 3.934798275116089,
+  "b_1": 6790.379129167269,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_check": 0.09036755561828613,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.5373948411621064e-14,
+   2.38300673595472e-05,
+   2.2079157894805036e-05,
+   0.0,
+   -2.267724952039699e-06,
+   -1.4041281696950003e-06
+  ],
+  "max_abs_dimacs": 2.38300673595472e-05,
+  "dimacs_brisk_norm": [
+   1.1171123369855793e-17,
+   1.7315566259104273e-08,
+   2.2079157894805036e-05,
+   0.0,
+   -2.267724952039699e-06,
+   -1.4041281696950003e-06
+  ],
+  "max_abs_dimacs_brisk_norm": 2.2079157894805036e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.2079157894805036e-05,
+   0.0,
+   0.0,
+   8.635967822869208e-07
+  ],
+  "lmin_Z": 8.285764594940358e-05,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.7349650202407774e-06,
+  "lmax_abs_Z": 18494275.444486044,
+  "err4_rounding_bound": 1.3674825101203887e-06,
+  "psd_pass": true,
+  "psd_margin_over_rounding": 30.295687636293447,
+  "XZ": -1.1051381606384894,
+  "XZ_abs_sum": 38157756.470203884,
+  "Rd_fro": 4.415831578961007e-05,
+  "Rd_fro_blocks": [
+   4.415831578961007e-05
+  ],
+  "Rd_max_abs": 1.711116055957973e-06,
+  "Zn_fro": 18494287.105319202,
+  "Zr_fro": 18494287.105317477,
+  "Rd_rel_to_Zr_fro": 2.3876733143670985e-12,
+  "Rd_over_1_plus_Cmax": 2.2079157894805036e-05,
+  "Rd_over_1_plus_C1": 2.2079157894805036e-05,
+  "C_fro": 1.0,
+  "Rd_over_1_plus_Cfro": 2.2079157894805036e-05,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/3",
+   "native_z_available": true,
+   "z_kind": "native (the IPM's Z, mapped by exact maps)",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/random_pop_solutions/S4/verify/randpop_n35_s1_sos.Zn",
+   "file_lines": 222111,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 20,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "x_native": false,
+   "x_polished": true,
+   "x_z_same_iterate": false,
+   "complementarity": {
+    "captured_point_reduced": 1539.7008556000292,
+    "returned_x_reduced": -1.1051381615616265,
+    "note": "<X, Z> on the solved problem P: the captured point's own X, and the returned X; the lift and the exact maps keep <X, Z>"
+   },
+   "lift": "",
+   "t_lift_s": 0.0,
+   "postsolve_problem_is_file": true,
+   "corrections": "none: no eigenvalue clipping, no regularization, no shift (Z~ symmetrized as (Z~ + Z~')/2 and scaled by cs, as BRISK writes X)",
+   "reduced": {
+    "available": true,
+    "z_file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/random_pop_solutions/S4/verify/randpop_n35_s1_sos.Zn.reduced",
+    "z_lines": 222111,
+    "x_file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/random_pop_solutions/S4/verify/randpop_n35_s1_sos.Zn.xcap.reduced",
+    "x_lines": 222111,
+    "blocks": [
+     {
+      "block": 1,
+      "n": 666,
+      "type": "sdp"
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 666,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/random_pop_solutions/S4/verify/randpop_n35_s1_sos.Zn",
+  "reduced_check": {
+   "blocks": 1,
+   "valid": true,
+   "lmin_Z_reduced": 8.285764594940358e-05,
+   "eig_rounding_Z_reduced": 2.7349650202407774e-06,
+   "psd_pass_reduced": true,
+   "comp_captured_reduced": 1539.7008556005003,
+   "comp_captured_solver": 1539.7008556000292,
+   "comp_captured_rel_diff": 3.059803817117317e-13,
+   "comp_returned_reduced_solver": -1.1051381615616265,
+   "comp_returned_original": -1.1051381606384894,
+   "comp_returned_vs_captured_rel": 1.000717761607145
+  }
+ },
+ "seconds_total": 2.4616899490356445
+}

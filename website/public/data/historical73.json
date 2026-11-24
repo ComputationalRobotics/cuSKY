@@ -21,7 +21,7 @@
  "rules": {
   "shift": 10,
   "time": "the median of 2 or 3 runs; sums and SGMs over all 73 instances (no penalties)",
-  "errors": "the largest DIMACS error with BRISK's (sum) normalization",
+  "errors": "the DIMACS error as the solvers print it (1 + sum|b_i|, 1 + sum|C_ij|)",
   "missing": "prob_2_4_0 and prob_2_4_1 (then only MATLAB generators)"
  },
  "settings": {

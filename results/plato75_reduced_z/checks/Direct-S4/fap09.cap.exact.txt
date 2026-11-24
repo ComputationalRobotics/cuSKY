@@ -1,0 +1,1 @@
+exact_recheck: fap09.red.dat-s: CX 4.645969675630954e+01 (checker rel diff 1.8e-14), ||rp|| 5.960e-05 (checker 5.960e-05); native E 3.551e-05 (checker 3.1309408371141774e-05), Rd 6.262e-05 (checker 6.261881674228355e-05, double bound 3.1e-14); recon E 3.551e-05; 0 s

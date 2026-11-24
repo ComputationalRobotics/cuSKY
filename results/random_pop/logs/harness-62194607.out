@@ -1,0 +1,9 @@
+33cf7a4d20641c38057502d4ea491a199c2055ab461ea4a7cf9db155377a5ca0  /n/home00/yukuanwei/cuSKY/results/random_pop/harness_test/runs/env/62194607/scripts/campaign.sh
+f395ad81976d1b9be4acffb6574eddcd8ff4b37bd359699c5a65af77b2e1274c  /n/home00/yukuanwei/cuSKY/results/random_pop/harness_test/runs/env/62194607/scripts/harness_test.conf
+5e818fbec658a26fe51ab338381640d334bcd17918c58738c55368bec8cf2d08  /n/home00/yukuanwei/cuSKY/results/random_pop/harness_test/runs/env/62194607/scripts/run_one.sh
+campaign (random POP): job 62194607 start 2026-11-19T17:35:24-05:00 on holygpu7c26202.rc.fas.harvard.edu; runs /n/home00/yukuanwei/cuSKY/results/random_pop/harness_test/runs; queues /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_harness.txt; limits 600/900 s; budget 60 GPU-h (randpop-harness); resume 0
+17:36:40 group T4_n10_raw (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_harness.txt position 1): S4|randpop_n10_s1_sos L4|randpop_n10_s1_moment S4|randpop_n10_s1_moment
+17:39:22 group T4_n10_raw done: S4 randpop_n10_s1_sos 0.339 s; L4 randpop_n10_s1_moment 156.074 s; S4 randpop_n10_s1_moment 0.429 s; load 6.67; 0.07 GPU-h used
+17:39:23 group T8_n10_scaled (queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_harness.txt position 2): L8|randpop_n10_s1_scaled_moment S8|randpop_n10_s1_scaled_moment S8|randpop_n10_s1_scaled_sos
+17:41:22 group T8_n10_scaled done: L8 randpop_n10_s1_scaled_moment 41.050 s; S8 randpop_n10_s1_scaled_moment 0.332 s; S8 randpop_n10_s1_scaled_sos 0.271 s; load 6.45; 0.10 GPU-h used
+campaign: job 62194607 done 2026-11-19T17:41:22-05:00 (2 groups)

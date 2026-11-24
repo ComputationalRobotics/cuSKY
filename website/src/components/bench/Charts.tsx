@@ -185,8 +185,8 @@ export function Profile({ rows, names }: { rows: Row[]; names: Names }) {
   );
 }
 
-/** Max DIMACS error against time, both solvers. */
-export function AccuracyRuntime({ rows, names, thresholds, normLabel }: { rows: Row[]; names: Names; thresholds: number[]; normLabel: string }) {
+/** DIMACS error against time, both solvers. */
+export function AccuracyRuntime({ rows, names, thresholds, errNote }: { rows: Row[]; names: Names; thresholds: number[]; errNote: string }) {
   const pa = rows.filter((r) => r.a.err != null && r.a.time).map((r) => ({ x: r.a.time as number, y: Math.max(r.a.err as number, 1e-16), r, s: "a" }));
   const pb = rows.filter((r) => r.b.err != null && r.b.time).map((r) => ({ x: r.b.time as number, y: Math.max(r.b.err as number, 1e-16), r, s: "b" }));
   const all = [...pa, ...pb];
@@ -194,7 +194,7 @@ export function AccuracyRuntime({ rows, names, thresholds, normLabel }: { rows: 
   const xd: [number, number] = [10 ** Math.floor(Math.log10(Math.min(...all.map((p) => p.x)))), 10 ** Math.ceil(Math.log10(Math.max(...all.map((p) => p.x))))];
   const yd: [number, number] = [10 ** Math.floor(Math.log10(Math.min(...all.map((p) => p.y)))), 10 ** Math.ceil(Math.log10(Math.max(...all.map((p) => p.y), ...thresholds)))];
   return (
-    <ChartCard id="accuracy" title="Accuracy against runtime" desc={`Each run's max DIMACS error (${normLabel}) and its time, log–log. Horizontal lines mark the thresholds.`}>
+    <ChartCard id="accuracy" title="Accuracy against runtime" desc={`Each run's DIMACS error (${errNote}) and its time, log–log. Horizontal lines mark the thresholds.`}>
       <ResponsiveContainer width="100%" height={330}>
         <ScatterChart margin={{ top: 8, right: 40, bottom: 22, left: 4 }}>
           <CartesianGrid stroke={C.line} />

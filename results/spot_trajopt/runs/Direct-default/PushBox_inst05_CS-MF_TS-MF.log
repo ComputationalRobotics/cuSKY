@@ -1,0 +1,109 @@
+BRISK 1.6.5
+SeDuMi problem /n/home00/yukuanwei/SPOT_TrajOpt_SeDuMi/PushBox/PushBox_inst05_CS-MF_TS-MF.mat: m = 30526, n = 92061; K.f = 22870, K.l = 0, K.q: 0, K.r: 0 (largest 0), K.s: 11456 (largest 9)
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 7029 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: budget 0.18 s until the Schur pattern's analysis is needed (expected solve ~4.2 s by the cheap estimate)
+   symmetry search: refinement 20542 classes (13786 among the 69397 indices), 0.08s
+   symmetry search: the budget was spent in the refinement: no search
+   symmetry search: 0 nodes, 0 generator(s), 69397 index orbits, 0.08s
+   symmetry search: budget 0.47 s after the Schur pattern's analysis (expected solve ~3.1 s)
+   symmetry search: refinement 55774 classes (37160 among the 69397 indices), 0.19s
+   symmetry search: the budget was spent in the refinement: no search
+   symmetry search: 0 nodes, 0 generator(s), 69397 index orbits, 0.19s
+   symmetry search on |data| not started: the first search ran into its budget without a generator
+presolve: symmetry search found no automorphism
+   algebra symmetry: none (7029 block(s) checked, 7029 by the fast test, 0.00s)
+presolve: free elimination not used (17013 of 22870 pairs eliminated, nonzeros 147152 -> 94121, estimated cost ratio 0.15)
+presolve: 6201 linearly dependent equality constraints removed (3398 multiples of another, 2803 more by the factorization; rank 24325 of 30526; distance to the span of the others at most 3.3e-15 of their norm, right-hand sides consistent to 0.0e+00)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem (problem in memory): m = 24325, 7029 SDP blocks (max n = 9), 50167 LP variables, read 0.04s
+Schur routes: 46014 sparse-sparse, 19753 row-product, 0 pattern row-product, 0 dense-BLAS3; 6161 low-rank block(s), total rank 57333
+Number of threads: 12 (forced by user)
+   22870 split free-variable pairs: using the self-dual embedding
+Schur pattern: sparse Cholesky, 774248 nonzeros in L, 4.7e+07 flops (dense would be 4.8e+12), 14921 supernodes
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 -1.35523353e-02 -1.35523353e-03 2.03e+04 2.63e+02 1.20e-02 1.92e+01 0.000 0.000 0.000    1.86  kap/mu 1.0e+00
+  1 +1.14628702e+00 -3.84136114e-01 1.73e+04 2.42e+02 6.05e-01 1.92e+01 0.002 0.002 0.198    1.90  kap/mu 1.0e+00
+  2 +1.82167448e+00 -3.46319692e+00 4.02e+03 5.61e+01 8.41e-01 1.16e+01 0.465 0.465 0.147    1.94  kap/mu 2.4e-01
+  3 -3.32506302e+00 -3.56857567e+00 4.90e+02 6.84e+00 3.08e-02 2.76e+00 0.860 0.860 0.114    1.98  kap/mu 3.6e+00
+  4 -3.28162207e+00 -3.30766253e+00 5.68e+01 7.93e-01 3.43e-03 3.87e-01 0.950 0.950 0.095    2.02  kap/mu 4.5e+00
+  5 -2.76629403e+00 -2.77826269e+00 1.64e+01 2.29e-01 1.83e-03 1.14e-01 0.806 0.806 0.124    2.05  kap/mu 3.3e+00
+  6 -1.98467979e+00 -1.98728541e+00 2.60e+00 3.63e-02 5.24e-04 1.82e-02 0.925 0.925 0.092    2.08  kap/mu 2.1e+00
+  7 -1.11652462e+00 -1.11710789e+00 4.97e-01 6.93e-03 1.80e-04 3.59e-03 0.884 0.884 0.091    2.11  kap/mu 1.3e+00
+  8 -5.48385019e-01 -5.48680545e-01 2.49e-01 3.48e-03 1.41e-04 1.80e-03 0.586 0.586 0.152    2.14  kap/mu 1.3e+00
+  9 -2.38553001e-01 -2.38651023e-01 8.08e-02 1.13e-03 6.64e-05 5.93e-04 0.781 0.781 0.141    2.17  kap/mu 1.1e+00
+ 10 -1.50090523e-01 -1.50129322e-01 3.18e-02 4.44e-04 2.98e-05 2.35e-04 0.696 0.696 0.133    2.19  kap/mu 1.1e+00
+ 11 -1.28275104e-01 -1.28298544e-01 1.92e-02 2.68e-04 1.87e-05 1.42e-04 0.465 0.465 0.148    2.22  kap/mu 1.1e+00
+ 12 -1.13814987e-01 -1.13828176e-01 1.08e-02 1.50e-04 1.07e-05 7.96e-05 0.516 0.516 0.151    2.24  kap/mu 1.1e+00
+ 13 -1.03836798e-01 -1.03842713e-01 4.83e-03 6.73e-05 4.90e-06 3.56e-05 0.635 0.635 0.129    2.27  kap/mu 1.1e+00
+ 14 -9.91256194e-02 -9.91279924e-02 1.93e-03 2.70e-05 1.98e-06 1.42e-05 0.688 0.688 0.128    2.29  kap/mu 1.1e+00
+ 15 -9.79191257e-02 -9.79205368e-02 1.15e-03 1.60e-05 1.18e-06 8.45e-06 0.479 0.479 0.151    2.31  kap/mu 1.1e+00
+ 16 -9.65180920e-02 -9.65183561e-02 2.14e-04 2.98e-06 2.21e-07 1.57e-06 0.949 0.949 0.142    2.34  kap/mu 1.0e+00
+ 17 -9.63267619e-02 -9.63268374e-02 5.93e-05 8.47e-07 6.33e-08 4.49e-07 0.761 0.761 0.063    2.37  kap/mu 9.8e-01
+ 18 -9.62637311e-02 -9.62637388e-02 6.80e-06 8.48e-08 6.39e-09 4.57e-08 0.942 0.942 0.044    2.41  kap/mu 9.7e-01
+ 19 -9.62573792e-02 -9.62573800e-02 7.11e-07 8.92e-09 6.95e-10 4.82e-09 0.936 0.936 0.044    2.46  kap/mu 9.7e-01
+ 20 -9.62567282e-02 -9.62567281e-02 3.55e-07 1.14e-09 1.02e-10 6.13e-10 0.930 0.930 0.063    2.49  kap/mu 9.8e-01
+ 21 -9.62567282e-02 -9.62567281e-02 1.62e+00 1.14e-09 1.02e-10 6.13e-10 0.000 0.000 0.200    2.77  kap/mu 9.8e-01
+   (HSD: 32 centrality correctors accepted)
+   (HSD: second-order passes kept in 0 iterations, worse than the first direction in 3)
+   returning best iterate (iteration 20)
+   double-double endgame skipped: too many constraints (m 24325, sum of the squared block orders 1.1e+05, 0 iterations within the budget; -ddmaxm 1200, -ddmaxn2 5e+08, -ddfactor 1)
+   square-root-metric polishing: score 9.57e-07 -> 8.98e-07 (solve residual 6.3e-01, step 0.50) rejected (solve residual)
+   X-metric polishing: score 9.57e-07 -> 3.66e-07 (solve residual 9.7e-01, step 1.00) rejected (solve residual)
+   polishing: score 9.57e-07 -> 6.35e-09 (Gram CG residual 8.9e-16) accepted
+   (Schur regularized in 9 its; 0 Newton refinements; 53 PCG steps)
+   (Schur factor 0.173s, solves 0.208s in 142 calls)
+status: OPTIMAL   iterations: 21
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 9.6256728271e-02
+  primal obj <C,X> = -9.6256728271e-02   dual obj b'y = -9.6256728095e-02
+  DIMACS errors: 6.4e-14 6.3e-09 0.0e+00 2.4e-12 -1.5e-10 -1.5e-10
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 1.48e-10 pinf 5.01e-13 dinf 0.00e+00 compl 1.48e-10)
+direction: HKM
+(solver setup 0.347s)
+time: total 3.177s (read 0.044, presolve+analysis 1.431) | schur 0.222  chol/solve 0.353  dense 0.225  step 0.050  postsolve 0.011  setup 0.347  other 0.539
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   30,526 equality constraints, 7029 semidefinite blocks (largest of order 9), 4,427 nonnegative variables, 22870 free variables
+  Preprocessing:     low-rank data: 8,066 constraints used through factors of total rank 57,333
+                     6201 linearly dependent equality constraints removed (dual values 0)
+  Solve:             interior-point method: self-dual embedding, HKM direction, 21 iterations
+  Time:              3.18 s (presolve 1.43, solve and re-solves 1.75; reading the file 0.04 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = -9.6256728271e-02, dual b'y = -9.6256728095e-02
+  DIMACS errors:     pinf 6.4e-14, X>=0 6.3e-09, dinf 0.0e+00, Z>=0 2.4e-12, gap -1.5e-10, compl -1.5e-10
+Solved to DIMACS error 6.3e-09
+The presolve spent 0.4 s (13 % of the time) on decisions that led to nothing. To skip them:
+  -sym none   no symmetry search (it found none: 0.4 s)
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+SeDuMi form: c'x = -9.625672827112e-02   b'y = -9.625672809499e-02
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY profile: brisk_solve                     1 calls      1.734 s
+cuSKY profile: brisk_solve_impl                1 calls      1.734 s
+cuSKY profile: hsd_run                         1 calls      0.947 s
+cuSKY profile: prod3                           0 calls      0.000 s   (+ 1342539 calls in parallel regions, 0.839 thread-s)
+cuSKY profile: remove_dependent_rows           1 calls      0.784 s
+cuSKY profile: eig_outside_                    0 calls      0.000 s   (+ 36345 calls in parallel regions, 0.368 thread-s)
+cuSKY profile: polish_solution                 1 calls      0.221 s
+cuSKY profile: polish_xmetric                  2 calls      0.193 s
+cuSKY profile: schol_factor                   33 calls      0.160 s
+cuSKY profile: sqrt_restore                    1 calls      0.104 s
+cuSKY profile: schur_solve                    62 calls      0.094 s
+cuSKY profile: schur_factor                   25 calls      0.093 s
+cuSKY profile: sdp_maxstep_lam             56232 calls      0.027 s   (+ 19026 calls in parallel regions, 0.029 thread-s)
+cuSKY profile: maxstep                       276 calls      0.042 s
+cuSKY profile: measure_candidate               3 calls      0.035 s
+cuSKY profile: postsolve                       1 calls      0.011 s
+cuSKY profile: sym_eig                     21087 calls      0.010 s
+cuSKY profile: try_step                       42 calls      0.008 s
+cuSKY profile: ps_lammin_tol               16015 calls      0.007 s
+cuSKY profile: facial_reduction                1 calls      0.006 s
+cuSKY profile: cand_lammin                  1957 calls      0.002 s
+cuSKY profile: lifted_faces                    1 calls      0.001 s
+cuSKY profile: zsp_setup                    7030 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

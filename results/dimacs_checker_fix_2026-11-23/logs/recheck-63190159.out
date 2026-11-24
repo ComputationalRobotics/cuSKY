@@ -1,0 +1,956 @@
+checks: solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_solutions (logs /n/home00/yukuanwei/cuSKY/results/plato75/runs) -> /n/home00/yukuanwei/cuSKY/results/dimacs_checker_fix_2026-11-23/recheck/plato75; dual sign .dat-s 1, .mat 1; 2026-11-23T16:48:27-05:00 holy8a26402.rc.fas.harvard.edu
+S4 Bst_jcbpaf2 : dimacs_check: max |DIMACS| 3.08e-05: 6.34e-07 0.00e+00 0.00e+00 3.05e-07 2.99e-05 3.08e-05 | BRISK-normalized max 3.08e-05 | <C,X> 7.9517380
+S4 Bex2_1_5 : dimacs_check: max |DIMACS| 7.43e-06: 6.49e-07 0.00e+00 0.00e+00 3.33e-07 5.70e-06 7.43e-06 | BRISK-normalized max 7.43e-06 | <C,X> 2.9779663
+S4 BH2_2A1_STO-6GN7r14g1T2 : dimacs_check: max |DIMACS| 2.59e-05: 9.80e-06 0.00e+00 0.00e+00 3.24e-06 2.17e-05 2.59e-05 | BRISK-normalized max 2.59e-05 | <C,X> 3.0433183
+S4 1zc.1024 : dimacs_check: max |DIMACS| 9.76e-05: 2.95e-14 0.00e+00 0.00e+00 0.00e+00 9.76e-05 9.76e-05 | BRISK-normalized max 9.76e-05 | <C,X> -1.286543
+S4 1dc.1024 : dimacs_check: max |DIMACS| 1.41e-03: 2.06e-17 0.00e+00 0.00e+00 1.41e-03 1.61e-10 1.61e-10 | BRISK-normalized max 2.69e-09 | <C,X> -9.598217
+S4 CH2_1A1_STO-6GN8r14g1T2 : dimacs_check: max |DIMACS| 3.22e-05: 2.37e-08 0.00e+00 0.00e+00 3.94e-06 3.22e-05 3.22e-05 | BRISK-normalized max 3.22e-05 | <C,X> 4.4860613
+S4 AlH_1-Sigma+_STO-6GN14r20g1T2_5 : dimacs_check: max |DIMACS| 1.79e-05: 5.26e-06 0.00e+00 0.00e+00 1.11e-06 1.51e-05 1.79e-05 | BRISK-normalized max 1.79e-05 | <C,X> 2.4570080
+S4 1et.2048 : dimacs_check: max |DIMACS| 1.17e-03: 7.12e-17 0.00e+00 0.00e+00 1.17e-03 -1.25e-10 -1.25e-10 | BRISK-normalized max 5.56e-10 | <C,X> -3.4202
+S4 1tc.2048 : dimacs_check: max |DIMACS| 1.33e-03: 6.97e-17 0.00e+00 0.00e+00 1.33e-03 4.76e-10 4.76e-10 | BRISK-normalized max 6.35e-10 | <C,X> -3.746415
+S4 G40_mb : dimacs_check: max |DIMACS| 1.57e-05: 4.44e-12 9.81e-18 0.00e+00 0.00e+00 1.57e-05 1.57e-05 | BRISK-normalized max 1.57e-05 | <C,X> -2.864233
+S4 H3O+_1-A1_STO-6GN10r16g1T2_5 : dimacs_check: max |DIMACS| 2.05e-05: 7.36e-06 0.00e+00 0.00e+00 1.93e-06 1.70e-05 2.05e-05 | BRISK-normalized max 2.05e-05 | <C,X> 9.0115080
+S4 NH2-.1A1.STO6G.r14 : dimacs_check: max |DIMACS| 2.96e-05: 1.09e-05 0.00e+00 0.00e+00 3.03e-06 2.35e-05 2.96e-05 | BRISK-normalized max 2.96e-05 | <C,X> 6.2711403
+S4 NH3_1-A1_STO-6GN10r16g1T2_5 : dimacs_check: max |DIMACS| 1.69e-05: 5.86e-06 0.00e+00 0.00e+00 1.52e-06 1.40e-05 1.69e-05 | BRISK-normalized max 1.69e-05 | <C,X> 6.7930818
+S4 biggs : dimacs_check: max |DIMACS| 4.75e-06: 2.11e-07 0.00e+00 0.00e+00 2.71e-09 -5.98e-09 4.75e-06 | BRISK-normalized max 4.75e-06 | <C,X> -1.41426
+S4 G48mc : dimacs_check: max |DIMACS| 1.42e-04: 4.95e-15 6.02e-13 0.00e+00 1.42e-04 0.00e+00 4.66e-19 | BRISK-normalized max 3.56e-08 | <C,X> -1.199871
+S4 NH4+.1A1.STO6GN.r18 : dimacs_check: max |DIMACS| 1.53e-05: 5.07e-06 0.00e+00 0.00e+00 1.23e-06 1.30e-05 1.53e-05 | BRISK-normalized max 1.53e-05 | <C,X> 7.2780799
+S4 broyden25 : dimacs_check: max |DIMACS| 1.75e-07: 7.25e-16 1.03e-07 0.00e+00 0.00e+00 -1.75e-07 -1.75e-07 | BRISK-normalized max 1.75e-07 | <C,X> 3.55227
+S4 cancer_100 : dimacs_check: max |DIMACS| 2.88e-05: 2.84e-14 5.81e-14 0.00e+00 2.88e-05 1.84e-05 1.84e-05 | BRISK-normalized max 1.84e-05 | <C,X> -2.762232
+S4 G48_mb : dimacs_check: max |DIMACS| 4.61e-10: 4.17e-11 0.00e+00 0.00e+00 4.61e-10 -5.63e-11 -5.63e-11 | BRISK-normalized max 5.63e-11 | <C,X> 8.21715
+S4 chs_5000 : dimacs_check: max |DIMACS| 2.17e-05: 7.26e-07 0.00e+00 0.00e+00 4.89e-09 2.17e-05 2.17e-05 | BRISK-normalized max 2.17e-05 | <C,X> 4.9275308
+S4 buck5 : dimacs_check: max |DIMACS| 9.05e-05: 4.17e-06 0.00e+00 0.00e+00 0.00e+00 9.05e-05 9.05e-05 | BRISK-normalized max 9.05e-05 | <C,X> -4.361880
+S4 cnhil10 : dimacs_check: max |DIMACS| 2.86e-05: 2.23e-05 0.00e+00 0.00e+00 8.96e-07 3.82e-06 2.86e-05 | BRISK-normalized max 2.86e-05 | <C,X> 0.0000000
+S4 cphil12 : dimacs_check: max |DIMACS| 1.65e-05: 1.65e-05 0.00e+00 0.00e+00 4.31e-07 1.10e-06 1.10e-06 | BRISK-normalized max 1.10e-06 | <C,X> 0.0000000
+S4 e_moment_quadknap_17_100_0.5_2_2 : dimacs_check: max |DIMACS| 6.41e-06: 3.83e-10 0.00e+00 0.00e+00 3.75e-06 -6.41e-06 -6.41e-06 | BRISK-normalized max 6.41e-06 | <C,X> 4.93580
+S4 e_moment_stable_17_0.5_2_2 : dimacs_check: max |DIMACS| 9.73e-07: 9.73e-07 0.00e+00 0.00e+00 2.58e-08 2.89e-07 4.47e-07 | BRISK-normalized max 4.47e-07 | <C,X> -1.984325
+S4 fap09 : dimacs_check: max |DIMACS| 1.72e-05: 2.54e-16 1.70e-07 0.00e+00 1.99e-08 1.72e-05 1.72e-05 | BRISK-normalized max 1.72e-05 | <C,X> 1.0797928
+S4 foot : dimacs_check: max |DIMACS| 2.80e-05: 8.12e-12 2.73e-15 0.00e+00 0.00e+00 2.80e-05 2.80e-05 | BRISK-normalized max 2.80e-05 | <C,X> -5.852655
+S4 checker_1.5 : dimacs_check: max |DIMACS| 4.34e-09: 6.16e-15 8.61e-13 0.00e+00 4.34e-09 -6.88e-17 -7.34e-17 | BRISK-normalized max 2.36e-10 | <C,X> 3.30389
+S4 G59mc : dimacs_check: max |DIMACS| 4.62e-08: 6.49e-15 1.36e-13 0.00e+00 4.62e-08 0.00e+00 -3.43e-18 | BRISK-normalized max 1.86e-11 | <C,X> -1.46246
+S4 G55mc : dimacs_check: max |DIMACS| 3.86e-05: 6.68e-15 1.31e-13 0.00e+00 3.86e-05 0.00e+00 -2.54e-18 | BRISK-normalized max 1.31e-08 | <C,X> -2.20789
+S4 hamming_8_3_4 : dimacs_check: max |DIMACS| 5.26e-05: 3.30e-16 0.00e+00 0.00e+00 5.26e-05 -1.10e-08 -1.10e-08 | BRISK-normalized max 1.10e-08 | <C,X> -2.5599
+S4 hamming_9_5_6 : dimacs_check: max |DIMACS| 3.82e-06: 3.82e-06 0.00e+00 0.00e+00 0.00e+00 -1.90e-06 1.90e-06 | BRISK-normalized max 3.82e-06 | <C,X> -8.53337
+S4 mater-6 : dimacs_check: max |DIMACS| 3.59e-08: 2.71e-08 3.59e-08 0.00e+00 0.00e+00 -1.43e-08 1.86e-08 | BRISK-normalized max 1.86e-08 | <C,X> 1.334965
+S4 inc_1200 : dimacs_check: max |DIMACS| 2.25e-05: 2.87e-08 1.44e-06 0.00e+00 1.39e-07 2.25e-05 2.25e-05 | BRISK-normalized max 2.25e-05 | <C,X> -1.154569
+S4 hand : dimacs_check: max |DIMACS| 2.45e-05: 5.65e-13 0.00e+00 0.00e+00 0.00e+00 2.45e-05 2.45e-05 | BRISK-normalized max 2.45e-05 | <C,X> -2.474657
+S4 neu1 : dimacs_check: max |DIMACS| 2.28e-05: 4.62e-09 8.33e-08 0.00e+00 0.00e+00 -2.12e-05 -2.28e-05 | BRISK-normalized max 2.28e-05 | <C,X> -1.3068
+S4 neu1g : dimacs_check: max |DIMACS| 5.84e-05: 7.01e-08 5.84e-05 0.00e+00 5.91e-07 -4.69e-06 -4.69e-06 | BRISK-normalized max 4.69e-06 | <C,X> 1.24925
+S4 neu2 : dimacs_check: max |DIMACS| 7.90e-05: 1.64e-07 0.00e+00 0.00e+00 0.00e+00 -1.14e-06 7.90e-05 | BRISK-normalized max 7.90e-05 | <C,X> -6.04078
+S4 neu2c : dimacs_check: max |DIMACS| 8.82e-05: 1.59e-09 9.96e-06 0.00e+00 2.30e-06 8.82e-05 8.82e-05 | BRISK-normalized max 8.82e-05 | <C,X> 3.4101187
+S4 neu2g : dimacs_check: max |DIMACS| 5.56e-05: 4.33e-08 1.29e-05 0.00e+00 0.00e+00 -5.54e-05 -5.56e-05 | BRISK-normalized max 5.56e-05 | <C,X> 3.38828
+S4 neu3 : dimacs_check: max |DIMACS| 1.77e-05: 1.10e-05 7.78e-18 0.00e+00 2.12e-06 1.66e-05 1.77e-05 | BRISK-normalized max 1.77e-05 | <C,X> 1.2350768
+S4 neosfbr25 : dimacs_check: max |DIMACS| 4.76e-06: 1.36e-08 7.80e-07 0.00e+00 4.76e-06 4.24e-06 4.24e-06 | BRISK-normalized max 4.24e-06 | <C,X> 3.4540098
+S4 neu3g : dimacs_check: max |DIMACS| 2.35e-05: 1.44e-05 9.78e-18 0.00e+00 3.68e-06 2.18e-05 2.35e-05 | BRISK-normalized max 2.35e-05 | <C,X> 1.1196519
+S4 neosfbr30e8 : dimacs_check: max |DIMACS| 8.93e-05: 8.93e-05 0.00e+00 0.00e+00 2.75e-06 4.91e-06 2.40e-05 | BRISK-normalized max 8.93e-05 | <C,X> 5.6959283
+S4 diamond_patch : dimacs_check: max |DIMACS| 9.78e-06: 3.01e-13 4.67e-06 0.00e+00 2.10e-06 9.78e-06 9.78e-06 | BRISK-normalized max 9.78e-06 | <C,X> 1.6120589
+S4 rabmo : dimacs_check: max |DIMACS| 2.90e-07: 2.90e-07 0.00e+00 0.00e+00 1.58e-07 2.13e-07 2.12e-07 | BRISK-normalized max 2.13e-07 | <C,X> -3.726689
+S4 reimer5 : dimacs_check: max |DIMACS| 5.61e-07: 5.61e-07 0.00e+00 0.00e+00 1.45e-07 -4.46e-07 -4.49e-07 | BRISK-normalized max 4.49e-07 | <C,X> -1.5183
+S4 prob_2_4_0 : dimacs_check: max |DIMACS| 7.58e-06: 1.96e-08 0.00e+00 0.00e+00 7.58e-06 -3.34e-08 -3.34e-08 | BRISK-normalized max 3.34e-08 | <C,X> 2.01818
+S4 ros_2000 : dimacs_check: max |DIMACS| 5.41e-05: 2.95e-16 7.48e-08 0.00e+00 9.78e-07 5.41e-05 5.41e-05 | BRISK-normalized max 5.41e-05 | <C,X> 2.4359812
+S4 rose15 : dimacs_check: max |DIMACS| 5.96e-05: 2.16e-08 0.00e+00 0.00e+00 1.22e-15 2.49e-07 5.96e-05 | BRISK-normalized max 5.96e-05 | <C,X> -4.996488
+S4 rendl1_2000_1e-6 : dimacs_check: max |DIMACS| 6.39e-05: 1.07e-07 0.00e+00 0.00e+00 0.00e+00 6.39e-05 6.39e-05 | BRISK-normalized max 6.39e-05 | <C,X> -4.902303
+S4 sensor_1000 : dimacs_check: max |DIMACS| 8.43e-05: 1.06e-07 2.67e-08 0.00e+00 1.20e-06 8.43e-05 8.43e-05 | BRISK-normalized max 8.43e-05 | <C,X> 2.3360581
+S4 prob_2_4_1 : dimacs_check: max |DIMACS| 2.14e-05: 1.03e-07 0.00e+00 0.00e+00 1.78e-05 -2.14e-05 -2.14e-05 | BRISK-normalized max 2.14e-05 | <C,X> 3.22581
+S4 spar060-020-1_LS : dimacs_check: max |DIMACS| 2.08e-05: 8.15e-16 2.28e-06 0.00e+00 1.89e-08 2.08e-05 2.08e-05 | BRISK-normalized max 2.08e-05 | <C,X> -1.277972
+S4 swissroll : dimacs_check: max |DIMACS| 1.93e-03: 2.53e-08 1.93e-03 0.00e+00 8.75e-04 -2.51e-05 -2.51e-05 | BRISK-normalized max 2.51e-05 | <C,X> -5.6281
+S4 taha1a : dimacs_check: max |DIMACS| 6.59e-06: 2.12e-06 0.00e+00 0.00e+00 6.07e-07 2.48e-07 6.59e-06 | BRISK-normalized max 6.59e-06 | <C,X> -9.999958
+S4 taha1b : dimacs_check: max |DIMACS| 1.55e-05: 1.80e-08 8.94e-07 0.00e+00 4.00e-06 1.55e-05 1.55e-05 | BRISK-normalized max 1.55e-05 | <C,X> -7.732956
+S4 shmup4 : dimacs_check: max |DIMACS| 8.15e-05: 1.88e-07 0.00e+00 0.00e+00 0.00e+00 8.15e-05 8.15e-05 | BRISK-normalized max 8.15e-05 | <C,X> -7.991450
+S4 theta102 : dimacs_check: max |DIMACS| 2.07e-03: 5.30e-06 0.00e+00 0.00e+00 0.00e+00 2.07e-03 2.07e-03 | BRISK-normalized max 2.07e-03 | <C,X> -3.828341
+S4 taha1c : dimacs_check: max |DIMACS| 4.76e-06: 2.02e-13 1.89e-07 0.00e+00 2.38e-06 4.76e-06 4.76e-06 | BRISK-normalized max 4.76e-06 | <C,X> -9.999782
+S4 theta12 : dimacs_check: max |DIMACS| 3.13e-05: 3.92e-16 0.00e+00 0.00e+00 3.13e-05 1.26e-10 1.26e-10 | BRISK-normalized max 1.74e-10 | <C,X> -9.280163
+S4 theta123 : dimacs_check: max |DIMACS| 1.26e-03: 5.28e-06 0.00e+00 0.00e+00 0.00e+00 1.26e-03 1.26e-03 | BRISK-normalized max 1.26e-03 | <C,X> -2.463851
+S4 tiger_texture : dimacs_check: max |DIMACS| 8.86e-05: 2.94e-11 1.96e-14 0.00e+00 0.00e+00 8.86e-05 8.86e-05 | BRISK-normalized max 8.86e-05 | <C,X> 3.4442843
+S4 trto4 : dimacs_check: max |DIMACS| 3.36e-05: 1.05e-06 0.00e+00 0.00e+00 0.00e+00 3.36e-05 3.36e-05 | BRISK-normalized max 3.36e-05 | <C,X> -1.276527
+S4 trto5 : dimacs_check: max |DIMACS| 5.35e-05: 2.48e-06 0.00e+00 0.00e+00 0.00e+00 5.35e-05 5.35e-05 | BRISK-normalized max 5.35e-05 | <C,X> -1.279892
+S4 vibra4 : dimacs_check: max |DIMACS| 9.77e-05: 3.10e-06 0.00e+00 0.00e+00 0.00e+00 9.77e-05 9.77e-05 | BRISK-normalized max 9.77e-05 | <C,X> -1.655875
+S4 torusg3-15 : dimacs_check: max |DIMACS| 2.34e-06: 5.26e-15 1.35e-13 0.00e+00 2.34e-06 0.00e+00 -3.85e-18 | BRISK-normalized max 1.04e-09 | <C,X> -3.13456
+S4 biomedP : dimacs_check: max |DIMACS| 2.11e-05: 2.47e-09 1.25e-14 0.00e+00 0.00e+00 2.11e-05 2.11e-05 | BRISK-normalized max 2.11e-05 | <C,X> 3.3600948
+S4 yalsdp : dimacs_check: max |DIMACS| 1.97e-06: 1.93e-15 0.00e+00 0.00e+00 1.97e-06 -6.15e-09 -6.15e-09 | BRISK-normalized max 3.89e-08 | <C,X> -1.7921
+S6 1dc.1024 : dimacs_check: max |DIMACS| 5.30e-06: 2.29e-15 0.00e+00 0.00e+00 5.30e-06 2.39e-12 2.38e-12 | BRISK-normalized max 1.01e-11 | <C,X> -9.598464
+S4 vibra5 : dimacs_check: max |DIMACS| 7.83e-05: 1.43e-05 0.00e+00 0.00e+00 0.00e+00 7.83e-05 7.82e-05 | BRISK-normalized max 7.83e-05 | <C,X> -1.658822
+S6 1zc.1024 : dimacs_check: max |DIMACS| 7.45e-08: 4.83e-14 0.00e+00 0.00e+00 0.00e+00 7.45e-08 7.45e-08 | BRISK-normalized max 7.45e-08 | <C,X> -1.286666
+S6 1et.2048 : dimacs_check: max |DIMACS| 1.41e-05: 2.36e-14 0.00e+00 0.00e+00 1.41e-05 -1.55e-11 -1.55e-11 | BRISK-normalized max 1.55e-11 | <C,X> -3.4202
+S6 BH2_2A1_STO-6GN7r14g1T2 : dimacs_check: max |DIMACS| 3.21e-07: 2.31e-10 0.00e+00 0.00e+00 3.98e-08 3.21e-07 3.21e-07 | BRISK-normalized max 3.21e-07 | <C,X> 3.0430240
+S6 Bex2_1_5 : dimacs_check: max |DIMACS| 2.58e-07: 2.24e-08 0.00e+00 0.00e+00 1.16e-08 1.98e-07 2.58e-07 | BRISK-normalized max 2.58e-07 | <C,X> 2.9779412
+S6 1tc.2048 : dimacs_check: max |DIMACS| 7.90e-06: 8.06e-15 0.00e+00 0.00e+00 7.90e-06 -1.56e-12 -1.57e-12 | BRISK-normalized max 3.76e-12 | <C,X> -3.7464
+S4 shmup5 : dimacs_check: max |DIMACS| 6.40e-05: 4.86e-07 0.00e+00 0.00e+00 0.00e+00 6.40e-05 6.40e-05 | BRISK-normalized max 6.40e-05 | <C,X> -2.385637
+S6 Bst_jcbpaf2 : dimacs_check: max |DIMACS| 8.25e-07: 6.95e-10 1.89e-10 0.00e+00 8.19e-09 8.25e-07 8.24e-07 | BRISK-normalized max 8.25e-07 | <C,X> 7.9486458
+S6 CH2_1A1_STO-6GN8r14g1T2 : dimacs_check: max |DIMACS| 3.42e-07: 2.49e-10 0.00e+00 0.00e+00 4.13e-08 3.42e-07 3.42e-07 | BRISK-normalized max 3.42e-07 | <C,X> 4.4853898
+S6 AlH_1-Sigma+_STO-6GN14r20g1T2_5 : dimacs_check: max |DIMACS| 2.79e-07: 6.98e-10 0.00e+00 0.00e+00 1.74e-08 2.79e-07 2.79e-07 | BRISK-normalized max 2.79e-07 | <C,X> 2.4568224
+S6 G40_mb : dimacs_check: max |DIMACS| 1.23e-07: 1.34e-10 0.00e+00 0.00e+00 0.00e+00 1.23e-07 1.23e-07 | BRISK-normalized max 1.23e-07 | <C,X> -2.864322
+S4 G60_mb : dimacs_check: max |DIMACS| 9.28e-06: 1.71e-11 0.00e+00 0.00e+00 0.00e+00 9.28e-06 9.28e-06 | BRISK-normalized max 9.28e-06 | <C,X> 1.9281035
+S6 G48mc : dimacs_check: max |DIMACS| 3.05e-07: 4.87e-15 1.11e-12 0.00e+00 3.05e-07 0.00e+00 -2.09e-18 | BRISK-normalized max 7.64e-11 | <C,X> -1.19999
+S4 G60mc : dimacs_check: max |DIMACS| 9.28e-06: 1.71e-11 0.00e+00 0.00e+00 0.00e+00 9.28e-06 9.28e-06 | BRISK-normalized max 9.28e-06 | <C,X> 1.9281035
+S6 H3O+_1-A1_STO-6GN10r16g1T2_5 : dimacs_check: max |DIMACS| 8.17e-08: 2.93e-08 0.00e+00 0.00e+00 7.71e-09 6.78e-08 8.17e-08 | BRISK-normalized max 8.17e-08 | <C,X> 9.0106623
+S6 G48_mb : dimacs_check: max |DIMACS| 1.97e-09: 2.94e-11 0.00e+00 0.00e+00 1.97e-09 -4.14e-10 -4.14e-10 | BRISK-normalized max 4.14e-10 | <C,X> 8.21716
+S6 NH2-.1A1.STO6G.r14 : dimacs_check: max |DIMACS| 2.13e-07: 7.71e-08 0.00e+00 0.00e+00 2.19e-08 1.70e-07 2.13e-07 | BRISK-normalized max 2.13e-07 | <C,X> 6.2706287
+S6 NH3_1-A1_STO-6GN10r16g1T2_5 : dimacs_check: max |DIMACS| 1.89e-07: 6.53e-08 0.00e+00 0.00e+00 1.71e-08 1.57e-07 1.89e-07 | BRISK-normalized max 1.89e-07 | <C,X> 6.7924974
+S6 biggs : dimacs_check: max |DIMACS| 1.33e-07: 6.61e-09 0.00e+00 0.00e+00 7.58e-11 -1.46e-10 1.33e-07 | BRISK-normalized max 1.33e-07 | <C,X> -1.41425
+S6 NH4+.1A1.STO6GN.r18 : dimacs_check: max |DIMACS| 1.80e-07: 5.88e-08 0.00e+00 0.00e+00 1.41e-08 1.56e-07 1.80e-07 | BRISK-normalized max 1.80e-07 | <C,X> 7.2776503
+S6 broyden25 : dimacs_check: max |DIMACS| 5.65e-07: 2.80e-08 0.00e+00 0.00e+00 0.00e+00 -4.08e-10 5.65e-07 | BRISK-normalized max 5.65e-07 | <C,X> 3.553621
+S6 buck5 : dimacs_check: max |DIMACS| 2.45e-06: 3.52e-11 3.68e-08 0.00e+00 0.00e+00 2.45e-06 2.45e-06 | BRISK-normalized max 2.45e-06 | <C,X> -4.362374
+S6 cancer_100 : dimacs_check: max |DIMACS| 2.81e-05: 1.83e-13 2.97e-14 0.00e+00 2.81e-05 6.78e-07 6.78e-07 | BRISK-normalized max 6.78e-07 | <C,X> -2.762326
+S6 G55mc : dimacs_check: max |DIMACS| 2.81e-07: 6.65e-15 1.24e-13 0.00e+00 2.81e-07 0.00e+00 -4.43e-18 | BRISK-normalized max 9.55e-11 | <C,X> -2.20789
+S6 chs_5000 : dimacs_check: max |DIMACS| 2.50e-07: 8.35e-09 0.00e+00 0.00e+00 4.98e-11 2.50e-07 2.50e-07 | BRISK-normalized max 2.50e-07 | <C,X> 5.9328284
+S6 cnhil10 : dimacs_check: max |DIMACS| 2.14e-07: 3.49e-16 1.49e-07 0.00e+00 5.11e-08 2.14e-07 2.14e-07 | BRISK-normalized max 2.14e-07 | <C,X> 0.0000000
+S6 cphil12 : dimacs_check: max |DIMACS| 1.65e-07: 1.65e-07 0.00e+00 0.00e+00 4.31e-09 1.10e-08 1.10e-08 | BRISK-normalized max 1.10e-08 | <C,X> 0.0000000
+S4 ice_2.0 : dimacs_check: max |DIMACS| 2.96e-11: 6.93e-15 2.02e-12 0.00e+00 2.96e-11 1.34e-16 3.80e-17 | BRISK-normalized max 2.48e-12 | <C,X> 6.8083862
+S6 e_moment_quadknap_17_100_0.5_2_2 : dimacs_check: max |DIMACS| 5.04e-08: 2.33e-12 0.00e+00 0.00e+00 5.04e-08 -2.12e-08 -2.12e-08 | BRISK-normalized max 5.02e-08 | <C,X> 4.92752
+S6 e_moment_stable_17_0.5_2_2 : dimacs_check: max |DIMACS| 8.72e-09: 8.72e-09 0.00e+00 0.00e+00 2.04e-10 2.54e-09 3.96e-09 | BRISK-normalized max 3.96e-09 | <C,X> -1.984342
+S6 G59mc : dimacs_check: max |DIMACS| 4.62e-08: 6.49e-15 1.36e-13 0.00e+00 4.62e-08 0.00e+00 -3.43e-18 | BRISK-normalized max 1.86e-11 | <C,X> -1.46246
+S6 fap09 : dimacs_check: max |DIMACS| 2.89e-07: 2.55e-16 3.04e-09 0.00e+00 3.42e-10 2.89e-07 2.89e-07 | BRISK-normalized max 2.89e-07 | <C,X> 1.0797803
+S6 hamming_8_3_4 : dimacs_check: max |DIMACS| 2.94e-06: 3.25e-16 0.00e+00 0.00e+00 2.94e-06 -6.16e-10 -6.16e-10 | BRISK-normalized max 6.16e-10 | <C,X> -2.5599
+S6 checker_1.5 : dimacs_check: max |DIMACS| 9.09e-11: 6.27e-15 7.76e-13 0.00e+00 9.09e-11 -6.88e-17 -8.44e-17 | BRISK-normalized max 4.94e-12 | <C,X> 3.30388
+S6 hamming_9_5_6 : dimacs_check: max |DIMACS| 3.81e-08: 3.81e-08 0.00e+00 0.00e+00 0.00e+00 -1.90e-08 1.89e-08 | BRISK-normalized max 3.81e-08 | <C,X> -8.53333
+S6 hand : dimacs_check: max |DIMACS| 1.30e-07: 7.85e-13 1.28e-16 0.00e+00 0.00e+00 1.30e-07 1.30e-07 | BRISK-normalized max 1.30e-07 | <C,X> -2.474777
+S6 foot : dimacs_check: max |DIMACS| 7.03e-07: 1.85e-11 0.00e+00 0.00e+00 0.00e+00 7.03e-07 7.03e-07 | BRISK-normalized max 7.03e-07 | <C,X> -5.852973
+S6 inc_1200 : dimacs_check: max |DIMACS| 1.45e-07: 1.20e-10 1.45e-07 0.00e+00 1.48e-09 2.01e-08 2.01e-08 | BRISK-normalized max 2.01e-08 | <C,X> -1.157432
+S6 mater-6 : dimacs_check: max |DIMACS| 1.52e-09: 1.16e-09 1.52e-09 0.00e+00 0.00e+00 -6.05e-10 8.09e-10 | BRISK-normalized max 8.09e-10 | <C,X> 1.335370
+S6 neosfbr25 : dimacs_check: max |DIMACS| 5.74e-08: 1.03e-10 9.83e-09 0.00e+00 5.74e-08 5.11e-08 5.11e-08 | BRISK-normalized max 5.11e-08 | <C,X> 3.4536171
+S6 neu1 : dimacs_check: max |DIMACS| 1.07e-07: 6.08e-11 0.00e+00 0.00e+00 6.92e-14 5.41e-08 1.07e-07 | BRISK-normalized max 1.07e-07 | <C,X> -3.317154
+S6 neu1g : dimacs_check: max |DIMACS| 5.05e-07: 6.27e-10 5.05e-07 0.00e+00 0.00e+00 -2.96e-08 -2.96e-08 | BRISK-normalized max 2.96e-08 | <C,X> 1.24999
+S6 neu2 : dimacs_check: max |DIMACS| 4.87e-08: 1.63e-11 7.95e-10 0.00e+00 0.00e+00 -4.87e-08 -4.81e-08 | BRISK-normalized max 4.87e-08 | <C,X> -6.0402
+S6 neu2c : dimacs_check: max |DIMACS| 5.84e-07: 7.47e-08 0.00e+00 0.00e+00 1.11e-08 -1.01e-09 5.84e-07 | BRISK-normalized max 5.84e-07 | <C,X> 3.409995
+S6 neu2g : dimacs_check: max |DIMACS| 3.47e-07: 5.33e-09 0.00e+00 0.00e+00 0.00e+00 -9.45e-10 3.47e-07 | BRISK-normalized max 3.47e-07 | <C,X> 3.409998
+S6 neu3 : dimacs_check: max |DIMACS| 7.43e-07: 2.72e-17 9.03e-09 0.00e+00 7.44e-08 7.43e-07 7.43e-07 | BRISK-normalized max 7.43e-07 | <C,X> 4.8747755
+S6 neu3g : dimacs_check: max |DIMACS| 2.32e-07: 1.50e-07 9.33e-18 0.00e+00 2.32e-08 2.26e-07 2.32e-07 | BRISK-normalized max 2.32e-07 | <C,X> 1.4578696
+S6 neosfbr30e8 : dimacs_check: max |DIMACS| 4.35e-07: 4.35e-07 0.00e+00 0.00e+00 1.36e-08 2.41e-08 1.17e-07 | BRISK-normalized max 4.35e-07 | <C,X> 5.6954662
+S6 diamond_patch : dimacs_check: max |DIMACS| 2.04e-08: 2.34e-12 5.69e-09 0.00e+00 0.00e+00 -2.04e-08 -2.03e-08 | BRISK-normalized max 2.04e-08 | <C,X> 1.62553
+S6 prob_2_4_0 : dimacs_check: max |DIMACS| 4.29e-07: 1.03e-09 0.00e+00 0.00e+00 4.29e-07 7.44e-08 7.44e-08 | BRISK-normalized max 7.44e-08 | <C,X> 2.0181821
+S6 rabmo : dimacs_check: max |DIMACS| 1.54e-08: 3.07e-09 0.00e+00 0.00e+00 9.47e-09 1.54e-08 1.54e-08 | BRISK-normalized max 1.54e-08 | <C,X> -3.727219
+S6 reimer5 : dimacs_check: max |DIMACS| 6.82e-09: 5.42e-09 0.00e+00 0.00e+00 2.20e-09 -6.81e-09 -6.82e-09 | BRISK-normalized max 6.82e-09 | <C,X> -1.5183
+S4 p_auss2_3.0 : dimacs_check: max |DIMACS| 5.17e-09: 8.72e-15 2.32e-12 0.00e+00 5.17e-09 -3.17e-16 -3.07e-16 | BRISK-normalized max 1.47e-10 | <C,X> 8.61812
+S6 ros_2000 : dimacs_check: max |DIMACS| 6.37e-07: 2.09e-08 0.00e+00 0.00e+00 1.86e-09 1.05e-07 6.37e-07 | BRISK-normalized max 6.37e-07 | <C,X> 2.4371665
+S6 rose15 : dimacs_check: max |DIMACS| 6.07e-07: 2.24e-10 0.00e+00 0.00e+00 3.33e-16 2.89e-09 6.07e-07 | BRISK-normalized max 6.07e-07 | <C,X> -5.186578
+S6 prob_2_4_1 : dimacs_check: max |DIMACS| 2.71e-07: 2.71e-07 0.00e+00 0.00e+00 4.84e-08 -5.27e-08 -1.63e-08 | BRISK-normalized max 5.27e-08 | <C,X> 3.22581
+S6 rendl1_2000_1e-6 : dimacs_check: max |DIMACS| 8.71e-07: 8.54e-10 0.00e+00 0.00e+00 0.00e+00 8.71e-07 8.71e-07 | BRISK-normalized max 8.71e-07 | <C,X> -4.902916
+S6 sensor_1000 : dimacs_check: max |DIMACS| 9.88e-07: 6.58e-10 3.97e-10 0.00e+00 1.40e-08 9.88e-07 9.87e-07 | BRISK-normalized max 9.88e-07 | <C,X> 2.3355844
+S6 spar060-020-1_LS : dimacs_check: max |DIMACS| 7.16e-07: 7.82e-16 7.94e-08 0.00e+00 4.23e-09 7.16e-07 7.16e-07 | BRISK-normalized max 7.16e-07 | <C,X> -1.277999
+S6 swissroll : dimacs_check: max |DIMACS| 1.42e-05: 5.88e-11 1.42e-05 0.00e+00 0.00e+00 -2.54e-06 -2.54e-06 | BRISK-normalized max 2.54e-06 | <C,X> -4.7232
+S6 biomedP : dimacs_check: max |DIMACS| 9.49e-07: 1.50e-08 0.00e+00 0.00e+00 6.82e-11 9.48e-07 9.49e-07 | BRISK-normalized max 9.49e-07 | <C,X> 3.3599577
+S6 taha1a : dimacs_check: max |DIMACS| 6.01e-08: 4.64e-12 7.81e-14 0.00e+00 3.20e-08 6.01e-08 6.01e-08 | BRISK-normalized max 6.01e-08 | <C,X> -9.999995
+S6 taha1b : dimacs_check: max |DIMACS| 1.47e-07: 1.70e-10 8.43e-09 0.00e+00 3.82e-08 1.47e-07 1.47e-07 | BRISK-normalized max 1.47e-07 | <C,X> -7.733116
+S6 theta102 : dimacs_check: max |DIMACS| 9.10e-06: 2.21e-16 0.00e+00 0.00e+00 9.10e-06 3.40e-11 3.40e-11 | BRISK-normalized max 7.28e-11 | <C,X> -3.839053
+S6 taha1c : dimacs_check: max |DIMACS| 4.94e-08: 1.52e-11 6.24e-12 0.00e+00 2.43e-08 4.94e-08 4.93e-08 | BRISK-normalized max 4.94e-08 | <C,X> -9.999997
+S6 shmup4 : dimacs_check: max |DIMACS| 5.71e-07: 3.84e-08 0.00e+00 0.00e+00 0.00e+00 5.71e-07 5.71e-07 | BRISK-normalized max 5.71e-07 | <C,X> -7.992543
+S6 theta12 : dimacs_check: max |DIMACS| 3.58e-07: 3.74e-16 0.00e+00 0.00e+00 3.58e-07 3.07e-14 3.03e-14 | BRISK-normalized max 1.99e-12 | <C,X> -9.280167
+S6 theta123 : dimacs_check: max |DIMACS| 4.90e-06: 1.45e-16 0.00e+00 0.00e+00 4.90e-06 2.67e-11 2.67e-11 | BRISK-normalized max 2.72e-11 | <C,X> -2.466864
+S6 trto4 : dimacs_check: max |DIMACS| 8.90e-07: 2.20e-10 1.59e-07 0.00e+00 0.00e+00 8.90e-07 8.90e-07 | BRISK-normalized max 8.90e-07 | <C,X> -1.276580
+S6 tiger_texture : dimacs_check: max |DIMACS| 4.89e-07: 1.13e-11 2.58e-14 0.00e+00 1.52e-07 4.89e-07 4.88e-07 | BRISK-normalized max 4.89e-07 | <C,X> 3.4436829
+S6 vibra4 : dimacs_check: max |DIMACS| 8.34e-07: 3.03e-07 0.00e+00 0.00e+00 0.00e+00 8.34e-07 8.34e-07 | BRISK-normalized max 8.34e-07 | <C,X> -1.656130
+S6 trto5 : dimacs_check: max |DIMACS| 3.75e-07: 6.02e-10 4.59e-08 0.00e+00 0.00e+00 3.75e-07 3.75e-07 | BRISK-normalized max 3.75e-07 | <C,X> -1.279999
+S6 yalsdp : dimacs_check: max |DIMACS| 1.05e-09: 9.21e-13 0.00e+00 0.00e+00 1.05e-09 -5.39e-12 -3.29e-12 | BRISK-normalized max 2.09e-11 | <C,X> -1.7921
+S6 G60_mb : dimacs_check: max |DIMACS| 3.62e-07: 7.60e-11 0.00e+00 0.00e+00 0.00e+00 3.62e-07 3.62e-07 | BRISK-normalized max 3.62e-07 | <C,X> 1.9280694
+S8 1dc.1024 : dimacs_check: max |DIMACS| 6.54e-08: 1.41e-11 0.00e+00 0.00e+00 6.54e-08 4.44e-11 2.68e-14 | BRISK-normalized max 4.44e-11 | <C,X> -9.598465
+S6 torusg3-15 : dimacs_check: max |DIMACS| 1.19e-07: 5.08e-15 1.33e-13 0.00e+00 1.19e-07 0.00e+00 -6.53e-18 | BRISK-normalized max 5.25e-11 | <C,X> -3.13456
+S6 vibra5 : dimacs_check: max |DIMACS| 1.38e-08: 1.36e-08 5.53e-09 0.00e+00 1.38e-08 -6.33e-09 -6.44e-09 | BRISK-normalized max 7.89e-09 | <C,X> -1.6589
+S8 1zc.1024 : dimacs_check: max |DIMACS| 2.71e-09: 1.16e-13 0.00e+00 0.00e+00 0.00e+00 2.71e-09 2.71e-09 | BRISK-normalized max 2.71e-09 | <C,X> -1.286666
+S6 G60mc : dimacs_check: max |DIMACS| 3.62e-07: 7.60e-11 0.00e+00 0.00e+00 0.00e+00 3.62e-07 3.62e-07 | BRISK-normalized max 3.62e-07 | <C,X> 1.9280694
+S8 BH2_2A1_STO-6GN7r14g1T2 : dimacs_check: max |DIMACS| 1.37e-09: 5.16e-12 0.00e+00 0.00e+00 1.73e-10 1.37e-09 1.37e-09 | BRISK-normalized max 1.37e-09 | <C,X> 3.0430118
+S8 Bex2_1_5 : dimacs_check: max |DIMACS| 9.85e-09: 6.51e-12 2.24e-11 0.00e+00 5.68e-10 9.85e-09 9.85e-09 | BRISK-normalized max 9.85e-09 | <C,X> 2.9779403
+S8 Bst_jcbpaf2 : dimacs_check: max |DIMACS| 1.39e-08: 1.39e-08 0.00e+00 0.00e+00 5.82e-12 9.86e-10 8.10e-10 | BRISK-normalized max 4.42e-09 | <C,X> 7.9485592
+S8 1et.2048 : dimacs_check: max |DIMACS| 2.09e-07: 8.57e-17 0.00e+00 0.00e+00 2.09e-07 -2.10e-13 -2.10e-13 | BRISK-normalized max 2.10e-13 | <C,X> -3.4202
+S8 CH2_1A1_STO-6GN8r14g1T2 : dimacs_check: max |DIMACS| 3.35e-09: 2.42e-12 0.00e+00 0.00e+00 4.08e-10 3.35e-09 3.35e-09 | BRISK-normalized max 3.35e-09 | <C,X> 4.4853765
+S8 1tc.2048 : dimacs_check: max |DIMACS| 2.68e-08: 6.70e-16 0.00e+00 0.00e+00 2.68e-08 -6.97e-15 -8.58e-15 | BRISK-normalized max 1.28e-14 | <C,X> -3.7464
+S8 AlH_1-Sigma+_STO-6GN14r20g1T2_5 : dimacs_check: max |DIMACS| 1.49e-09: 4.36e-10 0.00e+00 0.00e+00 9.17e-11 1.26e-09 1.49e-09 | BRISK-normalized max 1.49e-09 | <C,X> 2.4568167
+S8 G40_mb : dimacs_check: max |DIMACS| 2.17e-09: 3.49e-10 5.53e-16 0.00e+00 1.24e-09 2.17e-09 2.10e-09 | BRISK-normalized max 2.17e-09 | <C,X> -2.864323
+S6 shmup5 : dimacs_check: max |DIMACS| 9.69e-07: 1.42e-07 0.00e+00 0.00e+00 0.00e+00 9.69e-07 9.68e-07 | BRISK-normalized max 9.69e-07 | <C,X> -2.385888
+S8 G48mc : dimacs_check: max |DIMACS| 2.23e-09: 4.84e-15 4.87e-13 0.00e+00 2.23e-09 0.00e+00 -1.93e-18 | BRISK-normalized max 5.56e-13 | <C,X> -1.19999
+S8 H3O+_1-A1_STO-6GN10r16g1T2_5 : dimacs_check: max |DIMACS| 1.94e-09: 6.83e-10 0.00e+00 0.00e+00 1.83e-10 1.61e-09 1.94e-09 | BRISK-normalized max 1.94e-09 | <C,X> 9.0106567
+S8 NH2-.1A1.STO6G.r14 : dimacs_check: max |DIMACS| 3.53e-09: 9.41e-10 0.00e+00 0.00e+00 7.46e-10 3.08e-09 3.53e-09 | BRISK-normalized max 3.53e-09 | <C,X> 6.2706217
+S8 G48_mb : dimacs_check: max |DIMACS| 2.25e-11: 2.25e-11 2.88e-13 0.00e+00 1.58e-14 2.53e-13 2.58e-13 | BRISK-normalized max 2.58e-13 | <C,X> 8.2171569
+S8 NH3_1-A1_STO-6GN10r16g1T2_5 : dimacs_check: max |DIMACS| 1.45e-10: 5.04e-11 0.00e+00 0.00e+00 1.32e-11 1.20e-10 1.45e-10 | BRISK-normalized max 1.45e-10 | <C,X> 6.7924873
+S8 biggs : dimacs_check: max |DIMACS| 5.41e-09: 1.87e-09 0.00e+00 0.00e+00 3.08e-12 1.30e-10 5.41e-09 | BRISK-normalized max 5.41e-09 | <C,X> -1.414258
+S8 NH4+.1A1.STO6GN.r18 : dimacs_check: max |DIMACS| 4.39e-08: 1.07e-10 0.00e+00 0.00e+00 3.60e-09 4.39e-08 4.39e-08 | BRISK-normalized max 4.39e-08 | <C,X> 7.2776411
+S8 broyden25 : dimacs_check: max |DIMACS| 1.53e-11: 6.29e-16 9.14e-12 0.00e+00 0.00e+00 -1.53e-11 -1.53e-11 | BRISK-normalized max 1.53e-11 | <C,X> 3.55362
+S8 buck5 : dimacs_check: max |DIMACS| 2.95e-09: 3.68e-11 2.39e-09 0.00e+00 2.95e-09 -2.23e-10 -2.23e-10 | BRISK-normalized max 1.68e-09 | <C,X> -4.3623
+S8 cancer_100 : dimacs_check: max |DIMACS| 4.38e-05: 2.05e-11 2.68e-14 0.00e+00 4.38e-05 4.17e-09 4.17e-09 | BRISK-normalized max 4.17e-09 | <C,X> -2.762330
+S8 G59mc : dimacs_check: max |DIMACS| 2.49e-09: 6.43e-15 1.14e-13 0.00e+00 2.49e-09 0.00e+00 -8.41e-18 | BRISK-normalized max 1.00e-12 | <C,X> -1.46246
+S8 chs_5000 : dimacs_check: max |DIMACS| 8.85e-10: 2.96e-11 0.00e+00 0.00e+00 1.79e-13 8.85e-10 8.85e-10 | BRISK-normalized max 8.85e-10 | <C,X> 2.0807774
+S8 cnhil10 : dimacs_check: max |DIMACS| 4.02e-09: 3.55e-16 4.02e-09 0.00e+00 5.29e-10 2.24e-09 2.24e-09 | BRISK-normalized max 2.24e-09 | <C,X> 0.0000000
+S8 G55mc : dimacs_check: max |DIMACS| 2.73e-10: 6.10e-15 1.32e-13 0.00e+00 2.73e-10 0.00e+00 -2.52e-18 | BRISK-normalized max 9.28e-14 | <C,X> -2.20789
+S8 cphil12 : dimacs_check: max |DIMACS| 1.65e-09: 1.65e-09 0.00e+00 0.00e+00 4.31e-11 1.10e-10 1.10e-10 | BRISK-normalized max 1.10e-10 | <C,X> 0.0000000
+S6 ice_2.0 : dimacs_check: max |DIMACS| 2.96e-11: 6.93e-15 2.02e-12 0.00e+00 2.96e-11 1.34e-16 3.80e-17 | BRISK-normalized max 2.48e-12 | <C,X> 6.8083862
+S8 e_moment_quadknap_17_100_0.5_2_2 : dimacs_check: max |DIMACS| 1.75e-10: 1.75e-10 0.00e+00 0.00e+00 1.18e-12 2.85e-12 1.92e-12 | BRISK-normalized max 4.73e-12 | <C,X> 4.9273609
+S8 e_moment_stable_17_0.5_2_2 : dimacs_check: max |DIMACS| 2.10e-10: 2.10e-10 0.00e+00 0.00e+00 4.91e-12 6.10e-11 9.53e-11 | BRISK-normalized max 9.53e-11 | <C,X> -1.984342
+S8 fap09 : dimacs_check: max |DIMACS| 8.75e-10: 2.53e-16 8.50e-12 0.00e+00 9.98e-13 8.75e-10 8.75e-10 | BRISK-normalized max 8.75e-10 | <C,X> 1.0797801
+S8 hamming_8_3_4 : dimacs_check: max |DIMACS| 3.27e-08: 1.18e-14 0.00e+00 0.00e+00 3.27e-08 -6.94e-12 -6.93e-12 | BRISK-normalized max 6.94e-12 | <C,X> -2.5599
+S8 hamming_9_5_6 : dimacs_check: max |DIMACS| 3.81e-10: 3.81e-10 0.00e+00 0.00e+00 0.00e+00 -1.90e-10 1.89e-10 | BRISK-normalized max 3.81e-10 | <C,X> -8.53333
+S8 hand : dimacs_check: max |DIMACS| 5.39e-09: 8.97e-12 0.00e+00 0.00e+00 1.33e-09 5.39e-09 5.39e-09 | BRISK-normalized max 5.39e-09 | <C,X> -2.474777
+S8 checker_1.5 : dimacs_check: max |DIMACS| 9.83e-13: 5.89e-15 4.87e-13 0.00e+00 9.83e-13 3.44e-16 3.51e-16 | BRISK-normalized max 5.34e-14 | <C,X> 3.3038845
+S8 foot : dimacs_check: max |DIMACS| 1.34e-04: 2.62e-10 0.00e+00 0.00e+00 1.34e-04 7.44e-09 7.44e-09 | BRISK-normalized max 7.44e-09 | <C,X> -5.852981
+S8 inc_1200 : dimacs_check: max |DIMACS| 3.52e-05: 3.52e-05 0.00e+00 0.00e+00 7.93e-10 2.75e-07 1.01e-06 | BRISK-normalized max 1.01e-06 | <C,X> -1.157446
+S8 mater-6 : dimacs_check: max |DIMACS| 2.09e-11: 2.09e-11 3.32e-12 0.00e+00 0.00e+00 -8.56e-13 -5.07e-12 | BRISK-normalized max 1.05e-11 | <C,X> 1.33538
+S8 neosfbr25 : dimacs_check: max |DIMACS| 8.74e-10: 8.74e-10 0.00e+00 0.00e+00 3.49e-11 6.85e-11 2.40e-10 | BRISK-normalized max 8.74e-10 | <C,X> 3.4536124
+S8 neu1 : dimacs_check: max |DIMACS| 7.13e-09: 5.83e-12 0.00e+00 0.00e+00 0.00e+00 4.04e-09 7.13e-09 | BRISK-normalized max 7.13e-09 | <C,X> -7.149765
+S8 neu1g : dimacs_check: max |DIMACS| 3.88e-09: 4.76e-12 3.88e-09 0.00e+00 7.86e-12 -2.46e-10 -2.46e-10 | BRISK-normalized max 2.46e-10 | <C,X> 1.24999
+S8 neu2 : dimacs_check: max |DIMACS| 4.92e-09: 1.04e-11 0.00e+00 0.00e+00 0.00e+00 -5.34e-11 4.92e-09 | BRISK-normalized max 4.92e-09 | <C,X> -6.04018
+S8 neu2c : dimacs_check: max |DIMACS| 5.56e-09: 4.61e-12 5.56e-09 0.00e+00 1.38e-10 -4.41e-11 -5.06e-11 | BRISK-normalized max 5.57e-10 | <C,X> 3.40999
+S8 neu2g : dimacs_check: max |DIMACS| 1.77e-08: 1.77e-08 0.00e+00 0.00e+00 0.00e+00 -3.47e-09 4.23e-09 | BRISK-normalized max 4.23e-09 | <C,X> 3.409999
+S8 neu3 : dimacs_check: max |DIMACS| 5.79e-09: 1.43e-17 1.09e-17 0.00e+00 4.60e-10 5.79e-09 5.79e-09 | BRISK-normalized max 5.79e-09 | <C,X> 3.2720653
+S8 neu3g : dimacs_check: max |DIMACS| 8.17e-09: 1.43e-16 5.99e-18 0.00e+00 7.60e-10 8.17e-09 8.17e-09 | BRISK-normalized max 8.17e-09 | <C,X> 5.3682409
+S8 neosfbr30e8 : dimacs_check: max |DIMACS| 5.60e-10: 1.80e-12 1.19e-10 0.00e+00 5.60e-10 5.26e-10 5.26e-10 | BRISK-normalized max 5.26e-10 | <C,X> 5.6954642
+S8 diamond_patch : dimacs_check: max |DIMACS| 1.30e-08: 1.40e-12 1.30e-08 0.00e+00 0.00e+00 -2.61e-09 -2.65e-09 | BRISK-normalized max 1.30e-08 | <C,X> 1.62562
+S8 prob_2_4_0 : dimacs_check: max |DIMACS| 6.38e-09: 1.43e-11 0.00e+00 0.00e+00 6.38e-09 -4.00e-10 -4.00e-10 | BRISK-normalized max 4.00e-10 | <C,X> 2.01818
+S8 rabmo : dimacs_check: max |DIMACS| 9.32e-11: 2.89e-11 1.01e-11 0.00e+00 4.75e-11 9.32e-11 9.32e-11 | BRISK-normalized max 9.32e-11 | <C,X> -3.727252
+S6 p_auss2_3.0 : dimacs_check: max |DIMACS| 2.47e-12: 8.31e-15 1.57e-12 0.00e+00 2.47e-12 -1.06e-16 -4.89e-17 | BRISK-normalized max 7.01e-14 | <C,X> 8.61809
+S8 reimer5 : dimacs_check: max |DIMACS| 1.96e-10: 1.02e-10 1.96e-10 0.00e+00 1.06e-12 -6.54e-12 -6.42e-12 | BRISK-normalized max 6.54e-12 | <C,X> -1.5183
+S8 ros_2000 : dimacs_check: max |DIMACS| 3.79e-09: 2.99e-16 5.21e-12 0.00e+00 6.74e-11 3.79e-09 3.79e-09 | BRISK-normalized max 3.79e-09 | <C,X> 2.4371687
+S8 rose15 : dimacs_check: max |DIMACS| 4.85e-08: 4.85e-08 2.63e-16 0.00e+00 3.33e-16 1.15e-09 1.17e-09 | BRISK-normalized max 1.72e-09 | <C,X> 2.0228114
+S8 sensor_1000 : dimacs_check: max |DIMACS| 3.92e-09: 1.56e-10 0.00e+00 0.00e+00 4.41e-11 3.02e-09 3.92e-09 | BRISK-normalized max 3.92e-09 | <C,X> 2.3355789
+S8 rendl1_2000_1e-6 : dimacs_check: max |DIMACS| 2.27e-07: 2.27e-07 0.00e+00 0.00e+00 0.00e+00 2.50e-09 2.38e-09 | BRISK-normalized max 2.50e-09 | <C,X> -4.902925
+S8 shmup4 : dimacs_check: max |DIMACS| 5.72e-07: 5.81e-08 0.00e+00 0.00e+00 0.00e+00 5.72e-07 5.71e-07 | BRISK-normalized max 5.72e-07 | <C,X> -7.992543
+S8 spar060-020-1_LS : dimacs_check: max |DIMACS| 1.44e-09: 8.18e-16 1.59e-10 0.00e+00 0.00e+00 1.44e-09 1.44e-09 | BRISK-normalized max 1.44e-09 | <C,X> -1.277999
+S8 swissroll : dimacs_check: max |DIMACS| 1.42e-05: 5.88e-11 1.42e-05 0.00e+00 0.00e+00 -2.54e-06 -2.54e-06 | BRISK-normalized max 2.54e-06 | <C,X> -4.7232
+S8 taha1a : dimacs_check: max |DIMACS| 6.47e-10: 1.96e-10 3.39e-17 0.00e+00 3.40e-10 1.06e-10 6.47e-10 | BRISK-normalized max 6.47e-10 | <C,X> -9.999999
+S8 taha1b : dimacs_check: max |DIMACS| 3.46e-10: 4.31e-12 1.78e-11 0.00e+00 7.97e-11 3.25e-10 3.46e-10 | BRISK-normalized max 3.46e-10 | <C,X> -7.733130
+S8 prob_2_4_1 : dimacs_check: max |DIMACS| 7.42e-09: 1.72e-12 0.00e+00 0.00e+00 7.42e-09 -6.21e-10 -6.21e-10 | BRISK-normalized max 6.21e-10 | <C,X> 3.22581
+S8 biomedP : dimacs_check: max |DIMACS| 2.39e-09: 8.14e-11 1.08e-09 0.00e+00 1.63e-11 1.51e-09 2.39e-09 | BRISK-normalized max 2.39e-09 | <C,X> 3.3599513
+S8 taha1c : dimacs_check: max |DIMACS| 4.05e-10: 1.94e-10 1.04e-13 0.00e+00 2.70e-10 -5.88e-11 4.05e-10 | BRISK-normalized max 4.05e-10 | <C,X> -9.99999
+S8 theta102 : dimacs_check: max |DIMACS| 4.01e-08: 7.18e-16 0.00e+00 0.00e+00 4.01e-08 8.52e-14 8.60e-14 | BRISK-normalized max 3.21e-13 | <C,X> -3.839054
+S8 theta12 : dimacs_check: max |DIMACS| 9.87e-08: 2.72e-16 0.00e+00 0.00e+00 9.87e-08 8.30e-15 8.02e-15 | BRISK-normalized max 5.48e-13 | <C,X> -9.280168
+S8 theta123 : dimacs_check: max |DIMACS| 2.63e-08: 1.96e-16 0.00e+00 0.00e+00 2.63e-08 3.39e-13 3.39e-13 | BRISK-normalized max 3.39e-13 | <C,X> -2.466865
+S8 trto4 : dimacs_check: max |DIMACS| 2.63e-07: 1.84e-10 2.63e-07 0.00e+00 3.53e-08 -4.40e-10 -4.40e-10 | BRISK-normalized max 2.02e-08 | <C,X> -1.2765
+S8 tiger_texture : dimacs_check: max |DIMACS| 1.68e-07: 4.99e-11 2.94e-14 0.00e+00 1.68e-07 1.76e-09 1.75e-09 | BRISK-normalized max 1.76e-09 | <C,X> 3.4436796
+S8 vibra4 : dimacs_check: max |DIMACS| 1.85e-10: 9.49e-11 4.35e-11 0.00e+00 1.85e-10 -6.74e-11 -6.74e-11 | BRISK-normalized max 1.06e-10 | <C,X> -1.6561
+S8 trto5 : dimacs_check: max |DIMACS| 5.63e-08: 5.84e-10 5.63e-08 0.00e+00 1.44e-08 -4.79e-10 -4.79e-10 | BRISK-normalized max 8.25e-09 | <C,X> -1.2799
+S8 yalsdp : dimacs_check: max |DIMACS| 1.05e-09: 9.21e-13 0.00e+00 0.00e+00 1.05e-09 -5.39e-12 -3.29e-12 | BRISK-normalized max 2.09e-11 | <C,X> -1.7921
+L4 1dc.1024 r1: dimacs_check: max |DIMACS| 1.18e+02: 9.99e-05 4.93e-17 0.00e+00 1.18e+02 5.01e-05 -2.30e-05 | BRISK-normalized max 2.26e-04 | <C,X> -9.34983
+S8 torusg3-15 : dimacs_check: max |DIMACS| 2.81e-09: 4.65e-15 1.24e-13 0.00e+00 2.81e-09 0.00e+00 -3.80e-18 | BRISK-normalized max 1.25e-12 | <C,X> -3.13456
+S8 vibra5 : dimacs_check: max |DIMACS| 4.10e-09: 4.40e-10 1.63e-09 0.00e+00 4.10e-09 -1.89e-09 -1.89e-09 | BRISK-normalized max 2.34e-09 | <C,X> -1.6589
+S8 G60_mb : dimacs_check: max |DIMACS| 2.48e-09: 6.17e-10 6.47e-17 0.00e+00 2.73e-10 2.48e-09 2.48e-09 | BRISK-normalized max 2.48e-09 | <C,X> 1.9280680
+L4 1zc.1024 r1: dimacs_check: max |DIMACS| 1.26e+02: 9.99e-05 5.90e-17 0.00e+00 1.26e+02 7.87e-05 -8.45e-06 | BRISK-normalized max 2.41e-04 | <C,X> -1.26776
+L4 BH2_2A1_STO-6GN7r14g1T2 r1: dimacs_check: max |DIMACS| 6.06e-04: 2.92e-05 7.71e-16 0.00e+00 6.06e-04 1.95e-05 8.23e-06 | BRISK-normalized max 2.29e-05 | <C,X> 3.0433510
+L4 1et.2048 r1: dimacs_check: max |DIMACS| 1.98e+02: 9.42e-05 8.58e-17 0.00e+00 1.98e+02 -7.93e-05 -7.40e-06 | BRISK-normalized max 9.45e-05 | <C,X> -3.4116
+L4 Bex2_1_5 r1: dimacs_check: max |DIMACS| 1.33e-02: 4.73e-08 1.21e-16 0.00e+00 1.33e-02 1.33e-03 1.33e-03 | BRISK-normalized max 1.33e-03 | <C,X> 2.9785190
+L4 1tc.2048 r1: dimacs_check: max |DIMACS| 2.00e+02: 8.80e-05 7.59e-17 0.00e+00 2.00e+02 9.90e-05 -6.37e-06 | BRISK-normalized max 9.90e-05 | <C,X> -3.74166
+L4 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r1: dimacs_check: max |DIMACS| 3.86e-04: 3.34e-05 4.43e-15 0.00e+00 3.86e-04 9.26e-05 7.67e-05 | BRISK-normalized max 9.26e-05 | <C,X> 2.4572684
+L4 Bst_jcbpaf2 r1: dimacs_check: max |DIMACS| 9.94e-03: 2.09e-03 5.76e-16 0.00e+00 6.39e-06 -9.94e-03 1.60e-05 | BRISK-normalized max 9.94e-03 | <C,X> 6.447835
+L4 CH2_1A1_STO-6GN8r14g1T2 r1: dimacs_check: max |DIMACS| 2.96e-04: 8.13e-05 5.23e-16 0.00e+00 2.96e-04 2.12e-05 1.47e-05 | BRISK-normalized max 2.12e-05 | <C,X> 4.4857008
+L4 G40_mb r1: dimacs_check: max |DIMACS| 7.26e-04: 7.26e-04 1.13e-13 0.00e+00 7.09e-05 -1.46e-06 -5.23e-07 | BRISK-normalized max 1.46e-06 | <C,X> -2.8643
+L4 G48mc r1: dimacs_check: max |DIMACS| 6.69e-04: 6.69e-04 5.48e-13 0.00e+00 0.00e+00 6.97e-07 1.87e-06 | BRISK-normalized max 1.87e-06 | <C,X> -1.200002
+S8 G60mc : dimacs_check: max |DIMACS| 2.48e-09: 6.17e-10 6.47e-17 0.00e+00 2.73e-10 2.48e-09 2.48e-09 | BRISK-normalized max 2.48e-09 | <C,X> 1.9280680
+L4 G48_mb r1: dimacs_check: max |DIMACS| 4.68e-05: 4.68e-05 3.56e-13 0.00e+00 9.70e-07 -5.46e-07 -5.47e-07 | BRISK-normalized max 5.47e-07 | <C,X> 8.21894
+S8 shmup5 : dimacs_check: max |DIMACS| 5.49e-09: 1.15e-10 1.20e-09 0.00e+00 4.11e-10 5.49e-09 5.49e-09 | BRISK-normalized max 5.49e-09 | <C,X> -2.385889
+L4 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 2.02e-04: 1.80e-05 4.37e-16 0.00e+00 2.02e-04 2.19e-05 2.20e-05 | BRISK-normalized max 2.20e-05 | <C,X> 9.0118630
+L4 NH2-.1A1.STO6G.r14 r1: dimacs_check: max |DIMACS| 1.80e-04: 6.99e-05 3.76e-17 0.00e+00 1.80e-04 3.23e-05 2.97e-05 | BRISK-normalized max 3.23e-05 | <C,X> 6.2710482
+L4 NH3_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 3.49e-04: 5.07e-05 6.34e-16 0.00e+00 3.49e-04 -4.42e-05 -2.06e-05 | BRISK-normalized max 4.42e-05 | <C,X> 6.79319
+L4 NH4+.1A1.STO6GN.r18 r1: dimacs_check: max |DIMACS| 1.45e-04: 1.45e-04 3.49e-17 0.00e+00 1.02e-04 6.61e-05 8.15e-05 | BRISK-normalized max 8.15e-05 | <C,X> 7.2781099
+L4 biggs r1: dimacs_check: max |DIMACS| 2.39e+03: 2.15e+03 1.29e-12 0.00e+00 2.39e+03 -1.00e+00 -9.48e-01 | BRISK-normalized max 2.75e+02 | <C,X> -1.2353
+L4 broyden25 r1: dimacs_check: max |DIMACS| 6.85e-02: 6.02e-04 1.07e-17 0.00e+00 2.74e-06 6.85e-02 7.95e-08 | BRISK-normalized max 6.85e-02 | <C,X> 4.0614481
+L4 G55mc r1: dimacs_check: max |DIMACS| 5.61e-04: 5.61e-04 1.33e-13 0.00e+00 2.28e-04 -7.80e-07 -1.72e-07 | BRISK-normalized max 7.80e-07 | <C,X> -2.2078
+L4 cancer_100 r1: dimacs_check: max |DIMACS| 3.72e-01: 8.03e-04 1.57e-14 0.00e+00 3.72e-01 -4.83e-05 -1.53e-06 | BRISK-normalized max 4.83e-05 | <C,X> -2.7628
+L4 buck5 r1: dimacs_check: max |DIMACS| 2.53e-02: 2.53e-02 9.71e-12 0.00e+00 2.54e-03 -3.60e-06 -3.63e-07 | BRISK-normalized max 1.45e-03 | <C,X> -4.3628
+L4 chs_5000 r1: dimacs_check: max |DIMACS| 7.57e-03: 1.44e-05 7.83e-17 0.00e+00 7.57e-03 -1.76e-04 -1.76e-04 | BRISK-normalized max 1.76e-04 | <C,X> 2.13972
+L4 G59mc r1: dimacs_check: max |DIMACS| 2.79e-04: 4.72e-05 1.25e-13 0.00e+00 2.79e-04 5.55e-07 3.82e-07 | BRISK-normalized max 5.55e-07 | <C,X> -1.462458
+L4 cnhil10 r1: dimacs_check: max |DIMACS| 4.34e-03: 7.03e-06 9.55e-17 0.00e+00 4.34e-03 2.06e-04 1.97e-04 | BRISK-normalized max 4.34e-03 | <C,X> 0.0000000
+L4 cphil12 r1: dimacs_check: max |DIMACS| 1.30e-04: 3.34e-05 2.99e-16 0.00e+00 1.30e-04 -1.19e-06 -1.18e-06 | BRISK-normalized max 1.30e-04 | <C,X> 0.00000
+L4 e_moment_quadknap_17_100_0.5_2_2 r1: dimacs_check: max |DIMACS| 3.41e-04: 2.47e-07 2.52e-16 0.00e+00 3.41e-04 9.35e-05 9.36e-05 | BRISK-normalized max 3.39e-04 | <C,X> 5.0424490
+L4 e_moment_stable_17_0.5_2_2 r1: dimacs_check: max |DIMACS| 2.68e-04: 1.54e-04 3.02e-16 0.00e+00 2.68e-04 -3.87e-05 2.19e-05 | BRISK-normalized max 1.34e-04 | <C,X> -1.98234
+L4 fap09 r1: dimacs_check: max |DIMACS| 1.20e-01: 1.10e-04 4.38e-16 0.00e+00 1.20e-01 3.99e-05 -5.60e-04 | BRISK-normalized max 5.60e-04 | <C,X> 1.214462
+L4 checker_1.5 r1: dimacs_check: max |DIMACS| 1.06e-04: 1.06e-04 6.27e-13 0.00e+00 0.00e+00 5.21e-05 5.40e-05 | BRISK-normalized max 5.40e-05 | <C,X> 3.3040565
+L4 hamming_8_3_4 r1: dimacs_check: max |DIMACS| 3.89e-04: 1.06e-05 4.13e-18 0.00e+00 3.89e-04 3.74e-06 -3.52e-06 | BRISK-normalized max 1.06e-05 | <C,X> -2.55996
+L4 hamming_9_5_6 r1: dimacs_check: max |DIMACS| 9.06e-05: 3.81e-06 2.68e-17 0.00e+00 9.06e-05 -1.38e-06 -5.53e-08 | BRISK-normalized max 3.81e-06 | <C,X> -8.5333
+L4 foot r1: dimacs_check: max |DIMACS| 8.57e-04: 8.57e-04 4.57e-13 0.00e+00 1.19e-08 -1.66e-06 8.60e-11 | BRISK-normalized max 1.66e-06 | <C,X> -5.85302
+L4 hand r1: dimacs_check: max |DIMACS| 8.41e-04: 8.41e-04 2.09e-13 0.00e+00 4.01e-06 -1.16e-07 2.85e-10 | BRISK-normalized max 1.30e-06 | <C,X> -2.47477
+L4 inc_1200 r1: dimacs_check: max |DIMACS| 9.51e-02: 9.37e-05 2.25e-12 0.00e+00 9.51e-02 1.33e-04 4.37e-07 | BRISK-normalized max 1.33e-04 | <C,X> -1.157659
+L4 mater-6 r1: dimacs_check: max |DIMACS| 1.14e-03: 1.88e-04 1.08e-16 0.00e+00 1.14e-03 5.45e-05 2.75e-08 | BRISK-normalized max 1.14e-03 | <C,X> 1.3355036
+L4 diamond_patch r1: dimacs_check: max |DIMACS| 2.39e-03: 9.81e-04 1.74e-13 0.00e+00 9.21e-04 -2.39e-03 -5.51e-04 | BRISK-normalized max 2.39e-03 | <C,X> 1.61390
+L4 neosfbr25 r1: dimacs_check: max |DIMACS| 1.18e-02: 8.98e-05 1.66e-16 0.00e+00 1.18e-02 -9.19e-05 -8.82e-05 | BRISK-normalized max 9.19e-05 | <C,X> 3.45696
+L4 neu1 r1: dimacs_check: max |DIMACS| 3.27e-03: 8.26e-07 7.51e-17 0.00e+00 3.01e-04 -3.86e-05 3.27e-03 | BRISK-normalized max 3.27e-03 | <C,X> -3.23357
+L4 neu1g r1: dimacs_check: max |DIMACS| 7.39e-03: 4.62e-05 2.78e-16 0.00e+00 7.39e-03 -2.40e-05 -1.81e-05 | BRISK-normalized max 7.39e-03 | <C,X> 1.25002
+L4 neu2 r1: dimacs_check: max |DIMACS| 6.95e-04: 7.12e-08 9.18e-19 0.00e+00 6.95e-04 -7.67e-05 4.52e-07 | BRISK-normalized max 4.64e-04 | <C,X> -6.04111
+L4 neu2c r1: dimacs_check: max |DIMACS| 1.46e+05: 1.46e+05 3.25e-10 0.00e+00 1.05e+05 1.00e+00 -1.67e+03 | BRISK-normalized max 3.41e+04 | <C,X> 1.121330
+L4 neu2g r1: dimacs_check: max |DIMACS| 3.09e-03: 4.50e-05 3.10e-17 0.00e+00 3.09e-03 -8.78e-04 5.22e-06 | BRISK-normalized max 3.09e-03 | <C,X> 3.392964
+L4 neu3 r1: dimacs_check: max |DIMACS| 7.19e-05: 7.19e-05 3.96e-16 0.00e+00 5.20e-05 6.54e-05 2.56e-05 | BRISK-normalized max 6.54e-05 | <C,X> 1.1312855
+L4 neu3g r1: dimacs_check: max |DIMACS| 8.77e-04: 1.65e-05 3.48e-16 0.00e+00 8.77e-04 7.34e-05 2.15e-04 | BRISK-normalized max 8.77e-04 | <C,X> 4.8680694
+S8 ice_2.0 : dimacs_check: max |DIMACS| 2.13e-12: 6.73e-15 2.13e-12 0.00e+00 6.04e-13 -6.68e-17 -5.30e-17 | BRISK-normalized max 5.07e-14 | <C,X> 6.80838
+L4 neosfbr30e8 r1: dimacs_check: max |DIMACS| 1.32e-02: 9.60e-04 2.43e-16 0.00e+00 1.32e-02 1.85e-06 -9.44e-05 | BRISK-normalized max 9.60e-04 | <C,X> 5.702923
+L4 biomedP r1: dimacs_check: max |DIMACS| 1.71e-03: 1.71e-03 1.11e-12 0.00e+00 1.02e-05 -6.46e-07 -1.55e-07 | BRISK-normalized max 6.46e-07 | <C,X> 3.36025
+L4 rabmo r1: dimacs_check: max |DIMACS| 5.78e-03: 4.81e-03 6.41e-15 0.00e+00 5.78e-03 -2.87e-05 -7.76e-06 | BRISK-normalized max 1.51e-03 | <C,X> -3.3764
+L4 reimer5 r1: dimacs_check: max |DIMACS| 3.42e-04: 3.42e-04 3.86e-13 0.00e+00 3.00e-04 -9.00e-05 -1.05e-04 | BRISK-normalized max 1.05e-04 | <C,X> -1.5182
+L4 prob_2_4_0 r1: dimacs_check: max |DIMACS| 2.19e-05: 3.30e-07 3.52e-21 0.00e+00 2.19e-05 1.73e-06 1.36e-06 | BRISK-normalized max 1.73e-06 | <C,X> 2.0181822
+L4 G60_mb r1: dimacs_check: max |DIMACS| 1.73e-03: 1.73e-03 1.64e-13 0.00e+00 5.32e-04 7.59e-07 4.01e-07 | BRISK-normalized max 7.59e-07 | <C,X> 1.9282125
+L4 ros_2000 r1: dimacs_check: max |DIMACS| 3.80e-03: 9.91e-06 9.91e-18 0.00e+00 3.80e-03 6.08e-05 -2.11e-06 | BRISK-normalized max 6.08e-05 | <C,X> 2.437533
+L4 rose15 r1: dimacs_check: max |DIMACS| 1.89e-03: 8.18e-07 1.86e-16 0.00e+00 2.89e-04 8.60e-05 1.89e-03 | BRISK-normalized max 1.89e-03 | <C,X> -2.176022
+L4 prob_2_4_1 r1: dimacs_check: max |DIMACS| 1.77e-05: 4.18e-07 6.31e-21 0.00e+00 1.77e-05 -5.89e-07 -4.76e-07 | BRISK-normalized max 5.89e-07 | <C,X> 3.22581
+L4 sensor_1000 r1: dimacs_check: max |DIMACS| 3.36e-02: 9.71e-05 7.74e-15 0.00e+00 3.36e-02 3.44e-05 -2.09e-04 | BRISK-normalized max 2.09e-04 | <C,X> 2.336843
+L4 spar060-020-1_LS r1: dimacs_check: max |DIMACS| 5.53e-01: 9.36e-05 3.60e-15 0.00e+00 5.53e-01 1.63e-06 2.30e-06 | BRISK-normalized max 2.55e-03 | <C,X> -1.278001
+L4 rendl1_2000_1e-6 r1: dimacs_check: max |DIMACS| 9.96e-04: 9.96e-04 6.37e-14 0.00e+00 3.61e-04 -1.66e-07 3.90e-11 | BRISK-normalized max 9.95e-07 | <C,X> -4.90292
+L4 shmup4 r1: dimacs_check: max |DIMACS| 2.30e-04: 2.77e-05 8.62e-11 0.00e+00 2.30e-04 9.87e-05 9.83e-05 | BRISK-normalized max 9.87e-05 | <C,X> -7.992485
+L4 taha1a r1: dimacs_check: max |DIMACS| 6.43e-04: 1.04e-05 7.44e-16 0.00e+00 6.43e-04 7.47e-05 7.19e-05 | BRISK-normalized max 1.75e-04 | <C,X> -9.995109
+L4 swissroll r1: dimacs_check: max |DIMACS| 1.34e-02: 5.02e-04 9.77e-13 0.00e+00 1.34e-02 -4.63e-03 -3.62e-07 | BRISK-normalized max 4.63e-03 | <C,X> -5.7256
+L4 taha1b r1: dimacs_check: max |DIMACS| 9.89e-05: 1.18e-05 1.51e-16 0.00e+00 1.54e-06 -9.89e-05 3.66e-07 | BRISK-normalized max 9.89e-05 | <C,X> -7.73568
+L4 theta102 r1: dimacs_check: max |DIMACS| 2.59e+00: 9.94e-05 6.25e-18 0.00e+00 2.59e+00 3.57e-05 -1.23e-05 | BRISK-normalized max 9.94e-05 | <C,X> -3.83843
+L4 G60mc r1: dimacs_check: max |DIMACS| 1.63e-03: 1.63e-03 1.88e-13 0.00e+00 6.89e-04 -8.90e-07 -2.10e-06 | BRISK-normalized max 2.10e-06 | <C,X> 1.92828
+L4 theta12 r1: dimacs_check: max |DIMACS| 7.07e+01: 9.98e-05 1.09e-17 0.00e+00 7.07e+01 4.54e-05 -3.11e-05 | BRISK-normalized max 3.93e-04 | <C,X> -8.84750
+L4 taha1c r1: dimacs_check: max |DIMACS| 9.06e-05: 6.54e-05 2.74e-15 0.00e+00 3.98e-05 9.06e-05 8.78e-05 | BRISK-normalized max 9.06e-05 | <C,X> -9.997619
+L4 theta123 r1: dimacs_check: max |DIMACS| 2.98e+01: 9.04e-05 3.53e-18 0.00e+00 2.98e+01 1.03e-06 -1.90e-05 | BRISK-normalized max 1.66e-04 | <C,X> -2.38932
+L4 trto4 r1: dimacs_check: max |DIMACS| 1.60e-02: 1.60e-02 3.18e-11 0.00e+00 1.00e-02 3.71e-05 5.01e-06 | BRISK-normalized max 5.73e-03 | <C,X> -1.276524
+L4 tiger_texture r1: dimacs_check: max |DIMACS| 2.48e-03: 2.48e-03 1.57e-13 0.00e+00 6.64e-09 -1.15e-03 -1.28e-09 | BRISK-normalized max 2.48e-03 | <C,X> 3.42682
+L4 vibra4 r1: dimacs_check: max |DIMACS| 4.31e-03: 4.31e-03 2.75e-11 0.00e+00 2.45e-03 6.67e-05 9.67e-06 | BRISK-normalized max 1.40e-03 | <C,X> -1.655837
+L4 trto5 r1: dimacs_check: max |DIMACS| 9.13e-02: 9.13e-02 1.35e-10 0.00e+00 1.87e-02 -2.41e-05 -1.24e-06 | BRISK-normalized max 1.07e-02 | <C,X> -1.2800
+S8 p_auss2_3.0 : dimacs_check: max |DIMACS| 2.47e-12: 8.31e-15 1.57e-12 0.00e+00 2.47e-12 -1.06e-16 -4.89e-17 | BRISK-normalized max 7.01e-14 | <C,X> 8.61809
+L4 1dc.1024 r2: dimacs_check: max |DIMACS| 2.27e+02: 9.47e-05 1.73e-17 0.00e+00 2.27e+02 3.87e-05 -7.55e-06 | BRISK-normalized max 4.33e-04 | <C,X> -9.45464
+L4 vibra5 r1: dimacs_check: max |DIMACS| 1.18e-03: 4.57e-04 1.31e-10 0.00e+00 1.18e-03 -5.72e-05 -6.18e-05 | BRISK-normalized max 6.72e-04 | <C,X> -1.6589
+L4 yalsdp r1: dimacs_check: max |DIMACS| 7.88e-03: 6.06e-05 2.06e-16 0.00e+00 7.88e-03 -3.37e-05 1.86e-05 | BRISK-normalized max 1.56e-04 | <C,X> -1.79235
+L4 1zc.1024 r2: dimacs_check: max |DIMACS| 1.02e+02: 9.96e-05 6.06e-17 0.00e+00 1.02e+02 4.63e-05 -8.12e-06 | BRISK-normalized max 1.95e-04 | <C,X> -1.26793
+L4 BH2_2A1_STO-6GN7r14g1T2 r2: dimacs_check: max |DIMACS| 5.39e-04: 5.12e-06 8.63e-16 0.00e+00 5.39e-04 8.47e-05 8.40e-05 | BRISK-normalized max 8.47e-05 | <C,X> 3.0432666
+L4 1et.2048 r2: dimacs_check: max |DIMACS| 1.36e+02: 9.97e-05 1.01e-16 0.00e+00 1.36e+02 8.40e-05 -1.84e-04 | BRISK-normalized max 1.84e-04 | <C,X> -3.40619
+L4 torusg3-15 r1: dimacs_check: max |DIMACS| 7.45e-04: 7.45e-04 1.09e-13 0.00e+00 5.40e-06 -2.57e-06 -3.42e-12 | BRISK-normalized max 2.57e-06 | <C,X> -3.1345
+L4 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r2: dimacs_check: max |DIMACS| 1.80e-04: 6.66e-05 1.06e-15 0.00e+00 1.80e-04 -2.17e-05 -1.35e-05 | BRISK-normalized max 2.17e-05 | <C,X> 2.45696
+L4 CH2_1A1_STO-6GN8r14g1T2 r2: dimacs_check: max |DIMACS| 1.59e-04: 1.05e-05 5.35e-16 0.00e+00 1.59e-04 -2.79e-05 -2.98e-05 | BRISK-normalized max 2.98e-05 | <C,X> 4.48555
+L4 Bex2_1_5 r2: dimacs_check: max |DIMACS| 3.44e-03: 1.96e-08 1.30e-16 0.00e+00 3.44e-03 3.45e-04 3.45e-04 | BRISK-normalized max 3.45e-04 | <C,X> 2.9780001
+L4 1tc.2048 r2: dimacs_check: max |DIMACS| 1.15e+02: 1.00e-04 8.31e-17 0.00e+00 1.15e+02 2.93e-05 -1.97e-04 | BRISK-normalized max 1.97e-04 | <C,X> -3.73668
+L4 shmup5 r1: dimacs_check: max |DIMACS| 2.26e-02: 1.09e-02 1.45e-10 0.00e+00 2.26e-02 1.63e-06 2.44e-05 | BRISK-normalized max 2.44e-05 | <C,X> -2.304629
+L4 G40_mb r2: dimacs_check: max |DIMACS| 6.92e-04: 6.92e-04 1.00e-13 0.00e+00 8.62e-05 4.12e-07 -4.27e-07 | BRISK-normalized max 6.91e-07 | <C,X> -2.86431
+L4 G48mc r2: dimacs_check: max |DIMACS| 3.88e-04: 3.88e-04 6.02e-13 0.00e+00 0.00e+00 5.80e-07 1.93e-06 | BRISK-normalized max 1.93e-06 | <C,X> -1.200003
+L4 ice_2.0 r1: dimacs_check: max |DIMACS| 7.40e-05: 7.40e-05 2.99e-12 0.00e+00 2.22e-06 -3.26e-05 1.96e-07 | BRISK-normalized max 3.26e-05 | <C,X> 6.808810
+L4 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: dimacs_check: max |DIMACS| 3.03e-04: 7.20e-05 3.98e-16 0.00e+00 3.03e-04 7.36e-05 7.63e-05 | BRISK-normalized max 7.63e-05 | <C,X> 9.0115341
+L4 NH2-.1A1.STO6G.r14 r2: dimacs_check: max |DIMACS| 1.75e-04: 6.51e-05 3.71e-17 0.00e+00 1.75e-04 5.90e-05 6.76e-05 | BRISK-normalized max 6.76e-05 | <C,X> 6.2708079
+L4 NH3_1-A1_STO-6GN10r16g1T2_5 r2: dimacs_check: max |DIMACS| 9.24e-05: 2.58e-05 8.23e-16 0.00e+00 9.24e-05 3.92e-05 2.86e-05 | BRISK-normalized max 3.92e-05 | <C,X> 6.7937944
+L4 biggs r2: dimacs_check: max |DIMACS| 1.41e+03: 1.41e+03 3.97e-12 0.00e+00 1.27e+03 -1.00e+00 -8.87e-01 | BRISK-normalized max 1.80e+02 | <C,X> -8.9113
+L4 NH4+.1A1.STO6GN.r18 r2: dimacs_check: max |DIMACS| 1.25e-03: 2.52e-04 3.77e-17 0.00e+00 1.25e-03 -6.08e-05 -2.17e-05 | BRISK-normalized max 6.08e-05 | <C,X> 7.28089
+L4 G48_mb r2: dimacs_check: max |DIMACS| 6.91e-05: 6.91e-05 4.43e-13 0.00e+00 1.45e-06 -3.99e-07 -4.10e-07 | BRISK-normalized max 4.10e-07 | <C,X> 8.22339
+L4 cancer_100 r2: dimacs_check: max |DIMACS| 6.31e-01: 8.05e-04 1.32e-14 0.00e+00 6.31e-01 -4.17e-05 5.16e-06 | BRISK-normalized max 4.17e-05 | <C,X> -2.76283
+L4 cnhil10 r2: dimacs_check: max |DIMACS| 4.95e-04: 6.34e-05 1.74e-16 0.00e+00 4.95e-04 3.21e-05 2.37e-05 | BRISK-normalized max 4.95e-04 | <C,X> 0.0000000
+L4 chs_5000 r2: dimacs_check: max |DIMACS| 9.92e-03: 6.90e-05 1.14e-16 0.00e+00 9.92e-03 3.33e-04 3.34e-04 | BRISK-normalized max 3.34e-04 | <C,X> 1.8855956
+L4 cphil12 r2: dimacs_check: max |DIMACS| 1.92e-04: 1.11e-05 2.60e-16 0.00e+00 1.92e-04 -2.79e-05 -2.79e-05 | BRISK-normalized max 1.92e-04 | <C,X> 0.00000
+L4 e_moment_stable_17_0.5_2_2 r2: dimacs_check: max |DIMACS| 2.20e-04: 1.28e-04 3.30e-16 0.00e+00 2.20e-04 -6.69e-05 -3.48e-05 | BRISK-normalized max 1.10e-04 | <C,X> -1.9816
+L4 fap09 r2: dimacs_check: max |DIMACS| 2.16e-03: 9.51e-05 4.38e-16 0.00e+00 5.73e-04 -2.16e-03 -2.00e-03 | BRISK-normalized max 2.16e-03 | <C,X> 1.17455
+L4 hamming_8_3_4 r2: dimacs_check: max |DIMACS| 4.04e-04: 1.66e-05 4.39e-18 0.00e+00 4.04e-04 -4.36e-06 -1.68e-06 | BRISK-normalized max 1.66e-05 | <C,X> -2.5600
+L4 G55mc r2: dimacs_check: max |DIMACS| 4.09e-04: 4.09e-04 1.24e-13 0.00e+00 2.43e-04 -3.10e-07 2.73e-08 | BRISK-normalized max 3.10e-07 | <C,X> -2.20788
+L4 G59mc r2: dimacs_check: max |DIMACS| 2.79e-04: 1.14e-04 1.24e-13 0.00e+00 2.79e-04 -2.69e-07 4.86e-08 | BRISK-normalized max 2.69e-07 | <C,X> -1.46246
+L4 hamming_9_5_6 r2: dimacs_check: max |DIMACS| 2.11e-04: 3.12e-06 3.07e-17 0.00e+00 2.11e-04 3.20e-06 -1.88e-09 | BRISK-normalized max 3.20e-06 | <C,X> -8.53327
+L4 checker_1.5 r2: dimacs_check: max |DIMACS| 2.30e-05: 1.92e-05 6.27e-13 0.00e+00 3.86e-09 2.27e-05 2.30e-05 | BRISK-normalized max 2.30e-05 | <C,X> 3.3039686
+L4 hand r2: dimacs_check: max |DIMACS| 8.02e-04: 8.02e-04 1.73e-13 0.00e+00 8.20e-07 -1.14e-07 1.52e-10 | BRISK-normalized max 1.24e-06 | <C,X> -2.47477
+L4 neu1 r2: dimacs_check: max |DIMACS| 6.21e-03: 1.59e-06 2.26e-17 0.00e+00 2.79e-03 -6.21e-03 2.31e-03 | BRISK-normalized max 6.21e-03 | <C,X> -8.63053
+L4 neu1g r2: dimacs_check: max |DIMACS| 1.24e-04: 1.03e-04 2.52e-16 0.00e+00 1.24e-04 -9.73e-05 -1.92e-06 | BRISK-normalized max 1.24e-04 | <C,X> 1.24975
+L4 neu3 r2: dimacs_check: max |DIMACS| 5.59e-05: 5.59e-05 3.68e-16 0.00e+00 9.88e-06 3.93e-05 2.23e-05 | BRISK-normalized max 3.93e-05 | <C,X> 1.5661299
+L4 neu3g r2: dimacs_check: max |DIMACS| 1.29e-03: 2.51e-05 1.17e-16 0.00e+00 1.29e-03 9.95e-04 6.24e-04 | BRISK-normalized max 1.29e-03 | <C,X> 1.1580280
+L4 neosfbr25 r2: dimacs_check: max |DIMACS| 1.28e-02: 9.75e-05 1.83e-16 0.00e+00 1.28e-02 -1.65e-05 -3.06e-05 | BRISK-normalized max 9.75e-05 | <C,X> 3.45726
+L4 neosfbr30e8 r2: dimacs_check: max |DIMACS| 1.39e-02: 8.67e-04 4.32e-16 0.00e+00 1.39e-02 -8.73e-05 2.33e-05 | BRISK-normalized max 8.67e-04 | <C,X> 5.700523
+L4 diamond_patch r2: dimacs_check: max |DIMACS| 5.46e-03: 7.33e-04 2.14e-13 0.00e+00 5.46e-03 2.54e-03 4.13e-03 | BRISK-normalized max 4.13e-03 | <C,X> 1.6155132
+L4 rabmo r2: dimacs_check: max |DIMACS| 1.68e-02: 3.02e-04 4.70e-15 0.00e+00 1.68e-02 -5.05e-03 -5.03e-03 | BRISK-normalized max 5.05e-03 | <C,X> -3.2243
+L4 ros_2000 r2: dimacs_check: max |DIMACS| 1.35e-02: 1.02e-05 9.23e-18 0.00e+00 1.35e-02 5.63e-06 8.51e-05 | BRISK-normalized max 8.51e-05 | <C,X> 2.4367020
+L4 sensor_1000 r2: dimacs_check: max |DIMACS| 2.33e-01: 2.86e-05 5.40e-15 0.00e+00 2.33e-01 -3.11e-04 -2.64e-04 | BRISK-normalized max 3.11e-04 | <C,X> 2.33692
+L4 theta102 r2: dimacs_check: max |DIMACS| 8.95e+00: 9.99e-05 4.65e-18 0.00e+00 8.95e+00 2.78e-05 -1.54e-05 | BRISK-normalized max 9.99e-05 | <C,X> -3.82592
+L4 theta12 r2: dimacs_check: max |DIMACS| 5.95e+01: 9.82e-05 1.20e-17 0.00e+00 5.95e+01 -2.71e-05 -3.04e-05 | BRISK-normalized max 3.31e-04 | <C,X> -8.8546
+L4 theta123 r2: dimacs_check: max |DIMACS| 6.53e+01: 8.98e-05 2.31e-17 0.00e+00 6.53e+01 -9.67e-05 -8.71e-05 | BRISK-normalized max 3.63e-04 | <C,X> -1.4754
+L4 tiger_texture r2: dimacs_check: max |DIMACS| 9.65e-04: 9.65e-04 9.53e-14 0.00e+00 8.58e-04 -5.59e-04 1.71e-04 | BRISK-normalized max 9.65e-04 | <C,X> 3.432993
+L4 p_auss2_3.0 r1: dimacs_check: max |DIMACS| 4.32e-05: 4.32e-05 2.39e-12 0.00e+00 5.51e-08 -2.89e-06 3.82e-06 | BRISK-normalized max 3.82e-06 | <C,X> 8.618337
+L4 torusg3-15 r2: dimacs_check: max |DIMACS| 7.45e-04: 7.45e-04 1.05e-13 0.00e+00 5.40e-06 -2.57e-06 -1.71e-11 | BRISK-normalized max 2.57e-06 | <C,X> -3.1345
+L4 yalsdp r2: dimacs_check: max |DIMACS| 8.80e-05: 5.49e-05 1.46e-16 0.00e+00 2.44e-05 -8.80e-05 -2.79e-05 | BRISK-normalized max 8.80e-05 | <C,X> -1.7924
+L4 1dc.1024 r3: dimacs_check: max |DIMACS| 1.35e+02: 1.00e-04 5.25e-17 0.00e+00 1.35e+02 5.46e-05 -2.16e-05 | BRISK-normalized max 2.58e-04 | <C,X> -9.34855
+L4 prob_2_4_0 r2: dimacs_check: max |DIMACS| 1.77e-05: 1.84e-07 3.18e-21 0.00e+00 1.77e-05 4.10e-06 4.06e-06 | BRISK-normalized max 4.10e-06 | <C,X> 2.0181809
+L4 1zc.1024 r3: dimacs_check: max |DIMACS| 1.11e+02: 8.17e-05 2.12e-17 0.00e+00 1.11e+02 -9.55e-05 -1.43e-05 | BRISK-normalized max 2.12e-04 | <C,X> -1.2820
+L4 1et.2048 r3: dimacs_check: max |DIMACS| 2.19e+02: 7.92e-05 5.63e-17 0.00e+00 2.19e+02 -9.42e-05 -7.86e-06 | BRISK-normalized max 1.04e-04 | <C,X> -3.4133
+L4 1tc.2048 r3: dimacs_check: max |DIMACS| 1.52e+02: 8.11e-05 5.72e-17 0.00e+00 1.52e+02 9.96e-05 -4.45e-06 | BRISK-normalized max 9.96e-05 | <C,X> -3.74206
+L4 prob_2_4_1 r2: dimacs_check: max |DIMACS| 1.49e-05: 3.85e-07 4.87e-21 0.00e+00 1.49e-05 4.53e-07 6.30e-07 | BRISK-normalized max 6.30e-07 | <C,X> 3.2258142
+L4 BH2_2A1_STO-6GN7r14g1T2 r3: dimacs_check: max |DIMACS| 2.07e-04: 4.31e-05 7.89e-16 0.00e+00 2.07e-04 2.50e-05 2.70e-05 | BRISK-normalized max 2.70e-05 | <C,X> 3.0431841
+L4 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r3: dimacs_check: max |DIMACS| 3.53e-04: 6.37e-05 7.39e-16 0.00e+00 3.53e-04 -3.82e-05 -5.76e-05 | BRISK-normalized max 5.76e-05 | <C,X> 2.45717
+L4 Bex2_1_5 r3: dimacs_check: max |DIMACS| 3.85e-03: 4.70e-08 9.85e-17 0.00e+00 3.85e-03 1.37e-03 1.37e-03 | BRISK-normalized max 1.37e-03 | <C,X> 2.9784495
+L4 CH2_1A1_STO-6GN8r14g1T2 r3: dimacs_check: max |DIMACS| 8.86e-05: 7.01e-05 5.99e-16 0.00e+00 8.86e-05 -3.47e-05 -3.56e-05 | BRISK-normalized max 3.56e-05 | <C,X> 4.48568
+L4 G40_mb r3: dimacs_check: max |DIMACS| 7.15e-04: 7.15e-04 7.33e-14 0.00e+00 9.45e-05 -2.18e-06 -6.87e-07 | BRISK-normalized max 2.18e-06 | <C,X> -2.8643
+L4 G48mc r3: dimacs_check: max |DIMACS| 6.06e-04: 6.06e-04 8.00e-13 0.00e+00 0.00e+00 2.34e-06 4.26e-06 | BRISK-normalized max 4.26e-06 | <C,X> -1.200004
+L4 G48_mb r3: dimacs_check: max |DIMACS| 7.06e-05: 7.06e-05 4.04e-13 0.00e+00 1.02e-06 -1.81e-07 -1.93e-07 | BRISK-normalized max 1.93e-07 | <C,X> 8.21817
+L4 G55mc r3: dimacs_check: max |DIMACS| 5.18e-04: 5.18e-04 1.37e-13 0.00e+00 2.53e-04 -1.62e-06 -2.00e-08 | BRISK-normalized max 1.62e-06 | <C,X> -2.2078
+L4 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: dimacs_check: max |DIMACS| 1.31e-04: 6.06e-05 5.48e-16 0.00e+00 1.31e-04 5.25e-05 4.12e-05 | BRISK-normalized max 5.25e-05 | <C,X> 9.0118498
+L4 NH2-.1A1.STO6G.r14 r3: dimacs_check: max |DIMACS| 1.35e-03: 7.24e-05 4.77e-17 0.00e+00 1.35e-03 7.42e-05 9.41e-05 | BRISK-normalized max 9.41e-05 | <C,X> 6.2707172
+L4 G59mc r3: dimacs_check: max |DIMACS| 2.80e-04: 7.36e-05 1.77e-13 0.00e+00 2.80e-04 1.09e-07 -2.82e-08 | BRISK-normalized max 1.12e-07 | <C,X> -1.46245
+L4 G60_mb r2: dimacs_check: max |DIMACS| 1.75e-03: 1.75e-03 1.72e-13 0.00e+00 7.09e-04 8.21e-07 1.02e-06 | BRISK-normalized max 1.02e-06 | <C,X> 1.9283144
+L4 NH3_1-A1_STO-6GN10r16g1T2_5 r3: dimacs_check: max |DIMACS| 9.67e-04: 9.55e-05 4.82e-16 0.00e+00 9.67e-04 8.76e-06 1.41e-05 | BRISK-normalized max 4.96e-05 | <C,X> 6.7950470
+L4 biggs r3: dimacs_check: max |DIMACS| 1.82e+03: 1.75e+03 5.06e-12 0.00e+00 1.82e+03 -1.00e+00 -9.37e-01 | BRISK-normalized max 2.24e+02 | <C,X> -1.2620
+L4 cancer_100 r3: dimacs_check: max |DIMACS| 1.74e+00: 8.04e-04 2.11e-14 0.00e+00 1.74e+00 -6.87e-05 -2.19e-05 | BRISK-normalized max 9.68e-05 | <C,X> -2.7628
+L4 NH4+.1A1.STO6GN.r18 r3: dimacs_check: max |DIMACS| 3.10e-04: 9.27e-05 2.83e-17 0.00e+00 3.10e-04 -3.47e-05 -2.20e-05 | BRISK-normalized max 3.47e-05 | <C,X> 7.28189
+L4 cnhil10 r3: dimacs_check: max |DIMACS| 3.30e-03: 3.21e-05 1.15e-16 0.00e+00 3.30e-03 9.31e-05 -1.17e-04 | BRISK-normalized max 3.30e-03 | <C,X> 0.000000
+L4 chs_5000 r3: dimacs_check: max |DIMACS| 2.48e-03: 6.29e-06 9.42e-17 0.00e+00 2.48e-03 2.00e-05 1.99e-05 | BRISK-normalized max 2.00e-05 | <C,X> 2.0424628
+L4 G60mc r2: dimacs_check: max |DIMACS| 8.77e-04: 8.77e-04 1.70e-13 0.00e+00 4.81e-04 -1.71e-07 1.27e-07 | BRISK-normalized max 2.51e-07 | <C,X> 1.928179
+L4 ice_2.0 r2: dimacs_check: max |DIMACS| 4.52e-05: 4.52e-05 2.31e-12 0.00e+00 2.19e-06 -2.80e-05 -7.92e-06 | BRISK-normalized max 2.80e-05 | <C,X> 6.80846
+L4 cphil12 r3: dimacs_check: max |DIMACS| 1.17e-04: 3.92e-05 2.61e-16 0.00e+00 1.17e-04 2.68e-06 2.71e-06 | BRISK-normalized max 1.17e-04 | <C,X> 0.0000000
+L4 e_moment_stable_17_0.5_2_2 r3: dimacs_check: max |DIMACS| 1.35e-04: 9.28e-05 3.55e-16 0.00e+00 1.35e-04 2.25e-05 2.09e-05 | BRISK-normalized max 6.75e-05 | <C,X> -1.981290
+L4 fap09 r3: dimacs_check: max |DIMACS| 5.98e-02: 1.46e-04 4.33e-16 0.00e+00 5.98e-02 -5.68e-05 -8.80e-04 | BRISK-normalized max 8.80e-04 | <C,X> 1.22466
+L4 hamming_8_3_4 r3: dimacs_check: max |DIMACS| 4.71e-04: 5.53e-06 8.94e-18 0.00e+00 4.71e-04 7.96e-06 -3.62e-06 | BRISK-normalized max 7.96e-06 | <C,X> -2.55993
+L4 hamming_9_5_6 r3: dimacs_check: max |DIMACS| 1.86e-05: 2.95e-06 2.97e-17 0.00e+00 1.86e-05 -1.83e-06 3.34e-07 | BRISK-normalized max 2.95e-06 | <C,X> -8.53337
+L4 hand r3: dimacs_check: max |DIMACS| 8.04e-04: 8.04e-04 2.13e-13 0.00e+00 3.31e-06 -1.14e-07 1.74e-10 | BRISK-normalized max 1.24e-06 | <C,X> -2.47477
+L4 checker_1.5 r3: dimacs_check: max |DIMACS| 9.22e-05: 9.22e-05 8.09e-13 0.00e+00 5.01e-08 1.31e-05 1.47e-05 | BRISK-normalized max 1.47e-05 | <C,X> 3.3040758
+L4 neu1 r3: dimacs_check: max |DIMACS| 1.35e-04: 5.10e-08 2.16e-17 0.00e+00 1.35e-04 -5.37e-05 1.04e-06 | BRISK-normalized max 9.03e-05 | <C,X> -5.47568
+L4 neu1g r3: dimacs_check: max |DIMACS| 5.76e-03: 4.84e-05 2.79e-16 0.00e+00 5.76e-03 -1.24e-05 -1.34e-05 | BRISK-normalized max 5.76e-03 | <C,X> 1.25004
+L4 neu3 r3: dimacs_check: max |DIMACS| 8.55e-03: 4.57e-05 3.34e-16 0.00e+00 8.55e-03 2.53e-03 3.91e-03 | BRISK-normalized max 5.70e-03 | <C,X> 1.9642490
+L4 neosfbr25 r3: dimacs_check: max |DIMACS| 2.80e-02: 8.35e-05 1.93e-16 0.00e+00 2.80e-02 -9.81e-05 -9.87e-05 | BRISK-normalized max 9.87e-05 | <C,X> 3.46011
+L4 neu3g r3: dimacs_check: max |DIMACS| 7.37e-05: 4.32e-05 3.77e-16 0.00e+00 7.37e-05 7.22e-05 6.28e-05 | BRISK-normalized max 7.37e-05 | <C,X> 1.7956707
+L4 neosfbr30e8 r3: dimacs_check: max |DIMACS| 7.69e-03: 4.98e-04 2.29e-16 0.00e+00 7.69e-03 -8.70e-05 -1.87e-05 | BRISK-normalized max 4.98e-04 | <C,X> 5.70033
+L4 diamond_patch r3: dimacs_check: max |DIMACS| 3.85e-03: 9.87e-04 2.22e-13 0.00e+00 1.11e-03 -3.85e-03 -2.00e-03 | BRISK-normalized max 3.85e-03 | <C,X> 1.61409
+L4 rabmo r3: dimacs_check: max |DIMACS| 8.75e-04: 8.75e-04 8.28e-15 0.00e+00 2.07e-05 -5.80e-05 -3.76e-05 | BRISK-normalized max 5.80e-05 | <C,X> -3.7271
+L4 ros_2000 r3: dimacs_check: max |DIMACS| 4.35e-03: 2.59e-05 2.03e-17 0.00e+00 4.35e-03 -6.65e-07 1.19e-04 | BRISK-normalized max 1.19e-04 | <C,X> 2.436453
+L4 sensor_1000 r3: dimacs_check: max |DIMACS| 2.92e-01: 2.86e-05 8.28e-15 0.00e+00 2.92e-01 -5.01e-04 -4.70e-04 | BRISK-normalized max 5.01e-04 | <C,X> 2.33703
+L4 theta102 r3: dimacs_check: max |DIMACS| 2.38e+00: 8.71e-05 5.66e-18 0.00e+00 2.38e+00 -2.01e-05 -1.05e-05 | BRISK-normalized max 8.71e-05 | <C,X> -3.8391
+L4 theta12 r3: dimacs_check: max |DIMACS| 1.04e+01: 8.96e-05 1.18e-17 0.00e+00 1.04e+01 -4.42e-06 -2.77e-06 | BRISK-normalized max 8.96e-05 | <C,X> -9.2315
+L4 theta123 r3: dimacs_check: max |DIMACS| 1.45e+01: 8.69e-05 3.33e-18 0.00e+00 1.45e+01 7.43e-05 -2.45e-06 | BRISK-normalized max 8.69e-05 | <C,X> -2.43085
+L4 tiger_texture r3: dimacs_check: max |DIMACS| 2.49e-03: 2.49e-03 9.75e-14 0.00e+00 2.49e-07 -1.15e-03 -5.61e-07 | BRISK-normalized max 2.49e-03 | <C,X> 3.42681
+L4 torusg3-15 r3: dimacs_check: max |DIMACS| 9.36e-04: 9.36e-04 9.14e-14 0.00e+00 5.44e-06 -3.19e-06 -8.32e-08 | BRISK-normalized max 3.19e-06 | <C,X> -3.1345
+L4 prob_2_4_0 r3: dimacs_check: max |DIMACS| 1.56e-05: 2.92e-07 3.54e-21 0.00e+00 1.56e-05 4.87e-06 4.44e-06 | BRISK-normalized max 4.87e-06 | <C,X> 2.0181824
+L4 p_auss2_3.0 r2: dimacs_check: max |DIMACS| 3.02e-04: 3.02e-04 2.44e-12 0.00e+00 8.50e-08 -6.75e-05 -2.07e-05 | BRISK-normalized max 6.75e-05 | <C,X> 8.61775
+L5 1dc.1024 r1: dimacs_check: max |DIMACS| 2.31e+00: 9.32e-06 4.81e-17 0.00e+00 2.31e+00 -9.93e-06 1.21e-05 | BRISK-normalized max 1.21e-05 | <C,X> -9.58464
+L4 yalsdp r3: dimacs_check: max |DIMACS| 2.03e-03: 8.43e-05 1.88e-16 0.00e+00 2.03e-03 5.33e-05 1.64e-07 | BRISK-normalized max 8.43e-05 | <C,X> -1.791881
+L5 1zc.1024 r1: dimacs_check: max |DIMACS| 1.08e+01: 9.50e-06 9.50e-18 0.00e+00 1.08e+01 3.46e-06 -1.31e-07 | BRISK-normalized max 2.06e-05 | <C,X> -1.28302
+L5 1et.2048 r1: dimacs_check: max |DIMACS| 5.83e+00: 3.88e-06 8.39e-17 0.00e+00 5.83e+00 -1.60e-05 1.32e-06 | BRISK-normalized max 1.60e-05 | <C,X> -3.42033
+L4 prob_2_4_1 r3: dimacs_check: max |DIMACS| 7.07e-04: 3.94e-06 6.33e-21 0.00e+00 7.07e-04 6.24e-05 6.27e-05 | BRISK-normalized max 6.27e-05 | <C,X> 3.2258133
+L5 1tc.2048 r1: dimacs_check: max |DIMACS| 6.15e+01: 9.98e-06 6.78e-17 0.00e+00 6.15e+01 6.41e-06 -2.12e-07 | BRISK-normalized max 2.93e-05 | <C,X> -3.74195
+L5 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r1: dimacs_check: max |DIMACS| 1.73e-05: 8.44e-10 1.20e-15 0.00e+00 1.73e-05 1.71e-05 1.71e-05 | BRISK-normalized max 1.71e-05 | <C,X> 2.4569846
+L5 BH2_2A1_STO-6GN7r14g1T2 r1: dimacs_check: max |DIMACS| 7.86e-05: 2.44e-06 9.29e-16 0.00e+00 7.86e-05 -7.69e-06 -8.21e-06 | BRISK-normalized max 8.21e-06 | <C,X> 3.04331
+L5 Bex2_1_5 r1: dimacs_check: max |DIMACS| 9.89e-02: 1.57e-05 8.85e-16 0.00e+00 9.89e-02 -4.95e-06 -5.94e-05 | BRISK-normalized max 6.57e-05 | <C,X> 2.97832
+L5 CH2_1A1_STO-6GN8r14g1T2 r1: dimacs_check: max |DIMACS| 3.65e-04: 6.52e-06 3.87e-16 0.00e+00 3.65e-04 -2.16e-06 6.39e-07 | BRISK-normalized max 1.73e-05 | <C,X> 4.485510
+L5 Bst_jcbpaf2 r1: dimacs_check: max |DIMACS| 2.00e-05: 4.29e-06 6.08e-16 0.00e+00 1.50e-05 2.00e-05 3.99e-06 | BRISK-normalized max 2.00e-05 | <C,X> 7.9504096
+L5 G40_mb r1: dimacs_check: max |DIMACS| 6.81e-04: 6.81e-04 8.24e-14 0.00e+00 5.41e-05 -5.26e-07 -1.27e-07 | BRISK-normalized max 6.81e-07 | <C,X> -2.8643
+L5 G48mc r1: dimacs_check: max |DIMACS| 7.10e-04: 7.10e-04 7.54e-13 0.00e+00 8.58e-06 -8.72e-07 -3.16e-06 | BRISK-normalized max 3.16e-06 | <C,X> -1.1999
+L4 G60_mb r3: dimacs_check: max |DIMACS| 8.43e-04: 8.43e-04 1.79e-13 0.00e+00 7.23e-04 -1.51e-07 -1.03e-07 | BRISK-normalized max 2.41e-07 | <C,X> 1.92829
+L5 G48_mb r1: dimacs_check: max |DIMACS| 8.01e-06: 8.01e-06 4.41e-13 0.00e+00 5.05e-07 -2.89e-07 -2.89e-07 | BRISK-normalized max 2.89e-07 | <C,X> 8.22009
+L5 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 7.11e-05: 6.58e-07 3.89e-16 0.00e+00 7.11e-05 8.37e-06 8.33e-06 | BRISK-normalized max 8.37e-06 | <C,X> 9.0116155
+L5 NH2-.1A1.STO6G.r14 r1: dimacs_check: max |DIMACS| 5.42e-05: 1.13e-08 4.01e-17 0.00e+00 5.42e-05 -1.91e-05 -1.91e-05 | BRISK-normalized max 1.91e-05 | <C,X> 6.27084
+L5 NH3_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 2.41e-04: 8.33e-06 8.47e-16 0.00e+00 2.41e-04 8.43e-06 1.23e-05 | BRISK-normalized max 1.24e-05 | <C,X> 6.7932097
+L5 G55mc r1: dimacs_check: max |DIMACS| 5.76e-04: 5.76e-04 1.18e-13 0.00e+00 2.14e-04 3.87e-08 1.04e-07 | BRISK-normalized max 2.31e-07 | <C,X> -2.207888
+L5 NH4+.1A1.STO6GN.r18 r1: dimacs_check: max |DIMACS| 2.24e-05: 4.64e-06 4.19e-17 0.00e+00 2.24e-05 9.83e-06 1.13e-05 | BRISK-normalized max 1.13e-05 | <C,X> 7.2782996
+L4 G60mc r3: dimacs_check: max |DIMACS| 8.08e-04: 8.08e-04 1.64e-13 0.00e+00 5.68e-04 -1.28e-07 4.21e-09 | BRISK-normalized max 2.31e-07 | <C,X> 1.928210
+L5 biggs r1: dimacs_check: max |DIMACS| 1.80e+03: 1.69e+03 1.63e-11 0.00e+00 1.80e+03 -1.00e+00 -9.24e-01 | BRISK-normalized max 2.16e+02 | <C,X> -1.1178
+L5 broyden25 r1: dimacs_check: max |DIMACS| 1.00e+00: 2.21e-01 8.44e-17 0.00e+00 4.28e-05 1.00e+00 7.79e-09 | BRISK-normalized max 1.00e+00 | <C,X> 1.8271582
+L4 ice_2.0 r3: dimacs_check: max |DIMACS| 9.49e-05: 9.49e-05 2.72e-12 0.00e+00 2.20e-06 -8.35e-05 -4.15e-05 | BRISK-normalized max 8.35e-05 | <C,X> 6.80827
+L5 G59mc r1: dimacs_check: max |DIMACS| 2.78e-04: 9.82e-05 1.21e-13 0.00e+00 2.78e-04 -5.43e-07 1.90e-07 | BRISK-normalized max 5.43e-07 | <C,X> -1.46246
+L5 cancer_100 r1: dimacs_check: max |DIMACS| 6.59e-05: 1.87e-05 4.04e-14 0.00e+00 6.59e-05 -6.01e-06 -7.53e-07 | BRISK-normalized max 6.01e-06 | <C,X> -2.7623
+L5 buck5 r1: dimacs_check: max |DIMACS| 4.11e-03: 4.98e-04 1.47e-11 0.00e+00 4.11e-03 -8.34e-06 -1.10e-06 | BRISK-normalized max 2.35e-03 | <C,X> -4.3624
+L5 cnhil10 r1: dimacs_check: max |DIMACS| 3.09e-03: 2.11e-05 3.91e-16 0.00e+00 2.10e-03 3.09e-03 -1.03e-05 | BRISK-normalized max 3.09e-03 | <C,X> 0.000000
+L5 cphil12 r1: dimacs_check: max |DIMACS| 3.50e-05: 6.57e-07 2.88e-16 0.00e+00 3.50e-05 -6.07e-07 -6.07e-07 | BRISK-normalized max 3.50e-05 | <C,X> 0.00000
+L5 chs_5000 r1: dimacs_check: max |DIMACS| 3.94e-03: 4.57e-06 1.34e-16 0.00e+00 3.94e-03 -1.00e-05 -9.99e-06 | BRISK-normalized max 1.00e-05 | <C,X> 1.09056
+L5 e_moment_quadknap_17_100_0.5_2_2 r1: dimacs_check: max |DIMACS| 3.72e-04: 4.93e-06 3.04e-16 0.00e+00 3.72e-04 5.36e-06 5.14e-06 | BRISK-normalized max 3.71e-04 | <C,X> 5.0459392
+L5 e_moment_stable_17_0.5_2_2 r1: dimacs_check: max |DIMACS| 2.93e-04: 6.92e-05 2.18e-16 0.00e+00 2.93e-04 -1.25e-06 1.10e-05 | BRISK-normalized max 1.46e-04 | <C,X> -1.98211
+L5 fap09 r1: dimacs_check: max |DIMACS| 9.64e-02: 1.07e-04 3.96e-16 0.00e+00 9.64e-02 9.15e-06 1.27e-03 | BRISK-normalized max 1.27e-03 | <C,X> 1.2187775
+L5 hamming_8_3_4 r1: dimacs_check: max |DIMACS| 2.40e-03: 9.80e-06 7.83e-18 0.00e+00 2.40e-03 -2.04e-06 -3.12e-07 | BRISK-normalized max 9.80e-06 | <C,X> -2.5600
+L5 hamming_9_5_6 r1: dimacs_check: max |DIMACS| 8.03e-05: 1.47e-06 2.77e-17 0.00e+00 8.03e-05 -9.36e-08 -3.34e-08 | BRISK-normalized max 1.47e-06 | <C,X> -8.5333
+L5 checker_1.5 r1: dimacs_check: max |DIMACS| 6.44e-06: 6.44e-06 7.28e-13 0.00e+00 2.38e-07 -1.11e-07 -1.49e-09 | BRISK-normalized max 1.11e-07 | <C,X> 3.30420
+L5 foot r1: dimacs_check: max |DIMACS| 8.77e-04: 8.77e-04 3.62e-13 0.00e+00 2.35e-08 -1.68e-06 -4.59e-11 | BRISK-normalized max 1.68e-06 | <C,X> -5.8530
+L5 hand r1: dimacs_check: max |DIMACS| 8.89e-04: 8.89e-04 1.55e-13 0.00e+00 4.64e-07 -1.20e-07 -1.15e-10 | BRISK-normalized max 1.37e-06 | <C,X> -2.4747
+L5 inc_1200 r1: dimacs_check: max |DIMACS| 1.00e-01: 5.70e-05 2.23e-12 0.00e+00 1.00e-01 7.59e-06 -3.35e-05 | BRISK-normalized max 3.88e-05 | <C,X> -1.15770
+L5 mater-6 r1: dimacs_check: max |DIMACS| 4.36e-03: 1.73e-05 4.29e-17 0.00e+00 4.36e-03 7.57e-06 1.04e-10 | BRISK-normalized max 4.36e-03 | <C,X> 1.3354014
+L5 neosfbr25 r1: dimacs_check: max |DIMACS| 1.73e-03: 5.77e-06 2.93e-16 0.00e+00 1.73e-03 2.67e-06 1.49e-06 | BRISK-normalized max 5.77e-06 | <C,X> 3.4567346
+L5 diamond_patch r1: dimacs_check: max |DIMACS| 8.02e-04: 4.13e-04 3.81e-13 0.00e+00 1.05e-06 -8.02e-04 -6.94e-06 | BRISK-normalized max 8.02e-04 | <C,X> 1.62045
+L5 neu1 r1: dimacs_check: max |DIMACS| 4.42e-03: 4.01e-08 2.43e-17 0.00e+00 4.42e-03 -2.29e-07 4.80e-05 | BRISK-normalized max 2.95e-03 | <C,X> -4.83004
+L5 neu1g r1: dimacs_check: max |DIMACS| 3.00e-03: 9.51e-06 6.08e-16 0.00e+00 3.00e-03 5.32e-07 4.31e-06 | BRISK-normalized max 3.00e-03 | <C,X> 1.2499933
+L5 neu2 r1: dimacs_check: max |DIMACS| 1.37e-02: 5.79e-08 3.03e-18 0.00e+00 1.37e-02 -1.88e-04 -1.77e-04 | BRISK-normalized max 9.17e-03 | <C,X> -6.0403
+L5 neu2g r1: dimacs_check: max |DIMACS| 1.26e-03: 3.21e-05 1.10e-17 0.00e+00 9.84e-05 -1.26e-03 -6.70e-08 | BRISK-normalized max 1.26e-03 | <C,X> 3.39311
+L5 neu2c r1: dimacs_check: max |DIMACS| 2.54e+05: 2.54e+05 3.63e-09 0.00e+00 9.19e+04 1.00e+00 -2.35e+03 | BRISK-normalized max 2.99e+04 | <C,X> 1.715616
+L5 neu3 r1: dimacs_check: max |DIMACS| 8.09e-04: 8.01e-06 4.44e-16 0.00e+00 8.09e-04 3.65e-04 4.14e-04 | BRISK-normalized max 5.39e-04 | <C,X> 3.3947374
+L5 neu3g r1: dimacs_check: max |DIMACS| 3.47e-04: 6.52e-06 2.04e-16 0.00e+00 2.74e-04 3.47e-04 2.92e-04 | BRISK-normalized max 3.47e-04 | <C,X> 4.1529065
+L5 neosfbr30e8 r1: dimacs_check: max |DIMACS| 1.78e-03: 6.53e-05 2.48e-16 0.00e+00 1.78e-03 4.06e-06 1.21e-05 | BRISK-normalized max 6.53e-05 | <C,X> 5.7002454
+L4 p_auss2_3.0 r3: dimacs_check: max |DIMACS| 7.85e-05: 7.85e-05 2.76e-12 0.00e+00 7.17e-08 -1.19e-05 2.33e-07 | BRISK-normalized max 1.19e-05 | <C,X> 8.618124
+L5 rabmo r1: dimacs_check: max |DIMACS| 4.08e-04: 4.08e-04 8.41e-15 0.00e+00 1.51e-05 -1.06e-06 3.52e-06 | BRISK-normalized max 3.94e-06 | <C,X> -3.72720
+L5 reimer5 r1: dimacs_check: max |DIMACS| 3.21e-05: 2.04e-05 3.57e-13 0.00e+00 3.21e-05 -8.91e-06 -9.58e-06 | BRISK-normalized max 9.58e-06 | <C,X> -1.5183
+L5 rendl1_2000_1e-6 r1: dimacs_check: max |DIMACS| 6.36e-04: 6.36e-04 5.02e-14 0.00e+00 3.61e-04 -1.33e-07 2.86e-11 | BRISK-normalized max 6.36e-07 | <C,X> -4.90292
+L5 ros_2000 r1: dimacs_check: max |DIMACS| 4.83e-05: 7.65e-06 9.89e-18 0.00e+00 4.83e-05 -9.05e-06 -2.21e-07 | BRISK-normalized max 9.05e-06 | <C,X> 2.43711
+L5 rose15 r1: dimacs_check: max |DIMACS| 3.56e-02: 3.87e-06 1.60e-16 0.00e+00 1.05e-03 -3.79e-03 -3.56e-02 | BRISK-normalized max 3.56e-02 | <C,X> 3.07221
+L5 sensor_1000 r1: dimacs_check: max |DIMACS| 2.98e-01: 6.25e-06 9.23e-15 0.00e+00 2.98e-01 -1.82e-04 -1.90e-04 | BRISK-normalized max 1.90e-04 | <C,X> 2.33637
+L5 prob_2_4_0 r1: dimacs_check: max |DIMACS| 3.19e-05: 4.39e-07 3.03e-21 0.00e+00 3.19e-05 -5.33e-06 -5.76e-06 | BRISK-normalized max 5.76e-06 | <C,X> 2.01818
+L5 shmup4 r1: dimacs_check: max |DIMACS| 3.64e-05: 2.20e-05 9.27e-11 0.00e+00 3.64e-05 -6.23e-06 -6.55e-06 | BRISK-normalized max 6.55e-06 | <C,X> -7.9924
+L5 prob_2_4_1 r1: dimacs_check: max |DIMACS| 1.63e-05: 3.58e-07 5.27e-21 0.00e+00 1.63e-05 -6.97e-07 -5.73e-07 | BRISK-normalized max 6.97e-07 | <C,X> 3.22581
+L5 spar060-020-1_LS r1: dimacs_check: max |DIMACS| 6.52e-04: 6.98e-06 3.73e-15 0.00e+00 6.52e-04 2.80e-07 -6.08e-10 | BRISK-normalized max 6.98e-06 | <C,X> -1.27799
+L5 G60_mb r1: dimacs_check: max |DIMACS| 5.65e-04: 5.65e-04 1.83e-13 0.00e+00 4.57e-04 1.18e-06 1.16e-06 | BRISK-normalized max 1.18e-06 | <C,X> 1.9281752
+L5 swissroll r1: dimacs_check: max |DIMACS| 1.08e-02: 4.15e-04 2.41e-12 0.00e+00 1.08e-02 -3.56e-03 -3.60e-06 | BRISK-normalized max 3.56e-03 | <C,X> -5.6727
+L5 taha1a r1: dimacs_check: max |DIMACS| 2.58e-05: 1.77e-05 6.94e-16 0.00e+00 2.58e-05 5.13e-06 5.76e-06 | BRISK-normalized max 7.03e-06 | <C,X> -9.999783
+L5 taha1b r1: dimacs_check: max |DIMACS| 9.65e-06: 1.45e-06 1.26e-16 0.00e+00 8.45e-07 -9.65e-06 -8.84e-08 | BRISK-normalized max 9.65e-06 | <C,X> -7.7333
+L5 theta102 r1: dimacs_check: max |DIMACS| 7.32e-01: 8.53e-06 6.13e-18 0.00e+00 7.32e-01 3.09e-07 -1.10e-07 | BRISK-normalized max 8.53e-06 | <C,X> -3.83898
+L5 theta12 r1: dimacs_check: max |DIMACS| 8.41e-01: 9.64e-06 8.94e-18 0.00e+00 8.41e-01 3.46e-06 -2.22e-06 | BRISK-normalized max 9.64e-06 | <C,X> -9.27997
+L5 taha1c r1: dimacs_check: max |DIMACS| 3.69e-04: 3.74e-05 2.14e-15 0.00e+00 1.37e-04 3.66e-04 3.69e-04 | BRISK-normalized max 3.69e-04 | <C,X> -9.991235
+L5 biomedP r1: dimacs_check: max |DIMACS| 3.24e-04: 3.24e-04 1.05e-12 0.00e+00 1.15e-05 5.50e-06 5.34e-06 | BRISK-normalized max 5.50e-06 | <C,X> 3.3601799
+L5 theta123 r1: dimacs_check: max |DIMACS| 1.38e+01: 9.57e-06 3.17e-18 0.00e+00 1.38e+01 5.38e-07 -5.42e-08 | BRISK-normalized max 7.67e-05 | <C,X> -2.43210
+L5 trto4 r1: dimacs_check: max |DIMACS| 9.87e-03: 2.71e-03 4.20e-11 0.00e+00 9.87e-03 1.86e-06 1.04e-06 | BRISK-normalized max 5.64e-03 | <C,X> -1.276579
+L5 tiger_texture r1: dimacs_check: max |DIMACS| 4.48e-04: 3.42e-04 1.19e-13 0.00e+00 3.95e-07 -4.48e-04 -1.18e-07 | BRISK-normalized max 4.48e-04 | <C,X> 3.43716
+L5 vibra4 r1: dimacs_check: max |DIMACS| 4.64e-03: 1.40e-06 4.43e-13 0.00e+00 4.64e-03 -7.18e-06 -7.37e-06 | BRISK-normalized max 2.65e-03 | <C,X> -1.2801
+L5 trto5 r1: dimacs_check: max |DIMACS| 1.63e-02: 1.04e-02 1.35e-10 0.00e+00 1.63e-02 -8.08e-06 -7.62e-07 | BRISK-normalized max 9.32e-03 | <C,X> -1.2800
+L5 vibra5 r1: dimacs_check: max |DIMACS| 9.15e-04: 9.15e-04 1.06e-10 0.00e+00 4.75e-04 1.28e-06 1.61e-06 | BRISK-normalized max 2.71e-04 | <C,X> -1.659008
+L5 yalsdp r1: dimacs_check: max |DIMACS| 1.41e-04: 2.19e-06 9.00e-17 0.00e+00 1.41e-04 1.20e-06 3.61e-06 | BRISK-normalized max 3.61e-06 | <C,X> -1.792137
+L5 1dc.1024 r2: dimacs_check: max |DIMACS| 2.98e+00: 9.04e-06 2.11e-17 0.00e+00 2.98e+00 -9.91e-06 -1.82e-07 | BRISK-normalized max 9.91e-06 | <C,X> -9.5737
+L5 1zc.1024 r2: dimacs_check: max |DIMACS| 1.94e+00: 9.28e-06 1.97e-17 0.00e+00 1.94e+00 8.62e-06 -4.26e-06 | BRISK-normalized max 9.28e-06 | <C,X> -1.28473
+L5 torusg3-15 r1: dimacs_check: max |DIMACS| 9.34e-04: 9.34e-04 1.14e-13 0.00e+00 4.99e-06 -3.12e-06 -1.01e-08 | BRISK-normalized max 3.12e-06 | <C,X> -3.1345
+L5 BH2_2A1_STO-6GN7r14g1T2 r2: dimacs_check: max |DIMACS| 1.03e-04: 1.38e-06 6.82e-16 0.00e+00 1.03e-04 8.59e-06 8.26e-06 | BRISK-normalized max 8.59e-06 | <C,X> 3.0432098
+L5 1et.2048 r2: dimacs_check: max |DIMACS| 1.04e+02: 9.01e-06 4.20e-17 0.00e+00 1.04e+02 -8.12e-06 8.81e-06 | BRISK-normalized max 4.97e-05 | <C,X> -3.41533
+L5 1tc.2048 r2: dimacs_check: max |DIMACS| 7.44e+01: 9.63e-06 1.41e-16 0.00e+00 7.44e+01 9.93e-06 -9.01e-08 | BRISK-normalized max 3.55e-05 | <C,X> -3.74431
+L5 shmup5 r1: dimacs_check: max |DIMACS| 8.01e-02: 4.87e-03 1.05e-09 0.00e+00 8.01e-02 -9.64e-06 -6.22e-07 | BRISK-normalized max 4.67e-05 | <C,X> -2.3858
+L5 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r2: dimacs_check: max |DIMACS| 3.69e-05: 3.89e-11 1.94e-15 0.00e+00 3.69e-05 2.87e-05 2.87e-05 | BRISK-normalized max 2.87e-05 | <C,X> 2.4570606
+L5 Bex2_1_5 r2: dimacs_check: max |DIMACS| 5.31e-02: 8.36e-06 6.03e-17 0.00e+00 5.31e-02 1.14e-03 1.16e-03 | BRISK-normalized max 1.16e-03 | <C,X> 2.9782599
+L5 G60mc r1: dimacs_check: max |DIMACS| 1.98e-03: 1.98e-03 1.98e-13 0.00e+00 5.05e-04 -9.06e-08 1.62e-07 | BRISK-normalized max 5.67e-07 | <C,X> 1.928201
+L5 CH2_1A1_STO-6GN8r14g1T2 r2: dimacs_check: max |DIMACS| 1.73e-04: 3.26e-06 5.25e-16 0.00e+00 1.73e-04 -9.25e-06 -1.06e-05 | BRISK-normalized max 1.06e-05 | <C,X> 4.48554
+L5 G40_mb r2: dimacs_check: max |DIMACS| 6.64e-04: 6.64e-04 8.57e-14 0.00e+00 6.53e-05 6.72e-07 5.62e-07 | BRISK-normalized max 6.72e-07 | <C,X> -2.864321
+L5 G48mc r2: dimacs_check: max |DIMACS| 6.00e-04: 6.00e-04 5.81e-13 0.00e+00 0.00e+00 3.86e-07 7.00e-07 | BRISK-normalized max 7.00e-07 | <C,X> -1.200000
+L5 H3O+_1-A1_STO-6GN10r16g1T2_5 r2: dimacs_check: max |DIMACS| 8.03e-05: 9.78e-07 3.60e-16 0.00e+00 8.03e-05 -7.25e-06 -7.44e-06 | BRISK-normalized max 7.44e-06 | <C,X> 9.01142
+L5 NH2-.1A1.STO6G.r14 r2: dimacs_check: max |DIMACS| 7.53e-05: 1.18e-05 3.51e-17 0.00e+00 7.53e-05 6.08e-08 -4.23e-06 | BRISK-normalized max 5.17e-06 | <C,X> 6.270925
+L5 NH3_1-A1_STO-6GN10r16g1T2_5 r2: dimacs_check: max |DIMACS| 6.74e-05: 2.63e-08 6.61e-16 0.00e+00 6.74e-05 -1.50e-05 -1.50e-05 | BRISK-normalized max 1.50e-05 | <C,X> 6.79370
+L5 biggs r2: dimacs_check: max |DIMACS| 4.53e+03: 1.76e+03 1.73e-12 0.00e+00 4.53e+03 -1.00e+00 -9.07e-01 | BRISK-normalized max 3.88e+02 | <C,X> -1.0332
+L5 NH4+.1A1.STO6GN.r18 r2: dimacs_check: max |DIMACS| 4.94e-05: 8.18e-09 4.17e-17 0.00e+00 4.94e-05 -1.78e-05 -1.78e-05 | BRISK-normalized max 1.78e-05 | <C,X> 7.27860
+L5 G48_mb r2: dimacs_check: max |DIMACS| 7.50e-06: 7.50e-06 3.72e-13 0.00e+00 8.65e-07 -5.50e-07 -5.50e-07 | BRISK-normalized max 5.50e-07 | <C,X> 8.22132
+L5 cancer_100 r2: dimacs_check: max |DIMACS| 2.30e-01: 2.12e-05 2.91e-14 0.00e+00 2.30e-01 -4.36e-06 1.44e-06 | BRISK-normalized max 1.28e-05 | <C,X> -2.76238
+L5 cnhil10 r2: dimacs_check: max |DIMACS| 4.16e-03: 4.80e-06 2.10e-16 0.00e+00 4.16e-03 -5.05e-06 -4.41e-06 | BRISK-normalized max 4.16e-03 | <C,X> 0.00000
+L5 chs_5000 r2: dimacs_check: max |DIMACS| 1.08e-03: 8.41e-06 9.69e-17 0.00e+00 1.08e-03 3.13e-06 3.09e-06 | BRISK-normalized max 3.13e-06 | <C,X> 1.0660373
+L5 cphil12 r2: dimacs_check: max |DIMACS| 1.92e-05: 3.76e-07 2.87e-16 0.00e+00 1.92e-05 -3.29e-06 -3.29e-06 | BRISK-normalized max 1.92e-05 | <C,X> 0.00000
+L5 e_moment_stable_17_0.5_2_2 r2: dimacs_check: max |DIMACS| 8.34e-05: 8.34e-05 3.02e-16 0.00e+00 7.13e-06 -7.18e-06 1.67e-05 | BRISK-normalized max 1.67e-05 | <C,X> -1.98466
+L5 ice_2.0 r1: dimacs_check: max |DIMACS| 2.21e-06: 2.21e-06 2.24e-12 0.00e+00 1.99e-06 -9.97e-07 -1.87e-08 | BRISK-normalized max 9.97e-07 | <C,X> 6.80872
+L5 fap09 r2: dimacs_check: max |DIMACS| 8.16e-05: 5.57e-06 4.79e-16 0.00e+00 1.58e-05 8.16e-05 5.60e-06 | BRISK-normalized max 8.16e-05 | <C,X> 1.0799560
+L5 hamming_8_3_4 r2: dimacs_check: max |DIMACS| 1.06e-03: 8.91e-06 3.95e-18 0.00e+00 1.06e-03 4.07e-07 1.81e-07 | BRISK-normalized max 8.91e-06 | <C,X> -2.559998
+L5 hamming_9_5_6 r2: dimacs_check: max |DIMACS| 6.94e-05: 3.90e-06 2.76e-17 0.00e+00 6.94e-05 5.50e-07 -1.18e-07 | BRISK-normalized max 3.90e-06 | <C,X> -8.53332
+L5 neu3 r2: dimacs_check: max |DIMACS| 8.58e-04: 8.19e-06 3.20e-16 0.00e+00 5.02e-04 7.57e-04 8.58e-04 | BRISK-normalized max 8.58e-04 | <C,X> 8.7786254
+L5 hand r2: dimacs_check: max |DIMACS| 6.93e-04: 6.93e-04 2.55e-13 0.00e+00 6.67e-07 -1.05e-07 -3.83e-10 | BRISK-normalized max 1.07e-06 | <C,X> -2.4747
+L5 G55mc r2: dimacs_check: max |DIMACS| 4.27e-04: 4.27e-04 1.20e-13 0.00e+00 2.82e-04 -7.24e-07 -9.38e-08 | BRISK-normalized max 7.24e-07 | <C,X> -2.2078
+L5 G59mc r2: dimacs_check: max |DIMACS| 2.79e-04: 1.04e-04 1.15e-13 0.00e+00 2.79e-04 -1.94e-07 -1.33e-08 | BRISK-normalized max 1.94e-07 | <C,X> -1.4624
+L5 checker_1.5 r2: dimacs_check: max |DIMACS| 6.92e-06: 6.92e-06 7.43e-13 0.00e+00 1.42e-07 -1.22e-07 -2.40e-09 | BRISK-normalized max 1.22e-07 | <C,X> 3.30404
+L5 ros_2000 r2: dimacs_check: max |DIMACS| 1.95e-03: 7.90e-07 2.25e-17 0.00e+00 1.95e-03 6.25e-06 5.73e-06 | BRISK-normalized max 6.25e-06 | <C,X> 2.4371718
+L5 sensor_1000 r2: dimacs_check: max |DIMACS| 2.56e-01: 8.45e-06 1.15e-14 0.00e+00 2.56e-01 -3.05e-03 -3.06e-03 | BRISK-normalized max 3.06e-03 | <C,X> 2.33665
+L5 theta102 r2: dimacs_check: max |DIMACS| 1.12e+00: 8.78e-06 7.91e-18 0.00e+00 1.12e+00 -1.57e-06 -1.19e-07 | BRISK-normalized max 8.93e-06 | <C,X> -3.8389
+L5 theta12 r2: dimacs_check: max |DIMACS| 8.52e-01: 9.35e-06 1.34e-17 0.00e+00 8.52e-01 7.51e-06 2.06e-06 | BRISK-normalized max 9.35e-06 | <C,X> -9.279968
+L5 theta123 r2: dimacs_check: max |DIMACS| 8.34e-01: 9.92e-06 2.99e-18 0.00e+00 8.34e-01 6.64e-06 1.76e-10 | BRISK-normalized max 9.92e-06 | <C,X> -2.466805
+L5 tiger_texture r2: dimacs_check: max |DIMACS| 4.44e-04: 3.26e-04 1.14e-13 0.00e+00 1.59e-06 -4.44e-04 -4.86e-07 | BRISK-normalized max 4.44e-04 | <C,X> 3.43719
+L5 1dc.1024 r3: dimacs_check: max |DIMACS| 5.23e+00: 9.69e-06 2.80e-17 0.00e+00 5.23e+00 2.62e-06 -4.94e-07 | BRISK-normalized max 9.97e-06 | <C,X> -9.55662
+L5 1et.2048 r3: dimacs_check: max |DIMACS| 6.07e+00: 4.47e-06 2.31e-17 0.00e+00 6.07e+00 -2.01e-05 -1.60e-06 | BRISK-normalized max 2.01e-05 | <C,X> -3.4203
+L5 torusg3-15 r2: dimacs_check: max |DIMACS| 2.11e-04: 2.11e-04 1.22e-13 0.00e+00 4.85e-09 -6.56e-07 8.92e-11 | BRISK-normalized max 6.56e-07 | <C,X> -3.13457
+L5 1zc.1024 r3: dimacs_check: max |DIMACS| 1.13e+01: 9.45e-06 1.67e-17 0.00e+00 1.13e+01 9.93e-06 -4.58e-07 | BRISK-normalized max 2.16e-05 | <C,X> -1.28297
+L5 1tc.2048 r3: dimacs_check: max |DIMACS| 9.77e+01: 9.79e-06 6.63e-17 0.00e+00 9.77e+01 7.50e-06 -9.29e-08 | BRISK-normalized max 4.66e-05 | <C,X> -3.74435
+L5 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r3: dimacs_check: max |DIMACS| 7.20e-05: 5.18e-09 5.49e-16 0.00e+00 7.20e-05 3.18e-05 3.18e-05 | BRISK-normalized max 3.18e-05 | <C,X> 2.4570831
+L5 BH2_2A1_STO-6GN7r14g1T2 r3: dimacs_check: max |DIMACS| 1.49e-04: 9.87e-06 7.75e-16 0.00e+00 1.49e-04 2.92e-06 6.49e-06 | BRISK-normalized max 6.49e-06 | <C,X> 3.0432573
+L5 Bex2_1_5 r3: dimacs_check: max |DIMACS| 7.75e-02: 7.89e-06 4.82e-17 0.00e+00 7.75e-02 9.61e-04 9.38e-04 | BRISK-normalized max 9.61e-04 | <C,X> 2.9783405
+L5 CH2_1A1_STO-6GN8r14g1T2 r3: dimacs_check: max |DIMACS| 9.47e-05: 5.59e-06 5.67e-16 0.00e+00 9.47e-05 -1.91e-06 -4.31e-06 | BRISK-normalized max 4.50e-06 | <C,X> 4.48555
+L5 G40_mb r3: dimacs_check: max |DIMACS| 6.51e-04: 6.51e-04 7.46e-14 0.00e+00 4.33e-05 1.68e-06 1.79e-07 | BRISK-normalized max 1.68e-06 | <C,X> -2.864313
+L5 prob_2_4_1 r2: dimacs_check: max |DIMACS| 1.74e-05: 1.69e-06 5.22e-21 0.00e+00 1.74e-05 -4.79e-07 -7.43e-07 | BRISK-normalized max 7.43e-07 | <C,X> 3.22581
+L5 prob_2_4_0 r2: dimacs_check: max |DIMACS| 1.75e-05: 2.24e-07 3.22e-21 0.00e+00 1.75e-05 -3.37e-07 -6.01e-07 | BRISK-normalized max 6.01e-07 | <C,X> 2.01818
+L5 G48mc r3: dimacs_check: max |DIMACS| 6.70e-04: 6.70e-04 8.01e-13 0.00e+00 2.10e-05 -3.22e-06 -7.77e-06 | BRISK-normalized max 7.77e-06 | <C,X> -1.1999
+L5 G48_mb r3: dimacs_check: max |DIMACS| 8.91e-06: 8.91e-06 3.34e-13 0.00e+00 6.05e-07 -1.57e-07 -1.57e-07 | BRISK-normalized max 1.57e-07 | <C,X> 8.21780
+L5 H3O+_1-A1_STO-6GN10r16g1T2_5 r3: dimacs_check: max |DIMACS| 3.20e-05: 1.60e-05 5.14e-16 0.00e+00 3.20e-05 -6.62e-06 -1.09e-05 | BRISK-normalized max 1.09e-05 | <C,X> 9.01125
+L5 NH2-.1A1.STO6G.r14 r3: dimacs_check: max |DIMACS| 5.81e-05: 3.66e-07 4.93e-17 0.00e+00 5.81e-05 -4.34e-06 -4.38e-06 | BRISK-normalized max 4.38e-06 | <C,X> 6.27094
+L5 NH3_1-A1_STO-6GN10r16g1T2_5 r3: dimacs_check: max |DIMACS| 3.49e-04: 9.99e-07 9.81e-16 0.00e+00 3.49e-04 5.89e-06 6.13e-06 | BRISK-normalized max 1.79e-05 | <C,X> 6.7932797
+L5 p_auss2_3.0 r1: dimacs_check: max |DIMACS| 8.34e-06: 8.34e-06 2.20e-12 0.00e+00 3.33e-07 -1.29e-06 -1.46e-09 | BRISK-normalized max 1.29e-06 | <C,X> 8.61836
+L5 biggs r3: dimacs_check: max |DIMACS| 2.24e+03: 2.24e+03 2.95e-12 0.00e+00 1.25e+03 -1.00e+00 -9.19e-01 | BRISK-normalized max 2.86e+02 | <C,X> -1.0772
+L5 NH4+.1A1.STO6GN.r18 r3: dimacs_check: max |DIMACS| 4.05e-05: 6.58e-07 3.57e-17 0.00e+00 4.05e-05 -6.10e-06 -6.14e-06 | BRISK-normalized max 6.14e-06 | <C,X> 7.27843
+L5 cancer_100 r3: dimacs_check: max |DIMACS| 1.92e-05: 1.92e-05 6.73e-14 0.00e+00 3.92e-07 -4.74e-06 1.18e-06 | BRISK-normalized max 4.74e-06 | <C,X> -2.76238
+L5 chs_5000 r3: dimacs_check: max |DIMACS| 7.67e-04: 3.30e-06 1.10e-16 0.00e+00 7.67e-04 -4.39e-06 -4.44e-06 | BRISK-normalized max 4.44e-06 | <C,X> 1.22073
+L5 cnhil10 r3: dimacs_check: max |DIMACS| 2.97e-03: 1.98e-05 1.65e-16 0.00e+00 3.77e-04 2.97e-03 8.28e-07 | BRISK-normalized max 2.97e-03 | <C,X> 0.0000000
+L5 G55mc r3: dimacs_check: max |DIMACS| 4.70e-04: 4.70e-04 1.26e-13 0.00e+00 2.36e-04 -4.79e-07 -5.42e-08 | BRISK-normalized max 4.79e-07 | <C,X> -2.2078
+L5 cphil12 r3: dimacs_check: max |DIMACS| 7.05e-07: 5.56e-08 2.60e-16 0.00e+00 7.05e-07 -1.56e-07 -1.56e-07 | BRISK-normalized max 7.05e-07 | <C,X> 0.00000
+L5 G59mc r3: dimacs_check: max |DIMACS| 2.80e-04: 1.19e-04 1.33e-13 0.00e+00 2.80e-04 -4.04e-07 2.05e-08 | BRISK-normalized max 4.04e-07 | <C,X> -1.46246
+L5 e_moment_stable_17_0.5_2_2 r3: dimacs_check: max |DIMACS| 1.77e-03: 1.47e-05 1.41e-17 0.00e+00 1.77e-03 -3.72e-04 -2.43e-04 | BRISK-normalized max 8.84e-04 | <C,X> -1.9542
+L5 fap09 r3: dimacs_check: max |DIMACS| 4.36e-04: 8.52e-06 4.63e-16 0.00e+00 1.30e-05 -4.36e-04 -3.12e-06 | BRISK-normalized max 4.36e-04 | <C,X> 1.07881
+L5 hamming_8_3_4 r3: dimacs_check: max |DIMACS| 2.14e-03: 9.96e-06 4.96e-18 0.00e+00 2.14e-03 7.62e-06 3.37e-08 | BRISK-normalized max 9.96e-06 | <C,X> -2.559960
+L5 hamming_9_5_6 r3: dimacs_check: max |DIMACS| 8.13e-05: 1.32e-06 2.26e-17 0.00e+00 8.13e-05 -3.29e-07 -1.63e-08 | BRISK-normalized max 1.32e-06 | <C,X> -8.5333
+L5 checker_1.5 r3: dimacs_check: max |DIMACS| 4.26e-06: 4.26e-06 6.35e-13 0.00e+00 1.32e-07 -7.39e-08 -1.22e-09 | BRISK-normalized max 7.39e-08 | <C,X> 3.30444
+L5 neu3 r3: dimacs_check: max |DIMACS| 5.64e-04: 8.52e-06 5.15e-16 0.00e+00 5.05e-04 4.66e-04 5.64e-04 | BRISK-normalized max 5.64e-04 | <C,X> 8.7720014
+L5 hand r3: dimacs_check: max |DIMACS| 7.33e-04: 7.33e-04 1.71e-13 0.00e+00 1.01e-06 -1.09e-07 -4.71e-10 | BRISK-normalized max 1.13e-06 | <C,X> -2.4747
+L5 G60mc r2: dimacs_check: max |DIMACS| 9.16e-04: 9.16e-04 1.73e-13 0.00e+00 5.52e-04 -2.35e-07 -3.32e-07 | BRISK-normalized max 3.32e-07 | <C,X> 1.92821
+L5 ros_2000 r3: dimacs_check: max |DIMACS| 1.90e-03: 3.67e-06 9.18e-18 0.00e+00 1.90e-03 -2.90e-06 5.73e-06 | BRISK-normalized max 5.73e-06 | <C,X> 2.437117
+L5 sensor_1000 r3: dimacs_check: max |DIMACS| 8.98e-01: 7.16e-06 5.65e-15 0.00e+00 8.98e-01 -2.23e-03 -2.22e-03 | BRISK-normalized max 2.23e-03 | <C,X> 2.35184
+L5 theta102 r3: dimacs_check: max |DIMACS| 5.88e+00: 1.00e-05 7.00e-18 0.00e+00 5.88e+00 -5.25e-07 -2.82e-07 | BRISK-normalized max 4.70e-05 | <C,X> -3.8294
+L5 theta12 r3: dimacs_check: max |DIMACS| 9.03e-01: 9.93e-06 1.29e-17 0.00e+00 9.03e-01 7.79e-06 2.33e-06 | BRISK-normalized max 9.93e-06 | <C,X> -9.279960
+L5 theta123 r3: dimacs_check: max |DIMACS| 8.68e-01: 6.81e-06 2.98e-18 0.00e+00 8.68e-01 5.00e-06 -1.19e-08 | BRISK-normalized max 6.81e-06 | <C,X> -2.46681
+L5 ice_2.0 r2: dimacs_check: max |DIMACS| 5.57e-06: 5.57e-06 1.63e-12 0.00e+00 2.24e-06 -2.47e-06 -6.93e-11 | BRISK-normalized max 2.47e-06 | <C,X> 6.80882
+L5 tiger_texture r3: dimacs_check: max |DIMACS| 4.43e-04: 3.34e-04 1.29e-13 0.00e+00 2.87e-07 -4.43e-04 -1.85e-07 | BRISK-normalized max 4.43e-04 | <C,X> 3.43720
+L6 1dc.1024 r1: dimacs_check: max |DIMACS| 2.36e+00: 7.78e-07 2.41e-17 0.00e+00 2.36e+00 -2.96e-06 -1.13e-06 | BRISK-normalized max 4.50e-06 | <C,X> -9.5742
+L5 prob_2_4_0 r3: dimacs_check: max |DIMACS| 2.26e-06: 2.36e-08 3.72e-21 0.00e+00 2.26e-06 2.21e-07 2.27e-07 | BRISK-normalized max 2.27e-07 | <C,X> 2.0181807
+L5 prob_2_4_1 r3: dimacs_check: max |DIMACS| 2.11e-05: 4.29e-07 4.41e-21 0.00e+00 2.11e-05 -2.57e-06 -2.45e-06 | BRISK-normalized max 2.57e-06 | <C,X> 3.22581
+L6 1et.2048 r1: dimacs_check: max |DIMACS| 6.64e-01: 1.30e-04 3.02e-17 0.00e+00 6.64e-01 -1.58e-04 1.44e-04 | BRISK-normalized max 1.58e-04 | <C,X> -3.42240
+L5 torusg3-15 r3: dimacs_check: max |DIMACS| 7.45e-04: 7.45e-04 1.05e-13 0.00e+00 5.40e-06 -2.57e-06 2.54e-11 | BRISK-normalized max 2.57e-06 | <C,X> -3.13458
+L6 1zc.1024 r1: dimacs_check: max |DIMACS| 6.84e-01: 9.81e-07 8.44e-18 0.00e+00 6.84e-01 -9.29e-07 -1.25e-06 | BRISK-normalized max 1.30e-06 | <C,X> -1.2860
+L6 BH2_2A1_STO-6GN7r14g1T2 r1: dimacs_check: max |DIMACS| 5.48e-05: 1.27e-06 1.03e-15 0.00e+00 5.48e-05 6.03e-07 1.15e-06 | BRISK-normalized max 2.07e-06 | <C,X> 3.0432669
+L6 Bex2_1_5 r1: dimacs_check: max |DIMACS| 9.82e-04: 2.36e-06 8.59e-17 0.00e+00 9.82e-04 8.76e-07 7.83e-06 | BRISK-normalized max 7.83e-06 | <C,X> 2.9778920
+L6 1tc.2048 r1: dimacs_check: max |DIMACS| 2.42e+00: 2.10e-06 9.71e-17 0.00e+00 2.42e+00 -1.72e-06 -5.02e-10 | BRISK-normalized max 2.10e-06 | <C,X> -3.7464
+L6 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r1: dimacs_check: max |DIMACS| 2.63e-05: 7.01e-12 1.17e-15 0.00e+00 2.63e-05 1.55e-05 1.55e-05 | BRISK-normalized max 1.55e-05 | <C,X> 2.4570007
+L6 CH2_1A1_STO-6GN8r14g1T2 r1: dimacs_check: max |DIMACS| 1.42e-05: 6.38e-10 5.68e-16 0.00e+00 1.42e-05 -9.98e-07 -9.98e-07 | BRISK-normalized max 9.98e-07 | <C,X> 4.48553
+L6 Bst_jcbpaf2 r1: dimacs_check: max |DIMACS| 1.00e-05: 4.57e-07 5.56e-16 0.00e+00 1.00e-05 1.48e-06 1.98e-06 | BRISK-normalized max 1.98e-06 | <C,X> 7.9485015
+L6 G40_mb r1: dimacs_check: max |DIMACS| 1.22e-02: 1.22e-02 8.67e-14 0.00e+00 7.69e-05 -3.32e-07 -6.59e-10 | BRISK-normalized max 1.22e-05 | <C,X> -2.8643
+L6 G48mc r1: dimacs_check: max |DIMACS| 6.39e-04: 6.39e-04 8.22e-13 0.00e+00 0.00e+00 -6.84e-07 1.84e-06 | BRISK-normalized max 1.84e-06 | <C,X> -1.20000
+L6 G48_mb r1: dimacs_check: max |DIMACS| 1.59e-06: 9.58e-07 4.64e-13 0.00e+00 1.59e-06 -2.11e-07 -2.11e-07 | BRISK-normalized max 2.11e-07 | <C,X> 8.22069
+L5 p_auss2_3.0 r2: dimacs_check: max |DIMACS| 7.41e-06: 7.41e-06 2.14e-12 0.00e+00 6.60e-08 -1.15e-06 -8.26e-10 | BRISK-normalized max 1.15e-06 | <C,X> 8.61827
+L6 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 4.34e-04: 6.00e-07 2.96e-16 0.00e+00 4.34e-04 2.26e-04 2.26e-04 | BRISK-normalized max 2.26e-04 | <C,X> 9.0111687
+L6 NH2-.1A1.STO6G.r14 r1: dimacs_check: max |DIMACS| 7.76e-06: 6.73e-09 2.91e-17 0.00e+00 7.76e-06 -9.99e-07 -1.00e-06 | BRISK-normalized max 1.00e-06 | <C,X> 6.27070
+L6 NH3_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 2.78e-05: 3.77e-12 5.72e-16 0.00e+00 2.78e-05 2.63e-05 2.63e-05 | BRISK-normalized max 2.63e-05 | <C,X> 6.7933017
+L6 G55mc r1: dimacs_check: max |DIMACS| 3.35e-04: 9.99e-07 1.27e-13 0.00e+00 3.35e-04 -8.81e-10 -3.86e-10 | BRISK-normalized max 1.14e-07 | <C,X> -2.2078
+L6 biggs r1: dimacs_check: max |DIMACS| 9.80e+02: 9.11e+02 3.22e-12 0.00e+00 9.80e+02 -1.00e+00 -8.78e-01 | BRISK-normalized max 1.17e+02 | <C,X> -5.8859
+L6 NH4+.1A1.STO6GN.r18 r1: dimacs_check: max |DIMACS| 3.62e-05: 3.56e-09 3.42e-17 0.00e+00 3.62e-05 -9.97e-07 -9.97e-07 | BRISK-normalized max 1.40e-06 | <C,X> 7.27854
+L6 broyden25 r1: dimacs_check: max |DIMACS| 4.09e-02: 3.67e-04 1.35e-17 0.00e+00 3.47e-07 4.09e-02 8.90e-10 | BRISK-normalized max 4.09e-02 | <C,X> 3.8534520
+L6 G59mc r1: dimacs_check: max |DIMACS| 2.80e-04: 1.01e-04 1.33e-13 0.00e+00 2.80e-04 -6.16e-07 -2.73e-07 | BRISK-normalized max 6.16e-07 | <C,X> -1.4624
+L6 cancer_100 r1: dimacs_check: max |DIMACS| 1.88e-03: 8.83e-06 2.30e-14 0.00e+00 1.88e-03 -4.98e-07 1.04e-06 | BRISK-normalized max 1.04e-06 | <C,X> -2.76234
+L6 buck5 r1: dimacs_check: max |DIMACS| 5.05e-04: 4.64e-05 9.44e-12 0.00e+00 5.05e-04 -5.65e-08 -3.52e-07 | BRISK-normalized max 2.88e-04 | <C,X> -4.3623
+L6 chs_5000 r1: dimacs_check: max |DIMACS| 1.28e-02: 9.64e-07 7.85e-17 0.00e+00 1.28e-02 8.71e-05 8.71e-05 | BRISK-normalized max 8.71e-05 | <C,X> 1.4809635
+L6 cnhil10 r1: dimacs_check: max |DIMACS| 9.70e-04: 3.29e-06 6.43e-17 0.00e+00 9.70e-04 -3.87e-07 -7.01e-07 | BRISK-normalized max 9.70e-04 | <C,X> 0.00000
+L6 cphil12 r1: dimacs_check: max |DIMACS| 8.16e-08: 1.28e-09 2.42e-16 0.00e+00 8.16e-08 1.24e-09 1.24e-09 | BRISK-normalized max 8.16e-08 | <C,X> 0.0000000
+L5 G60mc r3: dimacs_check: max |DIMACS| 8.56e-04: 8.56e-04 1.59e-13 0.00e+00 4.80e-04 -1.21e-07 -1.50e-07 | BRISK-normalized max 2.44e-07 | <C,X> 1.92817
+L6 e_moment_quadknap_17_100_0.5_2_2 r1: dimacs_check: max |DIMACS| 7.51e-04: 1.43e-09 1.79e-16 0.00e+00 3.28e-04 -7.51e-04 -7.51e-04 | BRISK-normalized max 7.51e-04 | <C,X> 5.03489
+L6 e_moment_stable_17_0.5_2_2 r1: dimacs_check: max |DIMACS| 8.54e-06: 6.40e-06 3.31e-16 0.00e+00 8.54e-06 8.11e-07 7.48e-07 | BRISK-normalized max 4.27e-06 | <C,X> -1.984287
+L6 fap09 r1: dimacs_check: max |DIMACS| 3.10e-05: 8.29e-07 2.87e-16 0.00e+00 5.32e-06 -3.10e-05 2.99e-06 | BRISK-normalized max 3.10e-05 | <C,X> 1.079705
+L6 checker_1.5 r1: dimacs_check: max |DIMACS| 4.72e-07: 4.72e-07 5.82e-13 0.00e+00 3.80e-07 -1.87e-08 -1.04e-08 | BRISK-normalized max 2.06e-08 | <C,X> 3.30426
+L5 ice_2.0 r3: dimacs_check: max |DIMACS| 8.02e-06: 8.02e-06 1.54e-12 0.00e+00 2.24e-06 -5.56e-06 -2.01e-06 | BRISK-normalized max 5.56e-06 | <C,X> 6.80892
+L6 hamming_8_3_4 r1: dimacs_check: max |DIMACS| 7.59e-06: 8.78e-07 1.32e-17 0.00e+00 7.59e-06 1.32e-08 -7.34e-10 | BRISK-normalized max 8.78e-07 | <C,X> -2.55999
+L6 hamming_9_5_6 r1: dimacs_check: max |DIMACS| 4.59e-04: 9.85e-07 3.16e-17 0.00e+00 4.59e-04 2.85e-07 6.68e-08 | BRISK-normalized max 9.85e-07 | <C,X> -8.533329
+L6 hand r1: dimacs_check: max |DIMACS| 1.70e-04: 1.70e-04 1.60e-13 0.00e+00 6.23e-06 -5.30e-08 -2.92e-11 | BRISK-normalized max 2.61e-07 | <C,X> -2.4747
+L6 inc_1200 r1: dimacs_check: max |DIMACS| 8.42e-02: 3.28e-05 1.55e-12 0.00e+00 8.42e-02 -3.12e-08 1.06e-06 | BRISK-normalized max 3.25e-05 | <C,X> -1.15753
+L6 foot r1: dimacs_check: max |DIMACS| 9.76e-04: 9.76e-04 4.66e-13 0.00e+00 2.27e-11 -1.77e-06 -2.41e-15 | BRISK-normalized max 1.77e-06 | <C,X> -5.8530
+L6 mater-6 r1: dimacs_check: max |DIMACS| 2.39e-04: 6.31e-05 3.30e-17 0.00e+00 2.39e-04 1.12e-06 -2.38e-09 | BRISK-normalized max 2.39e-04 | <C,X> 1.335386
+L6 neosfbr25 r1: dimacs_check: max |DIMACS| 1.38e-03: 9.13e-07 1.79e-16 0.00e+00 1.38e-03 -6.64e-07 -5.48e-07 | BRISK-normalized max 9.13e-07 | <C,X> 3.45818
+L6 neu1 r1: dimacs_check: max |DIMACS| 2.25e-04: 4.22e-08 2.26e-17 0.00e+00 9.38e-07 -2.25e-04 -2.81e-06 | BRISK-normalized max 2.25e-04 | <C,X> -2.2194
+L6 neu1g r1: dimacs_check: max |DIMACS| 6.09e-04: 1.98e-06 3.48e-16 0.00e+00 6.09e-04 -6.45e-07 4.61e-09 | BRISK-normalized max 6.09e-04 | <C,X> 1.249998
+L6 neu2 r1: dimacs_check: max |DIMACS| 5.66e-03: 4.60e-08 1.51e-18 0.00e+00 5.66e-03 8.49e-07 3.48e-07 | BRISK-normalized max 3.77e-03 | <C,X> -6.040180
+L6 diamond_patch r1: dimacs_check: max |DIMACS| 5.75e-04: 8.75e-05 3.09e-13 0.00e+00 4.70e-08 -5.75e-04 2.83e-08 | BRISK-normalized max 5.75e-04 | <C,X> 1.622147
+L6 neu2c r1: dimacs_check: max |DIMACS| 4.36e+05: 4.36e+05 1.19e-09 0.00e+00 1.49e+05 1.00e+00 -3.04e+03 | BRISK-normalized max 4.85e+04 | <C,X> 2.661420
+L6 neu2g r1: dimacs_check: max |DIMACS| 9.50e-04: 6.62e-06 9.29e-18 0.00e+00 9.50e-04 -2.09e-04 1.14e-07 | BRISK-normalized max 9.50e-04 | <C,X> 3.405596
+L6 neu3 r1: dimacs_check: max |DIMACS| 1.66e-06: 1.56e-06 2.04e-16 0.00e+00 1.66e-06 7.29e-07 4.15e-07 | BRISK-normalized max 1.11e-06 | <C,X> 2.8244613
+L6 neu3g r1: dimacs_check: max |DIMACS| 1.56e-03: 5.40e-05 2.56e-16 0.00e+00 9.82e-06 1.56e-03 1.91e-05 | BRISK-normalized max 1.56e-03 | <C,X> 1.9084290
+L6 neosfbr30e8 r1: dimacs_check: max |DIMACS| 8.86e-04: 8.86e-04 3.53e-16 0.00e+00 4.76e-07 7.82e-05 1.61e-08 | BRISK-normalized max 8.86e-04 | <C,X> 5.6963054
+L5 p_auss2_3.0 r3: dimacs_check: max |DIMACS| 5.13e-06: 5.13e-06 2.36e-12 0.00e+00 7.19e-08 -7.97e-07 -1.46e-09 | BRISK-normalized max 7.97e-07 | <C,X> 8.61837
+L6 rabmo r1: dimacs_check: max |DIMACS| 2.75e-05: 2.75e-05 1.12e-14 0.00e+00 6.20e-06 1.45e-07 9.16e-07 | BRISK-normalized max 1.62e-06 | <C,X> -3.727216
+L6 reimer5 r1: dimacs_check: max |DIMACS| 4.23e-05: 4.23e-05 2.75e-13 0.00e+00 8.21e-06 -8.12e-07 -1.31e-06 | BRISK-normalized max 1.37e-06 | <C,X> -1.5183
+L6 rendl1_2000_1e-6 r1: dimacs_check: max |DIMACS| 7.37e-04: 7.37e-04 4.27e-14 0.00e+00 3.61e-04 -1.43e-07 1.81e-10 | BRISK-normalized max 7.37e-07 | <C,X> -4.90292
+L6 ros_2000 r1: dimacs_check: max |DIMACS| 4.98e-04: 4.14e-06 9.54e-18 0.00e+00 4.98e-04 5.53e-07 -5.48e-06 | BRISK-normalized max 5.48e-06 | <C,X> 2.437203
+L6 rose15 r1: dimacs_check: max |DIMACS| 4.40e-04: 5.03e-07 9.45e-17 0.00e+00 1.36e-05 1.93e-04 -4.40e-04 | BRISK-normalized max 4.40e-04 | <C,X> 1.271628
+L6 sensor_1000 r1: dimacs_check: max |DIMACS| 4.69e-04: 1.66e-06 9.20e-15 0.00e+00 4.69e-04 8.72e-07 2.69e-08 | BRISK-normalized max 8.72e-07 | <C,X> 2.3355834
+L6 shmup4 r1: dimacs_check: max |DIMACS| 1.61e-03: 3.26e-04 7.68e-11 0.00e+00 1.61e-03 1.02e-03 1.02e-03 | BRISK-normalized max 1.02e-03 | <C,X> -7.992113
+L6 biomedP r1: dimacs_check: max |DIMACS| 1.21e-03: 1.21e-03 1.01e-12 0.00e+00 4.26e-06 -3.80e-07 -4.74e-08 | BRISK-normalized max 3.80e-07 | <C,X> 3.36035
+L6 prob_2_4_0 r1: dimacs_check: max |DIMACS| 2.60e-06: 6.53e-08 3.60e-21 0.00e+00 2.60e-06 -7.43e-07 -7.43e-07 | BRISK-normalized max 7.43e-07 | <C,X> 2.01818
+L6 spar060-020-1_LS r1: dimacs_check: max |DIMACS| 6.64e-04: 8.76e-07 2.34e-15 0.00e+00 6.64e-04 1.99e-07 1.70e-08 | BRISK-normalized max 3.06e-06 | <C,X> -1.277999
+L6 prob_2_4_1 r1: dimacs_check: max |DIMACS| 1.41e-05: 8.08e-07 6.16e-21 0.00e+00 1.41e-05 -3.70e-07 -9.02e-08 | BRISK-normalized max 3.70e-07 | <C,X> 3.22581
+L6 G60_mb r1: dimacs_check: max |DIMACS| 8.40e-04: 8.40e-04 1.73e-13 0.00e+00 4.91e-04 5.96e-07 1.32e-06 | BRISK-normalized max 1.32e-06 | <C,X> 1.9281832
+L6 swissroll r1: dimacs_check: max |DIMACS| 1.69e-02: 5.60e-04 4.38e-12 0.00e+00 1.69e-02 -3.09e-03 4.26e-07 | BRISK-normalized max 3.09e-03 | <C,X> -5.67504
+L6 taha1a r1: dimacs_check: max |DIMACS| 7.16e-05: 7.55e-07 7.10e-16 0.00e+00 7.16e-05 2.97e-05 2.98e-05 | BRISK-normalized max 2.98e-05 | <C,X> -9.999030
+L6 taha1b r1: dimacs_check: max |DIMACS| 1.44e-05: 8.81e-07 1.30e-16 0.00e+00 1.63e-06 1.44e-05 -7.92e-08 | BRISK-normalized max 1.44e-05 | <C,X> -7.73273
+L6 theta102 r1: dimacs_check: max |DIMACS| 4.06e-01: 9.08e-07 5.59e-18 0.00e+00 4.06e-01 -1.48e-07 -2.51e-09 | BRISK-normalized max 3.25e-06 | <C,X> -3.8390
+L6 theta12 r1: dimacs_check: max |DIMACS| 2.06e-01: 9.90e-07 1.51e-17 0.00e+00 2.06e-01 3.08e-07 -2.76e-11 | BRISK-normalized max 1.15e-06 | <C,X> -9.28015
+L6 taha1c r1: dimacs_check: max |DIMACS| 7.42e-05: 2.49e-05 1.79e-15 0.00e+00 3.09e-05 7.42e-05 6.58e-05 | BRISK-normalized max 7.42e-05 | <C,X> -9.998137
+L6 theta123 r1: dimacs_check: max |DIMACS| 3.42e-01: 9.66e-07 3.19e-18 0.00e+00 3.42e-01 8.15e-07 -2.21e-10 | BRISK-normalized max 1.90e-06 | <C,X> -2.46685
+L6 trto4 r1: dimacs_check: max |DIMACS| 6.64e-03: 4.26e-04 4.55e-11 0.00e+00 6.64e-03 2.90e-07 7.76e-10 | BRISK-normalized max 3.79e-03 | <C,X> -1.276579
+L6 tiger_texture r1: dimacs_check: max |DIMACS| 2.43e-04: 9.13e-05 1.19e-13 0.00e+00 9.63e-08 -2.43e-04 -4.64e-08 | BRISK-normalized max 2.43e-04 | <C,X> 3.44014
+L6 trto5 r1: dimacs_check: max |DIMACS| 1.14e-02: 1.19e-04 1.15e-10 0.00e+00 1.14e-02 -1.41e-07 1.13e-08 | BRISK-normalized max 6.51e-03 | <C,X> -1.28000
+L6 vibra4 r1: dimacs_check: max |DIMACS| 6.50e-04: 7.07e-05 2.91e-11 0.00e+00 6.50e-04 -3.65e-07 -2.32e-07 | BRISK-normalized max 3.71e-04 | <C,X> -1.6561
+L6 1zc.1024 r2: dimacs_check: max |DIMACS| 6.37e-01: 9.99e-07 2.07e-17 0.00e+00 6.37e-01 -8.03e-07 -1.03e-06 | BRISK-normalized max 1.21e-06 | <C,X> -1.2861
+L6 G60mc r1: dimacs_check: max |DIMACS| 8.60e-04: 8.60e-04 1.84e-13 0.00e+00 4.56e-04 7.79e-07 3.39e-07 | BRISK-normalized max 7.79e-07 | <C,X> 1.9281784
+L6 vibra5 r1: dimacs_check: max |DIMACS| 4.54e-04: 4.34e-04 1.14e-10 0.00e+00 4.54e-04 -4.78e-07 5.14e-07 | BRISK-normalized max 2.59e-04 | <C,X> -1.65903
+L6 yalsdp r1: dimacs_check: max |DIMACS| 3.23e-08: 5.75e-09 1.22e-16 0.00e+00 0.00e+00 2.87e-08 3.23e-08 | BRISK-normalized max 3.23e-08 | <C,X> -1.792126
+L6 BH2_2A1_STO-6GN7r14g1T2 r2: dimacs_check: max |DIMACS| 5.99e-05: 9.01e-07 5.48e-16 0.00e+00 5.99e-05 -5.52e-07 -7.82e-07 | BRISK-normalized max 2.26e-06 | <C,X> 3.04324
+L6 Bex2_1_5 r2: dimacs_check: max |DIMACS| 2.81e-03: 5.51e-10 6.34e-16 0.00e+00 2.81e-03 -1.14e-05 -1.14e-05 | BRISK-normalized max 1.14e-05 | <C,X> 2.97794
+L6 torusg3-15 r1: dimacs_check: max |DIMACS| 1.68e-04: 1.68e-04 1.24e-13 0.00e+00 4.27e-09 -3.78e-07 -4.45e-11 | BRISK-normalized max 3.78e-07 | <C,X> -3.1345
+L6 shmup5 r1: dimacs_check: max |DIMACS| 7.87e-02: 6.90e-04 9.51e-10 0.00e+00 7.87e-02 -8.96e-07 -1.47e-07 | BRISK-normalized max 4.59e-05 | <C,X> -2.3858
+L6 G40_mb r2: dimacs_check: max |DIMACS| 1.22e-02: 1.22e-02 7.99e-14 0.00e+00 5.13e-05 -3.32e-07 -6.54e-10 | BRISK-normalized max 1.22e-05 | <C,X> -2.8643
+L6 G48mc r2: dimacs_check: max |DIMACS| 4.09e-04: 4.09e-04 8.62e-13 0.00e+00 0.00e+00 6.89e-07 6.67e-07 | BRISK-normalized max 6.89e-07 | <C,X> -1.199999
+L6 G48_mb r2: dimacs_check: max |DIMACS| 8.52e-07: 1.87e-07 3.78e-13 0.00e+00 8.52e-07 -1.75e-07 -1.75e-07 | BRISK-normalized max 1.75e-07 | <C,X> 8.21830
+L6 chs_5000 r2: dimacs_check: max |DIMACS| 1.08e-03: 6.63e-07 1.05e-16 0.00e+00 1.08e-03 2.01e-05 2.00e-05 | BRISK-normalized max 2.01e-05 | <C,X> 1.5109666
+L6 ice_2.0 r1: dimacs_check: max |DIMACS| 2.24e-06: 5.26e-07 2.40e-12 0.00e+00 2.24e-06 -2.33e-07 -9.57e-11 | BRISK-normalized max 2.33e-07 | <C,X> 6.80886
+L6 cnhil10 r2: dimacs_check: max |DIMACS| 3.17e-03: 5.64e-05 2.26e-16 0.00e+00 2.90e-03 3.17e-03 1.95e-06 | BRISK-normalized max 3.17e-03 | <C,X> 0.0000000
+L6 cphil12 r2: dimacs_check: max |DIMACS| 1.02e-06: 3.10e-09 2.98e-16 0.00e+00 1.02e-06 -1.10e-08 -1.10e-08 | BRISK-normalized max 1.02e-06 | <C,X> 0.00000
+L6 checker_1.5 r2: dimacs_check: max |DIMACS| 7.45e-07: 7.45e-07 7.95e-13 0.00e+00 5.84e-08 -1.31e-08 -2.97e-10 | BRISK-normalized max 1.31e-08 | <C,X> 3.30401
+L6 hamming_8_3_4 r2: dimacs_check: max |DIMACS| 8.37e-04: 9.70e-07 1.22e-17 0.00e+00 8.37e-04 -9.55e-08 1.32e-08 | BRISK-normalized max 9.70e-07 | <C,X> -2.56000
+L6 hamming_9_5_6 r2: dimacs_check: max |DIMACS| 1.75e-04: 9.34e-07 2.27e-17 0.00e+00 1.75e-04 -3.85e-07 -4.70e-08 | BRISK-normalized max 9.34e-07 | <C,X> -8.5333
+L6 hand r2: dimacs_check: max |DIMACS| 1.70e-04: 1.70e-04 1.96e-13 0.00e+00 6.85e-06 -5.30e-08 -3.02e-11 | BRISK-normalized max 2.61e-07 | <C,X> -2.4747
+L6 G55mc r2: dimacs_check: max |DIMACS| 4.20e-04: 4.20e-04 1.18e-13 0.00e+00 3.40e-04 -6.39e-07 -1.33e-09 | BRISK-normalized max 6.39e-07 | <C,X> -2.2078
+L6 G59mc r2: dimacs_check: max |DIMACS| 2.78e-04: 4.10e-05 1.07e-13 0.00e+00 2.78e-04 -5.60e-11 -2.58e-08 | BRISK-normalized max 1.12e-07 | <C,X> -1.4624
+L6 ros_2000 r2: dimacs_check: max |DIMACS| 3.26e-03: 3.63e-07 1.94e-17 0.00e+00 3.26e-03 -9.39e-07 2.92e-07 | BRISK-normalized max 3.26e-06 | <C,X> 2.437161
+L6 theta102 r2: dimacs_check: max |DIMACS| 3.24e-01: 9.72e-07 4.42e-18 0.00e+00 3.24e-01 -1.48e-07 -2.18e-09 | BRISK-normalized max 2.60e-06 | <C,X> -3.8390
+L6 theta12 r2: dimacs_check: max |DIMACS| 2.00e-01: 9.63e-07 1.16e-17 0.00e+00 2.00e-01 3.11e-07 -3.18e-11 | BRISK-normalized max 1.11e-06 | <C,X> -9.28015
+L6 torusg3-15 r2: dimacs_check: max |DIMACS| 1.99e-04: 1.99e-04 1.20e-13 0.00e+00 1.73e-07 -3.94e-07 5.06e-10 | BRISK-normalized max 3.94e-07 | <C,X> -3.13457
+L6 1zc.1024 r3: dimacs_check: max |DIMACS| 7.05e-01: 9.90e-07 2.65e-17 0.00e+00 7.05e-01 1.61e-07 -1.20e-08 | BRISK-normalized max 1.34e-06 | <C,X> -1.28607
+L6 BH2_2A1_STO-6GN7r14g1T2 r3: dimacs_check: max |DIMACS| 5.72e-05: 5.71e-06 6.12e-16 0.00e+00 5.72e-05 5.90e-07 2.90e-06 | BRISK-normalized max 2.90e-06 | <C,X> 3.0433207
+L6 Bex2_1_5 r3: dimacs_check: max |DIMACS| 3.94e-05: 5.91e-07 1.06e-16 0.00e+00 3.94e-05 -1.08e-06 9.78e-07 | BRISK-normalized max 1.08e-06 | <C,X> 2.977926
+L6 G40_mb r3: dimacs_check: max |DIMACS| 1.22e-02: 1.22e-02 9.34e-14 0.00e+00 5.97e-05 -3.35e-07 -9.26e-10 | BRISK-normalized max 1.22e-05 | <C,X> -2.8643
+L6 prob_2_4_0 r2: dimacs_check: max |DIMACS| 1.72e-06: 3.22e-08 3.52e-21 0.00e+00 1.72e-06 4.65e-07 4.61e-07 | BRISK-normalized max 4.65e-07 | <C,X> 2.0181807
+L6 prob_2_4_1 r2: dimacs_check: max |DIMACS| 7.32e-06: 1.13e-08 6.15e-21 0.00e+00 7.32e-06 9.53e-07 9.51e-07 | BRISK-normalized max 9.53e-07 | <C,X> 3.2258153
+L6 G48mc r3: dimacs_check: max |DIMACS| 5.49e-04: 5.49e-04 8.10e-13 0.00e+00 0.00e+00 2.68e-07 9.03e-07 | BRISK-normalized max 9.03e-07 | <C,X> -1.200001
+L6 G48_mb r3: dimacs_check: max |DIMACS| 8.56e-07: 6.95e-07 3.28e-13 0.00e+00 8.56e-07 -1.19e-07 -1.19e-07 | BRISK-normalized max 1.19e-07 | <C,X> 8.21819
+L6 p_auss2_3.0 r1: dimacs_check: max |DIMACS| 8.65e-07: 8.65e-07 2.41e-12 0.00e+00 3.56e-07 -1.35e-07 -2.25e-10 | BRISK-normalized max 1.35e-07 | <C,X> 8.61820
+L6 G55mc r3: dimacs_check: max |DIMACS| 2.80e-04: 9.70e-07 1.26e-13 0.00e+00 2.80e-04 2.29e-11 -3.73e-10 | BRISK-normalized max 9.53e-08 | <C,X> -2.20788
+L6 G59mc r3: dimacs_check: max |DIMACS| 2.79e-04: 1.14e-04 1.16e-13 0.00e+00 2.79e-04 -6.75e-07 -1.59e-07 | BRISK-normalized max 6.75e-07 | <C,X> -1.4624
+L6 chs_5000 r3: dimacs_check: max |DIMACS| 7.78e-04: 3.60e-06 8.62e-17 0.00e+00 7.78e-04 8.88e-07 8.54e-07 | BRISK-normalized max 8.88e-07 | <C,X> 2.1792970
+L6 cnhil10 r3: dimacs_check: max |DIMACS| 1.84e-05: 3.32e-06 2.78e-16 0.00e+00 1.84e-05 2.94e-06 -1.65e-08 | BRISK-normalized max 1.84e-05 | <C,X> 0.000000
+L6 cphil12 r3: dimacs_check: max |DIMACS| 2.44e-06: 1.09e-08 2.52e-16 0.00e+00 2.44e-06 -2.40e-07 -2.40e-07 | BRISK-normalized max 2.44e-06 | <C,X> 0.00000
+L6 checker_1.5 r3: dimacs_check: max |DIMACS| 7.10e-07: 7.10e-07 6.57e-13 0.00e+00 1.11e-07 -1.23e-08 -2.08e-10 | BRISK-normalized max 1.23e-08 | <C,X> 3.30433
+L6 hamming_8_3_4 r3: dimacs_check: max |DIMACS| 3.30e-03: 8.71e-07 6.67e-18 0.00e+00 3.30e-03 1.53e-07 -7.90e-09 | BRISK-normalized max 8.71e-07 | <C,X> -2.55999
+L6 hamming_9_5_6 r3: dimacs_check: max |DIMACS| 1.75e-04: 6.18e-07 3.08e-17 0.00e+00 1.75e-04 7.58e-08 -4.10e-09 | BRISK-normalized max 6.18e-07 | <C,X> -8.53333
+L6 hand r3: dimacs_check: max |DIMACS| 1.70e-04: 1.70e-04 2.94e-13 0.00e+00 6.35e-06 -5.30e-08 -3.02e-11 | BRISK-normalized max 2.61e-07 | <C,X> -2.4747
+L6 ice_2.0 r2: dimacs_check: max |DIMACS| 2.22e-06: 4.83e-07 2.19e-12 0.00e+00 2.22e-06 -2.14e-07 -1.14e-10 | BRISK-normalized max 2.14e-07 | <C,X> 6.80864
+L6 G60mc r2: dimacs_check: max |DIMACS| 1.79e-03: 1.79e-03 1.86e-13 0.00e+00 5.34e-04 1.74e-07 -8.14e-08 | BRISK-normalized max 5.11e-07 | <C,X> 1.928225
+L6 G60_mb r2: dimacs_check: max |DIMACS| 2.12e-03: 2.12e-03 1.50e-13 0.00e+00 5.24e-04 2.18e-07 -4.66e-07 | BRISK-normalized max 6.05e-07 | <C,X> 1.928217
+L6 ros_2000 r3: dimacs_check: max |DIMACS| 1.52e-06: 8.08e-07 9.83e-18 0.00e+00 8.30e-07 -1.52e-06 -4.46e-08 | BRISK-normalized max 1.52e-06 | <C,X> 2.43716
+L6 theta102 r3: dimacs_check: max |DIMACS| 1.75e-02: 9.35e-07 7.08e-18 0.00e+00 1.75e-02 1.12e-07 2.19e-10 | BRISK-normalized max 9.35e-07 | <C,X> -3.839053
+L6 theta12 r3: dimacs_check: max |DIMACS| 2.31e+00: 9.80e-07 2.32e-17 0.00e+00 2.31e+00 -8.30e-07 -1.89e-06 | BRISK-normalized max 1.28e-05 | <C,X> -9.2784
+L6 torusg3-15 r3: dimacs_check: max |DIMACS| 2.54e-04: 2.54e-04 1.19e-13 0.00e+00 1.07e-07 -4.09e-07 6.09e-10 | BRISK-normalized max 4.09e-07 | <C,X> -3.13457
+L8 1dc.1024 r1: dimacs_check: max |DIMACS| 1.92e-01: 1.32e-06 1.67e-17 0.00e+00 1.92e-01 -3.30e-06 -1.83e-07 | BRISK-normalized max 3.30e-06 | <C,X> -9.5980
+L6 p_auss2_3.0 r2: dimacs_check: max |DIMACS| 4.45e-07: 4.45e-07 1.93e-12 0.00e+00 4.35e-08 -7.46e-08 -5.49e-09 | BRISK-normalized max 7.46e-08 | <C,X> 8.61843
+L8 1et.2048 r1: dimacs_check: max |DIMACS| 5.12e-01: 1.65e-04 5.66e-17 0.00e+00 5.12e-01 -3.62e-04 8.17e-06 | BRISK-normalized max 3.62e-04 | <C,X> -3.42287
+L8 1tc.2048 r1: dimacs_check: max |DIMACS| 2.53e-01: 5.64e-05 4.68e-17 0.00e+00 2.53e-01 -1.21e-05 -2.96e-06 | BRISK-normalized max 5.64e-05 | <C,X> -3.7465
+L8 1zc.1024 r1: dimacs_check: max |DIMACS| 4.33e-02: 2.17e-07 1.02e-17 0.00e+00 4.33e-02 -5.18e-08 -2.55e-08 | BRISK-normalized max 2.17e-07 | <C,X> -1.2866
+L8 BH2_2A1_STO-6GN7r14g1T2 r1: dimacs_check: max |DIMACS| 9.21e-04: 5.11e-06 7.27e-16 0.00e+00 9.21e-04 8.15e-05 8.05e-05 | BRISK-normalized max 8.15e-05 | <C,X> 3.0434655
+L8 Bex2_1_5 r1: dimacs_check: max |DIMACS| 1.41e-06: 2.43e-08 9.66e-17 0.00e+00 1.41e-06 -3.90e-09 -8.21e-09 | BRISK-normalized max 9.20e-09 | <C,X> 2.97794
+L8 AlH_1-Sigma+_STO-6GN14r20g1T2_5 r1: dimacs_check: max |DIMACS| 2.40e-05: 7.14e-12 2.18e-16 0.00e+00 2.40e-05 1.07e-05 1.07e-05 | BRISK-normalized max 1.07e-05 | <C,X> 2.4569714
+L8 Bst_jcbpaf2 r1: dimacs_check: max |DIMACS| 1.39e-06: 9.55e-09 4.09e-16 0.00e+00 1.39e-06 2.07e-08 -1.49e-08 | BRISK-normalized max 2.07e-08 | <C,X> 7.948563
+L8 CH2_1A1_STO-6GN8r14g1T2 r1: dimacs_check: max |DIMACS| 7.07e-05: 1.76e-11 6.86e-16 0.00e+00 7.07e-05 1.38e-05 1.38e-05 | BRISK-normalized max 1.38e-05 | <C,X> 4.4859756
+L6 prob_2_4_0 r3: dimacs_check: max |DIMACS| 5.45e-06: 1.32e-08 2.95e-21 0.00e+00 5.45e-06 3.08e-07 3.07e-07 | BRISK-normalized max 3.08e-07 | <C,X> 2.0181807
+L6 prob_2_4_1 r3: dimacs_check: max |DIMACS| 6.39e-06: 8.13e-08 5.66e-21 0.00e+00 6.39e-06 -2.23e-06 -2.19e-06 | BRISK-normalized max 2.23e-06 | <C,X> 3.22581
+L8 G40_mb r1: dimacs_check: max |DIMACS| 4.58e-06: 4.58e-06 8.79e-14 0.00e+00 5.97e-07 -8.19e-09 -1.68e-09 | BRISK-normalized max 8.19e-09 | <C,X> -2.8643
+L8 G48mc r1: dimacs_check: max |DIMACS| 5.65e-08: 1.56e-09 7.77e-13 0.00e+00 5.65e-08 -3.69e-11 -3.60e-11 | BRISK-normalized max 3.69e-11 | <C,X> -1.1999
+L8 G48_mb r1: dimacs_check: max |DIMACS| 6.01e-08: 6.01e-08 3.13e-13 0.00e+00 3.25e-08 -4.89e-11 -4.58e-11 | BRISK-normalized max 4.89e-11 | <C,X> 8.21715
+L8 G55mc r1: dimacs_check: max |DIMACS| 2.17e-04: 1.62e-09 1.12e-13 0.00e+00 2.17e-04 3.11e-13 -9.46e-14 | BRISK-normalized max 7.38e-08 | <C,X> -2.20788
+L8 H3O+_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 1.54e-05: 9.71e-13 3.10e-16 0.00e+00 1.50e-05 1.54e-05 1.54e-05 | BRISK-normalized max 1.54e-05 | <C,X> 9.0112714
+L6 G60mc r3: dimacs_check: max |DIMACS| 8.49e-04: 8.49e-04 1.60e-13 0.00e+00 4.61e-04 -2.05e-07 3.75e-07 | BRISK-normalized max 3.75e-07 | <C,X> 1.928172
+L8 G59mc r1: dimacs_check: max |DIMACS| 2.79e-04: 3.54e-09 1.24e-13 0.00e+00 2.79e-04 -3.11e-11 -2.64e-11 | BRISK-normalized max 1.12e-07 | <C,X> -1.4624
+L8 NH2-.1A1.STO6G.r14 r1: dimacs_check: max |DIMACS| 1.58e-05: 2.03e-11 2.42e-17 0.00e+00 1.58e-05 1.56e-06 1.56e-06 | BRISK-normalized max 1.56e-06 | <C,X> 6.2708173
+L8 NH3_1-A1_STO-6GN10r16g1T2_5 r1: dimacs_check: max |DIMACS| 3.75e-05: 6.69e-12 6.28e-16 0.00e+00 3.75e-05 2.70e-05 2.70e-05 | BRISK-normalized max 2.70e-05 | <C,X> 6.7934261
+L8 biggs r1: dimacs_check: max |DIMACS| 2.40e+03: 1.72e+03 3.19e-12 0.00e+00 2.40e+03 -1.00e+00 -8.69e-01 | BRISK-normalized max 2.20e+02 | <C,X> -1.0914
+L8 NH4+.1A1.STO6GN.r18 r1: dimacs_check: max |DIMACS| 1.68e-05: 5.50e-12 3.89e-17 0.00e+00 1.68e-05 -2.22e-06 -2.22e-06 | BRISK-normalized max 2.22e-06 | <C,X> 7.27812
+L6 G60_mb r3: dimacs_check: max |DIMACS| 8.97e-04: 8.97e-04 1.62e-13 0.00e+00 4.83e-04 6.69e-07 1.39e-06 | BRISK-normalized max 1.39e-06 | <C,X> 1.9281793
+L8 broyden25 r1: dimacs_check: max |DIMACS| 1.03e-02: 1.16e-04 1.34e-17 0.00e+00 3.32e-07 -1.03e-02 -2.97e-10 | BRISK-normalized max 1.03e-02 | <C,X> 3.47931
+L8 cancer_100 r1: dimacs_check: max |DIMACS| 5.90e-04: 1.71e-06 5.70e-14 0.00e+00 5.90e-04 2.74e-09 1.95e-06 | BRISK-normalized max 1.95e-06 | <C,X> -2.762351
+L8 buck5 r1: dimacs_check: max |DIMACS| 2.51e-02: 2.51e-02 1.47e-11 0.00e+00 5.55e-04 -1.96e-04 1.98e-07 | BRISK-normalized max 3.17e-04 | <C,X> -4.36642
+L8 chs_5000 r1: dimacs_check: max |DIMACS| 6.74e-06: 7.47e-09 7.62e-17 0.00e+00 6.74e-06 4.49e-08 4.49e-08 | BRISK-normalized max 4.49e-08 | <C,X> 2.4132931
+L8 cnhil10 r1: dimacs_check: max |DIMACS| 5.22e-02: 1.93e-04 1.81e-16 0.00e+00 7.94e-04 5.22e-02 -1.70e-05 | BRISK-normalized max 5.22e-02 | <C,X> 0.000000
+L8 cphil12 r1: dimacs_check: max |DIMACS| 3.26e-09: 1.58e-11 2.69e-16 0.00e+00 2.64e-09 3.26e-09 3.26e-09 | BRISK-normalized max 3.26e-09 | <C,X> 0.0000000
+L8 e_moment_quadknap_17_100_0.5_2_2 r1: dimacs_check: max |DIMACS| 7.87e-04: 1.68e-09 1.63e-16 0.00e+00 3.18e-04 -7.87e-04 -7.87e-04 | BRISK-normalized max 7.87e-04 | <C,X> 5.03329
+L8 e_moment_stable_17_0.5_2_2 r1: dimacs_check: max |DIMACS| 6.27e-07: 7.61e-09 4.08e-16 0.00e+00 6.27e-07 -2.11e-07 -2.10e-07 | BRISK-normalized max 3.13e-07 | <C,X> -1.9843
+L8 fap09 r1: dimacs_check: max |DIMACS| 3.00e-05: 1.06e-07 5.30e-16 0.00e+00 3.00e-05 2.44e-09 7.22e-07 | BRISK-normalized max 7.22e-07 | <C,X> 1.0797788
+L8 checker_1.5 r1: dimacs_check: max |DIMACS| 6.19e-08: 5.47e-09 5.74e-13 0.00e+00 6.19e-08 -4.60e-11 -1.38e-10 | BRISK-normalized max 3.36e-09 | <C,X> 3.30402
+L6 ice_2.0 r3: dimacs_check: max |DIMACS| 2.24e-06: 5.54e-07 2.67e-12 0.00e+00 2.24e-06 -2.46e-07 -1.68e-10 | BRISK-normalized max 2.46e-07 | <C,X> 6.80890
+L8 hamming_8_3_4 r1: dimacs_check: max |DIMACS| 3.89e-04: 7.38e-09 1.02e-17 0.00e+00 3.89e-04 7.12e-10 -2.25e-10 | BRISK-normalized max 2.34e-08 | <C,X> -2.55999
+L8 hamming_9_5_6 r1: dimacs_check: max |DIMACS| 1.01e-06: 3.54e-09 3.86e-17 0.00e+00 1.01e-06 7.97e-10 1.63e-11 | BRISK-normalized max 3.54e-09 | <C,X> -8.533333
+L8 hand r1: dimacs_check: max |DIMACS| 3.63e-02: 3.63e-02 1.61e-13 0.00e+00 2.25e-07 -7.94e-07 4.89e-16 | BRISK-normalized max 5.59e-05 | <C,X> -2.47478
+L8 foot r1: dimacs_check: max |DIMACS| 9.76e-04: 9.76e-04 3.38e-13 0.00e+00 1.32e-11 -1.77e-06 -1.97e-15 | BRISK-normalized max 1.77e-06 | <C,X> -5.8530
+L8 inc_1200 r1: dimacs_check: max |DIMACS| 9.74e-01: 3.29e-06 2.19e-12 0.00e+00 9.74e-01 -1.14e-05 -1.33e-07 | BRISK-normalized max 3.76e-04 | <C,X> -1.1574
+L8 mater-6 r1: dimacs_check: max |DIMACS| 1.23e-02: 1.24e-05 9.12e-17 0.00e+00 1.23e-02 -1.02e-05 -6.98e-08 | BRISK-normalized max 1.23e-02 | <C,X> 1.33534
+L8 neosfbr25 r1: dimacs_check: max |DIMACS| 1.41e-04: 1.41e-04 1.93e-16 0.00e+00 2.91e-07 1.86e-05 -1.32e-09 | BRISK-normalized max 1.41e-04 | <C,X> 3.453733
+L8 neu1 r1: dimacs_check: max |DIMACS| 5.93e-04: 1.92e-09 3.65e-17 0.00e+00 5.93e-04 8.79e-06 7.99e-06 | BRISK-normalized max 3.96e-04 | <C,X> 7.4605954
+L8 diamond_patch r1: dimacs_check: max |DIMACS| 3.91e-04: 3.93e-05 3.24e-13 0.00e+00 8.81e-09 -3.91e-04 5.63e-09 | BRISK-normalized max 3.91e-04 | <C,X> 1.623435
+L8 neu1g r1: dimacs_check: max |DIMACS| 1.21e-05: 5.98e-09 2.15e-16 0.00e+00 1.21e-05 -6.70e-09 -5.06e-09 | BRISK-normalized max 1.21e-05 | <C,X> 1.24999
+L8 neu2 r1: dimacs_check: max |DIMACS| 2.86e-06: 3.21e-09 1.59e-18 0.00e+00 8.63e-07 -2.86e-06 -2.32e-09 | BRISK-normalized max 2.86e-06 | <C,X> -6.0402
+L8 neu2g r1: dimacs_check: max |DIMACS| 2.22e-04: 6.63e-06 7.45e-17 0.00e+00 1.35e-04 -2.22e-04 2.88e-09 | BRISK-normalized max 2.22e-04 | <C,X> 3.405508
+L8 neu2c r1: dimacs_check: max |DIMACS| 3.77e+05: 3.77e+05 4.40e-09 0.00e+00 9.96e+04 1.00e+00 -2.61e+03 | BRISK-normalized max 3.78e+04 | <C,X> 2.578533
+L8 neu3 r1: dimacs_check: max |DIMACS| 1.65e-05: 1.58e-07 2.19e-16 0.00e+00 1.65e-05 8.16e-07 9.68e-08 | BRISK-normalized max 1.10e-05 | <C,X> 2.0444577
+L8 neu3g r1: dimacs_check: max |DIMACS| 8.35e-06: 7.54e-07 4.08e-16 0.00e+00 4.15e-07 8.35e-06 7.15e-07 | BRISK-normalized max 8.35e-06 | <C,X> 8.6674179
+L8 neosfbr30e8 r1: dimacs_check: max |DIMACS| 7.85e-04: 7.85e-04 2.08e-16 0.00e+00 3.23e-07 8.61e-05 4.35e-09 | BRISK-normalized max 7.85e-04 | <C,X> 5.6964002
+L6 p_auss2_3.0 r3: dimacs_check: max |DIMACS| 5.74e-07: 5.74e-07 2.25e-12 0.00e+00 1.95e-08 -8.92e-08 -1.47e-10 | BRISK-normalized max 8.92e-08 | <C,X> 8.61836
+L8 rabmo r1: dimacs_check: max |DIMACS| 6.42e-07: 6.42e-07 9.60e-15 0.00e+00 3.12e-07 6.95e-09 -1.31e-09 | BRISK-normalized max 8.13e-08 | <C,X> -3.72725
+L8 reimer5 r1: dimacs_check: max |DIMACS| 4.59e-06: 3.61e-06 2.29e-13 0.00e+00 4.59e-06 -1.48e-06 -1.50e-06 | BRISK-normalized max 1.50e-06 | <C,X> -1.5183
+L8 rendl1_2000_1e-6 r1: dimacs_check: max |DIMACS| 1.64e-04: 1.64e-04 5.39e-14 0.00e+00 3.00e-10 -6.74e-08 -3.68e-12 | BRISK-normalized max 1.63e-07 | <C,X> -4.9029
+L8 ros_2000 r1: dimacs_check: max |DIMACS| 1.02e-05: 1.25e-09 1.01e-17 0.00e+00 1.02e-05 4.68e-08 4.40e-08 | BRISK-normalized max 4.68e-08 | <C,X> 2.4371688
+L8 prob_2_4_0 r1: dimacs_check: max |DIMACS| 1.28e-05: 6.37e-09 3.71e-21 0.00e+00 1.28e-05 -8.03e-06 -8.04e-06 | BRISK-normalized max 8.04e-06 | <C,X> 2.01818
+L8 rose15 r1: dimacs_check: max |DIMACS| 4.42e-02: 5.78e-08 1.96e-16 0.00e+00 4.42e-02 -1.63e-03 -1.55e-03 | BRISK-normalized max 2.94e-02 | <C,X> -8.6074
+L8 sensor_1000 r1: dimacs_check: max |DIMACS| 4.69e-04: 1.05e-07 7.31e-15 0.00e+00 4.69e-04 -2.07e-09 -4.98e-10 | BRISK-normalized max 1.69e-07 | <C,X> 2.33557
+L8 G60_mb r1: dimacs_check: max |DIMACS| 4.51e-04: 4.09e-04 1.73e-13 0.00e+00 4.51e-04 -6.06e-08 -1.98e-13 | BRISK-normalized max 1.18e-07 | <C,X> 1.92817
+L8 shmup4 r1: dimacs_check: max |DIMACS| 2.34e-07: 7.76e-08 7.25e-11 0.00e+00 2.34e-07 -4.78e-10 -1.37e-09 | BRISK-normalized max 1.37e-09 | <C,X> -7.9925
+L8 spar060-020-1_LS r1: dimacs_check: max |DIMACS| 4.93e-04: 9.17e-09 2.74e-15 0.00e+00 4.93e-04 -2.01e-09 -2.20e-09 | BRISK-normalized max 2.28e-06 | <C,X> -1.2779
+L8 prob_2_4_1 r1: dimacs_check: max |DIMACS| 4.15e-06: 6.87e-09 4.75e-21 0.00e+00 4.15e-06 2.79e-06 2.78e-06 | BRISK-normalized max 2.79e-06 | <C,X> 3.2258153
+L8 biomedP r1: dimacs_check: max |DIMACS| 6.49e-06: 4.50e-08 1.06e-12 0.00e+00 6.49e-06 -2.19e-09 -1.22e-10 | BRISK-normalized max 2.25e-09 | <C,X> 3.36024
+L8 taha1b r1: dimacs_check: max |DIMACS| 8.60e-07: 3.55e-08 1.34e-16 0.00e+00 8.60e-07 -7.89e-07 -5.85e-07 | BRISK-normalized max 7.89e-07 | <C,X> -7.7331
+L8 taha1a r1: dimacs_check: max |DIMACS| 5.13e-05: 3.69e-07 8.42e-16 0.00e+00 5.13e-05 2.10e-05 2.10e-05 | BRISK-normalized max 2.10e-05 | <C,X> -9.999405
+L8 swissroll r1: dimacs_check: max |DIMACS| 2.36e-02: 5.57e-04 1.64e-12 0.00e+00 2.36e-02 -3.10e-03 -3.72e-07 | BRISK-normalized max 3.10e-03 | <C,X> -5.6752
+L8 theta102 r1: dimacs_check: max |DIMACS| 2.71e-03: 8.32e-09 5.58e-18 0.00e+00 2.71e-03 -1.43e-09 -4.03e-12 | BRISK-normalized max 2.17e-08 | <C,X> -3.8390
+L8 taha1c r1: dimacs_check: max |DIMACS| 2.57e-04: 8.08e-05 2.09e-15 0.00e+00 5.40e-05 2.57e-04 2.25e-04 | BRISK-normalized max 2.57e-04 | <C,X> -9.993589
+L8 theta12 r1: dimacs_check: max |DIMACS| 1.02e-01: 8.71e-08 2.20e-17 0.00e+00 1.02e-01 2.86e-08 -1.41e-08 | BRISK-normalized max 5.66e-07 | <C,X> -9.28016
+L8 theta123 r1: dimacs_check: max |DIMACS| 1.92e-01: 9.77e-09 3.03e-18 0.00e+00 1.92e-01 3.56e-09 -6.51e-13 | BRISK-normalized max 1.07e-06 | <C,X> -2.46686
+L8 trto4 r1: dimacs_check: max |DIMACS| 2.97e-03: 1.58e-06 4.37e-11 0.00e+00 2.97e-03 -4.07e-09 -1.69e-09 | BRISK-normalized max 1.70e-03 | <C,X> -1.2765
+L8 G60mc r1: dimacs_check: max |DIMACS| 4.51e-04: 6.59e-06 1.68e-13 0.00e+00 4.51e-04 -7.69e-09 -1.85e-14 | BRISK-normalized max 1.18e-07 | <C,X> 1.92817
+L8 tiger_texture r1: dimacs_check: max |DIMACS| 2.44e-04: 9.11e-05 1.35e-13 0.00e+00 5.50e-07 -2.44e-04 -2.45e-09 | BRISK-normalized max 2.44e-04 | <C,X> 3.44013
+L8 trto5 r1: dimacs_check: max |DIMACS| 8.15e-03: 1.55e-06 1.05e-10 0.00e+00 8.15e-03 -2.84e-09 8.48e-10 | BRISK-normalized max 4.65e-03 | <C,X> -1.28000
+L8 vibra4 r1: dimacs_check: max |DIMACS| 5.04e-04: 1.98e-07 3.52e-11 0.00e+00 5.04e-04 -9.41e-09 -1.22e-08 | BRISK-normalized max 2.88e-04 | <C,X> -1.6561
+L8 yalsdp r1: dimacs_check: max |DIMACS| 2.76e-08: 3.24e-10 2.74e-16 0.00e+00 2.19e-08 -2.74e-08 -2.76e-08 | BRISK-normalized max 2.76e-08 | <C,X> -1.7921
+L8 vibra5 r1: dimacs_check: max |DIMACS| 2.81e-04: 7.62e-07 1.15e-10 0.00e+00 2.81e-04 2.66e-07 2.71e-07 | BRISK-normalized max 1.60e-04 | <C,X> -1.659027
+L8 G40_mb r2: dimacs_check: max |DIMACS| 2.78e-06: 2.78e-06 6.13e-14 0.00e+00 5.22e-10 -5.06e-09 2.38e-13 | BRISK-normalized max 5.06e-09 | <C,X> -2.86432
+L8 torusg3-15 r1: dimacs_check: max |DIMACS| 6.61e-08: 6.61e-08 1.16e-13 0.00e+00 1.11e-11 -7.55e-11 1.22e-17 | BRISK-normalized max 7.55e-11 | <C,X> -3.13456
+L8 G48mc r2: dimacs_check: max |DIMACS| 3.37e-07: 5.48e-10 7.83e-13 0.00e+00 3.37e-07 -7.32e-11 -7.13e-11 | BRISK-normalized max 8.43e-11 | <C,X> -1.1999
+L8 shmup5 r1: dimacs_check: max |DIMACS| 1.12e-06: 9.23e-08 1.02e-09 0.00e+00 1.12e-06 -4.48e-08 -4.49e-08 | BRISK-normalized max 4.49e-08 | <C,X> -2.3858
+L8 chs_5000 r2: dimacs_check: max |DIMACS| 3.87e-06: 1.46e-08 9.28e-17 0.00e+00 3.87e-06 -3.29e-09 -3.30e-09 | BRISK-normalized max 3.30e-09 | <C,X> 2.38173
+L8 cphil12 r2: dimacs_check: max |DIMACS| 6.14e-09: 5.14e-12 2.45e-16 0.00e+00 6.14e-09 -1.88e-09 -1.88e-09 | BRISK-normalized max 6.14e-09 | <C,X> 0.00000
+L8 G48_mb r2: dimacs_check: max |DIMACS| 4.55e-08: 4.55e-08 3.12e-13 0.00e+00 3.65e-08 1.17e-10 1.18e-10 | BRISK-normalized max 1.18e-10 | <C,X> 8.2171570
+L8 hamming_8_3_4 r2: dimacs_check: max |DIMACS| 1.33e-04: 5.21e-09 9.06e-18 0.00e+00 1.33e-04 -9.57e-09 -9.47e-09 | BRISK-normalized max 9.57e-09 | <C,X> -2.5600
+L8 hamming_9_5_6 r2: dimacs_check: max |DIMACS| 2.74e-07: 2.97e-10 2.39e-17 0.00e+00 2.74e-07 4.70e-11 3.47e-11 | BRISK-normalized max 2.97e-10 | <C,X> -8.533333
+L8 checker_1.5 r2: dimacs_check: max |DIMACS| 2.46e-08: 2.66e-09 6.90e-13 0.00e+00 2.46e-08 -1.46e-10 -1.89e-10 | BRISK-normalized max 1.34e-09 | <C,X> 3.30399
+L8 ice_2.0 r1: dimacs_check: max |DIMACS| 1.58e-08: 1.73e-09 2.18e-12 0.00e+00 1.58e-08 -9.98e-09 -1.07e-08 | BRISK-normalized max 1.07e-08 | <C,X> 6.80851
+L8 ros_2000 r2: dimacs_check: max |DIMACS| 4.85e-07: 8.74e-09 9.26e-18 0.00e+00 4.85e-07 -3.15e-08 -1.54e-08 | BRISK-normalized max 3.15e-08 | <C,X> 2.43716
+L8 theta102 r2: dimacs_check: max |DIMACS| 2.47e-03: 9.53e-09 7.26e-18 0.00e+00 2.47e-03 -2.83e-09 -5.20e-12 | BRISK-normalized max 1.98e-08 | <C,X> -3.8390
+L8 G55mc r2: dimacs_check: max |DIMACS| 2.17e-04: 6.44e-09 1.16e-13 0.00e+00 2.17e-04 1.95e-11 2.18e-11 | BRISK-normalized max 7.38e-08 | <C,X> -2.207889
+L8 G59mc r2: dimacs_check: max |DIMACS| 2.79e-04: 3.10e-09 1.50e-13 0.00e+00 2.79e-04 -2.33e-13 -1.49e-12 | BRISK-normalized max 1.12e-07 | <C,X> -1.4624
+L8 G40_mb r3: dimacs_check: max |DIMACS| 4.56e-06: 4.56e-06 5.23e-14 0.00e+00 6.80e-07 -8.20e-09 -1.72e-09 | BRISK-normalized max 8.20e-09 | <C,X> -2.8643
+L8 G48mc r3: dimacs_check: max |DIMACS| 1.21e-07: 7.82e-10 7.70e-13 0.00e+00 1.21e-07 -4.14e-11 -4.03e-11 | BRISK-normalized max 4.14e-11 | <C,X> -1.1999
+L8 G48_mb r3: dimacs_check: max |DIMACS| 9.43e-08: 6.98e-08 2.91e-13 0.00e+00 9.43e-08 -3.14e-11 -2.97e-11 | BRISK-normalized max 4.65e-11 | <C,X> 8.21715
+L8 prob_2_4_0 r2: dimacs_check: max |DIMACS| 3.71e-06: 1.17e-08 3.44e-21 0.00e+00 3.71e-06 8.29e-07 8.30e-07 | BRISK-normalized max 8.30e-07 | <C,X> 2.0181807
+L8 chs_5000 r3: dimacs_check: max |DIMACS| 3.19e-05: 1.62e-08 7.87e-17 0.00e+00 3.19e-05 -3.36e-10 -3.38e-10 | BRISK-normalized max 1.27e-08 | <C,X> 5.10163
+L8 G55mc r3: dimacs_check: max |DIMACS| 2.17e-04: 9.99e-09 1.20e-13 0.00e+00 2.17e-04 5.94e-12 1.13e-12 | BRISK-normalized max 7.38e-08 | <C,X> -2.207889
+L8 checker_1.5 r3: dimacs_check: max |DIMACS| 8.64e-08: 6.06e-09 6.79e-13 0.00e+00 8.64e-08 -1.46e-10 -2.48e-10 | BRISK-normalized max 4.69e-09 | <C,X> 3.30425
+L8 prob_2_4_1 r2: dimacs_check: max |DIMACS| 2.93e-06: 9.23e-09 5.81e-21 0.00e+00 2.77e-06 -2.93e-06 -2.93e-06 | BRISK-normalized max 2.93e-06 | <C,X> 3.22581
+L8 cphil12 r3: dimacs_check: max |DIMACS| 6.55e-09: 3.94e-12 2.49e-16 0.00e+00 6.55e-09 -2.46e-09 -2.46e-09 | BRISK-normalized max 6.55e-09 | <C,X> 0.00000
+L8 G59mc r3: dimacs_check: max |DIMACS| 2.79e-04: 6.03e-09 1.13e-13 0.00e+00 2.79e-04 4.44e-11 6.18e-11 | BRISK-normalized max 1.12e-07 | <C,X> -1.462459
+L8 hamming_8_3_4 r3: dimacs_check: max |DIMACS| 5.87e-05: 1.51e-09 9.69e-18 0.00e+00 5.87e-05 -8.20e-09 -8.12e-09 | BRISK-normalized max 8.20e-09 | <C,X> -2.5600
+L8 hamming_9_5_6 r3: dimacs_check: max |DIMACS| 1.17e-07: 5.57e-10 5.39e-17 0.00e+00 1.17e-07 4.84e-12 4.25e-12 | BRISK-normalized max 5.57e-10 | <C,X> -8.533333
+L8 ros_2000 r3: dimacs_check: max |DIMACS| 6.70e-04: 6.64e-09 3.79e-17 0.00e+00 6.70e-04 1.93e-07 2.49e-07 | BRISK-normalized max 6.70e-07 | <C,X> 2.4371684
+L8 theta102 r3: dimacs_check: max |DIMACS| 7.85e-06: 7.85e-06 6.05e-18 0.00e+00 2.85e-08 1.19e-09 7.12e-14 | BRISK-normalized max 7.85e-06 | <C,X> -3.839055
+L8 p_auss2_3.0 r1: dimacs_check: max |DIMACS| 8.38e-08: 8.33e-09 1.74e-12 0.00e+00 8.38e-08 -1.38e-09 -9.05e-11 | BRISK-normalized max 2.38e-09 | <C,X> 8.61836
+L8 prob_2_4_1 r3: dimacs_check: max |DIMACS| 3.20e-06: 7.23e-09 4.70e-21 0.00e+00 3.20e-06 2.19e-06 2.19e-06 | BRISK-normalized max 2.19e-06 | <C,X> 3.2258153
+L8 prob_2_4_0 r3: dimacs_check: max |DIMACS| 4.63e-06: 1.51e-08 3.56e-21 0.00e+00 4.63e-06 3.13e-06 3.14e-06 | BRISK-normalized max 3.14e-06 | <C,X> 2.0181807
+L8 ice_2.0 r2: dimacs_check: max |DIMACS| 2.04e-08: 1.90e-08 1.56e-12 0.00e+00 2.04e-08 -4.08e-10 -8.83e-09 | BRISK-normalized max 8.83e-09 | <C,X> 6.80849
+L8 p_auss2_3.0 r2: dimacs_check: max |DIMACS| 2.04e-08: 5.75e-09 1.98e-12 0.00e+00 2.04e-08 -1.05e-09 -2.16e-10 | BRISK-normalized max 1.05e-09 | <C,X> 8.61832
+L8 ice_2.0 r3: dimacs_check: max |DIMACS| 6.63e-08: 7.00e-09 2.35e-12 0.00e+00 6.63e-08 -9.94e-09 -1.30e-08 | BRISK-normalized max 1.30e-08 | <C,X> 6.80851
+L8 p_auss2_3.0 r3: dimacs_check: max |DIMACS| 3.46e-08: 9.99e-09 1.93e-12 0.00e+00 3.46e-08 1.48e-09 -6.58e-11 | BRISK-normalized max 1.48e-09 | <C,X> 8.618432
+ALLDONE
+checks (random POP): solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/random_pop_solutions (logs /n/home00/yukuanwei/cuSKY/results/random_pop/runs) -> /n/home00/yukuanwei/cuSKY/results/dimacs_checker_fix_2026-11-23/recheck/random_pop/checks, /n/home00/yukuanwei/cuSKY/results/dimacs_checker_fix_2026-11-23/recheck/random_pop/tightness; checker sha256 ec828e9da3ad5125412f3a1516ae7006822324d2ad4f0f5d054d932b44b3dfba; tightness sha256 987fd3ed0a4b15942828e3c5de909660180f9b8b2ad20226c203145d5fc8c951; 2026-11-23T17:06:54-05:00 holy8a26402.rc.fas.harvard.edu
+S4 verify randpop_n10_s1_scaled_sos: dimacs_check: max |DIMACS| 3.48e-05: 1.08e-16 5.27e-06 0.00e+00 2.07e-06 3.48e-05 3.48e-05 | tightness: randpop_n10_s1_scaled_sos.mat lambda2/lambda1 2.99e-03 rank(1e-6) 51 f_raw(x_hat) -500.3121510799837 f_primal_raw -500.1638145999
+S4 verify randpop_n10_s1_sos: dimacs_check: max |DIMACS| 1.79e-05: 8.09e-16 1.79e-05 0.00e+00 0.00e+00 -5.02e-06 -5.02e- | tightness: randpop_n10_s1_sos.mat lambda2/lambda1 1.20e-03 rank(1e-6) 50 f_raw(x_hat) -500.42647734536683 f_primal_raw -500.0374133067313 f_
+S4 verify randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 1.23e-05: 2.48e-06 0.00e+00 0.00e+00 8.07e-07 8.13e-06 1.23e-05 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 6.45e-04 rank(1e-6) 15 f_raw(x_hat) -500.4426469562421 f_primal_raw -500.3105945
+S4 verify randpop_n10_s1_moment: dimacs_check: max |DIMACS| 3.69e-06: 2.72e-06 0.00e+00 0.00e+00 3.69e-06 -1.05e-06 -6.31e- | tightness: randpop_n10_s1_moment.mat lambda2/lambda1 1.15e-04 rank(1e-6) 18 f_raw(x_hat) -500.4443318872688 f_primal_raw -500.39276699300626
+S4 verify randpop_n15_s1_scaled_sos: dimacs_check: max |DIMACS| 8.59e-05: 9.80e-17 1.28e-05 0.00e+00 4.30e-06 8.59e-05 8.59e-05 | tightness: randpop_n15_s1_scaled_sos.mat lambda2/lambda1 1.56e-03 rank(1e-6) 116 f_raw(x_hat) -6806.998458840264 f_primal_raw -6792.06417466
+S4 verify randpop_n15_s1_moment: dimacs_check: max |DIMACS| 1.44e-06: 8.88e-07 0.00e+00 0.00e+00 1.44e-06 -2.47e-07 -1.63e- | tightness: randpop_n15_s1_moment.mat lambda2/lambda1 6.86e-06 rank(1e-6) 10 f_raw(x_hat) -6809.164306252856 f_primal_raw -6808.6168166927355
+S4 verify randpop_n15_s1_sos: dimacs_check: max |DIMACS| 1.31e-05: 3.32e-06 0.00e+00 0.00e+00 0.00e+00 -8.25e-08 1.31e-0 | tightness: randpop_n15_s1_sos.mat lambda2/lambda1 7.56e-06 rank(1e-6) 3 f_raw(x_hat) -6809.1684865546895 f_primal_raw -6808.99286691599 f_lo
+S4 verify randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 3.43e-05: 6.71e-06 0.00e+00 0.00e+00 1.80e-06 2.19e-05 3.43e-05 | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 1.01e-03 rank(1e-6) 87 f_raw(x_hat) -6808.784650515857 f_primal_raw -6800.534440
+S4 verify randpop_n20_s1_sos: dimacs_check: max |DIMACS| 1.23e-05: 6.06e-15 1.23e-05 0.00e+00 0.00e+00 -2.47e-06 -2.47e- | tightness: randpop_n20_s1_sos.mat lambda2/lambda1 1.13e-04 rank(1e-6) 190 f_raw(x_hat) -27211.269635759025 f_primal_raw -27175.251606148406 
+S4 verify randpop_n20_s1_moment: dimacs_check: max |DIMACS| 4.06e-06: 1.19e-09 0.00e+00 0.00e+00 4.06e-06 -5.72e-07 -5.72e- | tightness: randpop_n20_s1_moment.mat lambda2/lambda1 2.50e-05 rank(1e-6) 72 f_raw(x_hat) -27213.135276053596 f_primal_raw -27205.16649490477
+S4 verify randpop_n20_s1_scaled_sos: dimacs_check: max |DIMACS| 3.96e-05: 1.02e-16 5.81e-06 0.00e+00 1.79e-06 3.96e-05 3.96e-05 | tightness: randpop_n20_s1_scaled_sos.mat lambda2/lambda1 1.29e-03 rank(1e-6) 192 f_raw(x_hat) -27206.800559408097 f_primal_raw -27172.411228
+S4 verify randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 1.27e-05: 2.48e-06 0.00e+00 0.00e+00 3.13e-07 8.05e-06 1.27e-05 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 6.98e-05 rank(1e-6) 31 f_raw(x_hat) -27213.105098359694 f_primal_raw -27199.2572
+S4 verify randpop_n25_s1_sos: dimacs_check: max |DIMACS| 1.06e-05: 9.44e-15 1.06e-05 0.00e+00 0.00e+00 -1.91e-06 -1.91e- | tightness: randpop_n25_s1_sos.mat lambda2/lambda1 9.27e-05 rank(1e-6) 284 f_raw(x_hat) -94782.51480333261 f_primal_raw -94636.6834054842 f_l
+S4 verify randpop_n25_s1_scaled_sos: dimacs_check: max |DIMACS| 5.86e-05: 1.08e-16 8.65e-06 0.00e+00 2.49e-06 5.86e-05 5.86e-05 | tightness: randpop_n25_s1_scaled_sos.mat lambda2/lambda1 2.34e-03 rank(1e-6) 303 f_raw(x_hat) -94705.14935007913 f_primal_raw -94524.2031772
+S4 verify randpop_n25_s1_moment: dimacs_check: max |DIMACS| 6.09e-06: 5.95e-09 0.00e+00 0.00e+00 6.09e-06 -5.52e-07 -5.52e- | tightness: randpop_n25_s1_moment.mat lambda2/lambda1 3.88e-05 rank(1e-6) 126 f_raw(x_hat) -94784.64694875883 f_primal_raw -94731.5206053194 
+S4 verify randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 3.35e-05: 6.58e-06 0.00e+00 0.00e+00 4.64e-07 2.12e-05 3.35e-05 | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 1.97e-04 rank(1e-6) 116 f_raw(x_hat) -94784.8153543939 f_primal_raw -94635.06622
+S4 verify randpop_n30_s1_sos: dimacs_check: max |DIMACS| 8.61e-05: 1.28e-14 8.61e-05 0.00e+00 0.00e+00 -6.20e-06 -6.20e- | tightness: randpop_n30_s1_sos.mat lambda2/lambda1 1.91e-03 rank(1e-6) 437 f_raw(x_hat) -171868.26652783388 f_primal_raw -170915.1065546656 f
+S4 verify randpop_n30_s1_moment: dimacs_check: max |DIMACS| 1.56e-06: 7.90e-07 0.00e+00 0.00e+00 1.56e-06 -1.53e-07 -1.16e- | tightness: randpop_n30_s1_moment.mat lambda2/lambda1 7.99e-05 rank(1e-6) 74 f_raw(x_hat) -172109.51627615796 f_primal_raw -172081.3514978528
+S4 verify randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 6.23e-06: 1.21e-06 0.00e+00 0.00e+00 2.08e-07 3.87e-06 6.23e-06 | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 2.69e-04 rank(1e-6) 55 f_raw(x_hat) -172108.384008342 f_primal_raw -172045.19382
+S4 verify randpop_n30_s1_scaled_sos: dimacs_check: max |DIMACS| 4.02e-05: 1.30e-16 5.75e-06 0.00e+00 1.79e-06 4.02e-05 4.02e-05 | tightness: randpop_n30_s1_scaled_sos.mat lambda2/lambda1 8.47e-03 rank(1e-6) 399 f_raw(x_hat) -171245.2053040726 f_primal_raw -171766.404850
+S4 verify randpop_n35_s1_scaled_sos: dimacs_check: max |DIMACS| 4.11e-05: 1.22e-16 6.17e-06 0.00e+00 1.59e-06 4.11e-05 4.11e-05 | tightness: randpop_n35_s1_scaled_sos.mat lambda2/lambda1 8.07e-03 rank(1e-6) 511 f_raw(x_hat) -392304.1316718127 f_primal_raw -394492.376438
+S4 verify randpop_n35_s1_sos: dimacs_check: max |DIMACS| 2.38e-05: 1.53e-14 2.38e-05 0.00e+00 0.00e+00 -2.27e-06 -2.27e- | tightness: randpop_n35_s1_sos.mat lambda2/lambda1 7.51e-04 rank(1e-6) 548 f_raw(x_hat) -394850.4405522804 f_primal_raw -393531.0525099755 f_
+S4 verify randpop_n40_s1_scaled_sos: dimacs_check: max |DIMACS| 5.27e-05: 1.31e-16 8.74e-06 0.00e+00 2.05e-06 5.27e-05 5.27e-05 | tightness: randpop_n40_s1_scaled_sos.mat lambda2/lambda1 2.04e-02 rank(1e-6) 673 f_raw(x_hat) -723945.2558417403 f_primal_raw -748064.550494
+S4 verify randpop_n40_s1_sos: dimacs_check: max |DIMACS| 1.33e-05: 2.94e-06 0.00e+00 0.00e+00 0.00e+00 -1.30e-08 1.33e-0 | tightness: randpop_n40_s1_sos.mat lambda2/lambda1 8.39e-06 rank(1e-6) 13 f_raw(x_hat) -750226.5479510389 f_primal_raw -750206.873803776 f_lo
+S6 verify randpop_n10_s1_moment: dimacs_check: max |DIMACS| 1.40e-07: 1.58e-11 0.00e+00 0.00e+00 1.40e-07 -3.32e-08 -3.32e- | tightness: randpop_n10_s1_moment.mat lambda2/lambda1 2.88e-06 rank(1e-6) 2 f_raw(x_hat) -500.4452934557909 f_primal_raw -500.44330666224045 
+S6 verify randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 8.48e-08: 1.69e-08 0.00e+00 0.00e+00 5.35e-09 5.50e-08 8.48e-08 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 8.38e-07 rank(1e-6) 1 f_raw(x_hat) -500.4452913227546 f_primal_raw -500.44437207
+S6 verify randpop_n10_s1_scaled_sos: dimacs_check: max |DIMACS| 4.35e-07: 4.35e-07 0.00e+00 0.00e+00 1.44e-08 1.93e-07 3.47e-07 | tightness: randpop_n10_s1_scaled_sos.mat lambda2/lambda1 3.17e-05 rank(1e-6) 3 f_raw(x_hat) -500.44520162411965 f_primal_raw -500.4445817044
+S6 verify randpop_n10_s1_sos: dimacs_check: max |DIMACS| 8.72e-07: 3.09e-07 0.00e+00 0.00e+00 0.00e+00 -1.06e-08 8.72e-0 | tightness: randpop_n10_s1_sos.mat lambda2/lambda1 2.70e-06 rank(1e-6) 2 f_raw(x_hat) -500.4453153706109 f_primal_raw -500.444444202328 f_loc
+S6 verify randpop_n15_s1_moment: dimacs_check: max |DIMACS| 1.97e-08: 1.37e-08 0.00e+00 0.00e+00 1.97e-08 -3.27e-09 -2.05e- | tightness: randpop_n15_s1_moment.mat lambda2/lambda1 1.32e-07 rank(1e-6) 1 f_raw(x_hat) -6809.169387783063 f_primal_raw -6809.161983592753 f
+S6 verify randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 6.46e-07: 1.26e-07 0.00e+00 0.00e+00 3.77e-08 4.12e-07 6.46e-07 | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 2.73e-06 rank(1e-6) 3 f_raw(x_hat) -6809.169174090796 f_primal_raw -6809.0015525
+S6 verify randpop_n15_s1_sos: dimacs_check: max |DIMACS| 3.42e-07: 8.69e-08 0.00e+00 0.00e+00 0.00e+00 -2.04e-09 3.42e-0 | tightness: randpop_n15_s1_sos.mat lambda2/lambda1 2.47e-07 rank(1e-6) 1 f_raw(x_hat) -6809.169530057139 f_primal_raw -6809.164899053457 f_lo
+S6 verify randpop_n15_s1_scaled_sos: dimacs_check: max |DIMACS| 5.03e-07: 9.46e-17 7.87e-08 0.00e+00 2.49e-08 5.03e-07 5.03e-07 | tightness: randpop_n15_s1_scaled_sos.mat lambda2/lambda1 8.83e-06 rank(1e-6) 10 f_raw(x_hat) -6809.169224698386 f_primal_raw -6809.062045565
+S6 verify randpop_n20_s1_scaled_sos: dimacs_check: max |DIMACS| 4.49e-07: 4.49e-07 0.00e+00 0.00e+00 5.42e-09 1.12e-07 1.99e-07 | tightness: randpop_n20_s1_scaled_sos.mat lambda2/lambda1 3.92e-06 rank(1e-6) 3 f_raw(x_hat) -27213.146414584888 f_primal_raw -27213.02164578
+S6 verify randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 2.58e-07: 5.01e-08 0.00e+00 0.00e+00 1.36e-08 1.63e-07 2.58e-07 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 2.14e-06 rank(1e-6) 2 f_raw(x_hat) -27213.146881244116 f_primal_raw -27212.81432
+S6 verify randpop_n20_s1_moment: dimacs_check: max |DIMACS| 3.91e-08: 3.91e-08 0.00e+00 0.00e+00 1.35e-09 -1.60e-10 -1.08e- | tightness: randpop_n20_s1_moment.mat lambda2/lambda1 8.41e-09 rank(1e-6) 1 f_raw(x_hat) -27213.146877465944 f_primal_raw -27213.144227834262
+S6 verify randpop_n20_s1_sos: dimacs_check: max |DIMACS| 7.06e-08: 5.18e-15 7.06e-08 0.00e+00 0.00e+00 -1.60e-08 -1.60e- | tightness: randpop_n20_s1_sos.mat lambda2/lambda1 7.15e-07 rank(1e-6) 1 f_raw(x_hat) -27213.145778074984 f_primal_raw -27212.92133816458 f_l
+S6 verify randpop_n25_s1_moment: dimacs_check: max |DIMACS| 1.83e-08: 9.90e-09 0.00e+00 0.00e+00 1.83e-08 -2.18e-09 -1.62e- | tightness: randpop_n25_s1_moment.mat lambda2/lambda1 1.13e-07 rank(1e-6) 1 f_raw(x_hat) -94785.08144980262 f_primal_raw -94784.92089112884 f
+S6 verify randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 5.93e-07: 3.33e-16 2.53e-09 0.00e+00 3.75e-08 5.93e-07 5.93e-07 | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 9.23e-06 rank(1e-6) 8 f_raw(x_hat) -94785.08156352476 f_primal_raw -94780.123427
+S6 verify randpop_n25_s1_sos: dimacs_check: max |DIMACS| 7.54e-07: 1.86e-07 0.00e+00 0.00e+00 0.00e+00 -2.05e-09 7.54e-0 | tightness: randpop_n25_s1_sos.mat lambda2/lambda1 9.45e-08 rank(1e-6) 1 f_raw(x_hat) -94785.08045685626 f_primal_raw -94784.93861161394 f_lo
+S6 verify randpop_n25_s1_scaled_sos: dimacs_check: max |DIMACS| 6.99e-07: 6.99e-07 0.00e+00 0.00e+00 6.75e-09 1.44e-07 2.54e-07 | tightness: randpop_n25_s1_scaled_sos.mat lambda2/lambda1 6.77e-06 rank(1e-6) 5 f_raw(x_hat) -94785.07636230928 f_primal_raw -94784.385041325
+S6 verify randpop_n30_s1_scaled_sos: dimacs_check: max |DIMACS| 6.96e-07: 1.27e-16 1.05e-07 0.00e+00 2.79e-08 6.96e-07 6.96e-07 | tightness: randpop_n30_s1_scaled_sos.mat lambda2/lambda1 1.40e-04 rank(1e-6) 40 f_raw(x_hat) -172109.40980893173 f_primal_raw -172103.049842
+S6 verify randpop_n30_s1_sos: dimacs_check: max |DIMACS| 8.82e-07: 2.27e-07 0.00e+00 0.00e+00 0.00e+00 -1.22e-09 8.82e-0 | tightness: randpop_n30_s1_sos.mat lambda2/lambda1 3.60e-07 rank(1e-6) 1 f_raw(x_hat) -172109.78663185454 f_primal_raw -172109.49521044645 f_
+S6 verify randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 6.46e-07: 1.25e-07 0.00e+00 0.00e+00 2.75e-08 4.00e-07 6.46e-07 | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 2.70e-05 rank(1e-6) 18 f_raw(x_hat) -172109.7755004056 f_primal_raw -172102.7187
+S6 verify randpop_n30_s1_moment: dimacs_check: max |DIMACS| 2.66e-08: 2.66e-08 0.00e+00 0.00e+00 1.34e-09 -2.79e-10 -2.48e- | tightness: randpop_n30_s1_moment.mat lambda2/lambda1 4.14e-08 rank(1e-6) 1 f_raw(x_hat) -172109.79599711543 f_primal_raw -172109.7716037125 
+S6 verify randpop_n35_s1_scaled_sos: dimacs_check: max |DIMACS| 2.74e-07: 1.24e-16 3.54e-08 0.00e+00 1.05e-08 2.74e-07 2.74e-07 | tightness: randpop_n35_s1_scaled_sos.mat lambda2/lambda1 7.39e-05 rank(1e-6) 37 f_raw(x_hat) -395014.96419541654 f_primal_raw -395008.861390
+S6 verify randpop_n35_s1_sos: dimacs_check: max |DIMACS| 2.24e-07: 1.53e-14 2.24e-07 0.00e+00 0.00e+00 -3.12e-08 -3.12e- | tightness: randpop_n35_s1_sos.mat lambda2/lambda1 1.05e-05 rank(1e-6) 19 f_raw(x_hat) -395014.9781380129 f_primal_raw -394994.4953964888 f_l
+S8 verify randpop_n10_s1_moment: dimacs_check: max |DIMACS| 2.97e-09: 2.97e-09 0.00e+00 0.00e+00 6.24e-11 -1.20e-11 -5.08e- | tightness: randpop_n10_s1_moment.mat lambda2/lambda1 2.10e-09 rank(1e-6) 1 f_raw(x_hat) -500.445315590755 f_primal_raw -500.4453147438619 f_
+S8 verify randpop_n10_s1_scaled_sos: dimacs_check: max |DIMACS| 1.83e-09: 1.83e-09 0.00e+00 0.00e+00 5.22e-11 8.23e-10 1.47e-09 | tightness: randpop_n10_s1_scaled_sos.mat lambda2/lambda1 1.42e-07 rank(1e-6) 1 f_raw(x_hat) -500.4453147292344 f_primal_raw -500.44530856666
+S8 verify randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 1.50e-09: 2.95e-10 0.00e+00 0.00e+00 1.29e-10 9.55e-10 1.50e-09 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 7.47e-09 rank(1e-6) 1 f_raw(x_hat) -500.445315643265 f_primal_raw -500.445297214
+S8 verify randpop_n10_s1_sos: dimacs_check: max |DIMACS| 8.27e-09: 2.92e-09 0.00e+00 0.00e+00 0.00e+00 -1.03e-10 8.27e-0 | tightness: randpop_n10_s1_sos.mat lambda2/lambda1 2.39e-08 rank(1e-6) 1 f_raw(x_hat) -500.44531563868026 f_primal_raw -500.4453073592467 f_l
+S6 verify randpop_n40_s1_scaled_sos: dimacs_check: max |DIMACS| 2.22e-07: 1.31e-16 3.32e-08 0.00e+00 7.98e-09 2.22e-07 2.22e-07 | tightness: randpop_n40_s1_scaled_sos.mat lambda2/lambda1 1.14e-04 rank(1e-6) 47 f_raw(x_hat) -750225.4905709159 f_primal_raw -750213.6493403
+S6 verify randpop_n40_s1_sos: dimacs_check: max |DIMACS| 8.27e-08: 1.83e-08 0.00e+00 0.00e+00 0.00e+00 -8.01e-11 8.27e-0 | tightness: randpop_n40_s1_sos.mat lambda2/lambda1 5.21e-08 rank(1e-6) 1 f_raw(x_hat) -750226.6935096199 f_primal_raw -750226.5699646861 f_lo
+S8 verify randpop_n15_s1_moment: dimacs_check: max |DIMACS| 5.92e-10: 3.82e-12 0.00e+00 0.00e+00 5.92e-10 -9.98e-11 -9.98e- | tightness: randpop_n15_s1_moment.mat lambda2/lambda1 3.17e-09 rank(1e-6) 1 f_raw(x_hat) -6809.16953093504 f_primal_raw -6809.169315940942 f_
+S8 verify randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 4.45e-10: 8.71e-11 0.00e+00 0.00e+00 2.61e-11 2.84e-10 4.45e-10 | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 1.92e-09 rank(1e-6) 1 f_raw(x_hat) -6809.169542453971 f_primal_raw -6809.1694267
+S8 verify randpop_n15_s1_sos: dimacs_check: max |DIMACS| 3.52e-10: 2.25e-15 3.52e-10 0.00e+00 0.00e+00 -1.03e-10 -1.03e- | tightness: randpop_n15_s1_sos.mat lambda2/lambda1 9.61e-09 rank(1e-6) 1 f_raw(x_hat) -6809.169542686004 f_primal_raw -6809.169322974633 f_lo
+S8 verify randpop_n15_s1_scaled_sos: dimacs_check: max |DIMACS| 9.91e-09: 9.63e-17 1.58e-09 0.00e+00 4.82e-10 9.91e-09 9.91e-09 | tightness: randpop_n15_s1_scaled_sos.mat lambda2/lambda1 1.74e-07 rank(1e-6) 1 f_raw(x_hat) -6809.169535923618 f_primal_raw -6809.1673908948
+S8 verify randpop_n20_s1_moment: dimacs_check: max |DIMACS| 1.44e-11: 3.86e-12 3.16e-12 0.00e+00 0.00e+00 1.44e-11 1.44e-11 | tightness: randpop_n20_s1_moment.mat lambda2/lambda1 4.26e-13 rank(1e-6) 1 f_raw(x_hat) -27213.14688467049 f_primal_raw -27213.1468845203 f_
+S8 verify randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 2.78e-09: 5.38e-10 0.00e+00 0.00e+00 1.44e-10 1.75e-09 2.78e-09 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 2.29e-08 rank(1e-6) 1 f_raw(x_hat) -27213.146881884604 f_primal_raw -27213.14333
+S8 verify randpop_n20_s1_scaled_sos: dimacs_check: max |DIMACS| 4.14e-09: 1.07e-16 6.49e-10 0.00e+00 2.02e-10 4.14e-09 4.14e-09 | tightness: randpop_n20_s1_scaled_sos.mat lambda2/lambda1 1.45e-07 rank(1e-6) 1 f_raw(x_hat) -27213.146884092243 f_primal_raw -27213.14232407
+S8 verify randpop_n20_s1_sos: dimacs_check: max |DIMACS| 6.24e-09: 4.50e-09 0.00e+00 0.00e+00 0.00e+00 -2.53e-11 6.24e-0 | tightness: randpop_n20_s1_sos.mat lambda2/lambda1 1.27e-09 rank(1e-6) 1 f_raw(x_hat) -27213.14688300001 f_primal_raw -27213.14654601616 f_lo
+S8 verify randpop_n25_s1_moment: dimacs_check: max |DIMACS| 1.21e-09: 8.65e-11 0.00e+00 0.00e+00 1.21e-09 -1.50e-10 -1.50e- | tightness: randpop_n25_s1_moment.mat lambda2/lambda1 7.37e-09 rank(1e-6) 1 f_raw(x_hat) -94785.08171195144 f_primal_raw -94785.07108670367 f
+S8 verify randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 5.58e-09: 1.09e-09 0.00e+00 0.00e+00 2.20e-10 3.52e-09 5.58e-09 | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 5.46e-08 rank(1e-6) 1 f_raw(x_hat) -94785.08170022468 f_primal_raw -94785.052389
+S8 verify randpop_n25_s1_scaled_sos: dimacs_check: max |DIMACS| 8.37e-09: 1.07e-16 1.30e-09 0.00e+00 3.79e-10 8.37e-09 8.37e-09 | tightness: randpop_n25_s1_scaled_sos.mat lambda2/lambda1 3.98e-07 rank(1e-6) 1 f_raw(x_hat) -94785.08168010035 f_primal_raw -94785.041076656
+S8 verify randpop_n25_s1_sos: dimacs_check: max |DIMACS| 1.00e-09: 2.47e-10 0.00e+00 0.00e+00 0.00e+00 -2.80e-13 1.00e-0 | tightness: randpop_n25_s1_sos.mat lambda2/lambda1 1.23e-10 rank(1e-6) 1 f_raw(x_hat) -94785.08173221556 f_primal_raw -94785.08154271707 f_lo
+S8 verify randpop_n30_s1_moment: dimacs_check: max |DIMACS| 1.62e-10: 6.78e-12 0.00e+00 0.00e+00 1.08e-10 -1.62e-10 -1.62e- | tightness: randpop_n30_s1_moment.mat lambda2/lambda1 5.64e-09 rank(1e-6) 1 f_raw(x_hat) -172109.7960019537 f_primal_raw -172109.79417001363 
+S8 verify randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 6.02e-09: 1.16e-09 0.00e+00 0.00e+00 2.56e-10 3.73e-09 6.02e-09 | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 2.53e-07 rank(1e-6) 1 f_raw(x_hat) -172109.79609217754 f_primal_raw -172109.7302
+S8 verify randpop_n30_s1_scaled_sos: dimacs_check: max |DIMACS| 6.09e-09: 6.09e-09 0.00e+00 0.00e+00 4.28e-11 1.06e-09 1.87e-09 | tightness: randpop_n30_s1_scaled_sos.mat lambda2/lambda1 2.12e-07 rank(1e-6) 1 f_raw(x_hat) -172109.79592884117 f_primal_raw -172109.7856546
+S8 verify randpop_n30_s1_sos: dimacs_check: max |DIMACS| 3.27e-09: 1.19e-14 3.27e-09 0.00e+00 0.00e+00 -4.28e-10 -4.28e- | tightness: randpop_n30_s1_sos.mat lambda2/lambda1 1.21e-07 rank(1e-6) 1 f_raw(x_hat) -172109.79563239054 f_primal_raw -172109.6983789694 f_l
+S8 verify randpop_n35_s1_scaled_sos: dimacs_check: max |DIMACS| 2.46e-09: 1.27e-16 3.41e-10 0.00e+00 9.45e-11 2.46e-09 2.46e-09 | tightness: randpop_n35_s1_scaled_sos.mat lambda2/lambda1 6.65e-07 rank(1e-6) 1 f_raw(x_hat) -395015.1465663372 f_primal_raw -395015.08754106
+S8 verify randpop_n35_s1_sos: dimacs_check: max |DIMACS| 6.53e-10: 1.78e-14 6.53e-10 0.00e+00 0.00e+00 -6.03e-11 -6.03e- | tightness: randpop_n35_s1_sos.mat lambda2/lambda1 2.80e-08 rank(1e-6) 1 f_raw(x_hat) -395015.14704241086 f_primal_raw -395015.0876521728 f_l
+L4 r1 randpop_n10_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 5.56e-17 0.00e+00 3.30e-05 1.00e+00 -1.34e-1 | tightness: randpop_n10_s1_moment.mat lambda2/lambda1 2.53e-02 rank(1e-6) 25 f_raw(x_hat) -0.5975264486206827 f_primal_raw 0.1587044717827681
+L4 r1 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 3.27e-04: 2.06e-05 7.11e-17 0.00e+00 3.27e-04 1.25e-05 9.31e-07 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 1.76e-04 rank(1e-6) 13 f_raw(x_hat) -500.44476374663356 f_primal_raw -500.309993
+L4 r1 randpop_n15_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 1.55e-20 0.00e+00 0.00e+00 1.00e+00 2.10e-13 | tightness: randpop_n15_s1_moment.mat lambda2/lambda1 6.11e-02 rank(1e-6) 41 f_raw(x_hat) 1335492276440.8606 f_primal_raw -4.160014376525736e
+L4 r1 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 2.06e-05: 8.54e-07 6.91e-17 0.00e+00 1.58e-05 -2.03e-05 -2.06e- | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 1.44e-06 rank(1e-6) 3 f_raw(x_hat) -6809.169541257473 f_primal_raw -6809.0785687
+S8 verify randpop_n40_s1_sos: dimacs_check: max |DIMACS| 4.12e-09: 9.11e-10 0.00e+00 0.00e+00 0.00e+00 2.98e-12 4.12e-09 | tightness: randpop_n40_s1_sos.mat lambda2/lambda1 2.49e-09 rank(1e-6) 1 f_raw(x_hat) -750226.6938427858 f_primal_raw -750226.6876826546 f_lo
+S8 verify randpop_n40_s1_scaled_sos: dimacs_check: max |DIMACS| 7.58e-09: 1.31e-16 1.16e-09 0.00e+00 2.72e-10 7.58e-09 7.58e-09 | tightness: randpop_n40_s1_scaled_sos.mat lambda2/lambda1 3.87e-06 rank(1e-6) 2 f_raw(x_hat) -750226.6909111757 f_primal_raw -750226.23860624
+L4 r1 randpop_n20_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 1.37e-25 0.00e+00 0.00e+00 1.00e+00 1.18e-17 | tightness: randpop_n20_s1_moment.mat lambda2/lambda1 2.24e-01 rank(1e-6) 95 f_raw(x_hat) 48518871363.50981 f_primal_raw 8.480227554412425e-1
+L4 r1 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 5.45e-04: 2.60e-06 5.14e-17 0.00e+00 5.45e-04 1.87e-05 1.76e-05 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 6.74e-06 rank(1e-6) 8 f_raw(x_hat) -27213.146580369325 f_primal_raw -27211.39407
+L4 r1 randpop_n25_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 1.10e-22 0.00e+00 0.00e+00 1.00e+00 6.62e-16 | tightness: randpop_n25_s1_moment.mat lambda2/lambda1 5.93e-01 rank(1e-6) 66 f_raw(x_hat) 349336076755.747 f_primal_raw -8.551057317409215e-0
+L4 r1 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 6.08e-04: 1.26e-05 6.84e-17 0.00e+00 6.08e-04 -6.10e-05 -7.01e- | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 9.02e-05 rank(1e-6) 51 f_raw(x_hat) -94785.04816151908 f_primal_raw -94723.99283
+L4 r1 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 3.51e-01: 8.76e-05 2.23e-17 0.00e+00 3.51e-01 -4.17e-05 1.13e-0 | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 2.82e-01 rank(1e-6) 256 f_raw(x_hat) -31689.61732900873 f_primal_raw -164585.700
+L4 r1 randpop_n30_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 4.51e-25 0.00e+00 0.00e+00 1.00e+00 8.34e-18 | tightness: randpop_n30_s1_moment.mat lambda2/lambda1 6.71e-01 rank(1e-6) 229 f_raw(x_hat) 186616.02026573423 f_primal_raw 2.3153447793078237
+L4 r1 randpop_n35_s1_moment: dimacs_check: max |DIMACS| 2.01e+03: 2.01e+03 6.20e-08 0.00e+00 5.95e+02 1.00e+00 2.32e-01 | tightness: randpop_n35_s1_moment.mat lambda2/lambda1 3.74e-01 rank(1e-6) 491 f_raw(x_hat) -8.701258083854626 f_primal_raw 335143126.5440479 
+L4 r1 randpop_n35_s1_scaled_moment: dimacs_check: max |DIMACS| 3.39e-03: 6.79e-05 4.30e-17 0.00e+00 3.39e-03 9.95e-05 3.57e-05 | tightness: randpop_n35_s1_scaled_moment.mat lambda2/lambda1 1.92e-02 rank(1e-6) 309 f_raw(x_hat) -386402.10390485125 f_primal_raw -390678.09
+L4 r1 randpop_n40_s1_moment: dimacs_check: max |DIMACS| 1.95e+02: 1.95e+02 1.40e-08 0.00e+00 1.37e+02 1.00e+00 8.02e-01 | tightness: randpop_n40_s1_moment.mat lambda2/lambda1 7.50e-01 rank(1e-6) 669 f_raw(x_hat) -127230.1022097312 f_primal_raw 134130768.280934 f
+L4 r1 randpop_n40_s1_scaled_moment: dimacs_check: max |DIMACS| 1.87e-03: 1.63e-05 3.04e-17 0.00e+00 1.87e-03 7.88e-05 7.85e-05 | tightness: randpop_n40_s1_scaled_moment.mat lambda2/lambda1 2.17e-02 rank(1e-6) 224 f_raw(x_hat) -737681.5894875079 f_primal_raw -748483.727
+L4 r2 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 3.48e-04: 2.28e-05 9.78e-17 0.00e+00 3.48e-04 2.45e-05 1.32e-05 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 7.89e-05 rank(1e-6) 12 f_raw(x_hat) -500.4447566586965 f_primal_raw -500.3114335
+L4 r2 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 5.51e-03: 1.27e-05 4.28e-17 0.00e+00 5.51e-03 -2.94e-06 -1.74e- | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 2.29e-04 rank(1e-6) 33 f_raw(x_hat) -6809.135446620316 f_primal_raw -6804.403844
+L4 r1 randpop_n50_s1_moment: dimacs_check: max |DIMACS| 2.25e+03: 2.25e+03 1.22e-08 0.00e+00 6.49e+02 1.00e+00 -1.54e-0 | tightness: randpop_n50_s1_moment.mat lambda2/lambda1 8.70e-01 rank(1e-6) 947 f_raw(x_hat) -124.5862824372377 f_primal_raw 137833248.9340839 
+L4 r1 randpop_n50_s1_scaled_moment: dimacs_check: max |DIMACS| 1.15e-03: 6.47e-06 1.95e-17 0.00e+00 1.15e-03 2.86e-05 2.77e-05 | tightness: randpop_n50_s1_scaled_moment.mat lambda2/lambda1 4.44e-03 rank(1e-6) 99 f_raw(x_hat) -2539791.4266730538 f_primal_raw -2542060.69
+L4 r2 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 8.23e-04: 8.57e-06 7.64e-17 0.00e+00 8.23e-04 6.76e-05 6.45e-05 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 1.90e-05 rank(1e-6) 23 f_raw(x_hat) -27213.146019678796 f_primal_raw -27207.8482
+L4 r2 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 9.67e-04: 1.79e-05 5.72e-17 0.00e+00 9.67e-04 -8.47e-05 -9.06e- | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 1.88e-04 rank(1e-6) 49 f_raw(x_hat) -94784.76239976363 f_primal_raw -94740.91645
+L4 r2 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 3.86e-01: 7.84e-05 4.19e-17 0.00e+00 3.86e-01 -5.71e-05 1.07e-0 | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 2.96e-01 rank(1e-6) 255 f_raw(x_hat) -25959.87901658549 f_primal_raw -165025.539
+L4 r2 randpop_n35_s1_scaled_moment: dimacs_check: max |DIMACS| 1.61e-03: 1.28e-05 2.15e-17 0.00e+00 1.61e-03 -5.41e-05 -5.66e- | tightness: randpop_n35_s1_scaled_moment.mat lambda2/lambda1 3.28e-03 rank(1e-6) 78 f_raw(x_hat) -394813.9893578237 f_primal_raw -394655.0307
+L4 r3 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 6.92e-04: 6.24e-06 8.23e-17 0.00e+00 6.92e-04 -7.31e-05 -7.85e- | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 7.23e-05 rank(1e-6) 13 f_raw(x_hat) -500.44520529849206 f_primal_raw -500.380770
+L4 r3 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 6.48e-04: 4.41e-05 4.59e-17 0.00e+00 6.48e-04 2.24e-05 -5.02e-0 | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 3.69e-04 rank(1e-6) 30 f_raw(x_hat) -6809.0811171759415 f_primal_raw -6801.39276
+L4 r2 randpop_n40_s1_scaled_moment: dimacs_check: max |DIMACS| 1.80e-03: 3.31e-05 2.47e-17 0.00e+00 1.80e-03 -6.09e-06 -2.12e- | tightness: randpop_n40_s1_scaled_moment.mat lambda2/lambda1 5.18e-02 rank(1e-6) 457 f_raw(x_hat) -670074.6339401486 f_primal_raw -742478.377
+L4 r3 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 1.71e-04: 8.51e-06 1.42e-16 0.00e+00 1.71e-04 1.87e-06 9.35e-07 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 7.33e-06 rank(1e-6) 19 f_raw(x_hat) -27213.146736461393 f_primal_raw -27211.7636
+L4 r1 randpop_n60_s1_scaled_moment: dimacs_check: max |DIMACS| 1.28e-05: 1.28e-05 1.19e-16 0.00e+00 6.77e-06 -1.87e-06 -3.19e- | tightness: randpop_n60_s1_scaled_moment.mat lambda2/lambda1 3.49e-05 rank(1e-6) 60 f_raw(x_hat) -6613648.516558257 f_primal_raw -6612215.265
+L4 r1 randpop_n60_s1_moment: dimacs_check: max |DIMACS| 1.31e+03: 1.31e+03 2.08e-08 0.00e+00 4.11e+02 1.00e+00 -1.74e-0 | tightness: randpop_n60_s1_moment.mat lambda2/lambda1 1.13e-01 rank(1e-6) 1314 f_raw(x_hat) -3587.568760018085 f_primal_raw 56047351.16024940
+L4 r3 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 1.43e-04: 9.13e-06 9.23e-17 0.00e+00 1.43e-04 8.61e-06 6.70e-06 | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 1.34e-05 rank(1e-6) 25 f_raw(x_hat) -94785.08132639484 f_primal_raw -94772.55556
+L4 r3 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 7.23e-04: 3.61e-05 4.81e-17 0.00e+00 7.23e-04 -6.95e-05 -8.52e- | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 4.33e-03 rank(1e-6) 186 f_raw(x_hat) -171958.25645399868 f_primal_raw -171829.33
+L6 r1 randpop_n10_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 6.27e-20 0.00e+00 9.99e-05 1.00e+00 -7.63e-1 | tightness: randpop_n10_s1_moment.mat lambda2/lambda1 4.58e-01 rank(1e-6) 13 f_raw(x_hat) 18297.52725605821 f_primal_raw 0.000228334281634751
+L6 r1 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 3.76e-07: 3.76e-07 9.08e-17 0.00e+00 2.09e-08 -1.74e-07 -9.62e- | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 6.12e-07 rank(1e-6) 1 f_raw(x_hat) -500.4453153156516 f_primal_raw -500.44621907
+L4 r3 randpop_n35_s1_scaled_moment: dimacs_check: max |DIMACS| 1.58e-03: 9.95e-06 3.66e-17 0.00e+00 1.58e-03 -2.32e-05 -2.46e- | tightness: randpop_n35_s1_scaled_moment.mat lambda2/lambda1 1.44e-03 rank(1e-6) 45 f_raw(x_hat) -394977.79391748033 f_primal_raw -394846.327
+L6 r1 randpop_n15_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 4.24e-26 0.00e+00 0.00e+00 1.00e+00 1.57e-18 | tightness: randpop_n15_s1_moment.mat lambda2/lambda1 6.12e-01 rank(1e-6) 35 f_raw(x_hat) 15874966328.989637 f_primal_raw 3.492749958931183e-
+L6 r1 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 7.42e-07: 7.42e-07 1.11e-16 0.00e+00 0.00e+00 2.03e-07 8.20e-08 | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 1.18e-06 rank(1e-6) 2 f_raw(x_hat) -6809.169541925883 f_primal_raw -6809.1347444
+L4 r3 randpop_n40_s1_scaled_moment: dimacs_check: max |DIMACS| 1.79e-05: 1.42e-05 7.60e-17 0.00e+00 1.79e-05 1.83e-06 2.54e-06 | tightness: randpop_n40_s1_scaled_moment.mat lambda2/lambda1 3.11e-04 rank(1e-6) 41 f_raw(x_hat) -750221.1938563938 f_primal_raw -750280.9289
+L6 r1 randpop_n20_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 1.23e-23 0.00e+00 0.00e+00 1.00e+00 3.41e-16 | tightness: randpop_n20_s1_moment.mat lambda2/lambda1 9.26e-01 rank(1e-6) 69 f_raw(x_hat) 570669422329.6725 f_primal_raw -8.802106649358723e-
+L6 r1 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 9.15e-06: 9.13e-07 5.69e-17 0.00e+00 9.15e-06 -5.38e-08 -1.93e- | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 2.17e-06 rank(1e-6) 3 f_raw(x_hat) -27213.146871548757 f_primal_raw -27212.94126
+L6 r1 randpop_n25_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 9.36e-23 0.00e+00 0.00e+00 1.00e+00 5.25e-16 | tightness: randpop_n25_s1_moment.mat lambda2/lambda1 1.66e-01 rank(1e-6) 38 f_raw(x_hat) 1264423483.8585696 f_primal_raw 7.9193539076256e-08
+L6 r1 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 2.88e-05: 2.39e-07 7.64e-17 0.00e+00 2.88e-05 -2.48e-08 -2.66e- | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 6.78e-07 rank(1e-6) 1 f_raw(x_hat) -94785.08172824839 f_primal_raw -94785.068519
+L6 r1 randpop_n30_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 3.27e-25 0.00e+00 0.00e+00 1.00e+00 6.64e-18 | tightness: randpop_n30_s1_moment.mat lambda2/lambda1 2.40e-01 rank(1e-6) 151 f_raw(x_hat) 38170.70760021085 f_primal_raw 7.152113162764401e-
+L6 r1 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 6.70e-07: 6.70e-07 1.01e-16 0.00e+00 0.00e+00 4.75e-07 5.02e-07 | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 1.07e-06 rank(1e-6) 2 f_raw(x_hat) -172109.7959628773 f_primal_raw -172110.13484
+L6 r1 randpop_n35_s1_moment: dimacs_check: max |DIMACS| 1.01e+04: 1.01e+04 1.86e-08 0.00e+00 1.87e+03 1.00e+00 -1.08e+0 | tightness: randpop_n35_s1_moment.mat lambda2/lambda1 4.98e-01 rank(1e-6) 464 f_raw(x_hat) -0.6771279540893406 f_primal_raw 441206067.0384261
+L6 r1 randpop_n35_s1_scaled_moment: dimacs_check: max |DIMACS| 1.81e-07: 1.81e-07 1.61e-16 0.00e+00 0.00e+00 3.67e-08 2.75e-08 | tightness: randpop_n35_s1_scaled_moment.mat lambda2/lambda1 2.28e-07 rank(1e-6) 1 f_raw(x_hat) -395015.14774474635 f_primal_raw -395014.8034
+L6 r1 randpop_n40_s1_moment: dimacs_check: max |DIMACS| 4.62e+02: 4.62e+02 9.66e-09 0.00e+00 1.75e+02 1.00e+00 3.08e-01 | tightness: randpop_n40_s1_moment.mat lambda2/lambda1 3.23e-01 rank(1e-6) 630 f_raw(x_hat) -28749.26916915752 f_primal_raw 48140845.56930003 
+L6 r1 randpop_n40_s1_scaled_moment: dimacs_check: max |DIMACS| 2.72e-04: 8.81e-07 4.07e-17 0.00e+00 2.72e-04 -6.48e-06 -6.36e- | tightness: randpop_n40_s1_scaled_moment.mat lambda2/lambda1 2.93e-05 rank(1e-6) 11 f_raw(x_hat) -750226.6498792868 f_primal_raw -750234.2246
+L6 r2 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 7.63e-06: 8.20e-07 1.02e-16 0.00e+00 7.63e-06 -5.59e-08 -1.64e- | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 1.94e-06 rank(1e-6) 2 f_raw(x_hat) -500.44531560025854 f_primal_raw -500.4440258
+L6 r2 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 7.30e-07: 7.30e-07 5.24e-17 0.00e+00 1.58e-08 -2.94e-09 -7.15e- | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 8.64e-07 rank(1e-6) 1 f_raw(x_hat) -6809.169542585865 f_primal_raw -6809.1497037
+L6 r1 randpop_n50_s1_moment: dimacs_check: max |DIMACS| 7.40e+02: 7.40e+02 5.15e-09 0.00e+00 2.02e+02 1.00e+00 4.71e-02 | tightness: randpop_n50_s1_moment.mat lambda2/lambda1 1.09e-01 rank(1e-6) 953 f_raw(x_hat) -9707.606478978854 f_primal_raw 24569862.829709154
+L6 r1 randpop_n50_s1_scaled_moment: dimacs_check: max |DIMACS| 1.98e-07: 1.98e-07 1.66e-16 0.00e+00 3.38e-09 -1.22e-08 -1.60e- | tightness: randpop_n50_s1_scaled_moment.mat lambda2/lambda1 5.16e-07 rank(1e-6) 1 f_raw(x_hat) -2543803.972720504 f_primal_raw -2543802.5701
+L6 r2 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 6.97e-07: 6.97e-07 9.67e-17 0.00e+00 0.00e+00 2.60e-08 1.54e-08 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 1.35e-06 rank(1e-6) 2 f_raw(x_hat) -27213.146878439373 f_primal_raw -27213.12860
+L6 r2 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 3.56e-07: 3.56e-07 6.65e-17 0.00e+00 4.83e-09 -2.39e-08 -1.66e- | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 8.62e-07 rank(1e-6) 1 f_raw(x_hat) -94785.08172543996 f_primal_raw -94785.124676
+L6 r2 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 8.20e-05: 5.55e-07 1.33e-16 0.00e+00 8.20e-05 -2.38e-07 -2.03e- | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 1.80e-06 rank(1e-6) 2 f_raw(x_hat) -172109.7960627782 f_primal_raw -172110.24052
+L6 r1 randpop_n60_s1_scaled_moment: dimacs_check: max |DIMACS| 6.37e-05: 1.47e-07 2.42e-16 0.00e+00 6.37e-05 1.39e-07 1.44e-07 | tightness: randpop_n60_s1_scaled_moment.mat lambda2/lambda1 1.19e-07 rank(1e-6) 1 f_raw(x_hat) -6613649.353274788 f_primal_raw -6613654.6080
+L6 r2 randpop_n40_s1_scaled_moment: dimacs_check: max |DIMACS| 1.08e-07: 1.08e-07 1.58e-16 0.00e+00 4.38e-09 -1.97e-08 -2.10e- | tightness: randpop_n40_s1_scaled_moment.mat lambda2/lambda1 1.61e-07 rank(1e-6) 1 f_raw(x_hat) -750226.6938463446 f_primal_raw -750226.58278
+L6 r1 randpop_n60_s1_moment: dimacs_check: max |DIMACS| 8.51e+02: 8.51e+02 1.95e-08 0.00e+00 7.98e+02 1.00e+00 8.46e-02 | tightness: randpop_n60_s1_moment.mat lambda2/lambda1 2.97e-01 rank(1e-6) 1250 f_raw(x_hat) -49437.63032734417 f_primal_raw 40880351.91692562
+L6 r3 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 1.57e-05: 8.29e-07 5.23e-17 0.00e+00 1.57e-05 3.83e-07 4.03e-07 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 1.21e-06 rank(1e-6) 2 f_raw(x_hat) -500.4453155891506 f_primal_raw -500.44553877
+L6 r3 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 2.31e-07: 9.19e-08 3.70e-16 0.00e+00 4.67e-08 -2.31e-07 -2.26e- | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 1.27e-07 rank(1e-6) 1 f_raw(x_hat) -27213.146880190186 f_primal_raw -27213.15425
+L6 r3 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 1.63e-06: 6.96e-07 9.46e-17 0.00e+00 0.00e+00 1.56e-06 1.63e-06 | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 4.92e-07 rank(1e-6) 1 f_raw(x_hat) -6809.1695414275755 f_primal_raw -6809.188654
+L6 r3 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 9.26e-07: 9.26e-07 2.03e-16 0.00e+00 0.00e+00 2.61e-07 3.43e-07 | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 9.00e-07 rank(1e-6) 1 f_raw(x_hat) -94785.08171638763 f_primal_raw -94785.578907
+L6 r3 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 7.74e-07: 5.75e-07 1.75e-16 0.00e+00 0.00e+00 7.67e-07 7.74e-07 | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 6.59e-07 rank(1e-6) 1 f_raw(x_hat) -172109.79606328753 f_primal_raw -172109.8719
+L8 r1 randpop_n10_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 2.19e-16 0.00e+00 1.10e-04 1.00e+00 -7.51e-1 | tightness: randpop_n10_s1_moment.mat lambda2/lambda1 3.62e-01 rank(1e-6) 17 f_raw(x_hat) 1.1650543672594975 f_primal_raw 0.8812994650239472 
+L8 r1 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 4.15e-08: 4.01e-09 1.27e-16 0.00e+00 0.00e+00 4.15e-08 4.13e-08 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 1.20e-08 rank(1e-6) 1 f_raw(x_hat) -500.4453156451711 f_primal_raw -500.44531325
+L8 r1 randpop_n15_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 9.53e-25 0.00e+00 0.00e+00 1.00e+00 2.55e-17 | tightness: randpop_n15_s1_moment.mat lambda2/lambda1 1.96e-03 rank(1e-6) 44 f_raw(x_hat) 126024426471087.2 f_primal_raw 1.221803545710805e-0
+L8 r1 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 1.90e-08: 4.05e-09 1.10e-16 0.00e+00 3.95e-09 -1.78e-08 -1.90e- | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 1.53e-08 rank(1e-6) 1 f_raw(x_hat) -6809.169542796752 f_primal_raw -6809.1691983
+L8 r1 randpop_n20_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 1.59e-25 0.00e+00 0.00e+00 1.00e+00 4.57e-18 | tightness: randpop_n20_s1_moment.mat lambda2/lambda1 2.96e-01 rank(1e-6) 53 f_raw(x_hat) 652303378.5848294 f_primal_raw -3.911378812851668e-
+L6 r3 randpop_n40_s1_scaled_moment: dimacs_check: max |DIMACS| 6.65e-05: 2.35e-07 2.19e-16 0.00e+00 6.65e-05 1.01e-06 1.01e-06 | tightness: randpop_n40_s1_scaled_moment.mat lambda2/lambda1 2.15e-07 rank(1e-6) 1 f_raw(x_hat) -750226.6938466359 f_primal_raw -750226.72584
+L8 r1 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 1.73e-08: 5.86e-09 7.03e-17 0.00e+00 3.57e-09 -1.73e-08 -1.73e- | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 1.53e-08 rank(1e-6) 1 f_raw(x_hat) -27213.1468846702 f_primal_raw -27213.1467613
+L8 r1 randpop_n25_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 8.35e-24 0.00e+00 0.00e+00 1.00e+00 1.73e-16 | tightness: randpop_n25_s1_moment.mat lambda2/lambda1 2.23e-01 rank(1e-6) 145 f_raw(x_hat) 35304824944557.414 f_primal_raw -6.194615995917183
+L8 r1 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 4.63e-08: 4.99e-09 6.22e-17 0.00e+00 9.49e-09 -4.59e-08 -4.63e- | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 1.63e-08 rank(1e-6) 1 f_raw(x_hat) -94785.08173222211 f_primal_raw -94785.078818
+L8 r1 randpop_n30_s1_moment: dimacs_check: max |DIMACS| 1.00e+00: 5.00e-01 4.05e-25 0.00e+00 0.00e+00 1.00e+00 2.02e-18 | tightness: randpop_n30_s1_moment.mat lambda2/lambda1 4.24e-01 rank(1e-6) 64 f_raw(x_hat) 43879713195.8417 f_primal_raw -4.044263545088523e-1
+L8 r1 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 3.07e-09: 3.07e-09 9.65e-17 0.00e+00 4.56e-10 -2.22e-09 -2.22e- | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 4.69e-09 rank(1e-6) 1 f_raw(x_hat) -172109.79609484362 f_primal_raw -172109.7960
+L8 r1 randpop_n35_s1_moment: dimacs_check: max |DIMACS| 1.76e+04: 1.76e+04 4.54e-08 0.00e+00 2.66e+03 1.00e+00 -1.55e+0 | tightness: randpop_n35_s1_moment.mat lambda2/lambda1 4.40e-01 rank(1e-6) 465 f_raw(x_hat) -0.6805503743058601 f_primal_raw 1045940498.389843
+L8 r1 randpop_n35_s1_scaled_moment: dimacs_check: max |DIMACS| 9.17e-09: 9.17e-09 1.59e-16 0.00e+00 5.02e-10 -1.41e-09 -2.47e- | tightness: randpop_n35_s1_scaled_moment.mat lambda2/lambda1 1.05e-08 rank(1e-6) 1 f_raw(x_hat) -395015.1477452853 f_primal_raw -395015.10821
+L8 r1 randpop_n40_s1_moment: dimacs_check: max |DIMACS| 8.90e+03: 8.90e+03 1.11e-07 0.00e+00 3.80e+03 1.00e+00 -5.19e-0 | tightness: randpop_n40_s1_moment.mat lambda2/lambda1 5.04e-01 rank(1e-6) 572 f_raw(x_hat) -0.9755979431074111 f_primal_raw 957962127.4109871
+L8 r1 randpop_n40_s1_scaled_moment: dimacs_check: max |DIMACS| 6.83e-09: 4.22e-09 2.46e-16 0.00e+00 0.00e+00 6.83e-09 6.22e-09 | tightness: randpop_n40_s1_scaled_moment.mat lambda2/lambda1 6.63e-09 rank(1e-6) 1 f_raw(x_hat) -750226.6938475381 f_primal_raw -750226.64487
+L8 r2 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 2.96e-08: 9.74e-09 1.26e-16 0.00e+00 0.00e+00 2.96e-08 2.90e-08 | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 4.54e-08 rank(1e-6) 1 f_raw(x_hat) -500.4453156453733 f_primal_raw -500.44530910
+L8 r2 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 1.15e-08: 7.63e-09 5.87e-17 0.00e+00 2.40e-09 -1.05e-08 -1.15e- | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 5.39e-08 rank(1e-6) 1 f_raw(x_hat) -6809.169542795724 f_primal_raw -6809.1692520
+L8 r2 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 3.75e-08: 6.32e-09 5.73e-17 0.00e+00 0.00e+00 3.75e-08 3.66e-08 | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 2.67e-08 rank(1e-6) 1 f_raw(x_hat) -27213.146884668997 f_primal_raw -27213.14557
+L8 r1 randpop_n50_s1_moment: dimacs_check: max |DIMACS| 1.09e+03: 1.09e+03 7.85e-09 0.00e+00 2.18e+02 1.00e+00 9.37e-02 | tightness: randpop_n50_s1_moment.mat lambda2/lambda1 7.65e-01 rank(1e-6) 983 f_raw(x_hat) -197.51031418788443 f_primal_raw 81716312.13466303
+L8 r2 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 3.84e-09: 3.84e-09 8.09e-17 0.00e+00 0.00e+00 5.52e-10 1.80e-11 | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 8.49e-09 rank(1e-6) 1 f_raw(x_hat) -94785.08173222434 f_primal_raw -94785.078310
+L8 r1 randpop_n50_s1_scaled_moment: dimacs_check: max |DIMACS| 1.18e-05: 8.47e-09 1.32e-16 0.00e+00 1.18e-05 3.68e-09 3.41e-09 | tightness: randpop_n50_s1_scaled_moment.mat lambda2/lambda1 1.84e-08 rank(1e-6) 1 f_raw(x_hat) -2543803.9727968 f_primal_raw -2543803.872244
+L8 r3 randpop_n10_s1_scaled_moment: dimacs_check: max |DIMACS| 8.26e-09: 8.26e-09 7.82e-17 0.00e+00 1.91e-10 -4.34e-10 -8.62e- | tightness: randpop_n10_s1_scaled_moment.mat lambda2/lambda1 1.86e-08 rank(1e-6) 1 f_raw(x_hat) -500.44531564537346 f_primal_raw -500.4453104
+L8 r2 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 6.91e-09: 6.91e-09 1.52e-16 0.00e+00 3.23e-11 -1.81e-10 -1.48e- | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 1.30e-08 rank(1e-6) 1 f_raw(x_hat) -172109.7960951044 f_primal_raw -172109.79642
+L8 r3 randpop_n15_s1_scaled_moment: dimacs_check: max |DIMACS| 3.05e-09: 1.80e-09 7.58e-17 0.00e+00 0.00e+00 3.05e-09 2.70e-09 | tightness: randpop_n15_s1_scaled_moment.mat lambda2/lambda1 3.01e-09 rank(1e-6) 1 f_raw(x_hat) -6809.169542796877 f_primal_raw -6809.1694419
+L8 r3 randpop_n20_s1_scaled_moment: dimacs_check: max |DIMACS| 3.56e-09: 1.33e-09 1.59e-16 0.00e+00 7.32e-10 -3.56e-09 -3.55e- | tightness: randpop_n20_s1_scaled_moment.mat lambda2/lambda1 1.59e-09 rank(1e-6) 1 f_raw(x_hat) -27213.146884666665 f_primal_raw -27213.14689
+L8 r1 randpop_n60_s1_scaled_moment: dimacs_check: max |DIMACS| 5.19e-09: 5.19e-09 9.55e-17 0.00e+00 0.00e+00 3.36e-09 3.51e-09 | tightness: randpop_n60_s1_scaled_moment.mat lambda2/lambda1 1.15e-08 rank(1e-6) 1 f_raw(x_hat) -6613649.353906232 f_primal_raw -6613649.5173
+L8 r1 randpop_n60_s1_moment: dimacs_check: max |DIMACS| 7.21e+03: 1.54e+02 2.66e-08 0.00e+00 7.21e+03 -7.97e-01 3.06e+0 | tightness: randpop_n60_s1_moment.mat lambda2/lambda1 9.59e-02 rank(1e-6) 4 f_raw(x_hat) -13.550986337539833 f_primal_raw -1017748.2505890066
+L8 r3 randpop_n25_s1_scaled_moment: dimacs_check: max |DIMACS| 8.22e-09: 5.52e-09 6.87e-17 0.00e+00 1.69e-09 -7.67e-09 -8.22e- | tightness: randpop_n25_s1_scaled_moment.mat lambda2/lambda1 1.82e-08 rank(1e-6) 1 f_raw(x_hat) -94785.0817322226 f_primal_raw -94785.0781207
+L8 r3 randpop_n30_s1_scaled_moment: dimacs_check: max |DIMACS| 2.82e-09: 2.82e-09 1.59e-16 0.00e+00 5.62e-10 -2.69e-09 -2.75e- | tightness: randpop_n30_s1_scaled_moment.mat lambda2/lambda1 6.14e-09 rank(1e-6) 1 f_raw(x_hat) -172109.79609508524 f_primal_raw -172109.7951
+ALLDONE 2026-11-23T17:08:13-05:00
+recheck: plato75 1107 s, random_pop 79 s; done 2026-11-23T17:08:13-05:00

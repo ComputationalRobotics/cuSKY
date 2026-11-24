@@ -1,0 +1,4 @@
+config W solver cusky tolerance [warm-up] instance tiny input /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/control1.dat-s
+node holygpu8a18103.rc.fas.harvard.edu job 62202029 gpu GPU-ff21b74c-0afc-502c-044c-b47756e61ed9 cores 34,35,36,37,38,39,40,41,42,43,44,45
+command env   OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 34,35,36,37,38,39,40,41,42,43,44,45 /n/home00/yukuanwei/cuSKY/bin/cusky-d8 /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/control1.dat-s -threads 12 -v -timelimit 3600 -mixed 0  
+start 1795130447.077846856 end 1795130447.520593489 wall 0.443 exit 0 loadavg_before 5.25 loadavg_after 5.25 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

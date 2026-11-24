@@ -1,0 +1,22 @@
+quantity                 cells max rel diff  > 1e-9  cell
+CX                         380     0.00e+00       0  
+by                         380     0.00e+00       0  
+native_err1                368     2.75e-15       0  orig Direct-S6 1zc.1024
+native_err1_tbrow           12     1.00e+00      12  red Direct-S4 fap09
+native_err2                368     0.00e+00       0  
+native_err2_tbrow           12     1.00e+00       1  red Direct-S6 spar060-020-1_LS
+native_err3                380     1.21e-09       2  red Direct-S4 biomedP
+native_err4                380     0.00e+00       0  
+native_err5                380     0.00e+00       0  
+native_err6                380     4.91e-09       2  red Direct-default neu1
+recon_err1                 368     2.75e-15       0  orig Direct-S6 1zc.1024
+recon_err1_tbrow            12     1.00e+00      12  red Direct-S4 fap09
+recon_err2                 368     0.00e+00       0  
+recon_err2_tbrow            12     1.00e+00       1  red Direct-S6 spar060-020-1_LS
+recon_err3                 380     0.00e+00       0  
+recon_err4_lminZr          380     5.40e-01      90  orig Direct-default biomedP
+recon_err5                 380     0.00e+00       0  
+recon_err6                 380     3.98e-06      33  orig Direct-S6 tiger_texture
+rp_norm2                   380     2.75e-15       0  orig Direct-S6 1zc.1024
+verdict changes (fixed vs exact, max |DIMACS| at the cell's threshold): 0
+missing or invalid: 0

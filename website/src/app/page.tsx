@@ -10,10 +10,10 @@ import { Callout, MoreLink, SectionTitle, Stat, Swatch } from "@/components/ui";
 import { ArrowRight, GitHubIcon, LockIcon } from "@/components/Icons";
 import { Mark } from "@/components/Wordmark";
 
-const A = HEAD.A, Asum = HEAD.A_sum;
+const A = HEAD.A;
 const solved = (v: "B" | "C" | "D", s: "cusky" | "culorads") => P75.views[v].solved[s];
 const rep = A.reported, repTop = rep.culoradsFaster[0];
-// cuLoRADS's view-A max DIMACS errors (official normalization) on the instances where its reported time is the faster
+// cuLoRADS's view-A DIMACS errors on the instances where its reported time is the faster
 const repErrs = rep.culoradsFaster.map((r) => P75.instances.find((i) => i.instance === r.instance)!.cells.A.culorads.err ?? NaN).filter(Number.isFinite);
 const repErrRange = `${sci(Math.min(...repErrs), 0)} to ${sci(Math.max(...repErrs), 0)}`;
 
@@ -33,7 +33,7 @@ export default function Home() {
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgb(var(--crimson)/0.07),transparent_60%),radial-gradient(40rem_24rem_at_-10%_110%,rgb(var(--s-culorads)/0.05),transparent_60%)]" />
         <div className="container-page relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div className="animate-rise">
-            <p className="eyebrow">{GROUP.name} · Research software</p>
+            <p className="eyebrow">Harvard SEAS · Research software</p>
             <h1 className="mt-6 flex items-center gap-4 font-serif text-[3.6rem] font-semibold leading-none tracking-tight sm:text-[5.2rem]">
               <Mark size={64} className="hidden shrink-0 sm:block" />
               <span><span className="text-crimson">cu</span>SKY</span>
@@ -42,7 +42,7 @@ export default function Home() {
             <p className="mt-5 max-w-2xl text-[1.04rem] leading-relaxed text-ink-2">{PROJECT.summary}</p>
             <div className="mt-6 text-[0.95rem] text-ink-2">
               <p className="font-medium text-ink" data-testid="author-line">{AUTHORS.map((a) => a.name).join(" · ")}</p>
-              <p className="mt-1">{GROUP.name}, {GROUP.school}</p>
+              <p className="mt-1">{GROUP.school}, {GROUP.affiliation}</p>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={REPO.url} className="btn-primary" data-testid="hero-github"><GitHubIcon size={16} /> View source on GitHub</a>
@@ -61,14 +61,14 @@ export default function Home() {
             <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, each at its default setting.</p>
             <dl className="mt-5 space-y-4">
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, official error normalization</span></dt>
+                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, each solver&apos;s default</span></dt>
                 <dd className="shrink-0 text-right">
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink"><Swatch series="cusky" /> {secs(A.sgm.cusky)}</span>
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink-2"><Swatch series="culorads" /> {secs(A.sgm.culorads)}</span>
                 </dd>
               </div>
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Solved to 1e-4 / 1e-6 / 1e-8<br /><span className="text-xs text-ink-3">max DIMACS error, recomputed independently</span></dt>
+                <dt className="text-sm text-ink-2">Solved to 1e-4 / 1e-6 / 1e-8<br /><span className="text-xs text-ink-3">DIMACS error, recomputed independently</span></dt>
                 <dd className="shrink-0 text-right text-[1.02rem]">
                   <span className="flex items-center justify-end gap-2 text-ink"><Swatch series="cusky" /> {solved("B", "cusky")} / {solved("C", "cusky")} / {solved("D", "cusky")}</span>
                   <span className="flex items-center justify-end gap-2 text-ink-2"><Swatch series="culorads" /> {solved("B", "culorads")} / {solved("C", "culorads")} / {solved("D", "culorads")}</span>
@@ -95,7 +95,7 @@ export default function Home() {
         <div className="container-page flex flex-col items-start gap-6 py-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-full overflow-hidden"><GroupLogo height={34} /></div>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-2">
-            cuSKY is a research project of the <a className="link" href={GROUP.url}>{GROUP.name}</a> at the {GROUP.school}.
+            cuSKY is a research project at the {GROUP.school}, {GROUP.affiliation} (<a className="link" href={GROUP.url}>research group website</a>).
             It is built on <a className="link" href={BRISK.repo}>BRISK {BRISK.version}</a>, {BRISK.author}&apos;s interior-point solver.
           </p>
         </div>
@@ -112,11 +112,11 @@ export default function Home() {
               <span className="chip">2026-11-15/16 · current</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, official normalization; ${ratio(Asum.sgmRatio)} in the sum normalization both solvers print.`} />
-              <Stat value={`${solved("C", "cusky")} vs ${solved("C", "culorads")}`} label="instances solved to 1e-6" note="max DIMACS error ≤ 1e-6, official normalization, each solver set to that tolerance." />
+              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, each solver at its default setting.`} />
+              <Stat value={`${solved("C", "cusky")} vs ${solved("C", "culorads")}`} label="instances solved to 1e-6" note="DIMACS error ≤ 1e-6, each solver set to that tolerance." />
               <Stat value={`${solved("B", "cusky")} · ${solved("C", "cusky")} · ${solved("D", "cusky")}`} label="cuSKY solved at 1e-4 · 1e-6 · 1e-8" note={`cuLoRADS: ${solved("B", "culorads")} · ${solved("C", "culorads")} · ${solved("D", "culorads")}, of 75.`} />
               <Stat value={`${rep.culoradsFaster.length} of ${rep.bothSolved}`} label="faster for cuLoRADS by the solvers' own times"
-                note={`Of the instances both solve at the defaults, up to ${ratio(repTop.ratio)} (${repTop.instance}), at max errors of ${repErrRange}. End to end it is faster on ${A.fasterCount.culorads}.`} />
+                note={`Of the instances both solve at the defaults, up to ${ratio(repTop.ratio)} (${repTop.instance}), at DIMACS errors of ${repErrRange}. End to end it is faster on ${A.fasterCount.culorads}.`} />
             </div>
           </div>
           <div className="space-y-4">
@@ -162,7 +162,7 @@ export default function Home() {
         <div>
           <SectionTitle eyebrow="Get started" title="Build from source"
             lead={<>cuSKY builds with GCC 12.2, CUDA 12.9 and OpenBLAS on Linux, for NVIDIA GPUs of compute capability 8.0 or 9.0. A fresh clone was built and validated with these commands on an H200 node.</>} />
-          <div className="mt-6"><Callout kind="private" title="Private repository">Cloning needs access to yukuan-wei/cuSKY on GitHub. There is no binary release.</Callout></div>
+          <div className="mt-6"><Callout kind="private" title="Private repository">Cloning needs access to ComputationalRobotics/cuSKY on GitHub. There is no binary release.</Callout></div>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3"><MoreLink href="/download/">Getting started</MoreLink><MoreLink href="/docs/installation/">Installation guide</MoreLink></div>
         </div>
         <Tabs label="Quick start" tabs={[

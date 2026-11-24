@@ -1,0 +1,12 @@
+decision GPU_FITS
+file randpop_n40_s1_sos m 135750 (8 m^2 = 147.4 GB)
+exit 13 gpumem_peak_mib 141861
+status: status: ITERATION LIMIT (max rel error 3.3e+00)   iterations: 3
+allocated: cuSKY: dense Schur complement m = 135750 on NVIDIA H200 (device 0): 147.52 GB allocated, 1.6 of 150.1 GB free
+does-not-fit: none
+device error (outside the GPU assembly): none
+direct-only stop: none
+GPU assembly fallback (designed, not a criterion): /n/home00/yukuanwei/cuSKY/results/random_pop/runs/nearlimit_pilot/randpop_n40_s1_sos.err:cuSKY asm: CUDA error out of memory at /n/home00/yukuanwei/cuSKY/gpu/cusky_asm.cu:163 /n/home00/yukuanwei/cuSKY/results/random_pop/runs/nearlimit_pilot/randpop_n40_s1_sos.log:   [cuSKY GPU assembly: block 0: no device room for its data] 
+factorizations: cuSKY summary: FP64 Cholesky 3 (0 failed) 59.204 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.188 s
+summary: cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 135750, peak device memory in use 148.75 GB
+pilot job 62202029; decided by nearlimit_decide.sh on boslogin06.rc.fas.harvard.edu 2026-11-19T18:23:29-05:00

@@ -91,8 +91,8 @@ def main():
             reg_ok = None if rerun else bool(reg and reg["log"].startswith("identical") and reg["X"] == reg["y"] == reg["Zr"] == reg["Zn"] == "identical")
             if not rerun and not reg_ok: problems.append(f"{cfg} {inst}: regression run not identical to d4 ({reg})")
             d4 = D4.get((cfg, inst), {})
-            ne = nz.get("dimacs") or [None] * 6; nb = nz.get("dimacs_brisk_norm") or [None] * 6
-            re_ = chk.get("dimacs") or [None] * 6; rb = chk.get("dimacs_brisk_norm") or [None] * 6
+            ne = nz.get("dimacs_node3", nz.get("dimacs")) or [None] * 6; nb = nz.get("dimacs_brisk_norm") or [None] * 6
+            re_ = chk.get("dimacs_node3", chk.get("dimacs")) or [None] * 6; rb = chk.get("dimacs_brisk_norm") or [None] * 6
             lc = m.get("lift_counts") or {}
             c = dict(config=cfg, instance=inst, cell_source="rerun" if rerun else "reused", fr_instance=inst in FR20,
                      timed_build=med.get("build"), timed_jobs=";".join(sorted({str(x.get("job")) for x in rr})), verify_build=(ver or {}).get("build"),
@@ -111,9 +111,9 @@ def main():
                      verify_wall_s=(ver or {}).get("wall_s"), verify_rss_kb=(ver or {}).get("max_rss_kb"), verify_gpumem_used_mib=(ver or {}).get("gpumem_used_mib"),
                      d4_wall_s=AD.num(d4.get("wall_s")), d4_iterations=AD.num(d4.get("iterations")), d4_status=d4.get("status"),
                      d4_native_valid=d4.get("native_valid"), d4_native_max_node3=AD.num(d4.get("native_max_node3")), d4_recon_max_node3=AD.num(d4.get("recon_max_node3")),
-                     check_valid=chk.get("valid"), recon_max_node3=chk.get("max_abs_dimacs"), recon_max_sum=chk.get("max_abs_dimacs_brisk_norm"),
+                     check_valid=chk.get("valid"), recon_max_node3=chk.get("max_abs_dimacs_node3", chk.get("max_abs_dimacs")), recon_max_sum=chk.get("max_abs_dimacs_brisk_norm"),
                      native_valid=nz.get("valid"), native_reason=nz.get("reason", ""), z_kind=m.get("z_kind"),
-                     native_max_node3=nz.get("max_abs_dimacs"), native_max_sum=nz.get("max_abs_dimacs_brisk_norm"),
+                     native_max_node3=nz.get("max_abs_dimacs_node3", nz.get("max_abs_dimacs")), native_max_sum=nz.get("max_abs_dimacs_brisk_norm"),
                      psd_pass=nz.get("psd_pass"), lmin_Zn=nz.get("lmin_Z"), eig_rounding_Zn=nz.get("eig_rounding_Z"), lmax_abs_Zn=nz.get("lmax_abs_Z"),
                      psd_margin_over_rounding=nz.get("psd_margin_over_rounding"), lmin_Zr=chk.get("lmin_Z"),
                      lmin_Z_reduced=rc.get("lmin_Z_reduced"), psd_pass_reduced=rc.get("psd_pass_reduced"),

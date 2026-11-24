@@ -1,0 +1,3 @@
+# d10 on an A100: the product with M checked against the CPU's in a real solve, residual probes, verified factors
+mc_PushT10|d10|CUSKY_STRUCT=1 CUSKY_SPGPU_MVCHECK=1 CUSKY_SPGPU_CHECK=1 CUSKY_SPGPU_VERIFY=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N010.mat|
+

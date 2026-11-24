@@ -1,0 +1,1 @@
+exact_recheck: tiger_texture.dat-s: CX 3.444284383808749e+02 (checker rel diff 8.3e-16), ||rp|| 5.886e-11 (checker 5.886e-11); native E 8.323e+08 (checker 832288357.4747663), Rd 4.065e+09 (checker 4064733209.388693, double bound 3.6e-06); recon E 8.862e-05; 4 s

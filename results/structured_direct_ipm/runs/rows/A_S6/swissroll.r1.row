@@ -1,0 +1,2 @@
+start 1795476688.436243427 end 1795476717.248125921 wall 28.812 exit 10 loadavg_before 32.24 loadavg_after 33.91 gpumem_base_mib 0 gpumem_peak_mib 977 leftover_killed 0
+status_line   Status:            SOLVED TO REDUCED ACCURACY (DIMACS error 2.5e-06)

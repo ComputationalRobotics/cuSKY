@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Dashboard from "@/components/bench/Dashboard";
+import StructuredAB from "@/components/bench/StructuredAB";
+import { ST75 } from "@/lib/structured";
 import TeX from "@/components/TeX";
 import { Callout, MoreLink, PageHeader, SectionTitle } from "@/components/ui";
 import { DownloadIcon } from "@/components/Icons";
@@ -11,16 +13,22 @@ import { CULORADS, PLATO, blob, tree } from "@/lib/site";
 export const metadata: Metadata = { title: "Benchmarks" };
 
 const DOWNLOADS = [
-  { file: "plato75_instances.csv", what: "75 instances × 8 views, both solvers: counted and raw times, flags, max DIMACS errors, GPU memory, statuses" },
+  { file: "structured75_instances.csv", what: "75 instances × 3 accuracies × 2 arms of the structured Direct-IPM comparison: times, statuses, DIMACS errors, the path's use" },
+  { file: "structured75.json", what: "the same with the summaries and source checksums" },
+  { file: "plato75_instances.csv", what: "75 instances × 4 views, both solvers: counted and raw times, flags, DIMACS errors, GPU memory, statuses" },
   { file: "plato75.json", what: "the same with the view summaries, configurations, the oracle table, audits and source checksums" },
   { file: "historical73_instances.csv", what: "73 instances × 2 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
   { file: "historical73.json", what: "the same with the campaign's summaries" },
-  { file: "SHA256SUMS", what: "checksums of the four files" },
+  { file: "SHA256SUMS", what: "checksums of the six files" },
 ];
 
 export default function Benchmarks() {
   const A = P75.views.A, sens = P75.sensitivityErr6InCone;
-  const oracle = (t: string, n: string) => P75.oracle[`${t}_${n}`];
+  const oracles = Object.values(P75.oracle).sort((a, b) => b.threshold - a.threshold);
+  const views = ["A", "B", "C", "D"] as const;
+  const cuskyFirst = views.every((v) => P75.views[v].winner === "cuSKY");
+  const cuskySameErr6 = views.every((v) => sens[v].sgm.cusky === P75.views[v].sgm.cusky && sens[v].solved.cusky === P75.views[v].solved.cusky);
+  const qual = (v: "B" | "C" | "D", src: "main" | "sens") => (src === "main" ? P75.views[v].solved.culorads : sens[v].solved.culorads);
   const comps = Object.entries(P75.breakdown.components).sort((a, b) => b[1].share - a[1].share);
   return (
     <>
@@ -31,6 +39,22 @@ export default function Benchmarks() {
 
       <div className="container-page py-12">
         <Dashboard />
+      </div>
+
+      <div className="container-page space-y-8 py-12">
+        <section aria-labelledby="structured" className="space-y-8">
+          <SectionTitle id="structured" eyebrow="Structured Direct IPM" title="The structured Newton path on the 75 instances"
+            lead={<>Every instance was solved at 1e-4, 1e-6 and 1e-8 twice on the same H200: with the structured path off (A, the general Direct IPM)
+              and on (B, <code className="font-mono text-[0.9em]">CUSKY_STRUCT=1</code>){ST75.build ? <>, cuSKY build {ST75.build.tag}</> : null}. Both arms ran in direct-only mode, and
+              everything else was identical. Accuracy is judged as on the dashboard: by the DIMACS error, recomputed independently with Z = C − A*(y).</>} />
+          <StructuredAB />
+          <Callout title="What the structured path does on these instances">
+            The path changes a run only where BRISK factors a sparse Schur complement and the detector finds a chain whose order costs fewer flops, or the
+            factor is large enough for the GPU. Elsewhere B runs the general Direct IPM, and differences are timing noise.
+            How the path works: <Link className="link" href="/features/#structured">features</Link>; the data:
+            {" "}<a className="link" href="/data/structured75_instances.csv">structured75_instances.csv</a>.
+          </Callout>
+        </section>
       </div>
 
       <div className="container-page space-y-20 py-12">
@@ -47,17 +71,17 @@ export default function Benchmarks() {
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Failures, flags and time-outs</h3>
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
-                <li><strong className="text-ink">PLATO-style view.</strong> Each solver at its default. A result is flagged <em>a</em> when its max DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
-                <li><strong className="text-ink">Accuracy-qualified views.</strong> Each solver set to 1e-4, 1e-6 or 1e-8. A result counts as solved only if the run ended within the limit and its independently recomputed max error is at most the threshold; otherwise it counts {int(P75.rules.penalty)} s. Solver status messages are not used.</li>
+                <li><strong className="text-ink">PLATO-style view.</strong> Each solver at its default. A result is flagged <em>a</em> when its DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
+                <li><strong className="text-ink">Accuracy-qualified views.</strong> Each solver set to 1e-4, 1e-6 or 1e-8. A result counts as solved only if the run ended within the limit and its independently recomputed DIMACS error is at most the threshold; otherwise it counts {int(P75.rules.penalty)} s. Solver status messages are not used.</li>
                 <li><strong className="text-ink">Time-outs.</strong> Each solver&apos;s own limit was {int(P75.rules.solverTimeLimit)} s, PLATO&apos;s GPU limit; a time-out counts {int(P75.rules.penalty)} s. Counted at 3,600 s instead, cuLoRADS&apos;s view-A SGM₁₀ is {secs(A.sgmTimeout3600?.culorads)} instead of {secs(A.sgm.culorads)}.</li>
                 <li><strong className="text-ink">Repeats.</strong> {P75.rules.cell}.</li>
               </ul>
             </div>
             <div className="card space-y-3 p-6">
-              <h3 className="font-sans text-base font-semibold">DIMACS errors and their normalization</h3>
-              <p className="text-sm leading-relaxed text-ink-2">Every saved solution was checked by one independent checker on the original problem data. Its six errors are the 7th DIMACS Challenge&apos;s; err1 and err4, for example:</p>
-              <TeX display tex={String.raw`\mathrm{err}_1=\frac{\lVert\mathcal{A}(X)-b\rVert_2}{1+\lVert b\rVert},\qquad \mathrm{err}_4=\frac{\max\{0,-\lambda_{\min}(Z)\}}{1+\lVert C\rVert}`} />
-              <p className="text-sm leading-relaxed text-ink-2">The official definition (<a className="link" href={PLATO.node3}>node3</a>) takes ‖·‖ as the largest absolute entry; both solvers print errors normalized by the sum of absolute entries, which can be thousands of times more lenient. Every view is shown both ways. <Link className="link" href="/docs/accuracy/">The definitions in full</Link>.</p>
+              <h3 className="font-sans text-base font-semibold">The DIMACS error</h3>
+              <p className="text-sm leading-relaxed text-ink-2">Every saved solution was checked by one independent checker on the original problem data, with Z = C − A*(y). Its six errors are the 7th DIMACS Challenge&apos;s; err1 and err4, for example:</p>
+              <TeX display tex={String.raw`\mathrm{err}_1=\frac{\lVert\mathcal{A}(X)-b\rVert_2}{1+\lVert b\rVert_1},\qquad \mathrm{err}_4=\frac{\max\{0,-\lambda_{\min}(Z)\}}{1+\lVert C\rVert_1}`} />
+              <p className="text-sm leading-relaxed text-ink-2">with ‖b‖₁ = Σ|b<sub>i</sub>| and ‖C‖₁ = Σ|C<sub>ij</sub>|. The DIMACS error of a solution is the largest |err<sub>j</sub>|, the measure both solvers print. <Link className="link" href="/docs/accuracy/">The definitions in full</Link>.</p>
             </div>
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Solver configurations</h3>
@@ -85,14 +109,14 @@ export default function Benchmarks() {
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Sensitivity checks</h3>
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
-                <li><strong className="text-ink">Each solver&apos;s best setting, chosen afterwards.</strong> With the fastest qualifying configuration per instance, cuLoRADS reaches 1e-4 (official) on {oracle("0.0001", "official").cuLoRADS_solved} of 75 instances and cuSKY on {oracle("0.0001", "official").cuSKY_solved}.</li>
-                <li><strong className="text-ink">The err6 rule.</strong> node3 defines err6 only when X and Z are in the cone; the protocol counts it always. Read literally, views B–D and cuSKY&apos;s numbers do not change; cuLoRADS&apos;s view-A SGM₁₀ becomes {secs(sens.A.sgm.culorads)} (ratio {ratio(sens.A.sgm.culorads / sens.A.sgm.cusky)} instead of {ratio(A.sgmRatio)}).</li>
+                <li><strong className="text-ink">Each solver&apos;s best setting, chosen afterwards.</strong> With the fastest qualifying configuration per instance, cuLoRADS reaches 1e-4 on {oracles[0].cuLoRADS_solved} of 75 instances and cuSKY on {oracles[0].cuSKY_solved}.</li>
+                <li><strong className="text-ink">The err6 rule.</strong> The DIMACS definition introduces err6 only for X and Z in the cone; the protocol counts it always. Counted only there, {cuskySameErr6 ? "cuSKY's numbers do not change; " : ""}cuLoRADS&apos;s view-A SGM₁₀ becomes {secs(sens.A.sgm.culorads)} (ratio {ratio(sens.A.sgm.culorads / sens.A.sgm.cusky)} instead of {ratio(A.sgmRatio)}), and it qualifies on {qual("B", "sens")} / {qual("C", "sens")} / {qual("D", "sens")} instances at 1e-4 / 1e-6 / 1e-8 instead of {qual("B", "main")} / {qual("C", "main")} / {qual("D", "main")}.</li>
                 <li><strong className="text-ink">Audits.</strong> cuSKY&apos;s repeated runs {(P75.audits.determinismMismatches as unknown[]).length === 0 ? "all agreed" : "did not all agree"} in iterations, status and objective; cuLoRADS&apos;s saved duals were rescaled by an exactly identified power of ten in {(P75.audits.dualScale as Record<string, number>)["True"] ?? 0} of {Object.values(P75.audits.dualScale as Record<string, number>).reduce((a, b) => a + b, 0)} runs. The campaign used {hours(P75.audits.gpuHours.cuSKY + P75.audits.gpuHours.cuLoRADS)} of H200 time ({hours(P75.audits.gpuHours.cuSKY)} cuSKY, {hours(P75.audits.gpuHours.cuLoRADS)} cuLoRADS).</li>
               </ul>
             </div>
           </div>
           <Callout kind="warn" title="Reading the results">
-            cuSKY ranks first in every view. On the solvers&apos; own reported times, cuLoRADS&apos;s low-rank method is faster on {A.reported.culoradsFaster.length} of
+            {cuskyFirst ? "cuSKY ranks first in every view. " : ""}On the solvers&apos; own reported times, cuLoRADS&apos;s low-rank method is faster on {A.reported.culoradsFaster.length} of
             the {A.reported.bothSolved} instances both solve at the defaults, up to {ratio(A.reported.culoradsFaster[0].ratio)} ({A.reported.culoradsFaster[0].instance}); end to end,
             reading the input and start-up remove most of that advantage. Choose the time measure in the dashboard to see both.
           </Callout>
@@ -103,12 +127,11 @@ export default function Benchmarks() {
             <SectionTitle id="more" eyebrow="More results" title="Each solver's best configuration" lead="For each instance, the fastest of a solver's four configurations whose median run qualifies. Not a protocol (the choice uses the outcome), but a bound on what tuning could give." />
             <div className="card overflow-x-auto p-1">
               <table className="w-full text-sm tnum">
-                <thead><tr className="border-b border-line text-left text-ink"><th className="px-4 py-2.5 font-semibold">threshold</th><th className="px-4 py-2.5 font-semibold">normalization</th><th className="px-4 py-2.5 text-right font-semibold">cuSKY solved · SGM₁₀</th><th className="px-4 py-2.5 text-right font-semibold">cuLoRADS solved · SGM₁₀</th></tr></thead>
+                <thead><tr className="border-b border-line text-left text-ink"><th className="px-4 py-2.5 font-semibold">DIMACS error ≤</th><th className="px-4 py-2.5 text-right font-semibold">cuSKY solved · SGM₁₀</th><th className="px-4 py-2.5 text-right font-semibold">cuLoRADS solved · SGM₁₀</th></tr></thead>
                 <tbody className="text-ink-2">
-                  {["0.0001", "1e-06", "1e-08"].flatMap((t) => ["official", "sum"].map((n) => {
-                    const o = oracle(t, n);
-                    return <tr key={t + n} className="border-b border-line/60 last:border-0"><td className="px-4 py-2">{Number(t).toExponential(0).replace("e-", "e-")}</td><td className="px-4 py-2">{n === "official" ? "node3" : "sum"}</td><td className="px-4 py-2 text-right">{o.cuSKY_solved} · {secs(o.cuSKY_sgm10)}</td><td className="px-4 py-2 text-right">{o.cuLoRADS_solved} · {secs(o.cuLoRADS_sgm10)}</td></tr>;
-                  }))}
+                  {oracles.map((o) => (
+                    <tr key={o.threshold} className="border-b border-line/60 last:border-0"><td className="px-4 py-2">{o.threshold.toExponential(0)}</td><td className="px-4 py-2 text-right">{o.cuSKY_solved} · {secs(o.cuSKY_sgm10)}</td><td className="px-4 py-2 text-right">{o.cuLoRADS_solved} · {secs(o.cuLoRADS_sgm10)}</td></tr>
+                  ))}
                 </tbody>
               </table>
             </div>

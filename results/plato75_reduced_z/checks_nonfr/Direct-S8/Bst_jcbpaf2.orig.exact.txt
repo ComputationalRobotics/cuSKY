@@ -1,0 +1,1 @@
+exact_recheck: Bst_jcbpaf2.dat-s: CX 7.948559242377336e-02 (checker rel diff 4.6e-14), ||rp|| 2.783e-08 (checker 2.783e-08); native E 1.391e-08 (checker 1.3913909590909992e-08), Rd 1.060e-09 (checker 1.0603321827933048e-09, double bound 1.4e-13); recon E 1.391e-08; 1 s

@@ -1,0 +1,2 @@
+start 1795478060.348106982 end 1795478069.173858197 wall 8.826 exit 0 loadavg_before 15.22 loadavg_after 15.46 gpumem_base_mib 0 gpumem_peak_mib 1017 leftover_killed 0
+status_line   Status:            OPTIMAL

@@ -1,0 +1,1 @@
+exact_recheck: ice_2.0.dat-s: CX 6.808386225840875e+03 (checker rel diff 1.6e-15), ||rp|| 3.318e-12 (checker 3.318e-12); native E 5.517e-10 (checker 5.516526306163524e-10), Rd 6.038e-12 (checker 6.089504275704803e-12, double bound 1.4e-11); recon E 5.516e-10; 61 s

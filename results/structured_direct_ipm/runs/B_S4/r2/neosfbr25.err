@@ -1,0 +1,6 @@
+brisk: note: 3 line(s) of text after the last entry of /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neosfbr25.dat-s ignored
+cuSKY: dense Schur complement m = 8126 on NVIDIA H200 (device 0): 0.53 GB allocated, 148.6 of 150.1 GB free
+cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 8126, peak device memory in use 1.46 GB
+cuSKY summary: uploads 7 (1.96 GB, 0.037 s, 52.6 GB/s; page-locking 0.016 s), device assemblies 0, mirror (and host copies) 0.001 s
+cuSKY summary: FP64 Cholesky 7 (0 failed) 0.083 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.001 s
+cuSKY summary: solves 41 calls / 55 columns 0.091 s, products 55 calls / 55 columns 0.009 s, triangular 0 0.000 s

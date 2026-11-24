@@ -1,0 +1,17 @@
+4fb043bc5366052f522f22fe4944ba61dc75e665d8cc0fc213cacb29edc1c234  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202029/scripts/bigmem.sh
+ed2ec9234d751bb6e9ea51b06d13af000f78f147a8523d5fe35a9aee91b5c7e0  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202029/scripts/campaign.conf
+5e818fbec658a26fe51ab338381640d334bcd17918c58738c55368bec8cf2d08  /n/home00/yukuanwei/cuSKY/results/random_pop/runs/env/62202029/scripts/run_one.sh
+bigmem (random POP, NEAR_LIMIT files): job 62202029 start 2026-11-19T18:20:16-05:00 on holygpu8a18103.rc.fas.harvard.edu; mem 327680 MB; queue /n/home00/yukuanwei/cuSKY/bench/random_pop/queue_bigmem.txt
+18:20:47 pilot: S8 -maxit 3 on randpop_n40_s1_sos
+decision RESOURCE_INFEASIBLE
+file randpop_n40_s1_sos m 135750 (8 m^2 = 147.4 GB)
+exit 13 gpumem_peak_mib 141861
+status: status: ITERATION LIMIT (max rel error 3.3e+00)   iterations: 3
+allocated: cuSKY: dense Schur complement m = 135750 on NVIDIA H200 (device 0): 147.52 GB allocated, 1.6 of 150.1 GB free
+does-not-fit: none
+device error: /n/home00/yukuanwei/cuSKY/results/random_pop/runs/nearlimit_pilot/randpop_n40_s1_sos.err:cuSKY asm: CUDA error out of memory at /n/home00/yukuanwei/cuSKY/gpu/cusky_asm.cu:163
+direct-only stop: none
+GPU assembly fallback (designed, not a criterion): none
+summary: cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 135750, peak device memory in use 148.75 GB
+job 62202029 node holygpu8a18103.rc.fas.harvard.edu 2026-11-19T18:22:35-05:00
+bigmem: the NEAR_LIMIT files are RESOURCE_INFEASIBLE (see /n/home00/yukuanwei/cuSKY/results/random_pop/runs/nearlimit_pilot/DECISION.txt): no runs

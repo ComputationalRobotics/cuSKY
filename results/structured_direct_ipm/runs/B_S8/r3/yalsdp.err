@@ -1,0 +1,5 @@
+cuSKY: dense Schur complement m = 5051 on NVIDIA H200 (device 0): 0.21 GB allocated, 149.0 of 150.1 GB free
+cuSKY summary: NVIDIA H200, 1 dense Schur handle(s), largest m 5051, peak device memory in use 1.14 GB
+cuSKY summary: uploads 9 (1.01 GB, 0.019 s, 53.3 GB/s; page-locking 0.007 s), device assemblies 0, mirror (and host copies) 0.001 s
+cuSKY summary: FP64 Cholesky 10 (1 failed) 0.067 s, FP32 Cholesky 0 (0 failed) 0.000 s, loads 0.001 s
+cuSKY summary: solves 68 calls / 97 columns 0.098 s, products 107 calls / 107 columns 0.011 s, triangular 0 0.000 s

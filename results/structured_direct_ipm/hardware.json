@@ -1,0 +1,104 @@
+{
+ "campaign_jobs": [
+  {
+   "job": "63205894",
+   "host": "holygpu8a12202.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-358c258b-5a48-11f7-f1b5-26d73d6cefec",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "4,5,6,7,8,9,10,11,12,13,14,15",
+   "slurm": "job 63205894 partition gpu_h200 gpus 1 cpus 16 mem 409600 node holygpu8a12202"
+  },
+  {
+   "job": "63205899",
+   "host": "holygpu8a12602.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-bd154f04-0562-d182-f00d-f670a00049f2",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "0,1,2,3,4,5,6,7,8,9,10,11",
+   "slurm": "job 63205899 partition gpu_h200 gpus 0 cpus 16 mem 409600 node holygpu8a12602"
+  },
+  {
+   "job": "63205904",
+   "host": "holygpu8a12104.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-bcd82d01-3202-e67e-13ed-e61c3e432826",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "0,1,2,3,12,13,14,15,16,17,18,19",
+   "slurm": "job 63205904 partition gpu_h200 gpus 0 cpus 16 mem 409600 node holygpu8a12104"
+  },
+  {
+   "job": "63205906",
+   "host": "holygpu8a12404.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-5bb2f746-8fe9-7e5c-9a4c-ff1d867f01ad",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "0,1,2,3,20,21,22,23,24,25,26,27",
+   "slurm": "job 63205906 partition gpu_h200 gpus 0 cpus 16 mem 409600 node holygpu8a12404"
+  },
+  {
+   "job": "63205907",
+   "host": "holygpu8a12501.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-fa977c2c-6cda-bcc1-0a34-23226542a62c",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "72,73,74,75,76,77,78,79,80,81,82,83",
+   "slurm": "job 63205907 partition gpu_h200 gpus 3 cpus 16 mem 409600 node holygpu8a12501"
+  },
+  {
+   "job": "63205909",
+   "host": "holygpu8a12502.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-0b7df41e-8192-95cb-6225-49138f9acaf8",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "56,57,58,59,60,61,62,63,64,65,66,67",
+   "slurm": "job 63205909 partition gpu_h200 gpus 2 cpus 16 mem 409600 node holygpu8a12502"
+  },
+  {
+   "job": "63205910",
+   "host": "holygpu8a12401.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-0a6d3ea5-493a-7b14-b292-73d700222a46",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "0,1,2,3,4,5,6,7,8,9,10,11",
+   "slurm": "job 63205910 partition gpu_h200 gpus 0 cpus 16 mem 409600 node holygpu8a12401"
+  },
+  {
+   "job": "63205912",
+   "host": "holygpu8a12401.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-6ed42067-2535-7ccb-d5bf-93e91e86f1c2",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "56,57,58,59,60,61,62,63,64,65,66,67",
+   "slurm": "job 63205912 partition gpu_h200 gpus 2 cpus 16 mem 409600 node holygpu8a12401"
+  },
+  {
+   "job": "63205916",
+   "host": "holygpu8a12503.rc.fas.harvard.edu",
+   "gpu": "NVIDIA H200",
+   "gpu_uuid": "GPU-6787d624-2c50-fa8b-1ee1-d980cf0c7f7b",
+   "gpu_memory": "143771 MiB",
+   "driver": "610.57.04",
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "cores": "0,1,2,3,4,5,6,7,8,9,10,11",
+   "slurm": "job 63205916 partition gpu_h200 gpus 0 cpus 16 mem 409600 node holygpu8a12503"
+  }
+ ],
+ "note": "one H200 per job; 12 cores pinned on the GPU's NUMA node (bench/pick_cores.py); both arms of a cell in the same job"
+}

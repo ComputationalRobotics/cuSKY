@@ -1,0 +1,109 @@
+subset,solver,formulation,variant,config,target,planned,attempted,resource_excluded,qualified,solver_success,timeouts,numerical_failures,oom,invalid_output,not_qualified,total_wall_s,median_wall_qualified_s,sgm10_s,max_n_qualified,not_run,solver_success_not_qualified,direct_only_stops,verify_mismatch,total_solver_time_s,max_err_median,common_instances
+all planned,cuSKY,moment,raw,S4,0.0001,9,1,4,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,4,0,0,0,0.27,3.688833279872944e-06,
+all planned,cuSKY,moment,scaled,S4,0.0001,9,0,4,0,0,0,0,0,0,0,0,,,,5,0,0,0,0,,
+all planned,cuSKY,moment,all,S4,0.0001,18,1,8,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,9,0,0,0,0.27,3.688833279872944e-06,
+all planned,cuSKY,moment,raw,S6,1e-06,9,0,4,0,0,0,0,0,0,0,0,,,,5,0,0,0,0,,
+all planned,cuSKY,moment,scaled,S6,1e-06,9,0,4,0,0,0,0,0,0,0,0,,,,5,0,0,0,0,,
+all planned,cuSKY,moment,all,S6,1e-06,18,0,8,0,0,0,0,0,0,0,0,,,,10,0,0,0,0,,
+all planned,cuSKY,moment,raw,S8,1e-08,9,0,4,0,0,0,0,0,0,0,0,,,,5,0,0,0,0,,
+all planned,cuSKY,moment,scaled,S8,1e-08,9,1,4,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,4,0,0,0,0.21,1.4982350482305507e-09,
+all planned,cuSKY,moment,all,S8,1e-08,18,1,8,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,9,0,0,0,0.21,1.4982350482305507e-09,
+all planned,cuSKY,sos,raw,S4,0.0001,9,1,2,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,6,0,0,0,0.2,1.7879769137315397e-05,
+all planned,cuSKY,sos,scaled,S4,0.0001,9,0,2,0,0,0,0,0,0,0,0,,,,7,0,0,0,0,,
+all planned,cuSKY,sos,all,S4,0.0001,18,1,4,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,13,0,0,0,0.2,1.7879769137315397e-05,
+all planned,cuSKY,sos,raw,S6,1e-06,9,0,2,0,0,0,0,0,0,0,0,,,,7,0,0,0,0,,
+all planned,cuSKY,sos,scaled,S6,1e-06,9,0,2,0,0,0,0,0,0,0,0,,,,7,0,0,0,0,,
+all planned,cuSKY,sos,all,S6,1e-06,18,0,4,0,0,0,0,0,0,0,0,,,,14,0,0,0,0,,
+all planned,cuSKY,sos,raw,S8,1e-08,9,0,2,0,0,0,0,0,0,0,0,,,,7,0,0,0,0,,
+all planned,cuSKY,sos,scaled,S8,1e-08,9,1,2,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,6,0,0,0,0.14,1.8321524058223064e-09,
+all planned,cuSKY,sos,all,S8,1e-08,18,1,4,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,13,0,0,0,0.14,1.8321524058223064e-09,
+all planned,cuLoRADS,moment,raw,L4,0.0001,9,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,8,0,0,0,109.76,0.999966568612123,
+all planned,cuLoRADS,moment,scaled,L4,0.0001,9,0,0,0,0,0,0,0,0,0,0,,,,9,0,0,0,0,,
+all planned,cuLoRADS,moment,all,L4,0.0001,18,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,17,0,0,0,109.76,0.999966568612123,
+all planned,cuLoRADS,moment,raw,L6,1e-06,9,0,0,0,0,0,0,0,0,0,0,,,,9,0,0,0,0,,
+all planned,cuLoRADS,moment,scaled,L6,1e-06,9,0,0,0,0,0,0,0,0,0,0,,,,9,0,0,0,0,,
+all planned,cuLoRADS,moment,all,L6,1e-06,18,0,0,0,0,0,0,0,0,0,0,,,,18,0,0,0,0,,
+all planned,cuLoRADS,moment,raw,L8,1e-08,9,0,0,0,0,0,0,0,0,0,0,,,,9,0,0,0,0,,
+all planned,cuLoRADS,moment,scaled,L8,1e-08,9,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,8,0,0,0,18.18,3.116834130260732e-08,
+all planned,cuLoRADS,moment,all,L8,1e-08,18,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,17,0,0,0,18.18,3.116834130260732e-08,
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,raw,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,0,0,0,0,0.27,3.688833279872944e-06,n10-raw
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,raw,L4,0.0001,1,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,0,0,0,0,109.76,0.999966568612123,n10-raw
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,scaled,S4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,scaled,L4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,all,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,0,0,0,0,0.27,3.688833279872944e-06,n10-raw
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,all,L4,0.0001,1,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,0,0,0,0,109.76,0.999966568612123,n10-raw
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,raw,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,raw,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,scaled,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,scaled,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,all,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,all,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,raw,S8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,raw,L8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,scaled,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,0,0,0,0,0.21,1.4982350482305507e-09,n10-scaled
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,scaled,L8,1e-08,1,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,0,0,0,0,18.18,3.116834130260732e-08,n10-scaled
+common: cuSKY-moment vs cuLoRADS-moment,cuSKY,moment,all,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,0,0,0,0,0.21,1.4982350482305507e-09,n10-scaled
+common: cuSKY-moment vs cuLoRADS-moment,cuLoRADS,moment,all,L8,1e-08,1,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,0,0,0,0,18.18,3.116834130260732e-08,n10-scaled
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,raw,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,0,0,0,0,0.27,3.688833279872944e-06,n10-raw
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,raw,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,0,0,0,0,0.2,1.7879769137315397e-05,n10-raw
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,scaled,S4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,scaled,S4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,all,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,0,0,0,0,0.27,3.688833279872944e-06,n10-raw
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,all,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,0,0,0,0,0.2,1.7879769137315397e-05,n10-raw
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,raw,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,raw,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,scaled,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,scaled,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,all,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,all,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,raw,S8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,raw,S8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,scaled,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,0,0,0,0,0.21,1.4982350482305507e-09,n10-scaled
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,scaled,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,0,0,0,0,0.14,1.8321524058223064e-09,n10-scaled
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,moment,all,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,0,0,0,0,0.21,1.4982350482305507e-09,n10-scaled
+common: cuSKY-moment vs cuSKY-SOS,cuSKY,sos,all,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,0,0,0,0,0.14,1.8321524058223064e-09,n10-scaled
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,raw,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,0,0,0,0,0.2,1.7879769137315397e-05,n10-raw
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,raw,L4,0.0001,1,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,0,0,0,0,109.76,0.999966568612123,n10-raw
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,scaled,S4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,scaled,L4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,all,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,0,0,0,0,0.2,1.7879769137315397e-05,n10-raw
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,all,L4,0.0001,1,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,0,0,0,0,109.76,0.999966568612123,n10-raw
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,raw,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,raw,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,scaled,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,scaled,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,all,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,all,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,raw,S8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,raw,L8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,scaled,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,0,0,0,0,0.14,1.8321524058223064e-09,n10-scaled
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,scaled,L8,1e-08,1,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,0,0,0,0,18.18,3.116834130260732e-08,n10-scaled
+common: cuSKY-SOS vs cuLoRADS-moment,cuSKY,sos,all,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,0,0,0,0,0.14,1.8321524058223064e-09,n10-scaled
+common: cuSKY-SOS vs cuLoRADS-moment,cuLoRADS,moment,all,L8,1e-08,1,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,0,0,0,0,18.18,3.116834130260732e-08,n10-scaled
+common: all three,cuSKY,moment,raw,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,0,0,0,0,0.27,3.688833279872944e-06,n10-raw
+common: all three,cuSKY,sos,raw,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,0,0,0,0,0.2,1.7879769137315397e-05,n10-raw
+common: all three,cuLoRADS,moment,raw,L4,0.0001,1,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,0,0,0,0,109.76,0.999966568612123,n10-raw
+common: all three,cuSKY,moment,scaled,S4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,sos,scaled,S4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuLoRADS,moment,scaled,L4,0.0001,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,moment,all,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.402,0.402,0.402000000000001,10,0,0,0,0,0.27,3.688833279872944e-06,n10-raw
+common: all three,cuSKY,sos,all,S4,0.0001,1,1,0,1,1,0,0,0,0,0,0.329,0.329,0.32899999999999885,10,0,0,0,0,0.2,1.7879769137315397e-05,n10-raw
+common: all three,cuLoRADS,moment,all,L4,0.0001,1,1,0,0,0,0,0,0,0,1,155.56937170028687,,10800.0,,0,0,0,0,109.76,0.999966568612123,n10-raw
+common: all three,cuSKY,moment,raw,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,sos,raw,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuLoRADS,moment,raw,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,moment,scaled,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,sos,scaled,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuLoRADS,moment,scaled,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,moment,all,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,sos,all,S6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuLoRADS,moment,all,L6,1e-06,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,moment,raw,S8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,sos,raw,S8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuLoRADS,moment,raw,L8,1e-08,0,0,0,0,0,0,0,0,0,0,0,,,,0,0,0,0,0,,
+common: all three,cuSKY,moment,scaled,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,0,0,0,0,0.21,1.4982350482305507e-09,n10-scaled
+common: all three,cuSKY,sos,scaled,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,0,0,0,0,0.14,1.8321524058223064e-09,n10-scaled
+common: all three,cuLoRADS,moment,scaled,L8,1e-08,1,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,0,0,0,0,18.18,3.116834130260732e-08,n10-scaled
+common: all three,cuSKY,moment,all,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.352,0.352,0.3520000000000003,10,0,0,0,0,0.21,1.4982350482305507e-09,n10-scaled
+common: all three,cuSKY,sos,all,S8,1e-08,1,1,0,1,1,0,0,0,0,0,0.271,0.271,0.2710000000000008,10,0,0,0,0,0.14,1.8321524058223064e-09,n10-scaled
+common: all three,cuLoRADS,moment,all,L8,1e-08,1,1,0,0,0,0,0,0,0,1,35.212722063064575,,10800.0,,0,0,0,0,18.18,3.116834130260732e-08,n10-scaled

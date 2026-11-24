@@ -1,0 +1,145 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/cancer_100.red.dat-s",
+ "problem_sha256": "3320ef041d6f0c76ef5e05a19867e36563f98081179d43fb3db5c85093ed844b",
+ "problem_summary": {
+  "m": 371,
+  "psd_blocks": 1,
+  "psd_max": 371,
+  "psd_sum": 371,
+  "psd_sizes": "371",
+  "lp_size": 0,
+  "nnz_C": 69006,
+  "nnz_A": 371,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 371.0,
+  "C_max": 1378.6621776798993,
+  "C_1": 32549.332238264014
+ },
+ "seconds_read": 0.07490277290344238,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/cancer_100.red",
+ "valid": true,
+ "CX": -27623.30218017256,
+ "by": -27623.30241351422,
+ "dimacs": [
+  3.2131224516793032e-12,
+  0.0,
+  0.0,
+  0.0,
+  4.22356157047992e-09,
+  4.223518796203304e-09
+ ],
+ "max_abs_dimacs": 4.22356157047992e-09,
+ "dimacs_brisk_norm": [
+  1.7274851890748942e-14,
+  0.0,
+  0.0,
+  0.0,
+  4.22356157047992e-09,
+  4.223518796203304e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 4.22356157047992e-09,
+ "lmin_X": 1.3915075166075932e-10,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 2.886613358820769e-11,
+ "lmax_abs_X": 350.40837862932375,
+ "lmin_Z": 2.0225767150758696e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 4.098698300734815e-10,
+ "lmax_abs_Z": 4975.44370347531,
+ "XZ": 0.00023333929644664408,
+ "XZ_abs_sum": 54670.99335383146,
+ "rp_norm2": 6.4262449033586064e-12,
+ "AX_rounding_scale": 7.006844910425281e-12,
+ "trace_X": 370.99999999999625,
+ "y_norm2": 7111.095277997075,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 371.0,
+  "C_max": 1378.6621776798993,
+  "C_1": 32549.332238264014
+ },
+ "seconds_check": 0.025803565979003906,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.2131224516793032e-12,
+   0.0,
+   1.8186302719824784e-14,
+   0.0,
+   4.22356157047992e-09,
+   4.2235274639144255e-09
+  ],
+  "max_abs_dimacs": 4.22356157047992e-09,
+  "dimacs_brisk_norm": [
+   1.7274851890748942e-14,
+   0.0,
+   7.708355733734745e-16,
+   0.0,
+   4.22356157047992e-09,
+   4.2235274639144255e-09
+  ],
+  "max_abs_dimacs_brisk_norm": 4.22356157047992e-09,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   1.8186302719824784e-14,
+   0.0,
+   0.0,
+   8.667711121713227e-15
+  ],
+  "lmin_Z": 2.023953320374731e-09,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 4.098698300734815e-10,
+  "lmax_abs_Z": 4975.44370347531,
+  "err4_rounding_bound": 2.970798480268095e-13,
+  "psd_pass": true,
+  "psd_margin_over_rounding": 4.938039279475332,
+  "XZ": 0.00023333977531692085,
+  "XZ_abs_sum": 54670.99335383193,
+  "Rd_fro": 2.5090954014379335e-11,
+  "Rd_fro_blocks": [
+   2.5090954014379335e-11
+  ],
+  "Rd_max_abs": 1.8189894035458565e-12,
+  "Zn_fro": 5787.503169082205,
+  "Zr_fro": 5787.5031690822,
+  "Rd_rel_to_Zr_fro": 4.335367650149959e-15,
+  "Rd_over_1_plus_Cmax": 1.8186302719824784e-14,
+  "Rd_over_1_plus_C1": 7.708355733734745e-16,
+  "C_fro": 1947.4286181139078,
+  "Rd_over_1_plus_Cfro": 1.2877533095704348e-14,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/cancer_100.red.Zn",
+   "file_lines": 69006,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 16,
+    "x": "X of the point in hand"
+   },
+   "x_native": true,
+   "x_polished": false,
+   "complementarity": {
+    "captured_point_reduced": 0.00023333977760842117,
+    "returned_x_reduced": 0.00023333977760842117
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 371,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S8/verify/cancer_100.red.Zn"
+ },
+ "seconds_total": 0.25829005241394043
+}

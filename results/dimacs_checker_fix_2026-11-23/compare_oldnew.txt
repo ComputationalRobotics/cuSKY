@@ -1,0 +1,22 @@
+pair                                             max rel diff (field)              old E     new E old ||rp|| new ||rp||   s old/new flips
+plato75_L5_G48mc                                     2.61e-10 err5              7.10e-04  7.10e-04  1.421e-03  1.421e-03   3.0/  3.5 
+plato75_L5_theta102                                  1.27e-08 err5              7.32e-01  7.32e-01  1.707e-05  1.707e-05   0.4/  0.4 
+plato75_d8_S8_1tc.2048                               7.64e-01 err5              2.68e-08  2.68e-08  2.333e-15  1.340e-15   7.5/  8.4 
+plato75_d8_S8_Bst_jcbpaf2                            3.22e-06 err5              1.39e-08  1.39e-08  2.783e-08  2.783e-08   0.8/  0.7 
+plato75_d8_S8_G60_mb                                 3.09e-02 rp_norm2          2.48e-09  2.48e-09  1.273e-09  1.234e-09 418.0/417.2 
+plato75_d8_S8_NH3_1-A1_STO-6GN10r16g1T2_5            1.38e-05 err5              1.45e-10  1.45e-10  1.352e-09  1.352e-09   2.4/  2.1 
+plato75_d8_S8_biomedP                                9.99e-01 sum_err1          6.93e-08  2.39e-09  1.386e-07  1.628e-10 332.0/327.0 ['node3 1e-08: 6.930e-08 -> 2.392e-09']
+plato75_d8_S8_cancer_100                             8.93e-04 XZ                4.38e-05  4.38e-05  6.148e-11  6.148e-11   0.9/  0.7 
+plato75_d8_S8_e_moment_stable_17_0.5_2_2             2.22e-07 max_abs_dimacs_brisk_norm  2.10e-10  2.10e-10  6.289e-10  6.289e-10   0.1/  0.1 
+plato75_d8_S8_hamming_8_3_4                          6.98e-05 err5              1.76e-09  1.76e-09  3.527e-09  3.527e-09   3.2/  1.1 
+plato75_d8_S8_neu1                                   5.20e-06 native_err6       7.13e-09  7.13e-09  7.345e-10  7.345e-10   0.2/  0.1 
+plato75_d8_S8_rendl1_2000_1e-6                       1.09e-02 lmin_Z            2.27e-07  2.27e-07  4.530e-07  4.530e-07  14.2/ 15.8 
+plato75_d8_S8_swissroll                              3.18e-01 sum_err1          1.42e-05  1.42e-05  3.428e-09  2.336e-09   2.2/  2.3 
+plato75_d8_S8_theta123                               7.29e-01 rp_norm2          2.63e-08  2.63e-08  1.443e-15  3.914e-16   1.0/  1.0 
+plato75_d8_S8_torusg3-15                             3.41e-06 native_err3       9.33e-09  9.33e-09  5.092e-12  5.092e-12  19.7/ 20.3 
+plato75_d8_S8_trto4                                  8.73e-02 rp_norm2          2.63e-07  2.63e-07  4.036e-10  3.684e-10   0.4/  0.4 
+plato75_d8_S8_vibra4                                 7.07e-02 rp_norm2          1.85e-10  1.85e-10  2.042e-10  1.897e-10   1.2/  1.0 
+randpop_L8_randpop_n10_s1_moment                     2.83e-12 err4              1.00e+00  1.00e+00  1.000e+00  1.000e+00   1.8/  0.9 
+randpop_L8_randpop_n10_s1_scaled_moment              5.72e-09 lmin_Z            4.15e-08  4.15e-08  8.022e-09  8.022e-09   1.1/  0.9 
+randpop_S8_randpop_n10_s1_moment                     8.95e-05 err5              2.97e-09  2.97e-09  5.933e-09  5.933e-09   1.4/  0.8 
+randpop_S8_randpop_n20_s1_scaled_sos                 5.22e-02 rp_norm2          4.14e-09  4.14e-09  2.268e-16  2.149e-16   0.9/  0.9 

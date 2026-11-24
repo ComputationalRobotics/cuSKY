@@ -1,0 +1,20 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/biomedP.red.dat-s",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-S6/verify/biomedP.red",
+ "m": 6514,
+ "nnz": 42428265,
+ "CX_exact": 33.59957781012322,
+ "CX_bincount": 33.59957795385701,
+ "CX_rel_diff": 4.2778449947985135e-09,
+ "by_exact": 33.599513124539165,
+ "by_numpy": 33.599513124539165,
+ "rp_norm2_exact": 3.012324879479285e-08,
+ "rp_norm2_bincount": 6.288563318611808e-07,
+ "rp_max_abs_exact": 1.1393648336690617e-08,
+ "rp_diff_norm2": 6.168441181390016e-07,
+ "b_max": 1.0,
+ "err1_node3_exact": 1.5061624397396425e-08,
+ "product_error_abs_sum": 7.427313181502869e-12,
+ "seconds_read": 55.64112973213196,
+ "seconds_total": 63.088563680648804
+}

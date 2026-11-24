@@ -8,7 +8,7 @@ import json, math, os, sys
 
 a_dir, b_dir = sys.argv[1], sys.argv[2]
 rtol = float(sys.argv[3]) if len(sys.argv) > 3 else 1e-9
-KEYS = ("max_abs_dimacs", "max_abs_dimacs_brisk_norm", "CX", "by")
+KEYS = ("max_abs_dimacs_node3", "max_abs_dimacs_brisk_norm", "CX", "by")
 
 
 def files(d):
@@ -37,7 +37,9 @@ for k in sorted(set(fa) & set(fb)):
     bad = []
     if ja.get("valid") != jb.get("valid"): bad.append(("valid", ja.get("valid"), jb.get("valid")))
     for key in KEYS:
-        if not close(ja.get(key), jb.get(key)): bad.append((key, ja.get(key), jb.get(key)))
+        # node3 under its explicit key (checker revision 2026-11-24 on) or the earlier top-level key
+        ga = lambda j: j.get(key, j.get("max_abs_dimacs")) if key == "max_abs_dimacs_node3" else j.get(key)
+        if not close(ga(ja), ga(jb)): bad.append((key, ga(ja), ga(jb)))
     fa_, fb_ = (ja.get("dual_scale") or {}).get("factor"), (jb.get("dual_scale") or {}).get("factor")   # older versions record no j
     if fa_ != fb_: bad.append(("dual_scale.factor", fa_, fb_))
     if bad: diff.append((k, bad))

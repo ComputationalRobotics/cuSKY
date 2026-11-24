@@ -1,0 +1,102 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N010.mat",
+ "problem_sha256": "9238578efb1778b5c64dda9e78523d2c7af48e753048f79516ee34364e471944",
+ "problem_summary": {
+  "m": 43376,
+  "psd_blocks": 472,
+  "psd_max": 105,
+  "psd_sum": 9342,
+  "psd_sizes": "6x105,14x91,13x78,9x66,12x55,3x36,14x28,7,3x13,2x7,12,2x10,7,2x12,2x10,7,13,2x12,2x10,13,2x12,3x10,13,2x12,2x10,2x7,13,2x12,2x10,3x7,3x13,14,5x12,11,2x10,2x8,2x14,4x12,11,2x10,2x8,13,11,3x10,8,13,11,2x10,2x8,13,2x12,11,3x10,13,2x12,11,3x10,7,3x13,2x12,13,12,10,2x8,13,2x12,10,8,2x14,13,4x12,10,2x14,13,4x12,10,7,3x13,3x14,13,2x12,11,3x14,13,2x12,11,2x14,2x13,3x12,2x11,10,2x14,2x13,2x12,11,10,2x14,13,2x12,11,10,2x14,13,2x12,11,10,7,3x13,2x12,13,11,10,13,12,11,10,2x14,2x13,3x12,11,10,2x14,2x13,3x12,11,10,7,3x13,3x14,13,2x12,11,3x14,13,2x12,11,2x14,3x13,2x12,3x11,10,2x14,3x13,2x12,11,10,2x14,13,2x12,11,10,2x14,13,2x12,11,10,7,3x13,2x12,13,11,10,13,12,11,10,2x14,2x13,3x12,11,10,2x14,2x13,3x12,11,10,7,3x13,2x14,13,12,2x11,14,13,12,2x11,2x14,4x13,2x12,3x11,10,2x14,4x13,2x12,11,10,2x14,13,2x12,11,10,2x14,13,2x12,11,10,7,3x13,11,7,11,7,13,11,10,13,12,11,10,3x13,12,3x11,10,3x13,12,3x11,10,7,3x13,2x7,2x13,12,11,8,2x13,12,8,3x13,2x11,8,2x7,3x13,2x11,8,2x7",
+  "lp_size": 0,
+  "free_size": 20813,
+  "nnz_C": 1,
+  "nnz_A": 346745,
+  "duplicates_coalesced": 251092,
+  "b_max": 20.0,
+  "b_1": 157.39999999999998,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 1.2397379875183105,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/structured_direct_ipm_solutions/A_S4/PushT_N010",
+ "valid": true,
+ "CX": -6.106420300444714,
+ "by": -6.106420284360922,
+ "dimacs": [
+  1.0164271016596754e-07,
+  0.0,
+  0.0,
+  3.652016255970462e-10,
+  -1.2172849564579108e-09,
+  5.012539634643278e-07
+ ],
+ "max_abs_dimacs": 5.012539634643278e-07,
+ "dimacs_brisk_norm": [
+  1.3475359302306304e-08,
+  0.0,
+  0.0,
+  3.652016255970462e-10,
+  -1.2172849564579108e-09,
+  5.012539634643278e-07
+ ],
+ "max_abs_dimacs_brisk_norm": 5.012539634643278e-07,
+ "lmin_X": 1.506196725418243e-09,
+ "lmin_X_block": 36,
+ "eig_rounding_X": 2.5320073472260586e-12,
+ "lmax_abs_X": 5504.588621798019,
+ "lmin_Z": -7.304032511940924e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 21.32424309839591,
+ "XZ": 6.6229887117561524e-06,
+ "XZ_abs_sum": 46177.37794034082,
+ "rp_norm2": 2.1344969134853183e-06,
+ "rp_max_abs": 1.4200809150413493e-06,
+ "AX_rounding_scale": 1.8906729006764125e-12,
+ "Zr_rounding_bound_fro": 6.796747406162611e-17,
+ "trace_X": 222015.00370881817,
+ "y_norm2": 30.312146811442123,
+ "norms": {
+  "b_max": 20.0,
+  "b_1": 157.39999999999998,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "free": {
+  "n": 20813,
+  "dual_residual_norm2": 2.7759568265553074e-08,
+  "dual_residual_max_abs": 7.304032511940924e-10,
+  "xz_free": -0.00014430618125571185,
+  "x_free_norm2": 11709.073532920693,
+  "x_free_max_abs": 4194.071733143962,
+  "lmin_Z_cones": -7.191032148846209e-10,
+  "XZ_cones": 0.000150929169967468,
+  "zero_slack": {
+   "dimacs": [
+    1.0164271016596754e-07,
+    0.0,
+    1.3879784132776537e-08,
+    3.5955160744231045e-10,
+    -1.2172849564579108e-09,
+    1.1422916139700643e-05
+   ],
+   "dimacs_brisk_norm": [
+    1.3475359302306304e-08,
+    0.0,
+    1.3879784132776537e-08,
+    3.5955160744231045e-10,
+    -1.2172849564579108e-09,
+    1.1422916139700643e-05
+   ],
+   "max_abs_dimacs": 1.1422916139700643e-05,
+   "max_abs_dimacs_brisk_norm": 1.1422916139700643e-05,
+   "convention": "z_f := 0 (dual cone {0}): c_f - A_f'y in err3 (2-norm); err4 and err6 over the LP and PSD blocks"
+  },
+  "note": "primary (top level): Z := C - A*(y) on every variable, z_f = c_f - A_f'y must be 0: max|z_f| in err4 (the split pair's lambda_min), x_f'z_f in err6, err3 = 0; zero_slack: the convention z_f := 0"
+ },
+ "seconds_check": 0.12463045120239258,
+ "seconds_total": 1.5067253112792969
+}

@@ -1,0 +1,151 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/biomedP.red.dat-s",
+ "problem_sha256": "fb83991aad3e6a5b08cc382f95b37179d35c61b688102b35ef0aa51332ba0073",
+ "problem_summary": {
+  "m": 6514,
+  "psd_blocks": 1,
+  "psd_max": 6513,
+  "psd_sum": 6513,
+  "psd_sizes": "6513",
+  "lp_size": 0,
+  "free_size": 0,
+  "nnz_C": 21208911,
+  "nnz_A": 21219354,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 6514.0,
+  "C_max": 1.5350000000000001,
+  "C_1": 10608080.448238999
+ },
+ "seconds_read": 27.41674828529358,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/biomedP.red",
+ "valid": true,
+ "CX": 33.59951324213961,
+ "by": 33.5995131390393,
+ "dimacs": [
+  1.4188492968830406e-11,
+  1.947905822910733e-13,
+  0.0,
+  6.018118803462086e-14,
+  1.5117562618251296e-09,
+  1.51174841628631e-09
+ ],
+ "max_abs_dimacs": 1.5117562618251296e-09,
+ "dimacs_brisk_norm": [
+  4.355638670400738e-15,
+  5.979756939096647e-17,
+  0.0,
+  1.4381423484742342e-20,
+  1.5117562618251296e-09,
+  1.51174841628631e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 1.5117562618251296e-09,
+ "lmin_X": -3.895811645821466e-13,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 5.531950375461019e-09,
+ "lmax_abs_X": 3825.2248809394014,
+ "lmin_Z": -1.525593116677639e-13,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.3540765764331028e-09,
+ "lmax_abs_Z": 1627.7933966567994,
+ "XZ": 1.030997701240155e-07,
+ "XZ_abs_sum": 6232702.321051516,
+ "rp_norm2": 2.837698593766081e-11,
+ "rp_max_abs": 7.38597215780232e-12,
+ "AX_rounding_scale": 5.53798516169606e-09,
+ "Zr_rounding_bound_fro": 5.307961402172662e-16,
+ "trace_X": 6513.000000000044,
+ "y_norm2": 0.8317634549503958,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 6514.0,
+  "C_max": 1.5350000000000001,
+  "C_1": 10608080.448238999
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "seconds_check": 58.913461685180664,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.4188492968830406e-11,
+   1.947905822910733e-13,
+   1.040394924926769e-12,
+   5.0288513947913107e-14,
+   1.5117562618251296e-09,
+   1.5148353784992998e-09
+  ],
+  "max_abs_dimacs": 1.5148353784992998e-09,
+  "dimacs_brisk_norm": [
+   4.355638670400738e-15,
+   5.979756939096647e-17,
+   2.486218782876317e-19,
+   1.2017383490124161e-20,
+   1.5117562618251296e-09,
+   1.5148353784992998e-09
+  ],
+  "max_abs_dimacs_brisk_norm": 1.5148353784992998e-09,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   1.040394924926769e-12,
+   -9.892674086707754e-15,
+   0.0,
+   3.086962212989731e-12
+  ],
+  "lmin_Z": -1.2748138285795974e-13,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.3540765764330833e-09,
+  "lmax_abs_Z": 1627.793396656786,
+  "err4_rounding_bound": 9.28629813188593e-10,
+  "psd_pass": true,
+  "psd_margin_over_rounding": -5.415345623595669e-05,
+  "XZ": 1.0331029794141688e-07,
+  "XZ_abs_sum": 6232702.3210515175,
+  "Rd_fro": 2.6374011346893597e-12,
+  "Rd_fro_blocks": [
+   2.6374011346893597e-12
+  ],
+  "Rd_max_abs": 3.9641900873021996e-14,
+  "Rd_rounding_bound_fro": 5.307961402172662e-16,
+  "Zn_fro": 1628.5361796078973,
+  "Zr_fro": 1628.5361796078969,
+  "Rd_rel_to_Zr_fro": 1.6194918895350348e-15,
+  "Rd_over_1_plus_Cmax": 1.040394924926769e-12,
+  "Rd_over_1_plus_C1": 2.486218782876317e-19,
+  "C_fro": 1629.7519084134356,
+  "Rd_over_1_plus_Cfro": 1.6172914598979662e-15,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/biomedP.red.Zn",
+   "file_lines": 21212841,
+   "source": {
+    "point": "the augmented-system end phase's point",
+    "iteration": -1,
+    "x": "X of the point in hand"
+   },
+   "x_native": true,
+   "x_polished": false,
+   "complementarity": {
+    "captured_point_reduced": 1.0320438503796936e-07,
+    "returned_x_reduced": 1.0320438503796936e-07
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 6513,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/biomedP.red.Zn"
+ },
+ "seconds_total": 139.14789366722107
+}

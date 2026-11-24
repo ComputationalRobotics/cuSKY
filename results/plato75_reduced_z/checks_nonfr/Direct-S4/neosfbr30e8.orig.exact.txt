@@ -1,0 +1,1 @@
+exact_recheck: neosfbr30e8.dat-s: CX 5.695928356999179e+03 (checker rel diff 2.9e-14), ||rp|| 1.786e-04 (checker 1.786e-04); native E 8.928e-05 (checker 8.928281879214749e-05), Rd 6.548e-01 (checker 0.654753529675213, double bound 9.1e-08); recon E 8.928e-05; 10 s

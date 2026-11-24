@@ -1,0 +1,383 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/neu3g.red.dat-s",
+ "problem_sha256": "79ce11b3771eb56ed043b1d744e0a019d6eedab48f170c4147528932668b3e18",
+ "problem_summary": {
+  "m": 86,
+  "psd_blocks": 35,
+  "psd_max": 13,
+  "psd_sum": 87,
+  "psd_sizes": "13,4,2x6,7,2x6,6x1,2,2x1,2x4,1,4,2,14x1",
+  "lp_size": 0,
+  "nnz_C": 1,
+  "nnz_A": 271,
+  "duplicates_coalesced": 0,
+  "b_max": 6.0,
+  "b_1": 18.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 0.001222372055053711,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_reduced_z/checks/Direct-default/cap/neu3g",
+ "valid": true,
+ "CX": 5.368240981715544e-09,
+ "by": -2.8055183619424e-09,
+ "dimacs": [
+  5.3845158011806815e-09,
+  0.0,
+  0.0,
+  2.1679062567239803e-10,
+  8.173759276847604e-09,
+  8.260912511996072e-09
+ ],
+ "max_abs_dimacs": 8.260912511996072e-09,
+ "dimacs_brisk_norm": [
+  1.9837689793823563e-09,
+  0.0,
+  0.0,
+  2.1679062567239803e-10,
+  8.173759276847604e-09,
+  8.260912511996072e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 8.260912511996072e-09,
+ "lmin_X": 1.0407638884453053e-10,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.735424004269898e-14,
+ "lmax_abs_X": 6.012042229969021,
+ "lmin_Z": -4.3358125134479607e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.8870143387229722e-15,
+ "lmax_abs_Z": 1.0001505153912351,
+ "XZ": 8.260912579518782e-09,
+ "XZ_abs_sum": 2.2719699967943047e-07,
+ "rp_norm2": 3.769161060826477e-08,
+ "AX_rounding_scale": 1.3322676304526617e-15,
+ "trace_X": 23.79717211106488,
+ "y_norm2": 0.012268298243262685,
+ "norms": {
+  "b_max": 6.0,
+  "b_1": 18.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_check": 0.003638029098510742,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   5.3845158011806815e-09,
+   0.0,
+   2.1742943103430433e-09,
+   0.0,
+   8.173759276847604e-09,
+   1.935557374132782e-08
+  ],
+  "max_abs_dimacs": 1.935557374132782e-08,
+  "dimacs_brisk_norm": [
+   1.9837689793823563e-09,
+   0.0,
+   2.1742943103430433e-09,
+   0.0,
+   8.173759276847604e-09,
+   1.935557374132782e-08
+  ],
+  "max_abs_dimacs_brisk_norm": 1.935557374132782e-08,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.1742943103430433e-09,
+   -2.1679062567239803e-10,
+   0.0,
+   1.1094661229331747e-08
+  ],
+  "lmin_Z": 3.2636384434533404e-11,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.887014340068747e-15,
+  "lmax_abs_Z": 1.0001505158574528,
+  "err4_rounding_bound": 1.4435071700343734e-15,
+  "psd_pass": true,
+  "psd_margin_over_rounding": 11304.545315752139,
+  "XZ": 1.9355573899535617e-08,
+  "XZ_abs_sum": 2.3380427558472692e-07,
+  "Rd_fro": 4.3485886206860866e-09,
+  "Rd_fro_blocks": [
+   1.6809716177875014e-09,
+   9.324352715723874e-10,
+   1.1419953168071532e-09,
+   1.141995317072509e-09,
+   1.233495921737641e-09,
+   1.1419953167187656e-09,
+   1.1419953167628804e-09,
+   4.662176357861574e-10,
+   4.662176357861384e-10,
+   4.662176357861251e-10,
+   4.662176357861516e-10,
+   4.662176357861433e-10,
+   4.662176357850399e-10,
+   6.593313035470101e-10,
+   4.662176357863104e-10,
+   4.662176357859928e-10,
+   9.324352715757805e-10,
+   9.324352715723816e-10,
+   4.662176357871575e-10,
+   9.324352715656072e-10,
+   6.593313035464082e-10,
+   4.662176357846164e-10,
+   4.662176357861551e-10,
+   4.662176357861549e-10,
+   4.662176357861543e-10,
+   4.662176357861648e-10,
+   4.662176357861516e-10,
+   4.662176357861466e-10,
+   4.662176357861152e-10,
+   4.662176357861475e-10,
+   4.662176357861566e-10,
+   4.662176357860722e-10,
+   4.662176357861979e-10,
+   4.662176357861781e-10,
+   4.662176357861516e-10
+  ],
+  "Rd_max_abs": 4.662177310876814e-10,
+  "Zn_fro": 1.0002257798756287,
+  "Zr_fro": 1.0002257793995213,
+  "Rd_rel_to_Zr_fro": 4.347607020583624e-09,
+  "Rd_over_1_plus_Cmax": 2.1742943103430433e-09,
+  "Rd_over_1_plus_C1": 2.1742943103430433e-09,
+  "C_fro": 1.0,
+  "Rd_over_1_plus_Cfro": 2.1742943103430433e-09,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-reduced-native-z/1",
+   "native_z_available": true,
+   "z_kind": "native on the solved (reduced) problem: the interior-point method's own Z of the returned point, times cs, symmetrized; no lift, no map",
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/neu3g.red.Zn",
+   "file_lines": 272,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 12,
+    "x": "X of that point after BRISK's polish (y unchanged)"
+   },
+   "x_native": false,
+   "x_polished": true,
+   "complementarity": {
+    "captured_point_reduced": 1.9355573899535607e-08,
+    "returned_x_reduced": 1.926842061901808e-08
+   },
+   "blocks": [
+    {
+     "block": 1,
+     "n": 13,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 4,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 3,
+     "n": 6,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 4,
+     "n": 6,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 5,
+     "n": 7,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 6,
+     "n": 6,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 7,
+     "n": 6,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 8,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 9,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 10,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 11,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 12,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 13,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 14,
+     "n": 2,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 15,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 16,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 17,
+     "n": 4,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 18,
+     "n": 4,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 19,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 20,
+     "n": 4,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 21,
+     "n": 2,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 22,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 23,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 24,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 25,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 26,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 27,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 28,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 29,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 30,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 31,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 32,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 33,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 34,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 35,
+     "n": 1,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_reduced_solutions/Direct-default/verify/neu3g.red.Zn"
+ },
+ "seconds_total": 0.05303502082824707
+}

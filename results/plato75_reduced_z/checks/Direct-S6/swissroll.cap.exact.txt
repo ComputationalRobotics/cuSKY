@@ -1,0 +1,1 @@
+exact_recheck: swissroll.red.dat-s: CX -4.723241679152887e+05 (checker rel diff 9.9e-16), ||rp|| 2.794e-03 (checker 2.794e-03); native E 2.543e-03 (checker 0.002543253353736128), Rd 3.811e-06 (checker 3.991617347862672e-06, double bound 7.0e-05); recon E 2.543e-03; 2 s

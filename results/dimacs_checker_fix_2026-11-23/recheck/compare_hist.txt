@@ -1,0 +1,27 @@
+compared cells: 951 (missing new: 0)
+plato75: 789 cells, 789 valid in both; validity changed: 0
+  max|DIMACS| (node3): identical in 369; relative change > 1e-3 in 5, > 1e-6 in 31; largest 0.965
+  max|DIMACS| (sum): identical in 200; relative change > 1e-3 in 9, > 1e-6 in 49; largest 0.721
+  <C,X> identical in 165, b'y identical in 686; largest relative change <C,X> 0.00185, b'y 2.43e-05
+random_pop: 162 cells, 162 valid in both; validity changed: 0
+  max|DIMACS| (node3): identical in 63; relative change > 1e-3 in 0, > 1e-6 in 2; largest 7.9e-05
+  max|DIMACS| (sum): identical in 66; relative change > 1e-3 in 0, > 1e-6 in 2; largest 7.9e-05
+  <C,X> identical in 47, b'y identical in 155; largest relative change <C,X> 9.99e-14, b'y 1.79e-16
+verdict changes (max|DIMACS| <= t, t in 1e-4/1e-6/1e-8, both normalizations): 1
+  plato75/S8/biomedP.json: node3 at 1e-08: 6.93e-08 -> 2.392e-09 (now passes)
+largest changes of max|DIMACS| (relative):
+  plato75/S8/biomedP.json: node3 6.93e-08 -> 2.392e-09 (0.97); sum 2.395e-09 -> 2.392e-09 (0.0014)
+  plato75/S8/G48_mb.json: node3 2.99e-10 -> 2.251e-11 (0.92); sum 2.699e-13 -> 2.581e-13 (0.044)
+  plato75/S8/1et.2048.json: node3 2.087e-07 -> 2.087e-07 (0); sum 7.526e-13 -> 2.103e-13 (0.72)
+  plato75/S8/1tc.2048.json: node3 2.68e-08 -> 2.68e-08 (0); sum 2.955e-14 -> 1.278e-14 (0.57)
+  plato75/S8/NH2-.1A1.STO6G.r14.json: node3 3.402e-09 -> 3.529e-09 (0.036); sum 3.402e-09 -> 3.529e-09 (0.036)
+  plato75/S6/1et.2048.json: node3 1.408e-05 -> 1.408e-05 (0); sum 1.567e-11 -> 1.553e-11 (0.0088)
+  plato75/S8/NH4+.1A1.STO6GN.r18.json: node3 4.388e-08 -> 4.395e-08 (0.0015); sum 4.388e-08 -> 4.395e-08 (0.0015)
+  plato75/S6/NH4+.1A1.STO6GN.r18.json: node3 1.802e-07 -> 1.8e-07 (0.0013); sum 1.802e-07 -> 1.8e-07 (0.0013)
+  plato75/S8/1dc.1024.json: node3 6.543e-08 -> 6.543e-08 (0); sum 4.433e-11 -> 4.438e-11 (0.0012)
+  plato75/S8/theta123.json: node3 2.631e-08 -> 2.631e-08 (0); sum 3.395e-13 -> 3.393e-13 (0.00062)
+  plato75/S6/NH2-.1A1.STO6G.r14.json: node3 2.127e-07 -> 2.126e-07 (0.00045); sum 2.127e-07 -> 2.126e-07 (0.00045)
+  plato75/S8/tiger_texture.json: node3 1.684e-07 -> 1.685e-07 (0.00043); sum 1.756e-09 -> 1.756e-09 (3.8e-07)
+  plato75/S4/G48_mb.json: node3 4.607e-10 -> 4.607e-10 (0); sum 5.63e-11 -> 5.632e-11 (0.00037)
+  plato75/L6/biomedP.r1.json: node3 0.001209 -> 0.001209 (0.00018); sum 3.795e-07 -> 3.795e-07 (1.9e-08)
+  plato75/S8/hamming_8_3_4.json: node3 3.27e-08 -> 3.27e-08 (0); sum 6.943e-12 -> 6.942e-12 (0.00012)

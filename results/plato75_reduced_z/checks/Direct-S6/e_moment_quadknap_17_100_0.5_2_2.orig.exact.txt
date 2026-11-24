@@ -1,0 +1,1 @@
+exact_recheck: e_moment_quadknap_17_100_0.5_2_2.dat-s: CX 4.927522056566641e+03 (checker rel diff 0.0e+00), ||rp|| 4.589e-10 (checker 4.588e-10); native E 4.777e-05 (checker 4.776655754479786e-05), Rd 1.654e-04 (checker 0.0001654070834486039, double bound 2.6e-11); recon E 5.039e-08; 0 s

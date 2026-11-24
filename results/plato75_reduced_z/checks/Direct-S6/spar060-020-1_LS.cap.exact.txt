@@ -1,0 +1,1 @@
+exact_recheck: spar060-020-1_LS.red.dat-s: CX 1.278000897902563e+03 (checker rel diff 5.3e-16), ||rp|| 1.543e-05 (checker 1.543e-05); native E 6.864e-06 (checker 6.86388838116827e-06), Rd 1.373e-05 (checker 1.372777676233654e-05, double bound 1.8e-13); recon E 7.183e-07; 0 s

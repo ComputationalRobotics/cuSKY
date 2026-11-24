@@ -15,7 +15,7 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const PORT = 3100, BASE = `http://localhost:${PORT}`;
 const P75 = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const H73 = JSON.parse(fs.readFileSync(path.join(WEB, "data/historical73.json"), "utf8"));
-const REPO = "https://github.com/yukuan-wei/cuSKY";
+const REPO = "https://github.com/ComputationalRobotics/cuSKY";
 const PAGES = ["/", "/features/", "/benchmarks/", "/docs/", "/docs/introduction/", "/docs/installation/", "/docs/usage/", "/docs/configuration/",
   "/docs/accuracy/", "/docs/reproducibility/", "/download/", "/research/", "/about/", "/faq/", "/changelog/"];
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, tablet: { width: 834, height: 1112 }, mobile: { width: 390, height: 844 } };
@@ -56,6 +56,18 @@ try {
         const links = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")));
         links.forEach((h) => (/^https?:/.test(h) ? external.add(h) : internal.add(h.startsWith("#") ? p + h : h)));
         anchors.set(p, await page.$$eval("[id]", (els) => els.map((e) => e.id)));
+        // (2026-11-23) the scope rules of the structured Direct-IPM update, on the rendered page (text, titles, alt and aria
+        // labels, meta tags): no trajectory benchmark, no group-name text; Harvard and the logo kept
+        const rendered = await page.evaluate(() => [document.title, document.body.innerText,
+          ...[...document.querySelectorAll("[alt],[aria-label],[title]")].map((e) => [e.getAttribute("alt"), e.getAttribute("aria-label"), e.getAttribute("title")].join(" ")),
+          ...[...document.querySelectorAll("meta")].map((m) => m.getAttribute("content") || "")].join("\n"));
+        check(`scope ${slug(p)}: no trajectory benchmark (PushT, PushBox)`, !/push\s*-?\s*(t|box)\b/i.test(rendered));
+        check(`branding ${slug(p)}: no "Computational Robotics Group" text`, !/Computational Robotics Group/i.test(rendered));
+        // (2026-11-24) one accuracy measure, the DIMACS error: no other normalization named; the features page says what cuSKY is
+        check(`errors ${slug(p)}: only the DIMACS error (no node3, official or sum normalization)`,
+          !/node3|official (DIMACS|normali[sz]ation|errors?|views?)|sum[- ]normali[sz]|both normali[sz]ations|sum \(BRISK\)/i.test(rendered));
+        if (p === "/features/") check("features: no scope section, no 'not yet' statement", !/\bscope\b|not yet|what it is not/i.test(rendered));
+        if (p === "/" || p === "/about/") check(`branding ${slug(p)}: Harvard kept`, /Harvard/.test(rendered));
         const katexErr = await page.$$eval(".katex-error", (e) => e.length);
         if (katexErr) errors.push(`${katexErr} KaTeX errors`);
       }
@@ -77,10 +89,10 @@ try {
     }
   }
   check(`internal links: ${internal.size} targets resolve (pages and anchors)`, badInternal.length === 0, badInternal.slice(0, 8).join(" | "));
-  const gh = [...external].filter((u) => u.includes("github.com/yukuan-wei"));
+  const gh = [...external].filter((u) => /github\.com\/(yukuan-wei|ComputationalRobotics)\//i.test(u)); // old links fail
   check(`GitHub links: ${gh.length} distinct, all to ${REPO}`, gh.length > 0 && gh.every((u) => u === REPO || u.startsWith(REPO + "/") || u === REPO + ".git"), gh.filter((u) => !u.startsWith(REPO)).join(" "));
   fs.writeFileSync(path.join(OUTDIR, "external-links.txt"), [...external].sort().join("\n") + "\n");
-  const downloads = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "SHA256SUMS"];
+  const downloads = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "structured75_instances.csv", "structured75.json", "SHA256SUMS"];
   for (const f of downloads) { const r = await lp.request.get(`${BASE}/data/${f}`); check(`download /data/${f}`, r.status() === 200 && (await r.body()).length > 100, `HTTP ${r.status()}`); }
   const nf = await lp.request.get(`${BASE}/does-not-exist/`); check("unknown path gives the 404 page", nf.status() === 404 && (await nf.text()).includes("This page does not exist"));
 
@@ -152,12 +164,12 @@ try {
       check(`dashboard ${label}: solved shown = data (${w.solved.cusky} / ${w.solved.culorads})`, sa.startsWith(String(w.solved.cusky) + " ") && sb.startsWith(String(w.solved.culorads) + " "), `${sa} / ${sb}`);
     }
   };
-  await viewCheck("view A, node3", "A");
+  await viewCheck("view A", "A");
+  check("dashboard: no normalization control", (await dp.$$('[data-testid="ctl-norm"]')).length === 0);
   check("dashboard: 8 charts render", (await dp.$$eval('[data-testid="chart-card"] svg.recharts-surface', (s) => s.length)) >= 8);
   check("dashboard: table lists 75 instances", (await dp.$$eval('[data-testid="bench-table"] tbody tr', (r) => r.length)) === 75);
-  for (const [lab, v] of [["1e-4", "B"], ["1e-6", "C"], ["1e-8", "D"]]) { await dp.click(`[data-testid="ctl-accuracy"] [data-value="${v}"]`); await dp.waitForTimeout(250); await viewCheck(`view ${v} (${lab}), node3`, v); }
-  await dp.click('[data-testid="ctl-norm"] [data-value="sum"]'); await dp.waitForTimeout(250); await viewCheck("view D, sum", "D_sum");
-  await dp.click('[data-testid="ctl-accuracy"] [data-value="A"]'); await dp.click('[data-testid="ctl-norm"] [data-value="node3"]');
+  for (const [lab, v] of [["1e-4", "B"], ["1e-6", "C"], ["1e-8", "D"]]) { await dp.click(`[data-testid="ctl-accuracy"] [data-value="${v}"]`); await dp.waitForTimeout(250); await viewCheck(`view ${v} (${lab})`, v); }
+  await dp.click('[data-testid="ctl-accuracy"] [data-value="A"]');
   await dp.click('[data-testid="ctl-time"] [data-value="reported"]'); await dp.waitForTimeout(250);
   const ra = await txt('[data-testid="sgm-a"]'), rb = await txt('[data-testid="sgm-b"]'), fb = await txt('[data-testid="faster-b"]');
   check("dashboard reported times: SGM₁₀ and cuLoRADS-faster count = data", ra === fmtSecs(P75.views.A.sgmReported.cusky) && rb === fmtSecs(P75.views.A.sgmReported.culorads) && fb.startsWith(String(P75.views.A.reported.culoradsFaster.length) + " "), `${ra} / ${rb}; ${fb}`);

@@ -1,0 +1,1 @@
+exact_recheck: G40_mb.dat-s: CX -2.864233969018716e+03 (checker rel diff 5.9e-15), ||rp|| 8.877e-12 (checker 2.597e-11); native E 5.340e+03 (checker 5339.825602224656), Rd 4.405e+04 (checker 44053.56121835341, double bound 2.9e-11); recon E 1.571e-05; 8 s

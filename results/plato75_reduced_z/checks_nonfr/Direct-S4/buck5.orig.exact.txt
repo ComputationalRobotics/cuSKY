@@ -1,0 +1,1 @@
+exact_recheck: buck5.dat-s: CX -4.361880509109146e+02 (checker rel diff 0.0e+00), ||rp|| 8.341e-06 (checker 8.341e-06); native E 9.051e-05 (checker 9.051321554967166e-05), Rd 2.954e-12 (checker 3.080866050260067e-12, double bound 2.6e-11); recon E 9.051e-05; 5 s

@@ -6,12 +6,11 @@ import { sgm } from "./format";
 
 export type Experiment = "plato75" | "historical73";
 export type Setting = "A" | "B" | "C" | "D" | "1e-8" | "1e-6";
-export type Norm = "node3" | "sum";
 export type TimeMeasure = "e2e" | "reported";
 export type Outcome = "ok" | "inaccurate" | "failed" | "timeout" | "reduced" | "numerical";
 export type Side = { counted: number; time: number | null; outcome: Outcome; solved: boolean; err: number | null; mem: number | null; status: string | null; runs: number; iters: number | null };
 export type Row = { instance: string; family: string; m: number | null; n: number | null; a: Side; b: Side; speedup: number | null; note?: string };
-export type Selection = { exp: Experiment; setting: Setting; norm: Norm; time: TimeMeasure };
+export type Selection = { exp: Experiment; setting: Setting; time: TimeMeasure };
 
 export const PENALTY = P75.rules.penalty;
 
@@ -33,7 +32,7 @@ export const SETTINGS: Record<Experiment, { key: Setting; label: string; short: 
   ],
 };
 
-export const viewKey = (setting: Setting, norm: Norm): ViewKey => (norm === "sum" ? `${setting}_sum` : setting) as ViewKey;
+export const viewKey = (setting: Setting): ViewKey => setting as ViewKey;
 
 function side75(c: Cell, viewA: boolean, measure: TimeMeasure): Side {
   const outcome: Outcome = viewA ? (c.flag === "" ? "ok" : c.flag === "a" ? "inaccurate" : c.flag === "t" ? "timeout" : "failed")
@@ -53,7 +52,7 @@ function sideHist(s: { time: number; status: string; err: number | null; runs: n
 
 export function rowsFor(sel: Selection): Row[] {
   if (sel.exp === "plato75") {
-    const v = viewKey(sel.setting, sel.norm);
+    const v = viewKey(sel.setting);
     const viewA = sel.setting === "A";
     return P75.instances.map((i) => {
       const a = side75(i.cells[v].cusky, viewA, sel.time), b = side75(i.cells[v].culorads, viewA, sel.time);

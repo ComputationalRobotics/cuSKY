@@ -1,0 +1,1 @@
+exact_recheck: taha1a.dat-s: CX -9.999999969900368e-01 (checker rel diff 1.1e-16), ||rp|| 1.178e-09 (checker 1.178e-09); native E 3.545e-08 (checker 3.545047596171744e-08), Rd 3.018e-08 (checker 3.017681813085642e-08, double bound 5.3e-14); recon E 6.474e-10; 0 s

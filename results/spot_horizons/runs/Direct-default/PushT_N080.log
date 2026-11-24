@@ -1,0 +1,27 @@
+BRISK 1.6.5
+SeDuMi problem /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N080.mat: m = 377311, n = 3870518; K.f = 169843, K.l = 0, K.q: 0, K.r: 0 (largest 0), K.s: 3867 (largest 105)
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 3867 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: budget 210.86 s until the Schur pattern's analysis is needed (expected solve ~52712.4 s by the cheap estimate)
+   symmetry search: refinement 471743 classes (218050 among the 420113 indices), 3.22s
+   symmetry search: no automorphism group can give a gain of 1.5 (the constraint classes, the index classes per block, seen during the refinement): no search
+   symmetry search: 0 nodes, 0 generator(s), 420113 index orbits, 3.23s
+   symmetry search: refinement 395627 classes (137247 among the 420113 indices), 3.77s
+   symmetry search: no automorphism group can give a gain of 1.5 (the constraint classes, the index classes per block, seen during the refinement): no search
+   symmetry search: 0 nodes, 0 generator(s), 420113 index orbits, 3.78s
+   symmetry search on |data|: 0 generator(s), 0 lift to signed automorphisms (0 with signs), 0 do not (0.00s)
+presolve: symmetry search found no automorphism
+   algebra symmetry: none (3867 block(s) checked, 3306 by the fast test, 0.41s)
+presolve: free elimination not used (117773 of 169843 pairs eliminated, nonzeros 3044090 -> 5367862, estimated cost ratio 0.63)
+chordal (moment form): no clique decomposition of block 2 (n = 105; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem (problem in memory): m = 377311, 3867 SDP blocks (max n = 105), 339686 LP variables, read 0.69s
+Schur routes: 219584 sparse-sparse, 1173635 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+cuSKY direct-only: STOP: the dense Schur complement (m = 377311, 1138.9 GB) exceeds half the memory limit (214.7 GB) and neither the sparse nor the envelope factorization takes it; BRISK would restart with the first-order engine. No other optimization engine may run (CUSKY_DIRECT_ONLY=1): a direct-only failure.
+status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 377311, 1138.9 GB) exceeds half the memory limit (214.7 GB) and neither the sparse nor the envelope factorization takes it; BRISK would restart with the first-order engine)
+cuSKY profile: remove_dependent_rows           1 calls      0.170 s
+cuSKY profile: facial_reduction                1 calls      0.117 s
+cuSKY profile: lifted_faces                    1 calls      0.013 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

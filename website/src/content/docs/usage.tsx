@@ -67,6 +67,7 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
           <tr><td><code>CUSKY_DENSE=1</code></td><td>BRISK&apos;s large dense block kernels on the GPU (and the step-length operator)</td></tr>
           <tr><td><code>CUSKY_ZSP=1</code></td><td>the sparse-Z products on the GPU</td></tr>
           <tr><td><code>CUSKY_VERBOSE=1</code></td><td>a device summary at exit (<code>2</code>: one line per factorization)</td></tr>
+          <tr><td><code>CUSKY_STRUCT=1</code></td><td>the structured Newton path (build d11 and later): structure detection on a sparse Schur complement, the structured order when it costs fewer flops, and the GPU factorization of large sparse factors; off by default</td></tr>
         </tbody>
       </table>
       <p>Every variable, threshold and default is in the <Link href="/docs/configuration/">configuration reference</Link>.</p>
@@ -78,6 +79,7 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
         <li><strong>A device error in the assembly:</strong> BRISK assembles that M and every later one.</li>
         <li><strong>A device error in the Lanczos operator:</strong> BRISK&apos;s CPU operator for the rest of the run.</li>
         <li><strong>A device broken for good:</strong> the run stops at the backend&apos;s next call with a clear message.</li>
+        <li><strong>The structured path:</strong> any failure of the GPU sparse factorization (device error, memory, a non-positive pivot) hands the same values to BRISK&apos;s CPU factorization; the log counts every such decision.</li>
       </ul>
       <p>To force the CPU, set <code>CUSKY_GPU=0</code>. The injection switches that test these paths are listed in the configuration reference.</p>
 
@@ -105,9 +107,9 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
           <tr><td>1, 2</td><td>usage error, input error</td></tr>
         </tbody>
       </table>
-      <Callout kind="warn" title="Which errors the status uses">
-        The status compares the largest of err1, err2, err4, |err5| and |err6| with the tolerance, in BRISK&apos;s normalization (sums of absolute values).
-        The 7th DIMACS Challenge normalizes by the largest absolute value, which can be stricter by orders of magnitude. See <Link href="/docs/accuracy/#normalization">Numerical accuracy</Link>.
+      <Callout title="Which errors the status uses">
+        The status compares the largest of err1, err2, err4, |err5| and |err6| with the tolerance, normalized by 1 + Σ|b<sub>i</sub>| and 1 + Σ|C<sub>ij</sub>|
+        as in the DIMACS error the independent checker reports. See <Link href="/docs/accuracy/#dimacs">Numerical accuracy</Link>.
       </Callout>
     </>
   );

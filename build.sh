@@ -55,7 +55,11 @@ if [ "$WHAT" = cusky ] || [ "$WHAT" = all ]; then
     nvcc -O3 -std=c++17 -gencode arch=compute_80,code=sm_80 -gencode arch=compute_90,code=sm_90 -fmad=false -Xcompiler -fPIC,-fopenmp -I$ROOT/gpu -c $ROOT/gpu/cusky_asm.cu -o $B/cusky_asm.o >> $LOG/nvcc_cusky.txt 2>&1 || { cat $LOG/nvcc_cusky.txt; exit 6; }
     nvcc -O3 -std=c++17 -gencode arch=compute_80,code=sm_80 -gencode arch=compute_90,code=sm_90 -fmad=false -Xcompiler -fPIC,-fopenmp -I$ROOT/gpu -c $ROOT/gpu/cusky_dn.cu -o $B/cusky_dn.o >> $LOG/nvcc_cusky.txt 2>&1 || { cat $LOG/nvcc_cusky.txt; exit 6; }
     cp -p $ROOT/gpu/cusky_dn.h $B/
-    build_variant cusky $ROOT/brisk "-DCUSKY_GPU -DCUSKY_PROF -DCUSKY_DUMP -DCUSKY_ASMPROBE -DCUSKY_GPUASM -DCUSKY_DENSE -DCUSKY_CPUFAST -I$ROOT/gpu" "$B/cusky_dense.o $B/cusky_prof.o $B/cusky_asm.o $B/cusky_dn.o -L$CUDA_HOME/lib64 -Wl,-rpath,$CUDA_HOME/lib64 -lcusolver -lcublas -lcudart -lstdc++"
+    # 2026-11-23 (build d10): the structured Direct IPM (tools/apply_struct_hooks.py; off unless CUSKY_STRUCT / CUSKY_SPGPU)
+    nvcc -O3 -std=c++17 -gencode arch=compute_80,code=sm_80 -gencode arch=compute_90,code=sm_90 -fmad=false -Xcompiler -fPIC -I$ROOT/gpu -c $ROOT/gpu/cusky_spchol.cu -o $B/cusky_spchol.o >> $LOG/nvcc_cusky.txt 2>&1 || { cat $LOG/nvcc_cusky.txt; exit 6; }
+    gcc -O2 -fopenmp -std=gnu11 -Wall -Wextra -Wno-unused-parameter -I$ROOT/brisk/amd -I$ROOT/gpu -c $ROOT/gpu/cusky_struct.c -o $B/cusky_struct.o > $LOG/gcc_struct.txt 2>&1 || { cat $LOG/gcc_struct.txt; exit 6; }
+    cp -p $ROOT/gpu/cusky_spchol.h $ROOT/gpu/cusky_struct.h $B/
+    build_variant cusky $ROOT/brisk "-DCUSKY_GPU -DCUSKY_PROF -DCUSKY_DUMP -DCUSKY_ASMPROBE -DCUSKY_GPUASM -DCUSKY_DENSE -DCUSKY_CPUFAST -DCUSKY_SPGPU -DCUSKY_STRUCT -I$ROOT/gpu" "$B/cusky_dense.o $B/cusky_prof.o $B/cusky_asm.o $B/cusky_dn.o $B/cusky_spchol.o $B/cusky_struct.o -L$CUDA_HOME/lib64 -Wl,-rpath,$CUDA_HOME/lib64 -lcusolver -lcublas -lcudart -lstdc++"
 fi
 if [ "$WHAT" = test ] || [ "$WHAT" = all ]; then
     nvcc -O3 -std=c++17 -gencode arch=compute_80,code=sm_80 -gencode arch=compute_90,code=sm_90 -fmad=false -Xcompiler -fopenmp -I$ROOT/gpu -o $ROOT/bin/test_backend \

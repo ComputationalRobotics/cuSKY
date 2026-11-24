@@ -1,0 +1,44 @@
+# tools/test_spgpu.c against build d11 on an NVIDIA A100-SXM4-40GB (job 63205023; the file was written as test_spgpu_d10.txt by a stale name in the job script)
+--- chain with border: m 2802, 131578 entries in L, 369 supernodes, 6.92e+06 flops
+PASS chain with border: factored on the GPU (rc 0, GPU used 1) (0)
+PASS chain with border: GPU and CPU solutions agree (|xg - xc| / |xc|) (9.95e-16)
+PASS chain with border: residual of the GPU solve 4.12e-16 within 10x of the CPU's 3.29e-16 (+1e-15) (4.12e-16)
+PASS chain with border: log det GPU 7627.16626176 CPU 7627.16626176 (9.09e-13)
+PASS chain with border: tiny pivots GPU 0 CPU 0 (0)
+--- chain with border, shift 1e-8: m 2802, 131578 entries in L, 369 supernodes, 6.92e+06 flops
+PASS chain with border, shift 1e-8: factored on the GPU (rc 0, GPU used 1) (0)
+PASS chain with border, shift 1e-8: GPU and CPU solutions agree (|xg - xc| / |xc|) (9.1e-16)
+PASS chain with border, shift 1e-8: residual of the GPU solve 3.66e-09 within 10x of the CPU's 3.66e-09 (+1e-15) (3.66e-09)
+PASS chain with border, shift 1e-8: log det GPU 7627.16629037 CPU 7627.16629037 (1.82e-12)
+PASS chain with border, shift 1e-8: tiny pivots GPU 0 CPU 0 (0)
+--- chain, indefinite: m 2802, 131578 entries in L, 369 supernodes, 6.92e+06 flops
+PASS chain, indefinite: not positive definite: GPU rc 1, CPU rc 1 (the hook gives the CPU's verdict) (0)
+--- random sparse: m 6000, 4772492 entries in L, 2969 supernodes, 9.49e+09 flops
+PASS random sparse: factored on the GPU (rc 0, GPU used 1) (0)
+PASS random sparse: GPU and CPU solutions agree (|xg - xc| / |xc|) (2.86e-15)
+PASS random sparse: residual of the GPU solve 6.97e-16 within 10x of the CPU's 1.42e-15 (+1e-15) (6.97e-16)
+PASS random sparse: log det GPU 5430.96089495 CPU 5430.96089495 (0)
+PASS random sparse: tiny pivots GPU 0 CPU 0 (0)
+--- singular (graph Laplacian), tiny-pivot rule: m 1200, 8589 entries in L, 1045 supernodes, 1.17e+05 flops
+PASS singular (graph Laplacian), tiny-pivot rule: factored on the GPU (rc 0, GPU used 1) (0)
+PASS singular (graph Laplacian), tiny-pivot rule: GPU and CPU solutions agree (|xg - xc| / |xc|) (4.3e-14)
+PASS singular (graph Laplacian), tiny-pivot rule: residual of the GPU solve 5.15e-02 within 10x of the CPU's 5.15e-02 (+1e-15) (0.0515)
+PASS singular (graph Laplacian), tiny-pivot rule: log det GPU 15.4194626317 CPU 15.4194626317 (5.68e-14)
+PASS singular (graph Laplacian), tiny-pivot rule: tiny pivots GPU 1 CPU 1 (0)
+PASS multi: factored on the GPU (0)
+PASS multi: 3 columns at once = one at a time (relative) (1.96e-13)
+PASS graph solve repeated: the same bits (0)
+PASS product M x and |M||x| (GPU) = the reference from the entries (relative to max |M||x|) (1.73e-16)
+PASS changed values: the product follows them (the stale device copy not used) (2.89e-16)
+test_spgpu: 0 failure(s)
+cuSKY profile: schol_factor                   11 calls      0.448 s
+cuSKY sparse GPU: 5 factorizations on the GPU (9.51e+09 flops), 1 not positive definite there (CPU decided), plan 0.006 s, upload 0.004 s, kernels 0.040 s, download 0.000 s; 10 solves (12 right-hand sides) 0.543 s, 5 graphs; 4 factor downloads (0.054 s on demand, 0 flushes), 0.08 GB up, 0.08 GB down, pinned 1, strips 256; 1 products with M 0.000 s (1 left to the CPU: values changed)
+cuSKY sparse GPU: last plan m 3000, 1330 supernodes, 265 levels, 1328 small / 2 large fronts, largest front 3028 rows, widest 3028 columns, panels 0.00 GB, update arena 0.01 GB (0.01 GB without reuse), device peak 0.76 GB, 6 plans
+cuSKY sparse GPU: CPU factorization (pivot <= 0 (not numerically positive definite)): 1
+cuSKY sparse GPU: CPU factorizations of the other sparse factors 5
+cuSKY sparse GPU: CPU factorizations of the other sparse factors: flops 9.50687e+09
+cuSKY sparse GPU: GPU attempt wall s (not used) 0.00311737
+cuSKY sparse GPU: GPU factorization wall s 0.0568204
+cuSKY sparse GPU: factor downloads on demand 4
+cuSKY sparse GPU: values pinned in place (count) 6
+cuSKY sparse GPU: values pinned in place (s) 0.00423324

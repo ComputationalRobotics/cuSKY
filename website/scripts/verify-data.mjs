@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(WEB, "..");
-const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75/analysis/plato75_analysis.json"), "utf8"));
+// (the corrected analysis: the campaign's solutions rechecked with the checker revision of 2026-11-23; see export-data.mjs)
+const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/dimacs_checker_fix_2026-11-23/recheck/plato75_corrected/analysis/plato75_analysis.json"), "utf8"));
 const W = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const H = JSON.parse(fs.readFileSync(path.join(WEB, "data/historical73.json"), "utf8"));
 let n = 0, bad = 0;
@@ -20,9 +21,15 @@ const eq = (what, a, b, rtol = 1e-9) => {
 };
 const sgm = (ts) => Math.exp(ts.reduce((s, t) => s + Math.log(t + 10), 0) / ts.length) - 10;
 
+// the site's views A-D are the analysis's DIMACS-error (sum-normalized) views A_sum-D_sum; nothing else is exported
+const SRCV = { A: "A_sum", B: "B_sum", C: "C_sum", D: "D_sum" };
+eq("site views", JSON.stringify(Object.keys(W.views)), JSON.stringify(Object.keys(SRCV)));
+for (const [f, txt] of [["plato75.json", JSON.stringify(W)], ["historical73.json", JSON.stringify(H)], ["structured75.json", fs.readFileSync(path.join(WEB, "data/structured75.json"), "utf8")]])
+  eq(`${f}: one error measure (no other normalization in the data)`, /node3|official|brisk_norm|_sum"|qSum|max_sum/i.test(txt), false);
 // 1. every view summary the site shows, against the analysis
-for (const v of Object.keys(A.views)) {
-  const s = A.views[v], w = W.views[v];
+for (const [v, sv] of Object.entries(SRCV)) {
+  const s = A.views[sv], w = W.views[v];
+  eq(`${v} is the analysis's ${sv}`, s.normalization, "sum");
   for (const k of ["cusky", "culorads"]) {
     eq(`${v} ${k} SGM10`, w.sgm[k], s[`${k}_sgm10`]);
     eq(`${v} ${k} SGM10 reported`, w.sgmReported[k], s[`${k}_sgm10_reported`]);
@@ -39,16 +46,16 @@ for (const v of Object.keys(W.views)) for (const k of ["cusky", "culorads"]) {
   const cells = W.instances.map((i) => i.cells[v][k]);
   eq(`dashboard ${v} ${k} SGM10 from cells`, sgm(cells.map((c) => c.time)), W.views[v].sgm[k]);
   eq(`dashboard ${v} ${k} SGM10 reported from cells`, sgm(cells.map((c) => c.reported)), W.views[v].sgmReported[k], 1e-9);
-  const okFlag = v.startsWith("A") ? (c) => c.flag === "" : (c) => c.flag === "ok";
-  if (!v.startsWith("A")) eq(`dashboard ${v} ${k} solved from cells`, cells.filter(okFlag).length, W.views[v].solved[k]);
+  const okFlag = v === "A" ? (c) => c.flag === "" : (c) => c.flag === "ok";
+  if (v !== "A") eq(`dashboard ${v} ${k} solved from cells`, cells.filter(okFlag).length, W.views[v].solved[k]);
 }
 // 3. head-to-head counts in view A (both measures)
 const both = W.instances.filter((i) => ["", "a"].includes(i.cells.A.cusky.flag) && ["", "a"].includes(i.cells.A.culorads.flag));
-eq("view A both solved", both.length, A.views.A.speedup_instances);
-eq("view A cuSKY faster (end to end)", both.filter((i) => i.cells.A.culorads.raw > i.cells.A.cusky.raw).length, A.views.A.cusky_faster_count);
-eq("view A cuLoRADS faster (reported)", both.filter((i) => i.cells.A.culorads.reportedRaw < i.cells.A.cusky.reportedRaw).length, A.views.A.reported_culorads_faster.length);
+eq("view A both solved", both.length, A.views.A_sum.speedup_instances);
+eq("view A cuSKY faster (end to end)", both.filter((i) => i.cells.A.culorads.raw > i.cells.A.cusky.raw).length, A.views.A_sum.cusky_faster_count);
+eq("view A cuLoRADS faster (reported)", both.filter((i) => i.cells.A.culorads.reportedRaw < i.cells.A.cusky.reportedRaw).length, A.views.A_sum.reported_culorads_faster.length);
 // 4. the families table
-for (const [f, st] of Object.entries(A.views.A.families)) {
+for (const [f, st] of Object.entries(A.views.A_sum.families)) {
   const rs = W.instances.filter((i) => i.family === f);
   eq(`family ${f} n`, rs.length, st.n);
   eq(`family ${f} cuSKY SGM10`, sgm(rs.map((i) => i.cells.A.cusky.time)), st.cusky_sgm10);

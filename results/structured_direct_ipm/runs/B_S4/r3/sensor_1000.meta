@@ -1,0 +1,4 @@
+config B_S4 solver cusky tolerance [1e-4, direct-only, structured on] instance sensor_1000 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/sensor_1000.dat-s
+node holygpu8a12104.rc.fas.harvard.edu job 63205904 gpu GPU-bcd82d01-3202-e67e-13ed-e61c3e432826 cores 0,1,2,3,12,13,14,15,16,17,18,19
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 CUSKY_STRUCT=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,12,13,14,15,16,17,18,19 /n/home00/yukuanwei/cuSKY/bin/cusky-d11 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/sensor_1000.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-4  
+start 1795477642.694920095 end 1795477651.863099703 wall 9.168 exit 0 loadavg_before 12.73 loadavg_after 11.60 gpumem_base_mib 0 gpumem_peak_mib 1125 leftover_killed 0

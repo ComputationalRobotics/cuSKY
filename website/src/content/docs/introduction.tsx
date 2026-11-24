@@ -1,7 +1,6 @@
 import Link from "next/link";
 import TeX from "@/components/TeX";
 import { H2 } from "@/components/DocsShell";
-import { Callout } from "@/components/ui";
 import { BRISK, blob } from "@/lib/site";
 import { P75 } from "@/lib/data";
 
@@ -52,12 +51,9 @@ export default function Introduction() {
       </p>
       <p>The <Link href="/features/#architecture">architecture diagram</Link> shows where each step runs.</p>
 
-      <H2 slug={S} id="scope" />
-      <Callout title="Scope">
-        cuSKY currently implements GPU acceleration for BRISK&apos;s Direct SDP interior-point method. It is not yet a newly developed GPU matrix-free IPM solver.
-      </Callout>
+      <H2 slug={S} id="status" />
       <p>
-        cuSKY is research software under development. There is no release and no publication yet, and the repository is private. The measurements on this
+        cuSKY is GPU acceleration for BRISK&apos;s Direct SDP interior-point method, and research software under development. There is no release and no publication yet, and the repository is private. The measurements on this
         site are documented in the repository&apos;s <a href={blob("docs/RESULTS_PLATO75.md")}>RESULTS_PLATO75.md</a> and <a href={blob("docs/RESULTS.md")}>RESULTS.md</a>.
       </p>
     </>

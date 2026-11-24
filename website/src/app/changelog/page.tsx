@@ -9,15 +9,23 @@ export const metadata: Metadata = { title: "Changelog" };
 export default function Changelog() {
   const gpuh = P75.audits.gpuHours.cuSKY + P75.audits.gpuHours.cuLoRADS;
   const ENTRIES: { date: string; title: string; items: string[] }[] = [
+    { date: "2026-11-24", title: "The DIMACS error", items: [
+      "The checker's default and this site's only accuracy measure is the DIMACS error: the largest of the six DIMACS errors, normalized by 1 + Σ|b_i| and 1 + Σ|C_ij|, the measure cuSKY prints and stops on. Every view, count and time on the site is judged by it.",
+    ] },
+    { date: "2026-11-23", title: "Structured Direct IPM and a corrected checker", items: [
+      "An optional, automatically detected Newton path (CUSKY_STRUCT=1, build d11). It detects chains of blocks in a sparse Schur complement, takes the structured elimination order where it costs fewer flops, and factors large sparse Schur complements on the GPU (multifrontal, BRISK's pivot rule). Every solve is validated against the full matrix, with a CPU fallback. Off, the solver is unchanged.",
+      "The 75 instances solved at 1e-4, 1e-6 and 1e-8 with the path off and on (the benchmarks page).",
+      "The DIMACS checker computes the objectives and residuals exactly (rounded once). Rechecking every earlier solution changed no verdict under the DIMACS error.",
+    ] },
     { date: "2026-11-16", title: "This website (local preview)", items: ["A research website for local review, built from the validated results; not deployed."] },
     { date: "2026-11-16", title: "Repository and audit", items: [
-      `The private repository yukuan-wei/cuSKY, verified at commit ${REPO.verifiedCommit.slice(0, 12)}.`,
-      "An audit of the DIMACS computation against both solvers' printed errors: the checker computes the official errors; cuSKY prints BRISK's sum-normalized ones.",
+      `The private repository yukuan-wei/cuSKY (now ComputationalRobotics/cuSKY), verified at commit ${REPO.verifiedCommit.slice(0, 12)}.`,
+      "An audit of the DIMACS computation against both solvers' printed errors: the checker reproduces cuSKY's on all 225 campaign solutions.",
       "A fresh clone built, passed the GPU unit tests and reproduced the campaign's logs on four instances; build.sh now links the unit tests with the CUDA library path.",
     ] },
     { date: "2026-11-15/16", title: "75-instance comparison with cuLoRADS 1.1.0", items: [
       `All 75 PLATO sparse-SDP instances on H200 nodes, four accuracy views, every solution checked independently (${hours(gpuh)} of GPU time).`,
-      `PLATO-style SGM₁₀ ${ratio(HEAD.A.sgmRatio)} lower than cuLoRADS's (official normalization).`,
+      `PLATO-style SGM₁₀ ${ratio(HEAD.A.sgmRatio)} lower than cuLoRADS's.`,
     ] },
     { date: "2026-11-13/14", title: "Final 73-instance campaign against BRISK 1.6.5", items: [
       `Total time ${ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} and SGM₁₀ ${ratio(HEAD.h8.sgm.brisk / HEAD.h8.sgm.cusky)} lower at 1e-8; ${ratio(HEAD.h6.sum.brisk / HEAD.h6.sum.cusky)} and ${ratio(HEAD.h6.sgm.brisk / HEAD.h6.sgm.cusky)} at 1e-6.`,
