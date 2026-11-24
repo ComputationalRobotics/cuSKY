@@ -1,0 +1,23 @@
+BRISK 1.6.5
+SeDuMi problem /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N300.mat: m = 415281, n = 3754526; K.f = 235696, K.l = 0, K.q: 0, K.r: 0 (largest 0), K.s: 13193 (largest 45)
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 13193 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: budget 48.14 s until the Schur pattern's analysis is needed (expected solve ~5757.6 s by the cheap estimate)
+   symmetry search: refinement 428240 classes (240902 among the 637458 indices), 16.38s
+   symmetry search: the budget was spent in the refinement: no search
+   symmetry search: 0 nodes, 0 generator(s), 637458 index orbits, 16.39s
+   symmetry search: budget 20.00 s after the Schur pattern's analysis (expected solve ~173.6 s)
+   symmetry search on |data| not started: the first search ran into its budget without a generator
+presolve: symmetry search found no automorphism
+   algebra symmetry: none (13193 block(s) checked, 11094 by the fast test, 0.36s)
+presolve: free elimination not used (172869 of 235696 pairs eliminated, nonzeros 3002708 -> 3706891, estimated cost ratio 0.56)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem (problem in memory): m = 415281, 13193 SDP blocks (max n = 45), 471392 LP variables, read 0.74s
+Schur routes: 357202 sparse-sparse, 1117509 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+cuSKY direct-only: STOP: the dense Schur complement (m = 415281, 1379.7 GB) exceeds half the memory limit (214.7 GB) and neither the sparse nor the envelope factorization takes it; BRISK would restart with the first-order engine. No other optimization engine may run (CUSKY_DIRECT_ONLY=1): a direct-only failure.
+status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 415281, 1379.7 GB) exceeds half the memory limit (214.7 GB) and neither the sparse nor the envelope factorization takes it; BRISK would restart with the first-order engine)
+cuSKY profile: remove_dependent_rows           1 calls      0.164 s
+cuSKY profile: facial_reduction                1 calls      0.127 s
+cuSKY profile: lifted_faces                    1 calls      0.016 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

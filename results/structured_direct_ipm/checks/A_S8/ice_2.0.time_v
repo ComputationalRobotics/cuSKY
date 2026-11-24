@@ -1,0 +1,23 @@
+	Command being timed: "/n/home00/yukuanwei/cusky-bench-env/bin/python3 -I /n/home00/yukuanwei/cuSKY/tools/dimacs_check.py /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/ice_2.0.dat-s --brisk /n/netscratch/hankyang_lab/Lab/yukuanwei/structured_direct_ipm_solutions/A_S8/ice_2.0 --out /n/home00/yukuanwei/cuSKY/results/structured_direct_ipm/checks/A_S8/ice_2.0.json"
+	User time (seconds): 148.22
+	System time (seconds): 3.36
+	Percent of CPU this job got: 147%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:42.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4580404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 20
+	Minor (reclaiming a frame) page faults: 592106
+	Voluntary context switches: 869
+	Involuntary context switches: 954
+	Swaps: 0
+	File system inputs: 2067136
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

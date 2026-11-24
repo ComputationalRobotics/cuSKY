@@ -1,0 +1,23 @@
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 4500 env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 CUSKY_STRUCT=1 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,4,5,6,7,8,9,10,11 /n/home00/yukuanwei/cuSKY/bin/cusky-d11 /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N020.mat -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-6"
+	User time (seconds): 67.18
+	System time (seconds): 4.08
+	Percent of CPU this job got: 664%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1099588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 410757
+	Voluntary context switches: 215510
+	Involuntary context switches: 173
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

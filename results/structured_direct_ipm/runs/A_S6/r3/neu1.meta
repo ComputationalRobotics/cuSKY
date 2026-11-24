@@ -1,0 +1,4 @@
+config A_S6 solver cusky tolerance [1e-6, direct-only, structured off] instance neu1 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu1.dat-s
+node holygpu8a12502.rc.fas.harvard.edu job 63205909 gpu GPU-0b7df41e-8192-95cb-6225-49138f9acaf8 cores 56,57,58,59,60,61,62,63,64,65,66,67
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,60,61,62,63,64,65,66,67 /n/home00/yukuanwei/cuSKY/bin/cusky-d11 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu1.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-6  
+start 1795478461.574908595 end 1795478461.879210051 wall 0.304 exit 0 loadavg_before 11.94 loadavg_after 11.94 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

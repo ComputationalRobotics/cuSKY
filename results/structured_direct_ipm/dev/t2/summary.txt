@@ -1,0 +1,10 @@
+id_x3_PushT5 rc 0 wall 26.73
+gb_PushT5 rc 0 wall 28.08
+gb_broyden25 rc 0 wall 12.35
+gv_PushT10 rc 10 wall 169.26
+gb_PushT10 rc 10 wall 95.60
+gb_PushT20 rc 14 wall 226.21
+gb_PushBox200 rc 10 wall 152.16
+gb_PushBox300 rc 10 wall 209.67
+gb_PushT50 rc 14 wall 456.76
+dev_test done 2026-11-23T17:30:42-05:00

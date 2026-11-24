@@ -1,0 +1,4 @@
+config B_S6 solver cusky tolerance [1e-6, direct-only, structured on] instance G48_mb input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48_mb.dat-s
+node holygpu8a12104.rc.fas.harvard.edu job 63205904 gpu GPU-bcd82d01-3202-e67e-13ed-e61c3e432826 cores 0,1,2,3,12,13,14,15,16,17,18,19
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 CUSKY_STRUCT=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,12,13,14,15,16,17,18,19 /n/home00/yukuanwei/cuSKY/bin/cusky-d11 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G48_mb.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-6  
+start 1795477693.089189856 end 1795477704.051377889 wall 10.962 exit 0 loadavg_before 9.53 loadavg_after 9.41 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

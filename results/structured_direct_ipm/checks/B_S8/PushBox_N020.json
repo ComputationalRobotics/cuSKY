@@ -1,0 +1,102 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N020.mat",
+ "problem_sha256": "1f20894383a78e05a79879b8522bf5c215ae7ed32692e2657f3162f1660b4510",
+ "problem_summary": {
+  "m": 27481,
+  "psd_blocks": 873,
+  "psd_max": 45,
+  "psd_sum": 10946,
+  "psd_sizes": "39x45,56x36,25x28,19x21,7,12x9,2x7,9,8,7,9,2x8,7,9,6,9,6,2x9,8,2x7,6,2x9,8,2x7,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,2x8,2x7,9,8,2x7,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,12x9,2x7,9,8,9,8,9,8,3x7,9,8,3x7",
+  "lp_size": 0,
+  "free_size": 16736,
+  "nnz_C": 1,
+  "nnz_A": 199628,
+  "duplicates_coalesced": 129354,
+  "b_max": 29.0,
+  "b_1": 243.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 1.194828748703003,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/structured_direct_ipm_solutions/B_S8/PushBox_N020",
+ "valid": true,
+ "CX": -11.985469276888058,
+ "by": -11.98546918659307,
+ "dimacs": [
+  4.380644411894217e-13,
+  3.585438783598499e-07,
+  0.0,
+  2.3447987495606778e-11,
+  -3.616002963568218e-09,
+  -3.615777074494951e-09
+ ],
+ "max_abs_dimacs": 3.585438783598499e-07,
+ "dimacs_brisk_norm": [
+  5.386038211345349e-14,
+  4.408326373276843e-08,
+  0.0,
+  2.3447987495606778e-11,
+  -3.616002963568218e-09,
+  -3.615777074494951e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 4.408326373276843e-08,
+ "lmin_X": -1.0756316350795496e-05,
+ "lmin_X_block": 121,
+ "eig_rounding_X": 1.2770072480828522e-11,
+ "lmax_abs_X": 22950.37203108181,
+ "lmin_Z": -4.6895974991213556e-11,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 14.550276563023697,
+ "XZ": -9.028934682487923e-08,
+ "XZ_abs_sum": 182585.2873870409,
+ "rp_norm2": 1.3141933235682651e-11,
+ "rp_max_abs": 7.76337996009785e-12,
+ "AX_rounding_scale": 1.777660811240978e-11,
+ "Zr_rounding_bound_fro": 5.731752150183921e-17,
+ "trace_X": 526720.8288332339,
+ "y_norm2": 35.59899986718349,
+ "norms": {
+  "b_max": 29.0,
+  "b_1": 243.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "free": {
+  "n": 16736,
+  "dual_residual_norm2": 1.634659943143704e-09,
+  "dual_residual_max_abs": 4.6895974991213556e-11,
+  "xz_free": -2.4870367241168947e-05,
+  "x_free_norm2": 60781.129283506125,
+  "x_free_max_abs": 36574.55956584437,
+  "lmin_Z_cones": -4.61511135928503e-11,
+  "XZ_cones": 2.4780077894344068e-05,
+  "zero_slack": {
+   "dimacs": [
+    4.380644411894217e-13,
+    3.585438783598499e-07,
+    8.17329971571852e-10,
+    2.307555679642515e-11,
+    -3.616002963568218e-09,
+    9.923566921837486e-07
+   ],
+   "dimacs_brisk_norm": [
+    5.386038211345349e-14,
+    4.408326373276843e-08,
+    8.17329971571852e-10,
+    2.307555679642515e-11,
+    -3.616002963568218e-09,
+    9.923566921837486e-07
+   ],
+   "max_abs_dimacs": 9.923566921837486e-07,
+   "max_abs_dimacs_brisk_norm": 9.923566921837486e-07,
+   "convention": "z_f := 0 (dual cone {0}): c_f - A_f'y in err3 (2-norm); err4 and err6 over the LP and PSD blocks"
+  },
+  "note": "primary (top level): Z := C - A*(y) on every variable, z_f = c_f - A_f'y must be 0: max|z_f| in err4 (the split pair's lambda_min), x_f'z_f in err6, err3 = 0; zero_slack: the convention z_f := 0"
+ },
+ "seconds_check": 0.07827281951904297,
+ "seconds_total": 1.3596243858337402
+}

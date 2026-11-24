@@ -1,0 +1,94 @@
+BRISK 1.6.5
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 175 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (22 block(s) checked, 18 by the fast test, 0.22s)
+chordal (moment form): no clique decomposition of block 18 (n = 736; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/NH3_1-A1_STO-6GN10r16g1T2_5.dat-s: m = 2964, 22 SDP blocks (max n = 736), 0 LP variables, read 0.09s
+Schur routes: 4128 sparse-sparse, 26254 row-product, 862 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   self-dual embedding first (dense work 1.0e+10 <= 0.5 x Schur factor and assembly 2.0e+11)
+   [cuSKY: the dense Schur complement (m = 2964, below CUSKY_GPU_SOFTM = 3000) on the GPU: the GPU assembly takes it]
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 +2.17954046e+03 +4.82963569e+01 4.41e+00 5.90e+01 9.56e-01 1.20e+00 0.000 0.000 0.000    1.43  kap/mu 1.0e+00
+   [cuSKY GPU assembly: BRISK's estimate 1.91e+11 flops an assembly, threshold 5.00e+10: on]
+   [cuSKY GPU assembly: block 0 (n 8): 36 sparse constraints, 64 entries, 64 rows in all; light (rows <= 16) 36, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 1 (n 8): 36 sparse constraints, 64 entries, 64 rows in all; light (rows <= 16) 36, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 2 (n 8): 36 sparse constraints, 64 entries, 64 rows in all; light (rows <= 16) 36, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 3 (n 8): 36 sparse constraints, 64 entries, 64 rows in all; light (rows <= 16) 36, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 4 (n 28): 406 sparse constraints, 784 entries, 784 rows in all; light (rows <= 16) 406, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 5 (n 28): 406 sparse constraints, 784 entries, 784 rows in all; light (rows <= 16) 406, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 6 (n 64): 2080 sparse constraints, 4096 entries, 4096 rows in all; light (rows <= 16) 2080, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 7 (n 28): 442 sparse constraints, 1176 entries, 1176 rows in all; light (rows <= 16) 442, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 8 (n 28): 442 sparse constraints, 1176 entries, 1176 rows in all; light (rows <= 16) 442, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 9 (n 64): 2152 sparse constraints, 5120 entries, 5120 rows in all; light (rows <= 16) 2152, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 10 (n 128): 2964 sparse constraints, 15488 entries, 14704 rows in all; light (rows <= 12) 2908, heavy 56 (rows 16 to 16) in 1 batches of 56]
+   [cuSKY GPU assembly: block 11 (n 64): 2116 sparse constraints, 4608 entries, 4608 rows in all; light (rows <= 16) 2116, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 12 (n 64): 2116 sparse constraints, 4608 entries, 4608 rows in all; light (rows <= 16) 2116, heavy 0 (rows 0 to 0) in 0 batches of 64]
+   [cuSKY GPU assembly: block 13 (n 56): 442 sparse constraints, 4536 entries, 4536 rows in all; light (rows <= 16) 406, heavy 36 (rows 21 to 30) in 1 batches of 36]
+   [cuSKY GPU assembly: block 14 (n 224): 2558 sparse constraints, 36288 entries, 36288 rows in all; light (rows <= 6) 0, heavy 2558 (rows 7 to 96) in 40 batches of 64]
+   [cuSKY GPU assembly: block 15 (n 224): 2558 sparse constraints, 36288 entries, 36288 rows in all; light (rows <= 6) 0, heavy 2558 (rows 7 to 96) in 40 batches of 64]
+   [cuSKY GPU assembly: block 16 (n 56): 442 sparse constraints, 4536 entries, 4536 rows in all; light (rows <= 16) 406, heavy 36 (rows 21 to 30) in 1 batches of 36]
+   [cuSKY GPU assembly: block 17 (n 736): 2964 sparse constraints, 177528 entries, 162912 rows in all; light (rows <= 2) 0, heavy 2964 (rows 28 to 128) in 47 batches of 64]
+   [cuSKY GPU assembly: block 18 (n 736): 2964 sparse constraints, 177528 entries, 162912 rows in all; light (rows <= 2) 0, heavy 2964 (rows 28 to 128) in 47 batches of 64]
+   [cuSKY GPU assembly: block 19 (n 224): 2522 sparse constraints, 33152 entries, 33152 rows in all; light (rows <= 6) 0, heavy 2522 (rows 7 to 56) in 40 batches of 64]
+   [cuSKY GPU assembly: block 20 (n 224): 2522 sparse constraints, 33152 entries, 33152 rows in all; light (rows <= 6) 0, heavy 2522 (rows 7 to 56) in 40 batches of 64]
+   [cuSKY GPU assembly: block 21 (n 154): 1004 sparse constraints, 2832 entries, 2832 rows in all; light (rows <= 9) 976, heavy 28 (rows 10 to 10) in 1 batches of 28]
+  1 +2.80201160e+02 +1.82938950e+02 1.94e-01 2.60e+00 2.10e-01 5.04e-03 0.642 0.642 0.161    2.11  kap/mu 7.5e+00
+  2 +1.33073099e+02 +1.06486359e+02 5.17e-02 6.91e-01 1.11e-01 3.42e-03 0.389 0.389 0.173    2.66  kap/mu 1.3e+01
+  3 +8.13548076e+01 +7.35674368e+01 1.54e-02 2.06e-01 4.99e-02 2.33e-03 0.387 0.387 0.177    3.35  kap/mu 3.8e+01
+  4 +6.99662165e+01 +6.87246403e+01 2.38e-03 3.18e-02 8.89e-03 5.12e-04 0.867 0.867 0.099    4.39  kap/mu 3.3e+01
+  5 +6.82435868e+01 +6.79415025e+01 5.66e-04 7.57e-03 2.20e-03 1.28e-04 0.889 0.889 0.156    5.10  kap/mu 1.7e+01
+  6 +6.80396076e+01 +6.79694142e+01 1.31e-04 1.75e-03 5.12e-04 2.95e-05 0.863 0.863 0.108    5.85  kap/mu 1.1e+01
+  7 +6.79630594e+01 +6.79447711e+01 3.38e-05 4.52e-04 1.34e-04 7.65e-06 0.864 0.864 0.142    6.48  kap/mu 6.1e+00
+  8 +6.79404773e+01 +6.79343136e+01 1.14e-05 1.52e-04 4.50e-05 2.57e-06 0.784 0.784 0.152    7.10  kap/mu 4.3e+00
+  9 +6.79308187e+01 +6.79288992e+01 3.54e-06 4.73e-05 1.40e-05 7.79e-07 0.803 0.803 0.133    7.76  kap/mu 3.2e+00
+   (HSD: 13 centrality correctors accepted)
+   (HSD: second-order passes kept in 1 iterations, worse than the first direction in 0)
+   (Schur factor 0.019s, solves 0.042s in 57 calls)
+status: OPTIMAL   iterations: 9
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -6.7930818688e+01
+  primal obj <C,X> = 6.7930818688e+01   dual obj b'y = 6.7928899217e+01
+  DIMACS errors: 6.5e-07 0.0e+00 0.0e+00 7.8e-08 1.4e-05 1.7e-05
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 1.40e-05 pinf 3.54e-06 dinf 4.73e-05 compl 5.67e-05)
+direction: HKM
+(solver setup 1.005s)
+time: total 7.793s (read 0.089, presolve+analysis 0.300) | schur 0.504  chol/solve 0.061  dense 3.896  step 1.795  postsolve 0.112  setup 1.005  other 0.119
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   2,964 equality constraints, 22 semidefinite blocks (largest of order 736)
+  Preprocessing:     none applied
+  Solve:             interior-point method: self-dual embedding, HKM direction, 9 iterations
+  Time:              7.79 s (presolve 0.30, solve and re-solves 7.49; reading the file 0.09 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 6.7930818688e+01, dual b'y = 6.7928899217e+01
+  DIMACS errors:     pinf 6.5e-07, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 7.8e-08, gap 1.4e-05, compl 1.7e-05
+Solved to DIMACS error 1.7e-05
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY GPU assembly: 9 assemblies, uploads of X and Z^-1 0.020 s, kernels 0.466 s
+cuSKY profile: brisk_solve                     1 calls      7.379 s
+cuSKY profile: brisk_solve_impl                1 calls      7.379 s
+cuSKY profile: hsd_run                         1 calls      6.367 s
+cuSKY profile: sdp_maxstep_lam              2361 calls      1.597 s
+cuSKY profile: maxstep                       130 calls      1.595 s
+cuSKY profile: eig_outside_                   34 calls      1.280 s   (+ 263 calls in parallel regions, 0.231 thread-s)
+cuSKY profile: try_step                       18 calls      0.200 s
+cuSKY profile: postsolve                       1 calls      0.112 s
+cuSKY profile: ps_lammin_tol                  44 calls      0.099 s
+cuSKY profile: ps_lammin                       2 calls      0.074 s
+cuSKY profile: schur_factor                    9 calls      0.019 s
+cuSKY profile: schur_solve                    21 calls      0.013 s
+cuSKY profile: remove_dependent_rows           1 calls      0.009 s
+cuSKY profile: zsp_setup                      22 calls      0.003 s
+cuSKY profile: facial_reduction                1 calls      0.001 s
+cuSKY profile: prod3                           0 calls      0.000 s   (+ 348 calls in parallel regions, 0.000 thread-s)
+cuSKY profile: lifted_faces                    1 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

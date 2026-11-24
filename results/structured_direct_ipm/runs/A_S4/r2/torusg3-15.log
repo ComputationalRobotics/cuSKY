@@ -1,0 +1,74 @@
+BRISK 1.6.5
+SeDuMi problem /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/torusg3-15.mat: m = 3375, n = 11390625; K.f = 0, K.l = 0, K.q: 0, K.r: 0 (largest 0), K.s: 1 (largest 3375)
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+chordal (moment form): no clique decomposition of block 1 (n = 3375; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem (problem in memory): m = 3375, 1 SDP blocks (max n = 3375), 0 LP variables, read 0.00s
+Schur routes: 3375 sparse-sparse, 0 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 12 (forced by user)
+   block 1 (n = 3375): sparse factor of Z, 459958 nonzeros (8.1% of n^2/2); X dense
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 -2.67640450e+06 -2.67640450e+06 0.00e+00 5.99e+01 0.00e+00 5.24e+06 0.000 0.000 0.000   1.54
+   [cuSKY GPU assembly: BRISK's estimate 1.14e+08 flops an assembly, threshold 5.00e+10: BRISK's CPU assembly]
+  1 +2.15046329e+06 +2.37641970e+06 3.73e-16 2.35e+00 4.99e-02 2.05e+05 0.988 0.961 0.000   1.73
+  2 +1.13881257e+08 +4.59314382e+08 1.16e-15 1.43e-01 6.03e-01 1.15e+05 0.839 0.939 0.510   1.90
+  3 +1.97402621e+08 +3.63745899e+08 1.94e-15 7.74e-03 2.96e-01 5.00e+04 0.946 0.946 0.403   2.08
+  4 +2.59288231e+08 +3.28186779e+08 1.15e-15 4.80e-04 1.17e-01 2.05e+04 0.934 0.938 0.369   2.25
+  5 +2.84611032e+08 +3.17405808e+08 1.19e-15 2.91e-05 5.45e-02 9.72e+03 0.939 0.939 0.441   2.41
+  6 +2.98948610e+08 +3.14315553e+08 1.20e-15 1.75e-06 2.51e-02 4.55e+03 0.939 0.940 0.434   2.58
+  7 +3.05015831e+08 +3.13756241e+08 1.17e-15 1.03e-07 1.41e-02 2.59e+03 0.939 0.941 0.541   2.73
+  8 +3.10169394e+08 +3.13517223e+08 1.33e-15 4.67e-09 5.37e-03 9.92e+02 0.955 0.955 0.354   2.90
+  9 +3.13069446e+08 +3.13461349e+08 1.87e-15 2.72e-10 6.26e-04 1.16e+02 0.965 0.942 0.084   3.05
+ 10 +3.13405487e+08 +3.13457202e+08 2.61e-15 1.55e-11 8.25e-05 1.53e+01 0.963 0.943 0.099   3.20
+   (Schur factor 0.031s, solves 0.016s in 20 calls)
+status: OPTIMAL   iterations: 10
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 3.1340548692e+08
+  primal obj <C,X> = -3.1340548692e+08   dual obj b'y = -3.1345720236e+08
+  DIMACS errors: 4.6e-17 0.0e+00 0.0e+00 0.0e+00 8.2e-05 8.2e-05
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 8.25e-05 pinf 2.61e-15 dinf 1.55e-11 compl 8.25e-05)
+direction: HKM
+(solver setup 1.503s)
+time: total 3.893s (read 0.001, presolve+analysis 0.221) | schur 0.029  chol/solve 0.047  dense 0.679  step 0.885  postsolve 0.427  setup 1.503  other 0.102
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   3,375 equality constraints, 1 semidefinite block (largest of order 3375)
+  Preprocessing:     none applied
+  Solve:             interior-point method: infeasible start, HKM direction, 10 iterations
+  Time:              3.89 s (presolve 0.22, solve and re-solves 3.67; reading the file 0.00 s more)
+  Number of threads: 12 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = -3.1340548692e+08, dual b'y = -3.1345720236e+08
+  DIMACS errors:     pinf 4.6e-17, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 0.0e+00, gap 8.2e-05, compl 8.2e-05
+Solved to DIMACS error 8.2e-05
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+SeDuMi form: c'x = -3.134054869202e+08   b'y = -3.134572023587e+08
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY dense offload: potrf 13 calls 0.209 s (transfers 0.183 s, 797.0 GF/s); lanczos 20 calls 0.466 s (transfers 0.233 s, 30.4 GF/s); sparse-Z inverse upload 11 calls 0.032 s (transfers 0.032 s, 0.0 GF/s); sparse-Z products 20 calls 0.206 s (transfers 0.130 s, 7469.8 GF/s); total 0.913 s
+cuSKY profile: brisk_solve                     1 calls      3.244 s
+cuSKY profile: brisk_solve_impl                1 calls      3.244 s
+cuSKY profile: sdp_maxstep_lam                42 calls      0.683 s
+cuSKY profile: maxstep                        40 calls      0.672 s
+cuSKY profile: postsolve                       1 calls      0.427 s
+cuSKY profile: ps_lammin_tol                   2 calls      0.359 s
+cuSKY profile: zsp_setup                       1 calls      0.327 s
+cuSKY profile: schol_inverse                  11 calls      0.285 s
+cuSKY profile: try_step                       20 calls      0.212 s
+cuSKY profile: zsp_op                        258 calls      0.196 s
+cuSKY profile: prod_zsp                       10 calls      0.111 s
+cuSKY profile: prod_zsp2                      10 calls      0.095 s
+cuSKY profile: schol_factor                   12 calls      0.040 s
+cuSKY profile: schur_factor                   10 calls      0.031 s
+cuSKY profile: aop_zifr                       10 calls      0.022 s
+cuSKY profile: schur_solve                    20 calls      0.016 s
+cuSKY profile: remove_dependent_rows           1 calls      0.001 s
+cuSKY profile: lifted_faces                    1 calls      0.000 s
+cuSKY profile: facial_reduction                1 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

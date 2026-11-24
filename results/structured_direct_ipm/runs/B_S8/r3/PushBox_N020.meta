@@ -1,0 +1,4 @@
+config B_S8 solver cusky tolerance [1e-8, direct-only, structured on] instance PushBox_N020 input /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N020.mat
+node holygpu8a12503.rc.fas.harvard.edu job 63205916 gpu GPU-6787d624-2c50-fa8b-1ee1-d980cf0c7f7b cores 0,1,2,3,4,5,6,7,8,9,10,11
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 CUSKY_STRUCT=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,4,5,6,7,8,9,10,11 /n/home00/yukuanwei/cuSKY/bin/cusky-d11 /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N020.mat -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-8  
+start 1795478019.013381658 end 1795478029.489540741 wall 10.476 exit 10 loadavg_before 21.14 loadavg_after 20.10 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

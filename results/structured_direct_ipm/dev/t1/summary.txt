@@ -1,0 +1,18 @@
+id_d9_PushT5 rc 0 wall 26.89
+id_x1_PushT5 rc 0 wall 26.92
+id_d9_PushBox20 rc 10 wall 10.26
+id_x1_PushBox20 rc 10 wall 10.17
+id_d9_broyden25 rc 0 wall 12.03
+id_x1_broyden25 rc 0 wall 12.03
+id_d9_chs5000 rc 0 wall 3.59
+id_x1_chs5000 rc 0 wall 3.55
+id_d9_theta12 rc 0 wall 5.30
+id_x1_theta12 rc 0 wall 5.06
+gv_PushT5 rc 0 wall 31.48
+gv_PushBox20 rc 10 wall 10.55
+gv_broyden25 rc 0 wall 17.99
+gv_chs5000 rc 0 wall 3.63
+gb_PushT10 rc 14 wall 96.76
+gb_PushT20 rc 14 wall 402.41
+gb_PushBox100 rc 10 wall 67.90
+dev_test done 2026-11-23T17:09:01-05:00

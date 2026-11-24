@@ -1,0 +1,4 @@
+config A_S4 solver cusky tolerance [1e-4, direct-only, structured off] instance PushT_N080 input /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N080.mat
+node holygpu8a12401.rc.fas.harvard.edu job 63205910 gpu GPU-0a6d3ea5-493a-7b14-b292-73d700222a46 cores 0,1,2,3,4,5,6,7,8,9,10,11
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,4,5,6,7,8,9,10,11 /n/home00/yukuanwei/cuSKY/bin/cusky-d11 /n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N080.mat -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-4  
+start 1795475917.365647334 end 1795475932.127724472 wall 14.762 exit 17 loadavg_before 7.22 loadavg_after 6.06 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

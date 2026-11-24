@@ -1,0 +1,76 @@
+== tools/test_dimacs_check.py  (75ad1a0b0e088827, checker ec828e9da3ad5125) 2026-11-23T17:52:27-05:00 holy8a24302.rc.fas.harvard.edu
+PASS native Z with its metadata reads
+PASS reconstructed: err3 = 0
+PASS reconstructed: the six formulas
+PASS native: valid
+PASS native: the six formulas (err3 = ||Rd||_F/(1+||C||_max))
+PASS native: ||Rd||_F recovered from the data
+PASS native: nonzero err3 with a nonzero Rd
+PASS native: sum-normalized err3
+PASS native: max |err|
+PASS native Z = C - A*(y): the native errors equal the reconstructed ones
+PASS fail closed: no metadata file (native-Z metadata missing or unreadable (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/test_dimacs_check_u_vvt12p/missing.json'))
+PASS fail closed: native_z_available false (native-Z unavailable: facial reduction)
+PASS fail closed: native_z_available missing (native-Z unavailable: the metadata does not say native_z_available true)
+PASS fail closed: a block not native (native-Z unavailable for 1 block(s), e.g. block 2: FR: not unique)
+PASS fail closed: block count mismatch (native-Z metadata lists 2 blocks, the problem has 3)
+PASS fail closed: no file_lines (native-Z metadata without file_lines (the line count the writer wrote))
+PASS fail closed: 5 columns (native-Z file unreadable (ValueError: the number of columns changed from 4 to 5 at row 19; use `usecols` to select a subset and avoid this error))
+PASS fail closed: block out of range (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_u_vvt12p/bad_block_out_of_range.Zn: block number outside 1..3))
+PASS fail closed: index out of range (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_u_vvt12p/bad_index_out_of_range.Zn: block 1: index outside 1..4))
+PASS fail closed: LP off-diagonal (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_u_vvt12p/bad_LP_off-diagonal.Zn: LP block 3: off-diagonal entry))
+PASS fail closed: duplicate entry (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_u_vvt12p/bad_duplicate_entry.Zn: block 1: an entry given twice))
+PASS fail closed: NaN (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_u_vvt12p/bad_NaN.Zn: non-finite values))
+PASS fail closed: non-integer index (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_u_vvt12p/bad_non-integer_index.Zn: non-integer block or index))
+PASS fail closed: truncated file (line count differs from the metadata) (native-Z file has 7 lines, its metadata says 18 (truncated or replaced))
+PASS a complete sparse file (unlisted entries zero, line count vouched) reads
+PASS fail closed: no matrix file (native-Z file unreadable (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/test_dimacs_check_u_vvt12p/nofile.Zn'))
+PASS CLI: metadata missing -> native invalid, reconstructed valid
+PASS CLI: native check with the default metadata path
+PASS CLI: malformed X -> invalid, native invalid
+PASS basis check: an exact lift passes ({'lift_identity': '2.5e-16', 'formula': '4.4e-17', 'off_face': '3.5e-16', 'orientation': '1.9e-17', 'identity_blocks': '0.0e+00', 'lp_selection': '0.0e+00'})
+PASS basis check: Z off the face detected (off_face 1.0e-03), T'ZT unchanged
+PASS basis check: a wrongly oriented X detected
+PASS basis check: not applicable after later stages
+PASS basis check: a basis file of the wrong length fails closed
+test_dimacs_check: 0 failure(s)
+== tools/test_dimacs_check_exact.py  (f380b217160a2b85, checker ec828e9da3ad5125) 2026-11-23T17:52:33-05:00 holy8a24302.rc.fas.harvard.edu
+PASS cancellation: exact residual 0 (a running sum gives -1.0)
+PASS cancellation: <C,x> = 1 exactly (got 1.0)
+PASS AX: exactly rounded A(x)
+PASS C - A*(y) in extended precision: [ 0.  -0.5  0. ]
+PASS exact_dot: 1e16 + 1 - 1e16 = 1
+PASS K.f read: blocks [('f', 3), ('l', 2), ('s', 2), ('s', 3)]
+PASS free variables: the six errors (node3, Z := C - A*(y)) = the definitions:
+     got  1.522057e+01 4.096567e-01 0.000000e+00 2.835056e+00 4.280963e-01 -1.042495e+01
+     want 1.522057e+01 4.096567e-01 0.000000e+00 2.835056e+00 4.280963e-01 -1.042495e+01
+PASS free variables: the z_f := 0 convention:
+     got  1.522057e+01 4.096567e-01 1.391743e+00 2.835056e+00 4.280963e-01 -1.070068e+01
+     want 1.522057e+01 4.096567e-01 1.391743e+00 2.835056e+00 4.280963e-01 -1.070068e+01
+PASS free variables: sum-normalized err1
+PASS free variables: residual max
+PASS free variables: x_f'z_f
+PASS max |DIMACS|
+PASS hand case: free variable decides err4: [0.0, 0.0, 0.0, 0.25, np.float64(0.3333333333333333), np.float64(0.3333333333333333)] / z_f := 0: [0.0, 0.0, 0.25, 0.0, np.float64(0.3333333333333333), np.float64(0.2222222222222222)]
+PASS native Z with free variables: refused
+PASS many blocks (3001): the six errors = per-block brute force (0.03 s)
+PASS many blocks: check took 0.03 s
+PASS shuffled block file reads exactly
+test_dimacs_check_exact: 0 failure(s)
+== tools/test_dimacs_check_more.py  (74ba112c331d64dd, checker ec828e9da3ad5125) 2026-11-23T17:52:37-05:00 holy8a24302.rc.fas.harvard.edu
+PASS dense cancellation: A_1(X) - b_1 = -2.614466094059257e-07, exact -2.614466094059257e-07 (running sum -2.62e-07)
+PASS dense cancellation: the running sum differs (the defect this guards)
+PASS duplicates: summed, the check identical to the coalesced problem
+PASS duplicates: reported (3)
+PASS solution file with an entry given twice: refused (/tmp/test_dimacs_check_more_71xko93a/dup.X: block 1: an entry given twice)
+PASS zero norms: node3 errors [9.5367431640625e-07, 0.0, 0.0, 0.5, np.float64(0.0), np.float64(4.76837158203125e-07)] = [9.5367431640625e-07, 0.0, 0.0, 0.5, 0.0, 4.76837158203125e-07]
+PASS zero norms: sum-normalized errors equal (denominators 1)
+PASS rank-one PSD X: err2 5.47e-17 within the rounding scale 4.64e-13 / (1 + max|b|)
+PASS X - 1e-6 I: err2 (1 + max|b|) = 1.000000e-06 = 1e-6 to the rounding scale
+PASS threshold 0.0001, below: max |DIMACS| 9.9999899999980713e-05 -> qualifies True
+PASS threshold 0.0001, above: max |DIMACS| 0.00010000009999999726 -> qualifies False
+PASS threshold 1e-06, below: max |DIMACS| 9.9999900005087738e-07 -> qualifies True
+PASS threshold 1e-06, above: max |DIMACS| 1.0000010000066339e-06 -> qualifies False
+PASS threshold 1e-08, below: max |DIMACS| 9.9999899472180687e-09 -> qualifies True
+PASS threshold 1e-08, above: max |DIMACS| 1.0000010042254814e-08 -> qualifies False
+test_dimacs_check_more: 0 failure(s)

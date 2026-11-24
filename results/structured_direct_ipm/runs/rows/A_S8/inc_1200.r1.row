@@ -1,0 +1,2 @@
+start 1795476700.485268787 end 1795476729.053354481 wall 28.568 exit 14 loadavg_before 11.22 loadavg_after 12.75 gpumem_base_mib 0 gpumem_peak_mib 1535 leftover_killed 0
+status_line   Status:            NUMERICAL DIFFICULTIES (DIMACS error 1.0e-06)

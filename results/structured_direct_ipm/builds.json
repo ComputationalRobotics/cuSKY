@@ -1,0 +1,148 @@
+{
+ "campaign_build": {
+  "tag": "d11",
+  "binary": "bin/cusky-d11",
+  "sha256": "2fd5060df1eb75f7a010a53d73e5662ae9b74c9d1242fe2eb559cc80a547a478",
+  "logged_sha256": "2fd5060df1eb75f7a010a53d73e5662ae9b74c9d1242fe2eb559cc80a547a478",
+  "built": "2026-11-23T17:41:23-05:00",
+  "build_dir": "build/cusky-src-d11",
+  "build_job": "2026-11-23T17:39:17-05:00 holy8a24101.rc.fas.harvard.edu job 63204365 what=cusky",
+  "gcc": "gcc (GCC) 12.2.0",
+  "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+  "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+  "flags": "-DCUSKY_GPU -DCUSKY_PROF -DCUSKY_DUMP -DCUSKY_ASMPROBE -DCUSKY_GPUASM -DCUSKY_DENSE -DCUSKY_CPUFAST -DCUSKY_SPGPU -DCUSKY_STRUCT",
+  "note": "the A arm runs it with the structured path off (no CUSKY_STRUCT), the B arm with CUSKY_STRUCT=1"
+ },
+ "baseline_reference": {
+  "tag": "d9",
+  "binary": "bin/cusky-d9",
+  "sha256": "a5a5d7e90c420de1bc4efcee4a376a25ce2df6fab1dd538728169c35af6c9b18",
+  "logged_sha256": "a5a5d7e90c420de1bc4efcee4a376a25ce2df6fab1dd538728169c35af6c9b18",
+  "built": "2026-11-20T13:30:15-05:00",
+  "build_dir": "build/cusky-src-d9",
+  "build_job": "2026-11-20T13:28:31-05:00 holy8a24402.rc.fas.harvard.edu job 62393885 what=cusky",
+  "gcc": "gcc (GCC) 12.2.0",
+  "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+  "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+  "note": "the Direct-IPM build the A arm reproduces (bitwise, checked on the dev cases and on the campaign's A logs against the Direct-IPM campaign)"
+ },
+ "development_builds": [
+  {
+   "tag": "x1",
+   "binary": "bin/cusky-x1",
+   "sha256": "67dc75acd94344c8aefaf23b9115cd04d71583d0adf952f29d1c94847114c3ac",
+   "logged_sha256": "67dc75acd94344c8aefaf23b9115cd04d71583d0adf952f29d1c94847114c3ac",
+   "built": "2026-11-23T16:47:03-05:00",
+   "build_dir": "build/cusky-src-x1",
+   "build_job": "2026-11-23T16:44:37-05:00 holy8a24501.rc.fas.harvard.edu job 63188919 what=cusky",
+   "gcc": "gcc (GCC) 12.2.0",
+   "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+   "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL"
+  },
+  {
+   "tag": "x2",
+   "binary": "bin/cusky-x2",
+   "sha256": "fec8d331b4464bb52b8cf1639a49ed7d821de152e37996c9abd316f72c97bd96",
+   "logged_sha256": "fec8d331b4464bb52b8cf1639a49ed7d821de152e37996c9abd316f72c97bd96",
+   "built": "2026-11-23T16:57:38-05:00",
+   "build_dir": "build/cusky-src-x2",
+   "build_job": "2026-11-23T16:55:46-05:00 holy8a24402.rc.fas.harvard.edu job 63192213 what=cusky",
+   "gcc": "gcc (GCC) 12.2.0",
+   "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+   "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL"
+  },
+  {
+   "tag": "x3",
+   "binary": "bin/cusky-x3",
+   "sha256": "41539874ffa60ae4522c38057a9a78df880e7dcae0a5e15f4bf44413c707e967",
+   "logged_sha256": "41539874ffa60ae4522c38057a9a78df880e7dcae0a5e15f4bf44413c707e967",
+   "built": "2026-11-23T17:05:56-05:00",
+   "build_dir": "build/cusky-src-x3",
+   "build_job": "2026-11-23T17:04:10-05:00 holy8a24402.rc.fas.harvard.edu job 63194362 what=cusky",
+   "gcc": "gcc (GCC) 12.2.0",
+   "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+   "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL"
+  },
+  {
+   "tag": "x4",
+   "binary": "bin/cusky-x4",
+   "sha256": "709cd9d2600709df415a4644644918bfebcf2d7a42e856dc05c936884fc11b82",
+   "logged_sha256": "709cd9d2600709df415a4644644918bfebcf2d7a42e856dc05c936884fc11b82",
+   "built": "2026-11-23T17:16:13-05:00",
+   "build_dir": "build/cusky-src-x4",
+   "build_job": "2026-11-23T17:14:11-05:00 holy8a24101.rc.fas.harvard.edu job 63197636 what=cusky",
+   "gcc": "gcc (GCC) 12.2.0",
+   "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+   "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL"
+  },
+  {
+   "tag": "x5",
+   "binary": "bin/cusky-x5",
+   "sha256": "59bd785832fb632f8d4db6d072b629a86f3fd7bd1ed74fbe7bf875a14430c084",
+   "logged_sha256": "59bd785832fb632f8d4db6d072b629a86f3fd7bd1ed74fbe7bf875a14430c084",
+   "built": "2026-11-23T17:24:08-05:00",
+   "build_dir": "build/cusky-src-x5",
+   "build_job": "2026-11-23T17:22:12-05:00 holy8a24302.rc.fas.harvard.edu job 63200125 what=cusky",
+   "gcc": "gcc (GCC) 12.2.0",
+   "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+   "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL"
+  },
+  {
+   "tag": "x6",
+   "binary": "bin/cusky-x6",
+   "sha256": "ab71d66fc743811705192314bd145d08945486318fd7a4d9dd8cb0923d10b544",
+   "logged_sha256": "ab71d66fc743811705192314bd145d08945486318fd7a4d9dd8cb0923d10b544",
+   "built": "2026-11-23T17:28:51-05:00",
+   "build_dir": "build/cusky-src-x6",
+   "build_job": "2026-11-23T17:26:57-05:00 holy8a24402.rc.fas.harvard.edu job 63201653 what=cusky",
+   "gcc": "gcc (GCC) 12.2.0",
+   "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+   "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL"
+  },
+  {
+   "tag": "d10",
+   "binary": "bin/cusky-d10",
+   "sha256": "25eb229f2d76cc9cb8f1f6bf5a7b2e5a7fb784fa35be36fb7ef569714389c359",
+   "logged_sha256": "25eb229f2d76cc9cb8f1f6bf5a7b2e5a7fb784fa35be36fb7ef569714389c359",
+   "built": "2026-11-23T17:33:25-05:00",
+   "build_dir": "build/cusky-src-d10",
+   "build_job": "2026-11-23T17:31:28-05:00 holy8a24402.rc.fas.harvard.edu job 63202576 what=cusky",
+   "gcc": "gcc (GCC) 12.2.0",
+   "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+   "build_cpu": "Intel(R) Xeon(R) Platinum 8480CL"
+  }
+ ],
+ "development_note": "x1-x6 and d10: development builds of 2026-11-23, superseded before the campaign; d10 (two binaries under that tag) did not honor the structured order (BRISK's analysis ignores a forced order outside its AMD branch; fixed in d11 with schol_set_amd(2))",
+ "hook_scripts": {
+  "tools/apply_asm_hooks.py": "86d8652f5141f23c328880b1a3c8a83bacc627f5b7393ca3918fa18202cc1128",
+  "tools/apply_cpu_hooks.py": "b43f0fc8cfdd71bf19d64e0cd92be199d58195fefb10b45fafbd8cd00ad0fef0",
+  "tools/apply_dense_hooks.py": "b0a7e20ebdece32a507ef2341f60a4bf384ff78c77bdb49dfa183db6f0e68fca",
+  "tools/apply_direct_hooks.py": "36d692db3a7ba05039593b98c8257844167f13d7fe1aa152cf875eeb2a58efa0",
+  "tools/apply_dump_hooks.py": "af0f700f1300d183a8211488049df327c53e240932566415c3a44106e50975d0",
+  "tools/apply_gpu_hooks.py": "d7ae1d75455b9fda9803fa6392bdbf275ecfba322eb061b360118be7975d1ecd",
+  "tools/apply_policy_hooks.py": "2e4e96f7a142aa90c7000cfaf20ab206e9006205ce62b9e4f7ffb33ba7447642",
+  "tools/apply_prof_hooks.py": "01e14c38147b20a1db82bdefb804486243137cb3238953322d272bd768f1798a",
+  "tools/apply_struct_hooks.py": "02e478e190aead37534d6516ac691fd0f1025278d60a8530501ce9e781780673",
+  "tools/apply_znative_hooks.py": "c407299552285c11aea9d12a56ef5793e3d95fb37d9b3d2704d96bca3bdbecd4",
+  "tools/apply_zreduced_hooks.py": "e9e4080e8dca5f556ead1777e3cfb41f55bf5bf83b4ee7565d30825fa5675e5e"
+ },
+ "sources": {
+  "gpu/cusky_spchol.cu": "085673348df87be3abc32daa44a28ab6cc527eb27a6b9d4d5af9c83937fd9b5d",
+  "gpu/cusky_spchol.h": "1df0416a7407f97cebdf9c973172dd04ffd3d4c53e0e91811ae54f9cd254ea11",
+  "gpu/cusky_struct.c": "e0f347bbf63d14d1cad39b41849bdf8b1cf685687cf49880b3a3eb12adbb8eb3",
+  "gpu/cusky_struct.h": "570673070e527403a9c6e3a279fcf159d2dc17bb5ae16c8e36bfc92deff23735",
+  "build.sh": "842767413723d753fa5490e467856a35087bfcd1c03b3a5542b6daf1ff37572a",
+  "tools/prepare_sources.sh": "cfe4ab7d7b5fd5b2c15daaa80e9008cafd6e9bf35e158cda467860e9f9daab19"
+ },
+ "third_party": {
+  "brisk": "third_party/brisk-1.6.5 (BRISK 1.6.5, Apache-2.0)",
+  "cuda": "cuda/12.9.1-fasrc01",
+  "gcc": "gcc/12.2.0-fasrc01",
+  "openblas": "OpenBLAS 0.3.34 (~/cuadmm-env/lib)"
+ },
+ "repository": {
+  "branch": "feat/structured-direct-ipm",
+  "head": "ac60e6b9f9c23bfe9802c93241202aa426a95e74",
+  "base_direct_ipm": "28f7ec0d3b4322cbd994e6a05efd1e5ac078741b"
+ }
+}

@@ -1,0 +1,21 @@
+ab_full_PushT020 rc 14 wall 194.96
+ab_off_PushT020 rc 14 wall 339.39
+ab_nogpu_PushT020 rc 14 wall 192.64
+ab_noorder_PushT020 rc 14 wall 254.85
+ab_noorder_nogpu_PushT020 rc 14 wall 339.31
+ab_nomv_PushT020 rc 14 wall 202.25
+ab_nosolve_PushT020 rc 10 wall 196.37
+ab_nolazy_PushT020 rc 14 wall 197.25
+ab_noreg_PushT020 rc 14 wall 198.79
+ab_nopinned_PushT020 rc 14 wall 201.37
+ab_nb64_PushT020 rc 10 wall 196.42
+ab_noskip_PushT020 rc 14 wall 198.45
+ab_norecheck_PushT020 rc 14 wall 213.48
+ab_nograph_PushT020 rc 14 wall 198.63
+ab_full_PushT010 rc 14 wall 83.82
+ab_nogpu_PushT010 rc 14 wall 83.79
+ab_noorder_PushT010 rc 14 wall 83.42
+ab_full_PushT050 rc 10 wall 411.89
+ab_nogpu_PushT050 rc 10 wall 376.83
+ab_noorder_PushT050 rc 10 wall 365.79
+dev_test done 2026-11-23T19:30:13-05:00

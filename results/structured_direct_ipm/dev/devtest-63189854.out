@@ -1,0 +1,46 @@
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-#: No such file or directory
+sha256sum: '/n/home00/yukuanwei/cuSKY/bin/cusky-identity:': No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-vs: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-with: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-the: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-structured: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-path: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-off: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-#: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-the: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-GPU: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-path,: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-verified: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-against: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-the: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-CPU: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-factor: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-and: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-probed: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-against: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-M: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-#: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-the: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-structured: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-path: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-as: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-it: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-would: No such file or directory
+sha256sum: /n/home00/yukuanwei/cuSKY/bin/cusky-run: No such file or directory
+id_d9_PushT5 rc 0 wall 26.89
+id_x1_PushT5 rc 0 wall 26.92
+id_d9_PushBox20 rc 10 wall 10.26
+id_x1_PushBox20 rc 10 wall 10.17
+id_d9_broyden25 rc 0 wall 12.03
+id_x1_broyden25 rc 0 wall 12.03
+id_d9_chs5000 rc 0 wall 3.59
+id_x1_chs5000 rc 0 wall 3.55
+id_d9_theta12 rc 0 wall 5.30
+id_x1_theta12 rc 0 wall 5.06
+gv_PushT5 rc 0 wall 31.48
+gv_PushBox20 rc 10 wall 10.55
+gv_broyden25 rc 0 wall 17.99
+gv_chs5000 rc 0 wall 3.63
+gb_PushT10 rc 14 wall 96.76
+gb_PushT20 rc 14 wall 402.41
+gb_PushBox100 rc 10 wall 67.90

@@ -1,0 +1,8 @@
+# x4: in-place pinned upload, flop-capped structured analysis; the solve profile (BRISK_SOLPROF) of the structured runs
+id_x4_PushT5|x4||/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N005.mat|
+gb_PushT5|x4|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N005.mat|
+gb_PushT10|x4|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1 BRISK_SOLPROF=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N010.mat|
+gb_PushT20|x4|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1 BRISK_SOLPROF=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N020.mat|
+id_x4_PushT20|x4|BRISK_SOLPROF=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N020.mat|
+gb_PushBox200|x4|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1 BRISK_SOLPROF=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N200.mat|
+gb_PushT50|x4|CUSKY_STRUCT=1 CUSKY_SPGPU_VERBOSE=1 BRISK_SOLPROF=1|/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushT/PushT_N050.mat|

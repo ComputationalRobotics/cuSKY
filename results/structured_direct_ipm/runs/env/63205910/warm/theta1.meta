@@ -1,0 +1,4 @@
+config W solver cusky tolerance [warm-up] instance theta1 input /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/theta1.dat-s
+node holygpu8a12401.rc.fas.harvard.edu job 63205910 gpu GPU-0a6d3ea5-493a-7b14-b292-73d700222a46 cores 0,1,2,3,4,5,6,7,8,9,10,11
+command env   OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,4,5,6,7,8,9,10,11 /n/home00/yukuanwei/cuSKY/bin/cusky-d11 /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/theta1.dat-s -threads 12 -v -timelimit 3600 -mixed 0  -x /n/home00/yukuanwei/cuSKY/results/structured_direct_ipm/runs/env/63205910/warm/sol/theta1.X -y /n/home00/yukuanwei/cuSKY/results/structured_direct_ipm/runs/env/63205910/warm/sol/theta1.y -z /n/home00/yukuanwei/cuSKY/results/structured_direct_ipm/runs/env/63205910/warm/sol/theta1.Zr
+start 1795475132.564478675 end 1795475132.983789190 wall 0.419 exit 0 loadavg_before 8.24 loadavg_after 8.94 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

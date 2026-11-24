@@ -1,0 +1,102 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/spot_horizons_sdp/PushBox/PushBox_N020.mat",
+ "problem_sha256": "1f20894383a78e05a79879b8522bf5c215ae7ed32692e2657f3162f1660b4510",
+ "problem_summary": {
+  "m": 27481,
+  "psd_blocks": 873,
+  "psd_max": 45,
+  "psd_sum": 10946,
+  "psd_sizes": "39x45,56x36,25x28,19x21,7,12x9,2x7,9,8,7,9,2x8,7,9,6,9,6,2x9,8,2x7,6,2x9,8,2x7,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,3x8,9,3x8,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,13x9,2x8,2x7,9,8,2x7,9,6,9,6,2x9,3x8,6,2x9,3x8,6,7,12x9,2x7,9,8,9,8,9,8,3x7,9,8,3x7",
+  "lp_size": 0,
+  "free_size": 16736,
+  "nnz_C": 1,
+  "nnz_A": 199628,
+  "duplicates_coalesced": 129354,
+  "b_max": 29.0,
+  "b_1": 243.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 1.182429313659668,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/structured_direct_ipm_solutions/B_S4/PushBox_N020",
+ "valid": true,
+ "CX": -11.985260742411814,
+ "by": -11.985255294390518,
+ "dimacs": [
+  1.2169189910057366e-06,
+  0.0,
+  0.0,
+  5.86686994626562e-10,
+  -2.181781621287917e-07,
+  4.86345238170745e-06
+ ],
+ "max_abs_dimacs": 4.86345238170745e-06,
+ "dimacs_brisk_norm": [
+  1.496211874187381e-07,
+  0.0,
+  0.0,
+  5.86686994626562e-10,
+  -2.181781621287917e-07,
+  4.86345238170745e-06
+ ],
+ "max_abs_dimacs_brisk_norm": 4.86345238170745e-06,
+ "lmin_X": 3.1613956825268776e-09,
+ "lmin_X_block": 10,
+ "eig_rounding_X": 2.6616666899666457e-12,
+ "lmax_abs_X": 4753.651109800434,
+ "lmin_Z": -1.173373989253124e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 14.537997520106366,
+ "XZ": 0.00012144291569165036,
+ "XZ_abs_sum": 67141.01914595858,
+ "rp_norm2": 3.65075697301721e-05,
+ "rp_max_abs": 3.28086600408966e-05,
+ "AX_rounding_scale": 7.404206605162145e-12,
+ "Zr_rounding_bound_fro": 5.722855587841133e-17,
+ "trace_X": 156318.6404319774,
+ "y_norm2": 35.53897928270164,
+ "norms": {
+  "b_max": 29.0,
+  "b_1": 243.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "checker_revision": "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)",
+ "summation": "exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>",
+ "free": {
+  "n": 16736,
+  "dual_residual_norm2": 2.994873109230013e-08,
+  "dual_residual_max_abs": 1.173373989253124e-09,
+  "xz_free": -0.0001569735653732922,
+  "x_free_norm2": 21203.74086213398,
+  "x_free_max_abs": 14037.538367196856,
+  "lmin_Z_cones": -1.1159911375024968e-09,
+  "XZ_cones": 0.0002784164810649426,
+  "zero_slack": {
+   "dimacs": [
+    1.2169189910057366e-06,
+    0.0,
+    1.4974365546150065e-08,
+    5.579955687512484e-10,
+    -2.181781621287917e-07,
+    1.1149808864766896e-05
+   ],
+   "dimacs_brisk_norm": [
+    1.496211874187381e-07,
+    0.0,
+    1.4974365546150065e-08,
+    5.579955687512484e-10,
+    -2.181781621287917e-07,
+    1.1149808864766896e-05
+   ],
+   "max_abs_dimacs": 1.1149808864766896e-05,
+   "max_abs_dimacs_brisk_norm": 1.1149808864766896e-05,
+   "convention": "z_f := 0 (dual cone {0}): c_f - A_f'y in err3 (2-norm); err4 and err6 over the LP and PSD blocks"
+  },
+  "note": "primary (top level): Z := C - A*(y) on every variable, z_f = c_f - A_f'y must be 0: max|z_f| in err4 (the split pair's lambda_min), x_f'z_f in err6, err3 = 0; zero_slack: the convention z_f := 0"
+ },
+ "seconds_check": 0.07910585403442383,
+ "seconds_total": 1.3470239639282227
+}
