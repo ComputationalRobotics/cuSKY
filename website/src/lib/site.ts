@@ -56,7 +56,7 @@ export const BRISK = {
 };
 
 export const CULORADS = { name: "cuLoRADS", version: "1.1.0", repo: "https://github.com/COPT-Public/cuLoRADS" };
-export const PLATO = { name: "Mittelmann's sparse-SDP benchmark (PLATO)", url: "https://plato.asu.edu/ftp/sparse_sdp.html", node3: "https://plato.asu.edu/dimacs/node3.html" };
+export const PLATO = { name: "Mittelmann's sparse-SDP benchmark (PLATO)", url: "https://plato.asu.edu/ftp/sparse_sdp.html" };
 
 export const blob = (path: string) => `${REPO.url}/blob/main/${path}`;
 export const tree = (path: string) => `${REPO.url}/tree/main/${path}`;

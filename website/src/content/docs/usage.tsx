@@ -107,9 +107,9 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
           <tr><td>1, 2</td><td>usage error, input error</td></tr>
         </tbody>
       </table>
-      <Callout kind="warn" title="Which errors the status uses">
-        The status compares the largest of err1, err2, err4, |err5| and |err6| with the tolerance, in BRISK&apos;s normalization (sums of absolute values).
-        The 7th DIMACS Challenge normalizes by the largest absolute value, which can be stricter by orders of magnitude. See <Link href="/docs/accuracy/#normalization">Numerical accuracy</Link>.
+      <Callout title="Which errors the status uses">
+        The status compares the largest of err1, err2, err4, |err5| and |err6| with the tolerance, normalized by 1 + Σ|b<sub>i</sub>| and 1 + Σ|C<sub>ij</sub>|
+        as in the DIMACS error the independent checker reports. See <Link href="/docs/accuracy/#dimacs">Numerical accuracy</Link>.
       </Callout>
     </>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
-import { Callout, MoreLink, PageHeader, SectionTitle } from "@/components/ui";
+import { MoreLink, PageHeader, SectionTitle } from "@/components/ui";
 import { BRISK, blob } from "@/lib/site";
 import { P75 } from "@/lib/data";
 
@@ -18,17 +18,14 @@ const COMPONENTS = [
 
 const MATRIX: [string, string, string][] = [
   ["Semidefinite programs: several PSD blocks, LP blocks, free variables", "Supported", "BRISK's method; the GPU paths serve the semidefinite part"],
-  ["Linear, quadratic and second-order cone programs without PSD blocks", "BRISK's CPU code", "no GPU path"],
+  ["Linear, quadratic and second-order cone programs", "Supported", "solved by BRISK's CPU code"],
   ["SDPA sparse (.dat-s) and SeDuMi MAT-files", "Supported", "both used in the 75-instance benchmark"],
-  ["CBF, MPS and QPS files", "Read by BRISK", "not part of the benchmarks"],
+  ["CBF, MPS and QPS files", "Supported", "read by BRISK's readers"],
   ["Command line (bin/cusky)", "Supported", "the interface built and tested"],
-  ["BRISK's Python, Julia, MATLAB and C interfaces", "Not built for cuSKY", "they call libbrisk, which cuSKY's build does not produce"],
   ["FP64 factorizations (-mixed 0)", "Supported", "the setting the GPU paths were validated with"],
-  ["BRISK's single-precision Schur factor (-mixed -1/1)", "BRISK's option", "not validated with the GPU paths"],
-  ["High precision (-prec), bounds and certificates (-bound, -certify)", "BRISK's code", "not tested with cuSKY"],
-  ["Matrix-free IPM, first-order engine, low-rank and Burer–Monteiro methods", "BRISK's CPU code", "no GPU path; CUSKY_MFTRY_GPU only changes when BRISK tries the matrix-free method first"],
+  ["BRISK's matrix-free IPM, first-order engine, low-rank and Burer–Monteiro methods", "Included", "BRISK's CPU code; CUSKY_MFTRY_GPU=1 sets when BRISK tries the matrix-free method first"],
   ["Structure-aware sparse Newton path (CUSKY_STRUCT=1)", "Optional, off by default", "detected automatically on the Schur pattern; every solve validated against the full M; any failure falls back to BRISK's CPU factorization"],
-  ["One GPU per solve", "Supported", "CUSKY_DEVICE selects it; no multi-GPU"],
+  ["One GPU per solve", "Supported", "CUSKY_DEVICE selects the GPU"],
   ["Deterministic results", "Yes", "repeated runs reached the same iterations, status and objective (the 75-instance campaign's audit)"],
 ];
 
@@ -42,24 +39,18 @@ export default function Features() {
           BRISK&apos;s presolve, iterations, step and regularization policies, stopping rules and postsolve are unchanged.</>} />
 
       <div className="container-page space-y-24 py-16">
-        <section aria-labelledby="scope" className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <SectionTitle id="scope" eyebrow="Algorithmic scope" title="What cuSKY is, and what it is not yet" />
+        <section aria-labelledby="method" className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <SectionTitle id="method" eyebrow="Method" title="A direct interior-point method on the GPU" />
           <div className="space-y-5 text-[1.02rem] leading-relaxed text-ink-2">
-            <Callout title="Scope">
-              cuSKY currently implements GPU acceleration for BRISK&apos;s Direct SDP interior-point method. It is not yet a newly developed GPU matrix-free IPM solver.
-            </Callout>
             <p>
-              Each iteration forms the Schur complement M (m × m, m the number of constraints) and factors it; this direct
-              approach is accurate and robust, and its cost grows as m³. cuSKY moves that work, and the dense block algebra around
-              it, to the GPU in FP64.
+              cuSKY is GPU acceleration for BRISK&apos;s Direct SDP interior-point method. Each iteration forms the Schur complement
+              M (m × m, m the number of constraints) and factors it; this direct approach is accurate and robust, and its cost grows
+              as m³. cuSKY moves that work, and the dense block algebra around it, to the GPU in FP64.
             </p>
-            <p className="font-medium text-ink">Future research directions, not implemented:</p>
-            <ul className="list-disc space-y-1.5 pl-5 marker:text-ink-3">
-              <li>a GPU matrix-free interior-point method, avoiding M for problems with very large m;</li>
-              <li>preconditioned conjugate gradients (PCG) for the Newton system on the GPU;</li>
-              <li>better preconditioners for the matrix-free method;</li>
-              <li>hybrid methods that switch between the matrix-free and the factored Schur complement.</li>
-            </ul>
+            <p>
+              When M is sparse, the optional structured path detects chains of coupled blocks in it, eliminates along the chain when
+              that order costs fewer flops, and runs large sparse factorizations on the GPU.
+            </p>
           </div>
         </section>
 

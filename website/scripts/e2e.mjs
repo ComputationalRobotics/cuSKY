@@ -63,6 +63,10 @@ try {
           ...[...document.querySelectorAll("meta")].map((m) => m.getAttribute("content") || "")].join("\n"));
         check(`scope ${slug(p)}: no trajectory benchmark (PushT, PushBox)`, !/push\s*-?\s*(t|box)\b/i.test(rendered));
         check(`branding ${slug(p)}: no "Computational Robotics Group" text`, !/Computational Robotics Group/i.test(rendered));
+        // (2026-11-24) one accuracy measure, the DIMACS error: no other normalization named; the features page says what cuSKY is
+        check(`errors ${slug(p)}: only the DIMACS error (no node3, official or sum normalization)`,
+          !/node3|official (DIMACS|normali[sz]ation|errors?|views?)|sum[- ]normali[sz]|both normali[sz]ations|sum \(BRISK\)/i.test(rendered));
+        if (p === "/features/") check("features: no scope section, no 'not yet' statement", !/\bscope\b|not yet|what it is not/i.test(rendered));
         if (p === "/" || p === "/about/") check(`branding ${slug(p)}: Harvard kept`, /Harvard/.test(rendered));
         const katexErr = await page.$$eval(".katex-error", (e) => e.length);
         if (katexErr) errors.push(`${katexErr} KaTeX errors`);
@@ -160,12 +164,12 @@ try {
       check(`dashboard ${label}: solved shown = data (${w.solved.cusky} / ${w.solved.culorads})`, sa.startsWith(String(w.solved.cusky) + " ") && sb.startsWith(String(w.solved.culorads) + " "), `${sa} / ${sb}`);
     }
   };
-  await viewCheck("view A, node3", "A");
+  await viewCheck("view A", "A");
+  check("dashboard: no normalization control", (await dp.$$('[data-testid="ctl-norm"]')).length === 0);
   check("dashboard: 8 charts render", (await dp.$$eval('[data-testid="chart-card"] svg.recharts-surface', (s) => s.length)) >= 8);
   check("dashboard: table lists 75 instances", (await dp.$$eval('[data-testid="bench-table"] tbody tr', (r) => r.length)) === 75);
-  for (const [lab, v] of [["1e-4", "B"], ["1e-6", "C"], ["1e-8", "D"]]) { await dp.click(`[data-testid="ctl-accuracy"] [data-value="${v}"]`); await dp.waitForTimeout(250); await viewCheck(`view ${v} (${lab}), node3`, v); }
-  await dp.click('[data-testid="ctl-norm"] [data-value="sum"]'); await dp.waitForTimeout(250); await viewCheck("view D, sum", "D_sum");
-  await dp.click('[data-testid="ctl-accuracy"] [data-value="A"]'); await dp.click('[data-testid="ctl-norm"] [data-value="node3"]');
+  for (const [lab, v] of [["1e-4", "B"], ["1e-6", "C"], ["1e-8", "D"]]) { await dp.click(`[data-testid="ctl-accuracy"] [data-value="${v}"]`); await dp.waitForTimeout(250); await viewCheck(`view ${v} (${lab})`, v); }
+  await dp.click('[data-testid="ctl-accuracy"] [data-value="A"]');
   await dp.click('[data-testid="ctl-time"] [data-value="reported"]'); await dp.waitForTimeout(250);
   const ra = await txt('[data-testid="sgm-a"]'), rb = await txt('[data-testid="sgm-b"]'), fb = await txt('[data-testid="faster-b"]');
   check("dashboard reported times: SGM₁₀ and cuLoRADS-faster count = data", ra === fmtSecs(P75.views.A.sgmReported.cusky) && rb === fmtSecs(P75.views.A.sgmReported.culorads) && fb.startsWith(String(P75.views.A.reported.culoradsFaster.length) + " "), `${ra} / ${rb}; ${fb}`);

@@ -6,19 +6,19 @@ export type Arm = "A" | "B";
 export type Tol = "S4" | "S6" | "S8";
 export type SCell = {
   attempted: boolean; time: number | null; solver: number | null; runs: number | null; ended: boolean; status: string | null;
-  node3: number | null; sum: number | null; qNode3: boolean; qSum: boolean; chain: boolean; order: boolean; gpu: number;
+  err: number | null; qualified: boolean; chain: boolean; order: boolean; gpu: number;
   rssGB: number | null; gpuMiB: number | null; iters: number | null;
 };
 export type SInstance = { instance: string; family: string; cells: Partial<Record<Tol, Partial<Record<Arm, SCell>>>> };
 export type SSummary = {
-  set: string; tol: Tol; arm: Arm; planned: number; attempted: number; missing: number; ended_normally: number; direct_only_failures: number;
-  timeouts: number; median_time_s: number | null; qualified_node3: number; qualified_sum: number; sgm10_node3: number | null; sgm10_sum: number | null;
-  common_feasible_node3: number; common_feasible_sum: number; common_feasible_sgm10_node3: number | null; common_feasible_sgm10_sum: number | null;
+  tol: Tol; arm: Arm; planned: number; attempted: number; missing: number; ended_normally: number; direct_only_failures: number;
+  timeouts: number; median_time_s: number | null; qualified: number; sgm10: number | null;
+  common_feasible: number; common_feasible_sgm10: number | null;
   chain_found: number; order_taken: number; gpu_factorized: number; median_peak_rss_gb: number | null; max_gpumem_peak_mib: number | null;
 };
 export type Structured75 = {
   title: string; build: { tag: string; sha256: string } | null; hardware: { gpu: string; host: string };
-  rules: { shift: number; penalty: number; solverTimeLimit: number; wallLimit: number; cell: string };
+  rules: { shift: number; penalty: number; solverTimeLimit: number; wallLimit: number; cell: string; dimacsError: string };
   summary: SSummary[]; instances: SInstance[];
   source: Record<string, { file: string; sha256: string }>;
 };

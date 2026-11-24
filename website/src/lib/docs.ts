@@ -7,11 +7,11 @@ export const DOCS: DocPage[] = [
   {
     slug: "introduction", title: "Introduction", summary: "What cuSKY solves, semidefinite programming, and the algorithm in brief.",
     sections: [
-      { id: "what", title: "What cuSKY is", keywords: "BRISK GPU interior point direct IPM scope" },
+      { id: "what", title: "What cuSKY is", keywords: "BRISK GPU interior point direct IPM" },
       { id: "sdp", title: "Semidefinite programming", keywords: "primal dual SDP formulation PSD cone LP block free variables" },
       { id: "uses", title: "Typical problems", keywords: "max-cut theta Lovasz relaxation moment SOS quantum chemistry structural design" },
       { id: "algorithm", title: "The algorithm in brief", keywords: "Schur complement HKM NT Mehrotra predictor corrector Newton" },
-      { id: "scope", title: "Scope and status", keywords: "not matrix-free MFIPM future release publication" },
+      { id: "status", title: "Status", keywords: "research software release publication private repository" },
     ],
   },
   {
@@ -51,10 +51,9 @@ export const DOCS: DocPage[] = [
     ],
   },
   {
-    slug: "accuracy", title: "Numerical accuracy", summary: "The DIMACS errors, their normalizations, and what a small error shows.",
+    slug: "accuracy", title: "Numerical accuracy", summary: "The DIMACS error, how it is checked, and what a small error shows.",
     sections: [
-      { id: "dimacs", title: "The six DIMACS errors", keywords: "err1 err2 err3 err4 err5 err6 node3 definition" },
-      { id: "normalization", title: "Two normalizations", keywords: "max sum 1-norm node3 BRISK cuLoRADS lenient" },
+      { id: "dimacs", title: "The DIMACS error", keywords: "six DIMACS errors err1 err2 err3 err4 err5 err6 definition 1-norm normalization" },
       { id: "feasibility", title: "Feasibility, gap and complementarity", keywords: "primal dual infeasibility objective gap complementarity" },
       { id: "checker", title: "The independent checker", keywords: "dimacs_check.py verify solution numpy scipy exact sums revision" },
       { id: "convention", title: "The dual slack convention", keywords: "reconstructed Z C - A*(y) native Z err3 free variables" },

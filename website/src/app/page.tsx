@@ -10,10 +10,10 @@ import { Callout, MoreLink, SectionTitle, Stat, Swatch } from "@/components/ui";
 import { ArrowRight, GitHubIcon, LockIcon } from "@/components/Icons";
 import { Mark } from "@/components/Wordmark";
 
-const A = HEAD.A, Asum = HEAD.A_sum;
+const A = HEAD.A;
 const solved = (v: "B" | "C" | "D", s: "cusky" | "culorads") => P75.views[v].solved[s];
 const rep = A.reported, repTop = rep.culoradsFaster[0];
-// cuLoRADS's view-A max DIMACS errors (official normalization) on the instances where its reported time is the faster
+// cuLoRADS's view-A DIMACS errors on the instances where its reported time is the faster
 const repErrs = rep.culoradsFaster.map((r) => P75.instances.find((i) => i.instance === r.instance)!.cells.A.culorads.err ?? NaN).filter(Number.isFinite);
 const repErrRange = `${sci(Math.min(...repErrs), 0)} to ${sci(Math.max(...repErrs), 0)}`;
 
@@ -61,14 +61,14 @@ export default function Home() {
             <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, each at its default setting.</p>
             <dl className="mt-5 space-y-4">
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, official error normalization</span></dt>
+                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, each solver&apos;s default</span></dt>
                 <dd className="shrink-0 text-right">
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink"><Swatch series="cusky" /> {secs(A.sgm.cusky)}</span>
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink-2"><Swatch series="culorads" /> {secs(A.sgm.culorads)}</span>
                 </dd>
               </div>
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Solved to 1e-4 / 1e-6 / 1e-8<br /><span className="text-xs text-ink-3">max DIMACS error, recomputed independently</span></dt>
+                <dt className="text-sm text-ink-2">Solved to 1e-4 / 1e-6 / 1e-8<br /><span className="text-xs text-ink-3">DIMACS error, recomputed independently</span></dt>
                 <dd className="shrink-0 text-right text-[1.02rem]">
                   <span className="flex items-center justify-end gap-2 text-ink"><Swatch series="cusky" /> {solved("B", "cusky")} / {solved("C", "cusky")} / {solved("D", "cusky")}</span>
                   <span className="flex items-center justify-end gap-2 text-ink-2"><Swatch series="culorads" /> {solved("B", "culorads")} / {solved("C", "culorads")} / {solved("D", "culorads")}</span>
@@ -112,11 +112,11 @@ export default function Home() {
               <span className="chip">2026-11-15/16 · current</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, official normalization; ${ratio(Asum.sgmRatio)} in the sum normalization both solvers print.`} />
-              <Stat value={`${solved("C", "cusky")} vs ${solved("C", "culorads")}`} label="instances solved to 1e-6" note="max DIMACS error ≤ 1e-6, official normalization, each solver set to that tolerance." />
+              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, each solver at its default setting.`} />
+              <Stat value={`${solved("C", "cusky")} vs ${solved("C", "culorads")}`} label="instances solved to 1e-6" note="DIMACS error ≤ 1e-6, each solver set to that tolerance." />
               <Stat value={`${solved("B", "cusky")} · ${solved("C", "cusky")} · ${solved("D", "cusky")}`} label="cuSKY solved at 1e-4 · 1e-6 · 1e-8" note={`cuLoRADS: ${solved("B", "culorads")} · ${solved("C", "culorads")} · ${solved("D", "culorads")}, of 75.`} />
               <Stat value={`${rep.culoradsFaster.length} of ${rep.bothSolved}`} label="faster for cuLoRADS by the solvers' own times"
-                note={`Of the instances both solve at the defaults, up to ${ratio(repTop.ratio)} (${repTop.instance}), at max errors of ${repErrRange}. End to end it is faster on ${A.fasterCount.culorads}.`} />
+                note={`Of the instances both solve at the defaults, up to ${ratio(repTop.ratio)} (${repTop.instance}), at DIMACS errors of ${repErrRange}. End to end it is faster on ${A.fasterCount.culorads}.`} />
             </div>
           </div>
           <div className="space-y-4">

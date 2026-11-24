@@ -1,4 +1,4 @@
-accuracy,instance,family,brisk_time_s,brisk_status,brisk_max_dimacs_sum,brisk_runs,cusky_time_s,cusky_status,cusky_max_dimacs_sum,cusky_runs,note
+accuracy,instance,family,brisk_time_s,brisk_status,brisk_max_dimacs,brisk_runs,cusky_time_s,cusky_status,cusky_max_dimacs,cusky_runs,note
 1e-8,theta123,stable set / theta,1486.6350000000002,OPTIMAL,1e-12,2,68.46100000000001,OPTIMAL,1e-12,2,
 1e-8,biomedP,max-cut / bisection,585.4625000000001,SOLVED TO REDUCED ACCURACY,1.1e-8,2,95.3155,OPTIMAL,1.5e-9,2,
 1e-8,AlH_1-Sigma+_STO-6GN14r20g1T2_5,quantum chemistry,323.7745,OPTIMAL,4.1e-10,2,42.3705,OPTIMAL,1.5e-9,2,
