@@ -1,0 +1,11 @@
+{
+ "format": "cusky-native-z/1",
+ "native_z_available": true,
+ "reason": "",
+ "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61879898/NH2-.1A1.STO6G.r14.Zn",
+ "file_lines": 116837,
+ "source": {"point": "the best iterate", "iteration": 22, "x": "X of that point after BRISK's polish (y unchanged)", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+ "status": "OPTIMAL",
+ "blocks": [{"block": 1, "n": 7, "type": "sdp", "native": true}, {"block": 2, "n": 7, "type": "sdp", "native": true}, {"block": 3, "n": 7, "type": "sdp", "native": true}, {"block": 4, "n": 7, "type": "sdp", "native": true}, {"block": 5, "n": 21, "type": "sdp", "native": true}, {"block": 6, "n": 21, "type": "sdp", "native": true}, {"block": 7, "n": 49, "type": "sdp", "native": true}, {"block": 8, "n": 21, "type": "sdp", "native": true}, {"block": 9, "n": 21, "type": "sdp", "native": true}, {"block": 10, "n": 49, "type": "sdp", "native": true}, {"block": 11, "n": 98, "type": "sdp", "native": true}, {"block": 12, "n": 49, "type": "sdp", "native": true}, {"block": 13, "n": 49, "type": "sdp", "native": true}, {"block": 14, "n": 35, "type": "sdp", "native": true}, {"block": 15, "n": 147, "type": "sdp", "native": true}, {"block": 16, "n": 147, "type": "sdp", "native": true}, {"block": 17, "n": 35, "type": "sdp", "native": true}, {"block": 18, "n": 490, "type": "sdp", "native": true}, {"block": 19, "n": 490, "type": "sdp", "native": true}, {"block": 20, "n": 147, "type": "sdp", "native": true}, {"block": 21, "n": 147, "type": "sdp", "native": true}, {"block": 22, "n": 122, "type": "lp", "native": true}]
+}

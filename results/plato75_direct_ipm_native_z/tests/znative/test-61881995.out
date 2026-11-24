@@ -1,0 +1,35 @@
+test_znative: 2026-11-18T13:28:29-05:00 holygpu7c26202.rc.fas.harvard.edu job 61881995 build d4 (608f1fe5d4771e2b); checker 65771f8f5dfb54ec; NVIDIA A100-SXM4-40GB
+== Z1, Z2 problems whose presolve changes nothing
+PASS Z1 control1: the solve with the export = without (identical (51 lines after removing times))
+FAIL Z2 control1: native True (the restoration candidate), Zn vs -z differ; ||Rd||_F/(1+||C||_F) 4.047e-11 vs the solver's dinf 5.38e-16; err3 6.55e-11, max native 7.50e-09 vs reconstructed 7.50e-09
+PASS Z1 theta1: the solve with the export = without (identical (44 lines after removing times))
+PASS Z2 theta1: native True (the best iterate), Zn vs -z differ; ||Rd||_F/(1+||C||_F) 6.223e-10 vs the solver's dinf 6.22e-10; err3 1.59e-08, max native 1.59e-08 vs reconstructed 2.15e-09
+PASS Z1 arch0: the solve with the export = without (identical (59 lines after removing times))
+FAIL Z2 arch0: native True (the restoration candidate), Zn vs -z differ; ||Rd||_F/(1+||C||_F) 3.317e-14 vs the solver's dinf 3.11e-14; err3 8.70e-14, max native 1.36e-08 vs reconstructed 1.36e-08
+PASS Z1 mcp250-1: the solve with the export = without (identical (47 lines after removing times))
+PASS Z2 mcp250-1: native True (the restoration candidate), Zn vs -z differ; ||Rd||_F/(1+||C||_F) 4.258e-15 vs the solver's dinf 4.30e-15; err3 2.29e-14, max native 1.35e-09 vs reconstructed 1.35e-09
+PASS Z1 theta3: the solve with the export = without (identical (47 lines after removing times))
+PASS Z2 theta3: native True (the best iterate), Zn vs -z differ; ||Rd||_F/(1+||C||_F) 4.392e-10 vs the solver's dinf 4.39e-10; err3 3.32e-08, max native 3.32e-08 vs reconstructed 2.59e-09
+PASS Z1 theta12: the solve with the export = without (identical (46 lines after removing times))
+PASS Z2 theta12: native True (the best iterate), Zn vs -z differ; ||Rd||_F/(1+||C||_F) 8.214e-09 vs the solver's dinf 8.21e-09; err3 2.47e-06, max native 2.47e-06 vs reconstructed 9.87e-08
+== Z3 points stopped early: the iterate's own Z
+PASS Z3 control1 -maxit 4: native True; err3 native 0.027322189973808163 vs reconstructed 0.0; ||Rd||_F/(1+||C||_F) 1.689e-02 vs the solver's dinf 1.69e-02
+PASS Z3 theta3 -maxit 4: native True; err3 native 5.3774109184011145 vs reconstructed 0.0; ||Rd||_F/(1+||C||_F) 7.122e-02 vs the solver's dinf 7.12e-02
+PASS Z3 G48mc -maxit 4: native True; err3 native 0.6173156337879282 vs reconstructed 0.0; ||Rd||_F/(1+||C||_F) 1.500e-02 vs the solver's dinf 1.44e-02 (symmetry-reduced: its dinf is of the reduced problem)
+== Z4 a SeDuMi .mat input; the embedding's native free pairs; a symmetry reduction to LP pieces
+PASS Z4 torusg3-15: native True ; err3 1.99e-12, max native 9.33e-09 vs reconstructed 9.33e-09; maps: postsolve stage: identity (no facial reduction, no chordal conversion)
+PASS Z4 NH2-.1A1.STO6G.r14: native True ; err3 3.67e-08, max native 6.36e-08 vs reconstructed 3.40e-09; maps: postsolve stage: identity (no facial reduction, no chordal conversion)
+PASS Z4 hamming_9_5_6: native True ; err3 2.28e-09, max native 2.28e-09 vs reconstructed 3.81e-10; maps: postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction
+== Z5 stages this build does not map: unavailable, nothing written
+PASS Z5 hidden_symmetry23: native False: native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented
+PASS Z5 truss1: native False: native-Z unavailable: the *-algebra block diagonalisation: its map of the native Z is not implemented
+PASS Z5 swissroll: native False: native-Z unavailable: facial reduction changed block 1: the native Z is determined only on the face (off the face it depends on the rebuilt duals)
+== Z6 the symmetry maps against the solve without the reduction (-nosym)
+PASS Z6 G48mc: native Z, reduced vs -nosym: 4.408e-09 (reconstructed baseline 8.924e-09); maps: postsolve stage: identity (no facial reduction, no chordal c
+PASS Z6 1dc.1024: native Z, reduced vs -nosym: 1.609e-06 (reconstructed baseline 1.609e-06); maps: postsolve stage: identity (no facial reduction, no chordal c
+PASS Z6 cnhil10: native Z, reduced vs -nosym: 3.489e-01 (reconstructed baseline 3.489e-01); maps: postsolve stage: identity (no facial reduction, no chordal c
+== Z7 the moment form and the dual form (the original Z is the solved problem's primal)
+PASS Z7 trto5: native True ; err3 2.49e-07, max native 3.60e-07 vs reconstructed 4.18e-08; maps: postsolve stage: identity (no facial reduction, no chordal conversion)
+PASS Z7 vibra4: native True ; err3 9.76e-09, max native 2.51e-07 vs reconstructed 1.85e-10; maps: postsolve stage: identity (no facial reduction, no chordal conversion)
+FAIL Z7 fap09: native False native-Z unavailable: facial reduction changed block 3: the native Z is determined only on the face (off the face it dep; err3 , max native  vs reconstructed 8.75e-10; maps: 
+test_znative: 24 passed, 3 failed (2026-11-18T13:33:43-05:00)

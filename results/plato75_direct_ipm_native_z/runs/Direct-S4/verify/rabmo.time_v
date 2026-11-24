@@ -1,0 +1,23 @@
+	Command being timed: "timeout --foreground --signal=INT --kill-after=300 --preserve-status 4500 env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 CUSKY_ZNATIVE=/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/rabmo.Zn OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,64,65,66,67,68,69,70,71 /n/home00/yukuanwei/cuSKY/bin/cusky-d4 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/rabmo.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-4 -x /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/rabmo.X -y /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/rabmo.y -z /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/rabmo.Zr"
+	User time (seconds): 9.34
+	System time (seconds): 1.31
+	Percent of CPU this job got: 339%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 738364
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 87068
+	Voluntary context switches: 1037
+	Involuntary context switches: 49
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5984
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,68 @@
+BRISK 1.6.5
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.00s)
+presolve: facial reduction removed 2 constraint(s), 2 cone dimension(s), depth 2; 0 unused index(es)
+presolve: facial reduction: the per-iteration cost model gives 4.54x for the problem as read
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/inputs/fr4.dat-s: m = 4, 1 SDP blocks (max n = 3), 0 LP variables, read 0.00s
+Schur routes: 0 sparse-sparse, 4 row-product, 0 pattern row-product, 0 dense-BLAS3; 1 low-rank block(s), total rank 12
+Number of threads: 8 (forced by user)
+   self-dual embedding first (a small problem: 3.5e+02 flops an iteration)
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma  time
+  0 +9.09870556e-01 +9.09870556e-01 2.48e-15 1.26e+00 3.15e-16 2.31e-01 0.000 0.000 0.000    0.01  kap/mu 1.0e+00
+  1 +9.00009067e-01 +8.98779356e-01 4.93e-17 2.52e-02 4.39e-04 4.71e-03 0.981 0.981 0.001    0.01  kap/mu 9.0e-01
+  2 +8.90786498e-01 +8.90740683e-01 8.94e-17 4.06e-04 1.65e-05 7.70e-05 0.985 0.985 0.001    0.01  kap/mu 7.5e-01
+  3 +8.90707554e-01 +8.90707531e-01 1.58e-16 2.43e-07 8.08e-09 4.63e-08 1.000 1.000 0.000    0.01  kap/mu 8.1e-01
+  4 +8.90707507e-01 +8.90707507e-01 7.68e-17 2.45e-09 8.08e-11 4.67e-10 0.990 0.990 0.000    0.01  kap/mu 8.1e-01
+   (HSD: 5 refinement passes)
+   (HSD: second-order passes kept in 3 iterations, worse than the first direction in 0)
+   (Schur regularized in 0 its; 0 Newton refinements; 4 PCG steps)
+   (Schur factor 0.000s, solves 0.000s in 34 calls)
+status: OPTIMAL   iterations: 4
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -8.9070750749e-01
+  primal obj <C,X> = 8.9070750749e-01   dual obj b'y = 8.9070750726e-01
+  DIMACS errors: 8.2e-17 1.0e-12 0.0e+00 9.2e-10 8.1e-11 6.7e-11
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 8.08e-11 pinf 7.68e-17 dinf 2.45e-09 compl 1.12e-09)
+  postsolve: 2 constraint(s) removed by presolve, 2 dual(s) recovered, 0 not (0.000s)
+direction: HKM
+(solver setup 0.000s)
+time: total 0.045s (read 0.002, presolve+analysis 0.006) | schur 0.000  chol/solve 0.000  dense 0.000  step 0.000  postsolve 0.000  setup 0.000  other 0.039
+cuSKY native Z: written to /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/early_fr4.Zn
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   6 equality constraints, 1 semidefinite block (largest of order 5)
+  Preprocessing:     low-rank data: 4 constraints used through factors of total rank 12
+                     facial reduction: 2 constraints removed
+  Solve:             interior-point method: self-dual embedding, HKM direction, 4 iterations
+  Time:              0.05 s (presolve 0.01, solve and re-solves 0.04; reading the file 0.00 s more)
+  Number of threads: 8 (forced by user)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 8.9070750749e-01, dual b'y = 8.9070750726e-01
+  DIMACS errors:     pinf 8.2e-17, X>=0 1.0e-12, dinf 0.0e+00, Z>=0 9.2e-10, gap 8.1e-11, compl 6.7e-11
+Solved to DIMACS error 9.2e-10
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY GPU assembly: 0 assemblies, uploads of X and Z^-1 0.000 s, kernels 0.000 s
+cuSKY profile: remove_dependent_rows           1 calls      0.006 s
+cuSKY profile: brisk_solve                     1 calls      0.001 s
+cuSKY profile: brisk_solve_impl                1 calls      0.001 s
+cuSKY profile: hsd_run                         1 calls      0.001 s
+cuSKY profile: maxstep                        90 calls      0.000 s
+cuSKY profile: sdp_maxstep_lam                92 calls      0.000 s
+cuSKY profile: postsolve                       1 calls      0.000 s
+cuSKY profile: facial_reduction                1 calls      0.000 s
+cuSKY profile: eig_outside_                    2 calls      0.000 s
+cuSKY profile: schur_solve                    18 calls      0.000 s
+cuSKY profile: ps_lammin_tol                   4 calls      0.000 s
+cuSKY profile: schur_factor                    4 calls      0.000 s
+cuSKY profile: prod3                          61 calls      0.000 s
+cuSKY profile: try_step                        8 calls      0.000 s
+cuSKY profile: lifted_faces                    1 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s
+cuSKY profile: zsp_setup                       1 calls      0.000 s

@@ -1,0 +1,9 @@
+# solution matrices and the lift's side files stay on scratch (README.md)
+*.X
+*.y
+*.Zn
+*.Zr
+*.Zn.reduced
+*.Zn.xcap.reduced
+*.Zn.basis
+*.partial-*

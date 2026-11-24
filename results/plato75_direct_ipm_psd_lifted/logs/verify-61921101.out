@@ -1,0 +1,72 @@
+c7ddf9ba383b8c45b2b499aaed0d1e76466ebdfed9601977a0231c428416a528  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/regression55/env/61921101/scripts/campaign_lift.conf
+dbeebcb005d02ab1d4669719d205588c2c24ddab042286d2a880c1ee1e7f791a  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/regression55/env/61921101/scripts/queue_regress55.txt
+110f55d77f563ae891cd88106fc6f6aa609047699807f73fdd71d21341d2127a  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/regression55/env/61921101/scripts/run_one.sh
+75f654be57606e048b6db956229c995e7debcc06252c4fee34160d84ae05e429  /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/regression55/env/61921101/scripts/verify_runs.sh
+verify_runs: job 61921101 start 2026-11-18T16:19:16-05:00 on holygpu8a12403.rc.fas.harvard.edu; queue /n/home00/yukuanwei/cuSKY/bench/plato75_direct/queue_regress55.txt; runs /n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/regression55; solutions /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_psd_lifted_regress55; reference /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions; build cusky-d7
+16:21:51 Direct-S8 diamond_patch: 107.400 s, exit 10; log identical (133 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:23:23 Direct-S4 diamond_patch: 89.403 s, exit 0; log identical (103 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:25:01 Direct-default ice_2.0: 93.890 s, exit 0; log identical (79 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:26:02 Direct-default AlH_1-Sigma+_STO-6GN14r20g1T2_5: 58.897 s, exit 0; log identical (64 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:26:44 Direct-default buck5: 40.436 s, exit 0; log identical (180 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:27:42 Direct-S6 shmup5: 54.877 s, exit 0; log identical (98 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:28:40 Direct-S6 ice_2.0: 52.465 s, exit 0; log identical (65 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:29:11 Direct-S6 buck5: 28.636 s, exit 10; log identical (117 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:29:39 Direct-default neosfbr30e8: 25.461 s, exit 0; log identical (49 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:30:04 Direct-S8 neosfbr30e8: 24.065 s, exit 0; log identical (49 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:30:29 Direct-S6 neosfbr30e8: 22.807 s, exit 0; log identical (47 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:31:28 Direct-S6 p_auss2_3.0: 54.099 s, exit 0; log identical (54 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:31:45 Direct-default theta102: 15.197 s, exit 0; log identical (46 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:32:05 Direct-default NH3_1-A1_STO-6GN10r16g1T2_5: 18.679 s, exit 0; log identical (55 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:32:25 Direct-S8 taha1c: 17.939 s, exit 0; log identical (57 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:32:42 Direct-S6 prob_2_4_1: 15.712 s, exit 0; log identical (40 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:33:04 Direct-S8 H3O+_1-A1_STO-6GN10r16g1T2_5: 19.358 s, exit 0; log identical (52 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:33:26 Direct-default trto5: 20.461 s, exit 0; log identical (157 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:33:43 Direct-S8 NH2-.1A1.STO6G.r14: 15.216 s, exit 0; log identical (68 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:34:01 Direct-S4 buck5: 16.105 s, exit 0; log identical (91 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:34:17 Direct-S8 broyden25: 14.684 s, exit 0; log identical (62 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:34:31 Direct-S6 broyden25: 12.730 s, exit 0; log identical (60 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:34:51 Direct-S8 shmup4: 18.397 s, exit 10; log identical (114 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:35:07 Direct-S8 sensor_1000: 15.363 s, exit 0; log identical (59 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:35:22 Direct-S4 broyden25: 13.529 s, exit 0; log identical (59 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:35:38 Direct-default sensor_1000: 14.495 s, exit 0; log identical (59 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:35:53 Direct-default CH2_1A1_STO-6GN8r14g1T2: 12.872 s, exit 0; log identical (62 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:36:25 Direct-S8 G59mc: 27.377 s, exit 0; log identical (51 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:36:40 Direct-S8 1et.2048: 13.474 s, exit 0; log identical (58 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:36:54 Direct-default 1et.2048: 11.452 s, exit 0; log identical (58 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:37:08 Direct-S4 H3O+_1-A1_STO-6GN10r16g1T2_5: 12.784 s, exit 0; log identical (45 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:37:22 Direct-S6 trto5: 12.555 s, exit 0; log identical (100 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:37:51 Direct-S8 G55mc: 25.961 s, exit 0; log identical (49 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:38:03 Direct-S4 reimer5: 10.331 s, exit 0; log identical (60 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:38:24 Direct-S6 checker_1.5: 18.021 s, exit 0; log identical (53 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:38:40 Direct-default G48mc: 13.986 s, exit 0; log identical (55 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:39:02 Direct-S4 checker_1.5: 18.999 s, exit 0; log identical (51 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:39:13 Direct-S8 1zc.1024: 9.891 s, exit 0; log identical (56 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:39:22 Direct-default neu2c: 7.637 s, exit 0; log identical (64 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:39:32 Direct-S4 neosfbr25: 8.498 s, exit 0; log identical (53 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:39:40 Direct-S4 BH2_2A1_STO-6GN7r14g1T2: 7.145 s, exit 0; log identical (47 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:39:49 Direct-default 1dc.1024: 7.669 s, exit 0; log identical (60 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:39:58 Direct-default theta12: 7.010 s, exit 0; log identical (46 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:40:06 Direct-S8 theta12: 7.005 s, exit 0; log identical (46 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:40:16 Direct-S8 1dc.1024: 8.580 s, exit 0; log identical (60 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:40:24 Direct-S4 NH2-.1A1.STO6G.r14: 6.564 s, exit 0; log identical (47 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:40:32 Direct-S8 taha1a: 6.163 s, exit 0; log identical (56 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:40:53 Direct-S4 torusg3-15: 18.521 s, exit 0; log identical (45 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:00 Direct-S4 mater-6: 5.650 s, exit 0; log identical (53 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:07 Direct-default chs_5000: 5.494 s, exit 0; log identical (48 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:14 Direct-default rabmo: 4.560 s, exit 0; log identical (65 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:20 Direct-S6 chs_5000: 5.353 s, exit 0; log identical (46 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:26 Direct-default Bex2_1_5: 4.131 s, exit 0; log identical (50 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:32 Direct-S6 vibra4: 4.492 s, exit 0; log identical (86 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:37 Direct-S4 vibra4: 3.940 s, exit 0; log identical (81 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:42 Direct-S8 hamming_9_5_6: 3.614 s, exit 0; log identical (54 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:46 Direct-S6 trto4: 2.627 s, exit 0; log identical (92 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:49 Direct-default biggs: 1.075 s, exit 0; log identical (57 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:51 Direct-S6 biggs: 1.051 s, exit 0; log identical (56 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:54 Direct-S4 biggs: 1.048 s, exit 0; log identical (55 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:56 Direct-default hamming_8_3_4: 1.083 s, exit 0; log identical (53 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:41:58 Direct-S8 neu2g: 0.655 s, exit 0; log identical (65 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:42:00 Direct-default neu2g: 0.588 s, exit 0; log identical (65 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:42:02 Direct-S8 cphil12: 0.495 s, exit 0; log identical (41 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:42:03 Direct-S6 cphil12: 0.373 s, exit 0; log identical (40 lines after removing times); X identical y identical Zr identical Zn identical; native True
+16:42:05 Direct-default cnhil10: 0.329 s, exit 0; log identical (51 lines after removing times); X identical y identical Zr identical Zn identical; native True
+verify_runs: job 61921101 done 2026-11-18T16:42:05-05:00 (66 items)

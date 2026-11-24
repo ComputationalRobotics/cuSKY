@@ -1,0 +1,4 @@
+config Direct-S4 solver cusky tolerance [1e-4 (-tol 1e-4), direct-only] instance G60mc input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G60mc.dat-s
+node holygpu8a12104.rc.fas.harvard.edu job 61931184 gpu GPU-aaa46fec-1461-753f-e8e8-430d44c5d456 cores 57,65,66,67,68,69,70,71,72,73,74,75
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 57,65,66,67,68,69,70,71,72,73,74,75 /n/home00/yukuanwei/cuSKY/bin/cusky-d7 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/G60mc.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-4 
+start 1795040359.352984201 end 1795040411.289655600 wall 51.937 exit 0 loadavg_before 19.84 loadavg_after 21.40 gpumem_base_mib 0 gpumem_peak_mib 3115 leftover_killed 0

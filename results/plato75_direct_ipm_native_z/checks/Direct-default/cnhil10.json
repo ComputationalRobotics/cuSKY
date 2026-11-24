@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/cnhil10.dat-s",
+ "problem_sha256": "645e64f5536ba164b8dadc1a5f16bc474c2807cf5f59412c8b867ce371c0ce44",
+ "problem_summary": {
+  "m": 5005,
+  "psd_blocks": 1,
+  "psd_max": 220,
+  "psd_sum": 220,
+  "psd_sizes": "220",
+  "lp_size": 0,
+  "nnz_C": 0,
+  "nnz_A": 24310,
+  "duplicates_coalesced": 0,
+  "b_max": 1.666666666666667,
+  "b_1": 71.87777777777778,
+  "C_max": 0.0,
+  "C_1": 0.0
+ },
+ "seconds_read": 0.029078960418701172,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-default/verify/cnhil10",
+ "valid": true,
+ "CX": 0.0,
+ "by": -2.238436958417694e-09,
+ "dimacs": [
+  3.6755954420470444e-16,
+  4.021516974842321e-09,
+  0.0,
+  5.294269966647529e-10,
+  2.238436953407094e-09,
+  2.2384369609134168e-09
+ ],
+ "max_abs_dimacs": 4.021516974842321e-09,
+ "dimacs_brisk_norm": [
+  1.3449350603617788e-17,
+  1.47151101381637e-10,
+  0.0,
+  5.294269966647529e-10,
+  2.238436953407094e-09,
+  2.2384369609134168e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 2.2384369609134168e-09,
+ "lmin_X": -1.072404526624619e-08,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.0325164326231473e-13,
+ "lmax_abs_X": 2.1136548278252363,
+ "lmin_Z": -5.294269966647529e-10,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 1.8779939456408084e-14,
+ "lmax_abs_Z": 0.3844424015359997,
+ "XZ": 2.238436965924017e-09,
+ "XZ_abs_sum": 1.1521487943577626,
+ "rp_norm2": 9.801587845458786e-16,
+ "AX_rounding_scale": 4.549948832098894e-16,
+ "trace_X": 20.42240717227164,
+ "y_norm2": 0.4264419176269445,
+ "norms": {
+  "b_max": 1.666666666666667,
+  "b_1": 71.87777777777778,
+  "C_max": 0.0,
+  "C_1": 0.0
+ },
+ "seconds_check": 0.008068561553955078,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.6755954420470444e-16,
+   4.021516974842321e-09,
+   8.605811353751428e-09,
+   0.0,
+   2.238436953407094e-09,
+   1.4087592777191152e-08
+  ],
+  "max_abs_dimacs": 1.4087592777191152e-08,
+  "dimacs_brisk_norm": [
+   1.3449350603617788e-17,
+   1.47151101381637e-10,
+   8.605811353751428e-09,
+   0.0,
+   2.238436953407094e-09,
+   1.4087592777191152e-08
+  ],
+  "max_abs_dimacs_brisk_norm": 1.4087592777191152e-08,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   8.605811353751428e-09,
+   -5.294269966647529e-10,
+   0.0,
+   1.1849155816277736e-08
+  ],
+  "lmin_Z": 5.077670087238974e-11,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 1.877993948475092e-14,
+  "lmax_abs_Z": 0.3844424021162032,
+  "err4_rounding_bound": 1.877993948475092e-14,
+  "XZ": 1.4087592808725342e-08,
+  "XZ_abs_sum": 1.1521488062069183,
+  "Rd_fro": 8.605811353751428e-09,
+  "Rd_fro_blocks": [
+   8.605811353751428e-09
+  ],
+  "Rd_max_abs": 5.802037114643888e-10,
+  "Zn_fro": 0.8082776970948146,
+  "Zr_fro": 0.8082776945380193,
+  "Rd_rel_to_Zr_fro": 1.0647097417020992e-08,
+  "Rd_over_1_plus_Cmax": 8.605811353751428e-09,
+  "Rd_over_1_plus_C1": 8.605811353751428e-09,
+  "C_fro": 0.0,
+  "Rd_over_1_plus_Cfro": 8.605811353751428e-09,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-default/verify/cnhil10.Zn",
+   "file_lines": 670,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 13,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); sign-symmetry reduction: the class blocks embedded, zero between classes (sign_unmap's map of X)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 220,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-default/verify/cnhil10.Zn"
+ },
+ "seconds_total": 0.10475516319274902
+}

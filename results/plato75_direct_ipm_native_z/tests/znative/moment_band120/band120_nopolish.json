@@ -1,0 +1,140 @@
+{
+ "problem": "third_party/brisk-1.6.5/examples/band120.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 120,
+  "psd_blocks": 1,
+  "psd_max": 120,
+  "psd_sum": 120,
+  "psd_sizes": "120",
+  "lp_size": 0,
+  "nnz_C": 239,
+  "nnz_A": 120,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 120.0,
+  "C_max": 0.5,
+  "C_1": 119.0
+ },
+ "seconds_read": 0.0030527114868164062,
+ "solver_format": "brisk",
+ "solution": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_nopolish",
+ "valid": true,
+ "CX": 7.939521262656513e-11,
+ "by": 6.209854852556873e-11,
+ "dimacs": [
+  0.0,
+  0.0,
+  0.0,
+  3.454469241041813e-13,
+  1.7296664098549026e-11,
+  1.729669185412464e-11
+ ],
+ "max_abs_dimacs": 1.729669185412464e-11,
+ "dimacs_brisk_norm": [
+  0.0,
+  0.0,
+  0.0,
+  4.318086551302266e-15,
+  1.7296664098549026e-11,
+  1.729669185412464e-11
+ ],
+ "max_abs_dimacs_brisk_norm": 1.729669185412464e-11,
+ "lmin_X": 3.3546383493488597e-13,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 3.1974423106667814e-12,
+ "lmax_abs_X": 119.9999999904798,
+ "lmin_Z": -5.18170386156272e-13,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.6640787242677628e-14,
+ "lmax_abs_Z": 0.9998286624914969,
+ "XZ": 1.729669185657201e-11,
+ "XZ_abs_sum": 118.99999999985852,
+ "rp_norm2": 0.0,
+ "AX_rounding_scale": 2.6423307986061128e-14,
+ "trace_X": 120.0,
+ "y_norm2": 1.8856581668457056e-07,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 120.0,
+  "C_max": 0.5,
+  "C_1": 119.0
+ },
+ "seconds_check": 0.0027837753295898438,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   0.0,
+   0.0,
+   7.179885396356728e-12,
+   0.0,
+   1.7296664098549026e-11,
+   1.3540654706683302e-10
+  ],
+  "max_abs_dimacs": 1.3540654706683302e-10,
+  "dimacs_brisk_norm": [
+   0.0,
+   0.0,
+   8.97485674544591e-14,
+   0.0,
+   1.7296664098549026e-11,
+   1.3540654706683302e-10
+  ],
+  "max_abs_dimacs_brisk_norm": 1.3540654706683302e-10,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   7.179885396356728e-12,
+   -3.454469241041813e-13,
+   0.0,
+   1.1810985521270838e-10
+  ],
+  "lmin_Z": 4.662155535760382e-13,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.6640787242703762e-14,
+  "lmax_abs_Z": 0.9998286624924777,
+  "err4_rounding_bound": 1.7760524828469174e-14,
+  "XZ": 1.354065470859922e-10,
+  "XZ_abs_sum": 118.99999999997594,
+  "Rd_fro": 1.0769828094535092e-11,
+  "Rd_fro_blocks": [
+   1.0769828094535092e-11
+  ],
+  "Rd_max_abs": 1.0516032489249483e-12,
+  "Zn_fro": 6.670832039120274,
+  "Zr_fro": 6.6708320391115,
+  "Rd_rel_to_Zr_fro": 1.6144654866725658e-12,
+  "Rd_over_1_plus_Cmax": 7.179885396356728e-12,
+  "Rd_over_1_plus_C1": 8.97485674544591e-14,
+  "C_fro": 6.670832032063167,
+  "Rd_over_1_plus_Cfro": 1.4039973824897337e-12,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_nopolish.Zn",
+   "file_lines": 239,
+   "source": {
+    "point": "the final iterate",
+    "iteration": 7,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "moment-form chordal conversion: the original Z from the solved problem's primal X of the same point (the decomposed blocks sum_t P_t' X_t P_t, the small blocks X, the LP slacks; eliminated multipliers |a| ysc x_s)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 120,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_nopolish.Zn"
+ },
+ "seconds_total": 0.0655674934387207
+}

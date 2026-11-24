@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/1zc.1024.dat-s",
+ "problem_sha256": "b8f1e9e9704b207fd06ee78fd083c62ab4a4e8bfadcfcf3c134982fd2719f7c4",
+ "problem_summary": {
+  "m": 16641,
+  "psd_blocks": 1,
+  "psd_max": 1024,
+  "psd_sum": 1024,
+  "psd_sizes": "1024",
+  "lp_size": 0,
+  "nnz_C": 524800,
+  "nnz_A": 17664,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 1048576.0
+ },
+ "seconds_read": 0.3605499267578125,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/1zc.1024",
+ "valid": true,
+ "CX": -128.65437980989628,
+ "by": -128.67959564201226,
+ "dimacs": [
+  3.0211289538614435e-14,
+  0.0,
+  0.0,
+  0.0,
+  9.76094300870217e-05,
+  9.760943033172088e-05
+ ],
+ "max_abs_dimacs": 9.760943033172088e-05,
+ "dimacs_brisk_norm": [
+  3.0211289538614435e-14,
+  0.0,
+  0.0,
+  0.0,
+  9.76094300870217e-05,
+  9.760943033172088e-05
+ ],
+ "max_abs_dimacs_brisk_norm": 9.760943033172088e-05,
+ "lmin_X": 1.1919752386503957e-08,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 3.212223512879915e-14,
+ "lmax_abs_X": 0.14127508413707746,
+ "lmin_Z": 0.0010875681375352997,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.519281441055845e-10,
+ "lmax_abs_Z": 1107.9916952324716,
+ "XZ": 0.02521583217918956,
+ "XZ_abs_sum": 255.7076371141577,
+ "rp_norm2": 6.042257907722887e-14,
+ "AX_rounding_scale": 2.8649980492953184e-14,
+ "trace_X": 0.999999999999944,
+ "y_norm2": 3766.8297125893278,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 1048576.0
+ },
+ "seconds_check": 0.2744326591491699,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.0211289538614435e-14,
+   0.0,
+   4.2930196373988914e-07,
+   0.0,
+   9.76094300870217e-05,
+   9.76095341948418e-05
+  ],
+  "max_abs_dimacs": 9.76095341948418e-05,
+  "dimacs_brisk_norm": [
+   3.0211289538614435e-14,
+   0.0,
+   8.188277327080208e-13,
+   0.0,
+   9.76094300870217e-05,
+   9.76095341948418e-05
+  ],
+  "max_abs_dimacs_brisk_norm": 9.76095341948418e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   4.2930196373988914e-07,
+   0.0,
+   0.0,
+   1.0386312091685643e-10
+  ],
+  "lmin_Z": 0.0010875949802408302,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.519281441116837e-10,
+  "lmax_abs_Z": 1107.9916952592962,
+  "err4_rounding_bound": 1.2596407205584185e-10,
+  "XZ": 0.02521585901056249,
+  "XZ_abs_sum": 255.70763714098905,
+  "Rd_fro": 8.586039274797783e-07,
+  "Rd_fro_blocks": [
+   8.586039274797783e-07
+  ],
+  "Rd_max_abs": 2.6831443733499327e-08,
+  "Zn_fro": 6650.39910699247,
+  "Zr_fro": 6650.399106464924,
+  "Rd_rel_to_Zr_fro": 1.2910562414895074e-10,
+  "Rd_over_1_plus_Cmax": 4.2930196373988914e-07,
+  "Rd_over_1_plus_C1": 8.188277327080208e-13,
+  "C_fro": 1024.0,
+  "Rd_over_1_plus_Cfro": 8.376623682729544e-10,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/1zc.1024.Zn",
+   "file_lines": 524800,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 10,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 1024,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/1zc.1024.Zn"
+ },
+ "seconds_total": 1.388566017150879
+}

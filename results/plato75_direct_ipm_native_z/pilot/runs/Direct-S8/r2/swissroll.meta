@@ -1,0 +1,4 @@
+config Direct-S8 solver cusky tolerance [1e-8 (-tol 1e-8), direct-only] instance swissroll input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/swissroll.dat-s
+node holygpu8a12301.rc.fas.harvard.edu job 61883430 gpu GPU-26db7bc2-75f6-6747-0451-0d4f2f1eef3e cores 0,1,2,3,4,5,6,7,8,9,10,11
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 0,1,2,3,4,5,6,7,8,9,10,11 /n/home00/yukuanwei/cuSKY/bin/cusky-d4 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/swissroll.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-8 
+start 1795027752.530200460 end 1795027778.677072551 wall 26.147 exit 14 loadavg_before 10.17 loadavg_after 10.69 gpumem_base_mib 0 gpumem_peak_mib 977 leftover_killed 0

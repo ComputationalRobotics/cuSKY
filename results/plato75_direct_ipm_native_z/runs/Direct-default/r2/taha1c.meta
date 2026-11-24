@@ -1,0 +1,4 @@
+config Direct-default solver cusky tolerance [1e-8 (BRISK default), direct-only] instance taha1c input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/taha1c.dat-s
+node holygpu8a12502.rc.fas.harvard.edu job 61889380 gpu GPU-a8d5a14e-03e7-65a9-e2b9-effca9d5211a cores 1,2,3,4,5,6,7,8,9,10,11,12
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 1,2,3,4,5,6,7,8,9,10,11,12 /n/home00/yukuanwei/cuSKY/bin/cusky-d4 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/taha1c.dat-s -threads 12 -v -timelimit 3600 -mixed 0 
+start 1795028187.799939224 end 1795028201.690702528 wall 13.891 exit 0 loadavg_before 7.09 loadavg_after 8.31 gpumem_base_mib 0 gpumem_peak_mib 1183 leftover_killed 0

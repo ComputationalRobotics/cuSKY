@@ -1,0 +1,11 @@
+{
+ "format": "cusky-native-z/1",
+ "native_z_available": true,
+ "reason": "",
+ "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/nosym_cnhil10.Zn",
+ "file_lines": 24310,
+ "source": {"point": "the restoration candidate", "iteration": 13, "x": "X of that point after BRISK's polish (y unchanged)", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+ "status": "OPTIMAL",
+ "blocks": [{"block": 1, "n": 220, "type": "sdp", "native": true}]
+}

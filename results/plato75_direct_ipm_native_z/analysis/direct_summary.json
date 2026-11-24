@@ -1,0 +1,226 @@
+{
+ "runs_dir": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/runs",
+ "checks_dir": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/checks",
+ "instances": 75,
+ "summary": {
+  "Direct-default": {
+   "n": 75,
+   "audit_ok": 75,
+   "stops": 0,
+   "timeouts": 0,
+   "native_available": 55,
+   "verify_equal": 75,
+   "cpu_fallback": 0,
+   "solved_native_1e-04": 55,
+   "solved_recon_1e-04": 74,
+   "solved_native_sum_1e-04": 55,
+   "solved_native_1e-06": 49,
+   "solved_recon_1e-06": 71,
+   "solved_native_sum_1e-06": 52,
+   "solved_native_1e-08": 20,
+   "solved_recon_1e-08": 54,
+   "solved_native_sum_1e-08": 33,
+   "sgm_native": 97.5485552214294,
+   "sgm_recon": 10.027438544625113,
+   "sgm_hist": 9.315379126043183,
+   "sgm_lor": 272.03076666027096,
+   "flags_native": {
+    "": 55,
+    "a": 0,
+    "f": 20,
+    "t": 0
+   },
+   "flags_lor": {
+    "": 21,
+    "a": 35,
+    "f": 18,
+    "t": 1
+   },
+   "flags_hist": {
+    "": 74,
+    "a": 1,
+    "f": 0,
+    "t": 0
+   },
+   "sgm_n": 75
+  },
+  "Direct-S4": {
+   "n": 75,
+   "audit_ok": 75,
+   "stops": 0,
+   "timeouts": 0,
+   "native_available": 55,
+   "verify_equal": 75,
+   "cpu_fallback": 0,
+   "solved_native_1e-04": 35,
+   "solved_recon_1e-04": 70,
+   "solved_native_sum_1e-04": 45,
+   "solved_native_1e-06": 0,
+   "solved_recon_1e-06": 6,
+   "solved_native_sum_1e-06": 1,
+   "solved_native_1e-08": 0,
+   "solved_recon_1e-08": 1,
+   "solved_native_sum_1e-08": 0,
+   "sgm_native": 504.8176557049295,
+   "sgm_recon": 15.843928950230445,
+   "sgm_hist": 19.869954449982156,
+   "sgm_lor": 5524.078151350341,
+   "hist_solved": 68,
+   "lor_solved": 10,
+   "sgm_n": 75
+  },
+  "Direct-S6": {
+   "n": 75,
+   "audit_ok": 75,
+   "stops": 0,
+   "timeouts": 0,
+   "native_available": 54,
+   "verify_equal": 75,
+   "cpu_fallback": 0,
+   "solved_native_1e-04": 47,
+   "solved_recon_1e-04": 75,
+   "solved_native_sum_1e-04": 52,
+   "solved_native_1e-06": 31,
+   "solved_recon_1e-06": 67,
+   "solved_native_sum_1e-06": 41,
+   "solved_native_1e-08": 0,
+   "solved_recon_1e-08": 5,
+   "solved_native_sum_1e-08": 2,
+   "sgm_native": 730.5103954684695,
+   "sgm_recon": 25.066007665899313,
+   "sgm_hist": 27.198775395213246,
+   "sgm_lor": 8028.841693899006,
+   "hist_solved": 66,
+   "lor_solved": 4,
+   "sgm_n": 75
+  },
+  "Direct-S8": {
+   "n": 75,
+   "audit_ok": 75,
+   "stops": 0,
+   "timeouts": 0,
+   "native_available": 55,
+   "verify_equal": 75,
+   "cpu_fallback": 0,
+   "solved_native_1e-04": 55,
+   "solved_recon_1e-04": 74,
+   "solved_native_sum_1e-04": 55,
+   "solved_native_1e-06": 49,
+   "solved_recon_1e-06": 71,
+   "solved_native_sum_1e-06": 52,
+   "solved_native_1e-08": 20,
+   "solved_recon_1e-08": 54,
+   "solved_native_sum_1e-08": 33,
+   "sgm_native": 1963.2942645572257,
+   "sgm_recon": 100.8242518796645,
+   "sgm_hist": 105.16147151572433,
+   "sgm_lor": 9944.687631382496,
+   "hist_solved": 53,
+   "lor_solved": 1,
+   "sgm_n": 75
+  }
+ },
+ "extra": {
+  "Direct-default": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 20
+   },
+   "fail_reasons": {
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 13,
+    "accuracy (node3 and sum both above the threshold)": 18,
+    "native Z unavailable (reconstructed passes)": 14,
+    "native Z unavailable": 6,
+    "numerical": 4
+   },
+   "native_over_recon_log10_median": 0.7770328248053353,
+   "native_over_recon_log10_max": 3.880130398570465,
+   "native_err3_dominates": 20,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 55,
+   "hist_engines": {
+    "Burer-Monteiro": 7,
+    "direct IPM": 64,
+    "matrix-free attempt, then direct IPM": 4
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.968432,
+   "wall_total_s": 1113.3629999999998
+  },
+  "Direct-S4": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 20
+   },
+   "fail_reasons": {
+    "accuracy (node3 and sum both above the threshold)": 10,
+    "native Z unavailable (reconstructed passes)": 19,
+    "native Z unavailable": 1,
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 10
+   },
+   "native_over_recon_log10_median": 0.6178737326479578,
+   "native_over_recon_log10_max": 4.940378508398096,
+   "native_err3_dominates": 23,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 55,
+   "hist_engines": {
+    "Burer-Monteiro": 7,
+    "direct IPM": 64,
+    "matrix-free IPM (kept)": 2,
+    "matrix-free attempt, then direct IPM": 2
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.969688,
+   "wall_total_s": 713.8650000000006
+  },
+  "Direct-S6": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 20,
+    "the returned y is the y of none of the stored points (1 stored); its Z is not kn": 1
+   },
+   "fail_reasons": {
+    "accuracy (node3 and sum both above the threshold)": 12,
+    "native Z unavailable (reconstructed passes)": 19,
+    "numerical": 1,
+    "native Z unavailable": 2,
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 10
+   },
+   "native_over_recon_log10_median": 0.5883260221975122,
+   "native_over_recon_log10_max": 5.036920720557963,
+   "native_err3_dominates": 21,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 54,
+   "hist_engines": {
+    "Burer-Monteiro": 7,
+    "direct IPM": 64,
+    "matrix-free attempt, then direct IPM": 4
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.968492,
+   "wall_total_s": 847.6209999999999
+  },
+  "Direct-S8": {
+   "native_unavailable_reasons": {
+    "facial reduction changed block k": 20
+   },
+   "fail_reasons": {
+    "stopping normalization (sum-normalized errors pass, node3 does not)": 13,
+    "accuracy (node3 and sum both above the threshold)": 18,
+    "native Z unavailable (reconstructed passes)": 14,
+    "native Z unavailable": 6,
+    "numerical": 4
+   },
+   "native_over_recon_log10_median": 0.7770328248053353,
+   "native_over_recon_log10_max": 3.880130398570465,
+   "native_err3_dominates": 20,
+   "native_err4_gt_recon_err4": 0,
+   "n_both": 55,
+   "hist_engines": {
+    "Burer-Monteiro": 7,
+    "direct IPM": 64,
+    "matrix-free attempt, then direct IPM": 4
+   },
+   "gpumem_used_mib_max": 63689.0,
+   "rss_gb_max": 63.970672,
+   "wall_total_s": 1117.9600000000003
+  }
+ }
+}

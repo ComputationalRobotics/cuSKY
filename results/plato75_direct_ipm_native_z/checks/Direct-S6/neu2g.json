@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu2g.dat-s",
+ "problem_sha256": "4173057e8435e7a3dd2553b9b5db4ed16c398336b7f14f1149625275019af658",
+ "problem_summary": {
+  "m": 3002,
+  "psd_blocks": 1,
+  "psd_max": 252,
+  "psd_sum": 252,
+  "psd_sizes": "252",
+  "lp_size": 0,
+  "nnz_C": 1,
+  "nnz_A": 31877,
+  "duplicates_coalesced": 0,
+  "b_max": 320.0,
+  "b_1": 3205.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_read": 0.029793262481689453,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S6/verify/neu2g",
+ "valid": true,
+ "CX": 34099.98715790393,
+ "by": 34099.98722233,
+ "dimacs": [
+  5.325524920701588e-09,
+  0.0,
+  0.0,
+  0.0,
+  -9.446502187080028e-10,
+  3.4683310506182385e-07
+ ],
+ "max_abs_dimacs": 3.4683310506182385e-07,
+ "dimacs_brisk_norm": [
+  5.332169368512818e-10,
+  0.0,
+  0.0,
+  0.0,
+  -9.446502187080028e-10,
+  3.4683310506182385e-07
+ ],
+ "max_abs_dimacs_brisk_norm": 3.4683310506182385e-07,
+ "lmin_X": 4.293701881480064e-09,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.9099400574633088e-09,
+ "lmax_abs_X": 34133.35448845929,
+ "lmin_Z": 3.49216445258051e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 8.338756171541158e-09,
+ "lmax_abs_Z": 149025.47296383407,
+ "XZ": 0.023654355712538433,
+ "XZ_abs_sum": 680550.5192225568,
+ "rp_norm2": 1.7094934995452096e-06,
+ "AX_rounding_scale": 7.57171817642542e-12,
+ "trace_X": 39190.50894900418,
+ "y_norm2": 37156.74603587523,
+ "norms": {
+  "b_max": 320.0,
+  "b_1": 3205.0,
+  "C_max": 1.0,
+  "C_1": 1.0
+ },
+ "seconds_check": 0.01008296012878418,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   5.325524920701588e-09,
+   0.0,
+   7.740328865251687e-10,
+   0.0,
+   -9.446502187080028e-10,
+   3.4698688014437764e-07
+  ],
+  "max_abs_dimacs": 3.4698688014437764e-07,
+  "dimacs_brisk_norm": [
+   5.332169368512818e-10,
+   0.0,
+   7.740328865251687e-10,
+   0.0,
+   -9.446502187080028e-10,
+   3.4698688014437764e-07
+  ],
+  "max_abs_dimacs_brisk_norm": 3.4698688014437764e-07,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   7.740328865251687e-10,
+   0.0,
+   0.0,
+   1.5377508255378352e-10
+  ],
+  "lmin_Z": 3.780947999725399e-09,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 8.338756171541168e-09,
+  "lmax_abs_Z": 149025.47296383424,
+  "err4_rounding_bound": 4.169378085770584e-09,
+  "XZ": 0.023664843323004003,
+  "XZ_abs_sum": 680550.5192330444,
+  "Rd_fro": 1.5480657730503375e-09,
+  "Rd_fro_blocks": [
+   1.5480657730503375e-09
+  ],
+  "Rd_max_abs": 2.887645678129047e-10,
+  "Zn_fro": 150135.88260437665,
+  "Zr_fro": 150135.88260437644,
+  "Rd_rel_to_Zr_fro": 1.0311097828156448e-14,
+  "Rd_over_1_plus_Cmax": 7.740328865251687e-10,
+  "Rd_over_1_plus_C1": 7.740328865251687e-10,
+  "C_fro": 1.0,
+  "Rd_over_1_plus_Cfro": 7.740328865251687e-10,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S6/verify/neu2g.Zn",
+   "file_lines": 31878,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 16,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 252,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S6/verify/neu2g.Zn"
+ },
+ "seconds_total": 0.1472153663635254
+}

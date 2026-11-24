@@ -1,0 +1,100 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/spar060-020-1_LS.dat-s",
+ "problem_sha256": "a3c34307f9c980e2decae1d670e7beff6c9b3fd87d3f54873666978cf4149963",
+ "problem_summary": {
+  "m": 7261,
+  "psd_blocks": 1,
+  "psd_max": 61,
+  "psd_sum": 61,
+  "psd_sizes": "61",
+  "lp_size": 7260,
+  "nnz_C": 364,
+  "nnz_A": 23551,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 43.0,
+  "C_1": 9531.5
+ },
+ "seconds_read": 0.02527904510498047,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/spar060-020-1_LS",
+ "valid": true,
+ "CX": -1277.9999981458798,
+ "by": -1278.000001823786,
+ "dimacs": [
+  0.0,
+  1.585199642402948e-10,
+  0.0,
+  0.0,
+  1.4383677382339472e-09,
+  1.4383671497377618e-09
+ ],
+ "max_abs_dimacs": 1.4383677382339472e-09,
+ "dimacs_brisk_norm": [
+  0.0,
+  1.585199642402948e-10,
+  0.0,
+  0.0,
+  1.4383677382339472e-09,
+  1.4383671497377618e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 1.4383677382339472e-09,
+ "lmin_X": -3.170399284805896e-10,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 4.3343104667963114e-13,
+ "lmax_abs_X": 31.99999836585559,
+ "lmin_Z": 8.975356418436216e-10,
+ "lmin_Z_block": 2,
+ "eig_rounding_Z": 0.0,
+ "lmax_abs_Z": 671.5343660566,
+ "XZ": 3.677904801835825e-06,
+ "XZ_abs_sum": 4893.582719370771,
+ "rp_norm2": 0.0,
+ "AX_rounding_scale": 5.477840425540548e-13,
+ "trace_X": 1861.999999911564,
+ "y_norm2": 1355.6758627817037,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 43.0,
+  "C_1": 9531.5
+ },
+ "seconds_check": 0.0026679039001464844,
+ "native_z": {
+  "valid": false,
+  "reason": "native-Z unavailable: facial reduction changed block 3: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": false,
+   "reason": "facial reduction changed block 3: the native Z is determined only on the face (off the face it depends on the rebuilt duals)",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/spar060-020-1_LS.Zn",
+   "file_lines": 0,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 17,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 61,
+     "type": "sdp",
+     "native": false
+    },
+    {
+     "block": 2,
+     "n": 7260,
+     "type": "lp",
+     "native": false
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/spar060-020-1_LS.Zn"
+ },
+ "seconds_total": 0.08716392517089844
+}

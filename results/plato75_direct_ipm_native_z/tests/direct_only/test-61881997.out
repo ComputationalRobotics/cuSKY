@@ -1,0 +1,52 @@
+test_direct_only: 2026-11-18T13:28:30-05:00 holygpu7c26204.rc.fas.harvard.edu job 61881997 build d4 (608f1fe5d4771e2b) b33 (257b918982813ee9); NVIDIA A100-SXM4-40GB, 40960 MiB
+== T1 mode off: d4 = b33
+PASS T1 control1: identical (51 lines after removing times)
+PASS T1 theta1: identical (44 lines after removing times)
+PASS T1 truss1: identical (30 lines after removing times)
+PASS T1 arch0: identical (59 lines after removing times)
+PASS T1 band120: identical (37 lines after removing times)
+PASS T1 hidden_symmetry23: identical (44 lines after removing times)
+PASS T1 1dc.1024: identical (60 lines after removing times)
+PASS T1 theta12: identical (72 lines after removing times)
+== T2 mode on where BRISK runs the interior-point method anyway
+PASS T2 control1: identical (51 lines after removing times), banner, exit 0
+PASS T2 theta1: identical (44 lines after removing times), banner, exit 0
+PASS T2 arch0: identical (59 lines after removing times), banner, exit 0
+PASS T2 hidden_symmetry23: identical (44 lines after removing times), banner, exit 0
+PASS T2 1dc.1024: identical (60 lines after removing times), banner, exit 0
+== T3 theta12: no matrix-free attempt
+PASS T3 theta12:  Solve: interior-point method: self-dual embedding, HKM direction, 8 iterations exit 0; mode off: 6 matrix-free lines
+== T4 G48mc: no Burer-Monteiro
+PASS T4 G48mc:  Solve: interior-point method: self-dual embedding, HKM direction, 11 iterations status: OPTIMAL   iterations: 11 exit 0
+== T5 the 'does not fit' restart (BRISK_MEMGB=0.01: half the limit is below the 8 m^2 bytes of theta3's M)
+PASS T5 mode off: BRISK restarts with the first-order engine (exit 14)
+PASS T5 mode on: exit 17: cuSKY direct-only: STOP: the dense Schur complement (m = 1106, 0.0 GB) exceeds half the memory limit (0.0 GB) and neither the sparse nor the envelope 
+== T6 options asking for another engine
+PASS T6 '-fom 1': exit 17
+PASS T6 '-mftry 1': exit 17
+PASS T6 '-bm 1': exit 17
+PASS T6 '-bm -1': exit 17
+PASS T6 '-dual': exit 17
+PASS T6 '-dualold': exit 17
+PASS T6 '-prec dd': exit 17
+PASS T6 '-mfipm 1': exit 17
+PASS T6 '-mfipm 2': exit 17
+PASS T6 '-lralm 1': exit 17
+PASS T6 '-crossover 1': exit 17
+PASS T6 '-fombound 1': exit 17
+PASS T6 '-fomrace 0.2': exit 17
+PASS T6 '-conesolver 1': exit 17
+PASS T6 '-fom 0' accepted: exit 0
+PASS T6 '-mftry 0' accepted: exit 0
+PASS T6 '-dual 0' accepted: exit 0
+PASS T6 '-bm 0' accepted: exit 0
+PASS T6 '-crossover 0' accepted: exit 0
+== T7 file types of other solvers
+PASS T7 afiro.mps: exit 17: cuSKY direct-only: STOP: a linear program (MPS) goes to the LP solver. No other optimization engine may run (CUSKY_DIREC
+PASS T7 hs21.qps: exit 17: cuSKY direct-only: STOP: a quadratic program (.qps) goes to the QP solver. No other optimization engine may run (CUSKY_D
+PASS T7 soc_small.cbf: exit 17: cuSKY direct-only: STOP: a CBF file goes to the conic solver. No other optimization engine may run (CUSKY_DIRECT_ONLY=1)
+PASS T7 soc_small.mat: exit 17: cuSKY direct-only: STOP: the SOCP solver (socp_solve) entered. No other optimization engine may run (CUSKY_DIRECT_ONLY=1
+== T8 truss1 and band120 (all blocks of order <= 2 after the chordal conversion): the interior-point method instead of the SOCP route
+PASS T8 band120: mode off by the SOCP solver, mode on  Solve: interior-point method: self-dual embedding, NT direction, 7 iterations; objectives 1.4090030531e-09 / -4.1405767703e-13
+PASS T8 truss1: mode off 3 SOCP lines, objective 8.9999962943e+00; mode on objective 8.9999962934e+00,  Solve: interior-point method: self-dual embedding, HKM direction, 6 iterations
+test_direct_only: 42 passed, 0 failed (2026-11-18T13:30:13-05:00)

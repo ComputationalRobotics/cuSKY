@@ -1,0 +1,73 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.01s)
+chordal (moment form): no clique decomposition of block 1 (n = 150; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/theta3.dat-s: m = 1106, 1 SDP blocks (max n = 150), 0 LP variables, read 0.01s
+Schur routes: 1105 sparse-sparse, 1 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+the Schur complement would be dense (m = 1106, 0.0 GB) and does not fit in memory; restarting with the first-order engine
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.00s)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/theta3.dat-s: m = 1106, 1 SDP blocks (max n = 150), 0 LP variables, read 0.00s
+Schur routes: 1105 sparse-sparse, 1 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+Number of threads: 8 (forced by user)
+first-order: the dense Gram matrix A A' (0.0 GB) does not fit in memory
+the factor of A A' does not fit in memory either: the matrix-free interior-point method
+matrix-free IPM: m = 1106, 1 block(s), sum n^3 3.38e+06 (M v 1.35e+07 flops), 1255 nonzeros; A A' not formed (0.00s); rho 10, rmax 4, kmax 8000
+ it   pobj            dobj            pinf     dinf     gap      mu       alp   ald   sigma   cg(pred,corr) k     kbulk    time
+  0 -1.21685587e+04 +0.00000000e+00 9.18e+02 7.50e+01 1.00e+00 9.94e+02 0.990 1.000 0.000     1     0     0 1.0e+00      0.0
+  1 -1.86224814e+02 -1.83796633e+03 9.15e+00 0.00e+00 8.16e-01 9.97e+00 0.998 1.000 0.000     2     1     0 1.7e+00      0.0
+  2 -1.98947983e+00 -1.80802346e+03 1.72e-02 1.09e-14 9.97e-01 9.85e-02 1.000 0.960 0.003     2     1     0 1.8e+00      0.0
+  3 -1.77174554e+00 -1.39834093e+02 2.75e-04 7.48e-15 9.68e-01 6.14e-03 1.000 0.931 0.376     4     3     0 1.4e+01      0.1
+  4 -1.80594997e+01 -7.47998656e+01 2.42e-05 7.05e-16 6.05e-01 2.52e-03 1.000 0.839 0.135    13    12   594 2.3e+02      0.1
+  5 -3.38518247e+01 -4.68712222e+01 1.49e-06 3.65e-16 1.59e-01 5.79e-04 0.789 0.828 0.057    34    32   534 2.7e+03      0.2
+  6 -3.98945476e+01 -4.30479840e+01 3.29e-07 1.30e-16 3.76e-02 1.40e-04 0.795 0.855 0.041    94    84   585 1.0e+05      0.3
+  7 -4.15946200e+01 -4.22913517e+01 7.19e-08 1.26e-16 8.21e-03 3.10e-05 0.835 0.892 0.017   270   252   588 3.5e+06      0.7
+  8 -4.20638034e+01 -4.21813889e+01 1.28e-08 1.29e-16 1.38e-03 5.23e-06 0.864 0.912 0.019  1176  1076   150 8.9e+08      1.5
+  9 -4.21513091e+01 -4.21685784e+01 1.92e-09 1.39e-16 2.02e-04 7.68e-07 0.870 0.931 0.023  3000  3000   150 5.7e+10      3.7
+ 10 -4.21646782e+01 -4.21671657e+01 3.18e-08 1.23e-16 2.92e-05 1.11e-07 0.853 0.929 0.012  3000  3000   150 3.4e+12      5.5
+ 11 -4.22399550e+01 -4.21670031e+01 1.61e-04 1.42e-16 8.54e-04 1.69e-08 0.860 0.945 0.007  3000  1671   150 1.4e+14      6.9
+ 12 -4.21826666e+01 -4.21669841e+01 3.27e-05 1.33e-16 1.84e-04 2.41e-09 0.809 0.996 0.017  3000  3000   150 1.2e+16      8.8
+ 13 -4.21959782e+01 -4.21669819e+01 5.80e-05 1.34e-16 3.40e-04 4.74e-10 0.836 1.000 0.008  3000  3000   150 5.6e+17     10.6
+ 14 -4.18518074e+01 -4.21669816e+01 6.11e-04 1.36e-16 3.71e-03 7.84e-11 0.746 1.000 0.028  3000  3000   150 2.3e+19     12.4
+matrix-free IPM: no progress in 5 iterations with the CG budget exhausted (best 2.9e-05 at iteration 10): stopping
+matrix-free IPM: returning iteration 10 (2.9e-05) rather than the last (9.8e-03)
+matrix-free IPM: 15 iterations, 37728 CG steps (1257.6 per solve), 37772 products M v (10.6s), preconditioner 1.5s (setup 0.1s), NT 0.0s, total 12.4s
+status: NUMERICAL DIFFICULTIES (max rel error 2.9e-05, within 100x the 1e-06 reduced-accuracy level)   iterations: 15
+  likely cause: not identified
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): 4.2164678198e+01
+  primal obj <C,X> = -4.2164678198e+01   dual obj b'y = -4.2167165650e+01
+  DIMACS errors: 7.0e-08 0.0e+00 0.0e+00 0.0e+00 2.9e-05 2.9e-05
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 2.92e-05 pinf 3.18e-08 dinf 1.23e-16 compl 2.92e-05)
+direction: NT
+(solver setup 0.000s)
+time: total 12.456s (read 0.005, presolve+analysis 0.006) | schur 10.579  chol/solve 1.529  dense 0.047  step 0.000  postsolve 0.001  setup 0.000  other 0.295
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   1,106 equality constraints, 1 semidefinite block (largest of order 150)
+  Preprocessing:     none applied
+  Solve:             first-order method (ADMM, then semismooth Newton steps), 15 iterations
+  Time:              12.46 s (presolve 0.01, solve and re-solves 12.45; reading the file 0.00 s more)
+  Number of threads: 8 (forced by user)
+  Status:            NUMERICAL DIFFICULTIES (DIMACS error 2.9e-05)
+  Objective:         primal <C,X> = -4.2164678198e+01, dual b'y = -4.2167165650e+01
+  DIMACS errors:     pinf 7.0e-08, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 0.0e+00, gap 2.9e-05, compl 2.9e-05
+Solved to DIMACS error 2.9e-05
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY profile: mfipm_solve                     1 calls     12.434 s
+cuSKY profile: facial_reduction                2 calls      0.001 s
+cuSKY profile: postsolve                       1 calls      0.001 s
+cuSKY profile: ps_lammin_tol                   2 calls      0.000 s
+cuSKY profile: remove_dependent_rows           2 calls      0.000 s
+cuSKY profile: lifted_faces                    2 calls      0.000 s
+cuSKY profile: clique_faces                    2 calls      0.000 s

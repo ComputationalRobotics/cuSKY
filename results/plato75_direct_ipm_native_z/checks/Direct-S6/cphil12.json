@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/cphil12.dat-s",
+ "problem_sha256": "aa2d3eed78dae46d9e22a77106848aee784887201ed35aa9423d2c4e72d02e6e",
+ "problem_summary": {
+  "m": 12376,
+  "psd_blocks": 1,
+  "psd_max": 364,
+  "psd_sum": 364,
+  "psd_sizes": "364",
+  "lp_size": 0,
+  "nnz_C": 0,
+  "nnz_A": 66430,
+  "duplicates_coalesced": 0,
+  "b_max": 2.166666666666667,
+  "b_1": 193.75127986833465,
+  "C_max": 0.0,
+  "C_1": 0.0
+ },
+ "seconds_read": 0.07012414932250977,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S6/verify/cphil12",
+ "valid": true,
+ "CX": 0.0,
+ "by": -1.1007292000141818e-08,
+ "dimacs": [
+  1.65382017762821e-07,
+  0.0,
+  0.0,
+  4.305733435810137e-09,
+  1.1007291878981342e-08,
+  1.100730973078399e-08
+ ],
+ "max_abs_dimacs": 1.65382017762821e-07,
+ "dimacs_brisk_norm": [
+  2.6891208277022053e-09,
+  0.0,
+  0.0,
+  4.305733435810137e-09,
+  1.1007291878981342e-08,
+  1.100730973078399e-08
+ ],
+ "max_abs_dimacs_brisk_norm": 1.100730973078399e-08,
+ "lmin_X": 0.03492824642551294,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 2.7884941467063793e-13,
+ "lmax_abs_X": 3.4500717582504556,
+ "lmin_Z": -4.305733435810137e-09,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 1.0006989640841404e-20,
+ "lmax_abs_Z": 1.2381174400437847e-07,
+ "XZ": 1.1007309851944661e-08,
+ "XZ_abs_sum": 1.6312013082291134e-07,
+ "rp_norm2": 5.237097229155999e-07,
+ "AX_rounding_scale": 4.810966500993253e-16,
+ "trace_X": 114.30641913841438,
+ "y_norm2": 2.1506267715946535e-07,
+ "norms": {
+  "b_max": 2.166666666666667,
+  "b_1": 193.75127986833465,
+  "C_max": 0.0,
+  "C_1": 0.0
+ },
+ "seconds_check": 0.02658534049987793,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.65382017762821e-07,
+   0.0,
+   9.157844137131006e-08,
+   0.0,
+   1.1007291878981342e-08,
+   5.596797813442022e-07
+  ],
+  "max_abs_dimacs": 5.596797813442022e-07,
+  "dimacs_brisk_norm": [
+   2.6891208277022053e-09,
+   0.0,
+   9.157844137131006e-08,
+   0.0,
+   1.1007291878981342e-08,
+   5.596797813442022e-07
+  ],
+  "max_abs_dimacs_brisk_norm": 5.596797813442022e-07,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   9.157844137131006e-08,
+   -4.305733435810137e-09,
+   0.0,
+   5.486724716134182e-07
+  ],
+  "lmin_Z": 4.942811371984325e-10,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 1.0394947152418741e-20,
+  "lmax_abs_Z": 1.2861175857738748e-07,
+  "err4_rounding_bound": 1.0394947152418741e-20,
+  "XZ": 5.596797875047609e-07,
+  "XZ_abs_sum": 6.223475006972226e-07,
+  "Rd_fro": 9.157844137131006e-08,
+  "Rd_fro_blocks": [
+   9.157844137131006e-08
+  ],
+  "Rd_max_abs": 4.800014573009174e-09,
+  "Zn_fro": 2.5171363033303817e-07,
+  "Zr_fro": 2.207483495277332e-07,
+  "Rd_rel_to_Zr_fro": 0.4148544782655547,
+  "Rd_over_1_plus_Cmax": 9.157844137131006e-08,
+  "Rd_over_1_plus_C1": 9.157844137131006e-08,
+  "C_fro": 0.0,
+  "Rd_over_1_plus_Cfro": 9.157844137131006e-08,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S6/verify/cphil12.Zn",
+   "file_lines": 1156,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 5,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); sign-symmetry reduction: the class blocks embedded, zero between classes (sign_unmap's map of X)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 364,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S6/verify/cphil12.Zn"
+ },
+ "seconds_total": 0.15264582633972168
+}

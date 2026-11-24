@@ -1,0 +1,364 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/Bex2_1_5.dat-s",
+ "problem_sha256": "a4b4c436a4e1f2a4680852b35c9cc757edf84136c54f277a56e9896bc66fae5b",
+ "problem_summary": {
+  "m": 3002,
+  "psd_blocks": 32,
+  "psd_max": 66,
+  "psd_sum": 2112,
+  "psd_sizes": "32x66",
+  "lp_size": 5984,
+  "nnz_C": 3014,
+  "nnz_A": 322135,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 4.277777777777779,
+  "C_max": 1.0,
+  "C_1": 3011.9285714285716
+ },
+ "seconds_read": 0.31346654891967773,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/Bex2_1_5",
+ "valid": true,
+ "CX": 2.9779403947310716,
+ "by": 2.977940326241935,
+ "dimacs": [
+  6.512760324179466e-12,
+  2.241632225670276e-11,
+  0.0,
+  5.678402014319435e-10,
+  9.84622067739021e-09,
+  9.846911151531155e-09
+ ],
+ "max_abs_dimacs": 9.846911151531155e-09,
+ "dimacs_brisk_norm": [
+  2.46799338600485e-12,
+  8.494606328855781e-12,
+  0.0,
+  3.769357208244095e-13,
+  9.84622067739021e-09,
+  9.846911151531155e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 9.846911151531155e-09,
+ "lmin_X": -4.483264451340552e-11,
+ "lmin_X_block": 12,
+ "eig_rounding_X": 7.77945236665602e-16,
+ "lmax_abs_X": 0.6016970331966427,
+ "lmin_Z": -1.135680402863887e-09,
+ "lmin_Z_block": 28,
+ "eig_rounding_Z": 7.827703755652585e-23,
+ "lmax_abs_Z": 243.57325985414732,
+ "XZ": 6.849393944006966e-08,
+ "XZ_abs_sum": 34.01939059316247,
+ "rp_norm2": 1.3025520648358932e-11,
+ "AX_rounding_scale": 6.923535779462273e-16,
+ "trace_X": 31.9228621117346,
+ "y_norm2": 28.5946171980523,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 4.277777777777779,
+  "C_max": 1.0,
+  "C_1": 3011.9285714285716
+ },
+ "seconds_check": 0.08731842041015625,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   6.512760324179466e-12,
+   2.241632225670276e-11,
+   5.2265218259190204e-08,
+   0.0,
+   9.84622067739021e-09,
+   1.5178507436338102e-08
+  ],
+  "max_abs_dimacs": 5.2265218259190204e-08,
+  "dimacs_brisk_norm": [
+   2.46799338600485e-12,
+   8.494606328855781e-12,
+   3.4693964373943855e-11,
+   0.0,
+   9.84622067739021e-09,
+   1.5178507436338102e-08
+  ],
+  "max_abs_dimacs_brisk_norm": 1.5178507436338102e-08,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   5.2265218259190204e-08,
+   -5.678402014319435e-10,
+   0.0,
+   5.331596284806947e-09
+  ],
+  "lmin_Z": 2.6055568023968142e-11,
+  "lmin_Z_block": 28,
+  "eig_rounding_Z": 9.530221775439078e-23,
+  "lmax_abs_Z": 243.5732598553091,
+  "err4_rounding_bound": 4.765110887719539e-23,
+  "XZ": 1.0557988724956961e-07,
+  "XZ_abs_sum": 34.019390628225075,
+  "Rd_fro": 1.0453043651838041e-07,
+  "Rd_fro_blocks": [
+   9.4379906099044e-09,
+   9.437991154575753e-09,
+   9.437990692617251e-09,
+   9.437990419594355e-09,
+   9.4379909852602e-09,
+   9.437990789816934e-09,
+   9.43799107874131e-09,
+   9.437990705524874e-09,
+   9.437991381430747e-09,
+   9.437990975741516e-09,
+   9.437990859561804e-09,
+   9.437991373828108e-09,
+   9.437990979096536e-09,
+   9.437990972461657e-09,
+   9.437991183217237e-09,
+   9.437991038906899e-09,
+   9.437990645684886e-09,
+   9.437991252660254e-09,
+   9.437991006822247e-09,
+   9.437990831516038e-09,
+   9.437990791752338e-09,
+   9.437991068660094e-09,
+   9.437990996860246e-09,
+   9.437990673879698e-09,
+   9.437991082180925e-09,
+   9.437990755534142e-09,
+   9.437990965331956e-09,
+   9.437990992917892e-09,
+   9.437990888505533e-09,
+   9.437990844202013e-09,
+   9.437990986072049e-09,
+   9.437990890965333e-09,
+   8.9867628360507e-08
+  ],
+  "Rd_max_abs": 1.1617391493246032e-09,
+  "Zn_fro": 311.07925607116323,
+  "Zr_fro": 311.0792560565174,
+  "Rd_rel_to_Zr_fro": 3.360250948375328e-10,
+  "Rd_over_1_plus_Cmax": 5.2265218259190204e-08,
+  "Rd_over_1_plus_C1": 3.4693964373943855e-11,
+  "C_fro": 54.87349396690587,
+  "Rd_over_1_plus_Cfro": 1.870841236101939e-09,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/Bex2_1_5.Zn",
+   "file_lines": 76736,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 14,
+    "x": "X of that point after BRISK's polish (y unchanged)",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 3,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 4,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 5,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 6,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 7,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 8,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 9,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 10,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 11,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 12,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 13,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 14,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 15,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 16,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 17,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 18,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 19,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 20,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 21,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 22,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 23,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 24,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 25,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 26,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 27,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 28,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 29,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 30,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 31,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 32,
+     "n": 66,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 33,
+     "n": 5984,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/Bex2_1_5.Zn"
+ },
+ "seconds_total": 0.6197519302368164
+}

@@ -1,0 +1,2 @@
+dimacs_check: native Z: INVALID (native-Z unavailable: facial reduction changed block 1: the native Z is determined only on the face (off the face it depends on the rebuilt duals))
+dimacs_check: max |DIMACS| 2.80e-05: 1.20e-10 2.73e-15 0.00e+00 0.00e+00 2.80e-05 2.80e-05 | BRISK-normalized max 2.80e-05 | <C,X> -5.8526558587e+05 b'y -5.8529836313e+05

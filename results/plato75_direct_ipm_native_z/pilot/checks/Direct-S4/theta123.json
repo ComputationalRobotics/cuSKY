@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/theta123.dat-s",
+ "problem_sha256": "749c531edfb60d19cf26e40faf880e2540705521da6820be8d6107de7e651497",
+ "problem_summary": {
+  "m": 90020,
+  "psd_blocks": 1,
+  "psd_max": 600,
+  "psd_sum": 600,
+  "psd_sizes": "600",
+  "lp_size": 0,
+  "nnz_C": 180300,
+  "nnz_A": 90619,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 360000.0
+ },
+ "seconds_read": 0.21689939498901367,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions_pilot/Direct-S4/verify/theta123",
+ "valid": true,
+ "CX": -24.668377612513112,
+ "by": -24.668377788912352,
+ "dimacs": [
+  3.8857805861880533e-16,
+  0.0,
+  0.0,
+  0.00025471277620655816,
+  3.5043824079854e-09,
+  3.504376837902789e-09
+ ],
+ "max_abs_dimacs": 0.00025471277620655816,
+ "dimacs_brisk_norm": [
+  3.8857805861880533e-16,
+  0.0,
+  0.0,
+  1.4150670481835226e-09,
+  3.5043824079854e-09,
+  3.504376837902789e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 3.5043824079854e-09,
+ "lmin_X": 4.343046782073649e-09,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 5.758197661965212e-15,
+ "lmax_abs_X": 0.043221028074586984,
+ "lmin_Z": -0.0005094255524131163,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 1.512096046682562e-11,
+ "lmax_abs_Z": 113.49791987313311,
+ "XZ": 1.763989597239335e-07,
+ "XZ_abs_sum": 48.06905958929393,
+ "rp_norm2": 7.771561172376107e-16,
+ "AX_rounding_scale": 5.640084355192122e-15,
+ "trace_X": 0.9999999999999998,
+ "y_norm2": 687.0779314808095,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 360000.0
+ },
+ "seconds_check": 0.07439160346984863,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.8857805861880533e-16,
+   0.0,
+   0.007014601073016236,
+   0.0,
+   3.5043824079854e-09,
+   1.1381666808971827e-05
+  ],
+  "max_abs_dimacs": 0.007014601073016236,
+  "dimacs_brisk_norm": [
+   3.8857805861880533e-16,
+   0.0,
+   3.896989771148544e-08,
+   0.0,
+   3.5043824079854e-09,
+   1.1381666808971827e-05
+  ],
+  "max_abs_dimacs_brisk_norm": 1.1381666808971827e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   0.007014601073016236,
+   -0.00025471277620655816,
+   0.0,
+   1.1378162432133924e-05
+  ],
+  "lmin_Z": 6.331422685836025e-05,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 1.512103677109242e-11,
+  "lmax_abs_Z": 113.49849261291233,
+  "err4_rounding_bound": 7.56051838554621e-12,
+  "XZ": 0.0005729161782237376,
+  "XZ_abs_sum": 48.0696323290732,
+  "Rd_fro": 0.014029202146032472,
+  "Rd_fro_blocks": [
+   0.014029202146032472
+  ],
+  "Rd_max_abs": 0.0005727397792689715,
+  "Zn_fro": 973.3377430575814,
+  "Zr_fro": 973.3293866301599,
+  "Rd_rel_to_Zr_fro": 1.4413622293480806e-05,
+  "Rd_over_1_plus_Cmax": 0.007014601073016236,
+  "Rd_over_1_plus_C1": 3.896989771148544e-08,
+  "C_fro": 600.0,
+  "Rd_over_1_plus_Cfro": 2.334309841269962e-05,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions_pilot/Direct-S4/verify/theta123.Zn",
+   "file_lines": 180300,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 5,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 600,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions_pilot/Direct-S4/verify/theta123.Zn"
+ },
+ "seconds_total": 0.647005558013916
+}

@@ -1,0 +1,2 @@
+dimacs_check: native Z: INVALID (native-Z unavailable: the moment-form chordal conversion: its map of the native Z is not implemented)
+dimacs_check: max |DIMACS| 1.73e-11: 0.00e+00 0.00e+00 0.00e+00 3.45e-13 1.73e-11 1.73e-11 | BRISK-normalized max 1.73e-11 | <C,X> 7.9395212627e-11 b'y 6.2098548526e-11

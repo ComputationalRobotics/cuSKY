@@ -1,0 +1,11 @@
+{
+ "format": "cusky-native-z/1",
+ "native_z_available": true,
+ "reason": "",
+ "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61879898/early_G48mc.Zn",
+ "file_lines": 4501500,
+ "source": {"point": "the final iterate", "iteration": 4, "x": "X of the point in hand", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average",
+ "status": "ITERATION LIMIT",
+ "blocks": [{"block": 1, "n": 3000, "type": "sdp", "native": true}]
+}

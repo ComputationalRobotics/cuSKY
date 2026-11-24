@@ -1,0 +1,23 @@
+{
+ "format": "cusky-native-z/3",
+ "native_z_available": true,
+ "z_kind": "psd_lifted (derived from the IPM's reduced Z; not uniquely determined off the face)",
+ "reason": "",
+ "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/early_fr2.Zn",
+ "file_lines": 10,
+ "source": {"point": "the final iterate", "iteration": 4, "x": "X of the point in hand", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "facial reduction: PSD-preserving lift Z_o = M Z~ M', M = T (T'T)^{-1} (T the cumulative basis, X_o = T X~ T'; T' Z_o T = Z~, <X_o, Z_o> = <X~, Z~>), LP z_o = T (T'T)^{-1} z~, a removed block 0",
+ "status": "OPTIMAL",
+ "x_native": true, "x_polished": false, "x_z_same_iterate": true,
+ "complementarity": {"captured_point_reduced": 6.5694971684848724e-09, "returned_x_reduced": 6.5694971684848724e-09, "note": "<X, Z> on the solved problem P: the captured point's own X, and the returned X; the lift and the exact maps keep <X, Z>"},
+ "lift": "block 1: 3 -> 5, factor (Z~ = L L', Z_o = F F', F = T (T'T)^{-1} L), max|T'T - I| 1.0e+00", "t_lift_s": 0.003224,
+ "t_lift_check_s": 0.000007, "lift_identity_residual": 3.711e-16, "orientation_residual": 0.000e+00,
+ "lift_counts": {"identity": 0, "factor": 1, "congruence": 0, "lp_selection": 0, "removed": 0},
+ "lift_blocks": [{"block": 1, "type": "sdp", "n_orig": 5, "n_cur": 3, "cur_block": 1, "method": "factor", "max_abs_TtT_minus_I": 1.000e+00, "lift_identity_residual": 3.711e-16, "orientation_residual": 0.000e+00}], "lift_blocks_truncated": false,
+ "basis": {"written": true, "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/early_fr2.Zn.basis", "lines": 4, "format": "block_o row_orig col_cur value (1-based; the non-identity blocks of the postsolve's problem; X_o = T X~ T')"},
+ "postsolve_problem_is_file": true,
+ "corrections": "none: no eigenvalue clipping, no regularization, no shift (Z~ symmetrized as (Z~ + Z~')/2 and scaled by cs, as BRISK writes X)",
+ "limitations": "facial reduction: the reduced problem determines Z only through T' Z T; the lift is the canonical PSD extension (zero on the orthogonal complement of range(T)); C - A*(y) - Z need not vanish off the face (the duals of the removed constraints are BRISK's rebuilt ones)",
+ "reduced": {"available": true, "z_file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/early_fr2.Zn.reduced", "z_lines": 6, "x_file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/early_fr2.Zn.xcap.reduced", "x_lines": 6, "blocks": [{"block": 1, "n": 3, "type": "sdp"}]},
+ "blocks": [{"block": 1, "n": 5, "type": "sdp", "native": true}]
+}

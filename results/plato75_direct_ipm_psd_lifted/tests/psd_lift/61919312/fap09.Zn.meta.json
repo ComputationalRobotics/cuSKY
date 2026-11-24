@@ -1,0 +1,18 @@
+{
+ "format": "cusky-native-z/3",
+ "native_z_available": true,
+ "z_kind": "native (the IPM's Z, mapped by exact maps)",
+ "reason": "",
+ "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61919312/fap09.Zn",
+ "file_lines": 43275,
+ "source": {"point": "the best iterate", "iteration": 15, "x": "X of the point in hand", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "postsolve stage: not used (dual form: the original Z is built from the solved primal at the dual stage, after BRISK's maps of X, facial reduction's X = T X~ T' included); dual form: the original Z = the solved problem's primal X' of the same point (Z_k = X'_sdpmap(k), LP slots from the nonnegative block, free pairs 0)",
+ "status": "OPTIMAL",
+ "x_native": true, "x_polished": false, "x_z_same_iterate": true,
+ "complementarity": {"captured_point_reduced": 1.5433667490378287e-05, "returned_x_reduced": 1.5433667490378287e-05, "note": "<X, Z> on the solved problem P: the captured point's own X, and the returned X; the lift and the exact maps keep <X, Z>"},
+ "lift": "", "t_lift_s": 0.000000,
+ "postsolve_problem_is_file": false,
+ "corrections": "none: no eigenvalue clipping, no regularization, no shift (Z~ symmetrized as (Z~ + Z~')/2 and scaled by cs, as BRISK writes X)",
+ "reduced": {"available": true, "z_file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61919312/fap09.Zn.reduced", "z_lines": 43276, "x_file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61919312/fap09.Zn.xcap.reduced", "x_lines": 43276, "blocks": [{"block": 1, "n": 174, "type": "sdp"}, {"block": 2, "n": 28050, "type": "lp"}, {"block": 3, "n": 1, "type": "lp"}]},
+ "blocks": [{"block": 1, "n": 174, "type": "sdp", "native": true}, {"block": 2, "n": 28050, "type": "lp", "native": true}]
+}

@@ -1,0 +1,147 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/sensor_1000.dat-s",
+ "problem_sha256": "c4fc76c73eda4f8d5dc9658ce958f78b18f61b1ee2719aae803d9d32bb9d10d1",
+ "problem_summary": {
+  "m": 5549,
+  "psd_blocks": 1,
+  "psd_max": 982,
+  "psd_sum": 982,
+  "psd_sizes": "982",
+  "lp_size": 5546,
+  "nnz_C": 5546,
+  "nnz_A": 23482,
+  "duplicates_coalesced": 0,
+  "b_max": 2.0,
+  "b_1": 31.221398940175398,
+  "C_max": 1.0,
+  "C_1": 5546.0
+ },
+ "seconds_read": 0.0316920280456543,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/sensor_1000",
+ "valid": true,
+ "CX": 2.335578919329359,
+ "by": 2.3355789022237206,
+ "dimacs": [
+  1.5626992381364658e-10,
+  0.0,
+  0.0,
+  4.4112051587962446e-11,
+  3.016251491748557e-09,
+  3.924507813349218e-09
+ ],
+ "max_abs_dimacs": 3.924507813349218e-09,
+ "dimacs_brisk_norm": [
+  1.4549640514099533e-11,
+  0.0,
+  0.0,
+  1.5904832012966448e-14,
+  3.016251491748557e-09,
+  3.924507813349218e-09
+ ],
+ "max_abs_dimacs_brisk_norm": 3.924507813349218e-09,
+ "lmin_X": 2.0420056885511593e-13,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 1.7095682565820868e-11,
+ "lmax_abs_X": 78.4033702984472,
+ "lmin_Z": -8.822410317592489e-11,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 6.276168188082016e-12,
+ "lmax_abs_Z": 28.783450828065916,
+ "XZ": 2.225650318142159e-08,
+ "XZ_abs_sum": 1904.1005503498063,
+ "rp_norm2": 4.688097714409397e-10,
+ "AX_rounding_scale": 5.18602698413719e-16,
+ "trace_X": 153.8020697453537,
+ "y_norm2": 65.76507601492744,
+ "norms": {
+  "b_max": 2.0,
+  "b_1": 31.221398940175398,
+  "C_max": 1.0,
+  "C_1": 5546.0
+ },
+ "seconds_check": 0.19249773025512695,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   1.5626992381364658e-10,
+   0.0,
+   3.56963018350509e-09,
+   0.0,
+   3.016251491748557e-09,
+   6.320877353472226e-09
+  ],
+  "max_abs_dimacs": 6.320877353472226e-09,
+  "dimacs_brisk_norm": [
+   1.4549640514099533e-11,
+   0.0,
+   1.2870489214007896e-12,
+   0.0,
+   3.016251491748557e-09,
+   6.320877353472226e-09
+  ],
+  "max_abs_dimacs_brisk_norm": 6.320877353472226e-09,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   3.56963018350509e-09,
+   -4.4112051587962446e-11,
+   0.0,
+   2.3963695401230076e-09
+  ],
+  "lmin_Z": 1.37025712769952e-13,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 6.276168188101285e-12,
+  "lmax_abs_Z": 28.783450828154287,
+  "err4_rounding_bound": 3.1380840940506426e-12,
+  "XZ": 3.584669304222174e-08,
+  "XZ_abs_sum": 1904.1005503633962,
+  "Rd_fro": 7.13926036701018e-09,
+  "Rd_fro_blocks": [
+   2.7689656603743777e-09,
+   6.580415470137871e-09
+  ],
+  "Rd_max_abs": 8.836575915438516e-11,
+  "Zn_fro": 178.70375958251768,
+  "Zr_fro": 178.70375957888163,
+  "Rd_rel_to_Zr_fro": 3.995025277494981e-11,
+  "Rd_over_1_plus_Cmax": 3.56963018350509e-09,
+  "Rd_over_1_plus_C1": 1.2870489214007896e-12,
+  "C_fro": 74.47147104764348,
+  "Rd_over_1_plus_Cfro": 9.459548446463064e-11,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/sensor_1000.Zn",
+   "file_lines": 12396,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 20,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 982,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 5546,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S8/verify/sensor_1000.Zn"
+ },
+ "seconds_total": 0.7614231109619141
+}

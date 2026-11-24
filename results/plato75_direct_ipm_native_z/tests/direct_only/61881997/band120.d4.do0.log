@@ -1,0 +1,49 @@
+BRISK 1.6.5
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search skipped (expected solve 0.04 s)
+   algebra symmetry: none (1 block(s) checked, 1 by the fast test, 0.00s)
+   (cost estimate 0.000s)
+chordal (moment form): support cliques <= 0: 1 block(s), 119 cliques (max 2), m = 239, estimated cost 1.43e+05 per iteration (Schur factor 1.5e+03 flops; unconverted 7.78e+06)
+chordal (moment form): block 1 (n = 120) -> 119 cliques
+chordal (moment form): 1 block(s), max clique 2, 239 moment rows, 120 free pairs
+chordal decomposition: 1 block(s) split into cliques, m = 239
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/band120.dat-s: m = 239, 119 SDP blocks (max n = 2), 240 LP variables, read 0.00s
+Schur routes: 357 sparse-sparse, 0 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+   the semidefinite blocks are second-order cones (119 of order 2, 0 with arrow data): solved by the SOCP solver (-conesolver 0: by the semidefinite solver)
+   SOCP solver: OPTIMAL, 4 iterations, 0.00 s (its errors: pinf 7.1e-14 dinf 2.6e-12 gap 2.0e-09)
+status: OPTIMAL   iterations: 4
+optimal value (SDPA/SDPLIB convention, max <F0,Y>): -1.4090030531e-09
+  primal obj <C,X> = 1.4090030531e-09   dual obj b'y = -5.5416282674e-10
+  DIMACS errors: 1.0e-17 0.0e+00 0.0e+00 0.0e+00 2.0e-09 2.0e-09
+  (errors of the original problem, Z = C - A'y; presolved problem: gap 1.96e-09 pinf 7.10e-14 dinf 2.59e-12 compl 1.95e-09)
+direction: NT
+(solver setup 0.000s)
+time: total 0.005s (read 0.003, presolve+analysis 0.001) | schur 0.000  chol/solve 0.000  dense 0.000  step 0.000  postsolve 0.000  setup 0.000  other 0.004
+------------------------------------------------------------------------------------------
+Summary
+  Problem as read:   120 equality constraints, 1 semidefinite block (largest of order 120)
+  Preprocessing:     moment-form conversion of the Schur complement
+                     chordal decomposition: 1 block split into cliques
+  Solve:             the SOCP solver (each semidefinite block is equivalent to a second-order cone), 4 iterations
+                     presolve: 120 pairs of linear variables (a, -a) treated as free variables
+                     presolve: 120 free variables eliminated by substitution (rows 239 -> 119)
+  Time:              0.01 s (presolve 0.00, solve and re-solves 0.00; reading the file 0.00 s more)
+  Status:            OPTIMAL
+  Objective:         primal <C,X> = 1.4090030531e-09, dual b'y = -5.5416282674e-10
+  DIMACS errors:     pinf 1.0e-17, X>=0 0.0e+00, dinf 0.0e+00, Z>=0 0.0e+00, gap 2.0e-09, compl 2.0e-09
+Solved to DIMACS error 2.0e-09
+For higher accuracy:
+  -acc high   tolerance 1e-10
+  -prec dd    the high-precision solver, about 31 digits (qd: about 63; a number: that many digits)
+For a guaranteed bound on the optimal value:
+  -bound d   a lower bound (-bound p: an upper bound)
+cuSKY profile: brisk_solve                     1 calls      0.004 s
+cuSKY profile: postsolve                       1 calls      0.000 s
+cuSKY profile: schol_factor                    7 calls      0.000 s
+cuSKY profile: ps_lammin_tol                 357 calls      0.000 s
+cuSKY profile: remove_dependent_rows           1 calls      0.000 s
+cuSKY profile: facial_reduction                1 calls      0.000 s
+cuSKY profile: lifted_faces                    1 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

@@ -1,0 +1,4 @@
+config Direct-S4 solver cusky tolerance [1e-4 (-tol 1e-4), direct-only] instance neu2 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu2.dat-s
+node holygpu8a12103.rc.fas.harvard.edu job 61931175 gpu GPU-0c6ea7b2-63ac-0972-3d86-66a50b208176 cores 60,61,62,63,64,65,66,67,68,69,70,71
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 60,61,62,63,64,65,66,67,68,69,70,71 /n/home00/yukuanwei/cuSKY/bin/cusky-d7 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/neu2.dat-s -threads 12 -v -timelimit 3600 -mixed 0 -tol 1e-4 
+start 1795040253.661969544 end 1795040253.958936858 wall 0.297 exit 0 loadavg_before 5.04 loadavg_after 5.04 gpumem_base_mib 0 gpumem_peak_mib 0 leftover_killed 0

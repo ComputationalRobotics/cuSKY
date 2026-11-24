@@ -1,0 +1,17 @@
+BRISK 1.6.5
+cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)
+presolve: sign symmetry: 1 generator(s), reduction not applied: too small a gain (1.00 < 1.5)
+   symmetry search: no automorphism group can give a gain of 1.5 (the values of the constraints and of the indices): no search
+   algebra symmetry: none (1 block(s) checked, 0 by the fast test, 0.00s)
+chordal (moment form): no clique decomposition of block 1 (n = 150; clique limit 160)
+chordal (moment form): not in moment form (0 block(s) decomposed; a block above 64 without a decomposition)
+BRISK 1.6.5 interior-point SDP solver
+cuSKY 0.1: the dense Schur complement on the GPU (factor, solves, products; CUSKY_GPU=1, CUSKY_GPU_MINM=1000)
+problem /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/theta3.dat-s: m = 1106, 1 SDP blocks (max n = 150), 0 LP variables, read 0.00s
+Schur routes: 1105 sparse-sparse, 1 row-product, 0 pattern row-product, 0 dense-BLAS3; 0 low-rank block(s), total rank 0
+cuSKY direct-only: STOP: the dense Schur complement (m = 1106, 0.0 GB) exceeds half the memory limit (0.0 GB) and neither the sparse nor the envelope factorization takes it; BRISK would restart with the first-order engine. No other optimization engine may run (CUSKY_DIRECT_ONLY=1): a direct-only failure.
+status: DIRECT-ONLY FAILURE (the dense Schur complement (m = 1106, 0.0 GB) exceeds half the memory limit (0.0 GB) and neither the sparse nor the envelope factorization takes it; BRISK would restart with the first-order engine)
+cuSKY profile: facial_reduction                1 calls      0.000 s
+cuSKY profile: remove_dependent_rows           1 calls      0.000 s
+cuSKY profile: lifted_faces                    1 calls      0.000 s
+cuSKY profile: clique_faces                    1 calls      0.000 s

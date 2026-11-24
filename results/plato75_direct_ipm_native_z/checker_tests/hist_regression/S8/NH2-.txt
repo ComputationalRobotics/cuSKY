@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/n/home00/yukuanwei/cuSKY/tools/dimacs_check.py", line 584, in <module>
+    main()
+  File "/n/home00/yukuanwei/cuSKY/tools/dimacs_check.py", line 523, in main
+    P = read_problem(a.problem); t_read = time.time() - t0
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/n/home00/yukuanwei/cuSKY/tools/dimacs_check.py", line 263, in read_problem
+    return read_sedumi(path) if path.endswith(".mat") else read_sdpa(path)
+                                                           ^^^^^^^^^^^^^^^
+  File "/n/home00/yukuanwei/cuSKY/tools/dimacs_check.py", line 156, in read_sdpa
+    data = open(path, "rb").read()
+           ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''

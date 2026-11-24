@@ -1,0 +1,11 @@
+{
+ "format": "cusky-native-z/1",
+ "native_z_available": true,
+ "reason": "",
+ "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/torusg3-15.Zn",
+ "file_lines": 13500,
+ "source": {"point": "the restoration candidate", "iteration": 14, "x": "X of the point in hand", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "postsolve stage: identity (no facial reduction, no chordal conversion)",
+ "status": "OPTIMAL",
+ "blocks": [{"block": 1, "n": 3375, "type": "sdp", "native": true}]
+}

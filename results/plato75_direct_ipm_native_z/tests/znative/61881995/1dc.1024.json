@@ -1,0 +1,140 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/1dc.1024.dat-s",
+ "problem_sha256": null,
+ "problem_summary": {
+  "m": 24064,
+  "psd_blocks": 1,
+  "psd_max": 1024,
+  "psd_sum": 1024,
+  "psd_sizes": "1024",
+  "lp_size": 0,
+  "nnz_C": 524800,
+  "nnz_A": 25087,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 1048576.0
+ },
+ "seconds_read": 0.30364489555358887,
+ "solver_format": "brisk",
+ "solution": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/1dc.1024",
+ "valid": true,
+ "CX": -95.98465859315752,
+ "by": -95.98465859333926,
+ "dimacs": [
+  3.446115549573149e-14,
+  0.0,
+  0.0,
+  6.551166356634791e-08,
+  9.418213403173924e-13,
+  1.006133559095382e-12
+ ],
+ "max_abs_dimacs": 6.551166356634791e-08,
+ "dimacs_brisk_norm": [
+  3.446115549573149e-14,
+  0.0,
+  0.0,
+  1.2495346277163797e-13,
+  9.418213403173924e-13,
+  1.006133559095382e-12
+ ],
+ "max_abs_dimacs_brisk_norm": 1.006133559095382e-12,
+ "lmin_X": 9.275688140170071e-14,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 4.635394413835281e-14,
+ "lmax_abs_X": 0.20386680229359228,
+ "lmin_Z": -1.3102332713269583e-07,
+ "lmin_Z_block": 1,
+ "eig_rounding_Z": 2.400649448046707e-10,
+ "lmax_abs_Z": 1055.8167929365563,
+ "XZ": 1.9415290589705567e-10,
+ "XZ_abs_sum": 205.12662284295982,
+ "rp_norm2": 6.892231099146298e-14,
+ "AX_rounding_scale": 2.4678473542395997e-14,
+ "trace_X": 1.0000000000000704,
+ "y_norm2": 3625.4131037243756,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1.0,
+  "C_max": 1.0,
+  "C_1": 1048576.0
+ },
+ "seconds_check": 0.3415091037750244,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   3.446115549573149e-14,
+   0.0,
+   2.105891391048143e-06,
+   0.0,
+   9.418213403173924e-13,
+   6.830743173451332e-10
+  ],
+  "max_abs_dimacs": 2.105891391048143e-06,
+  "dimacs_brisk_norm": [
+   3.446115549573149e-14,
+   0.0,
+   4.016665234976817e-12,
+   0.0,
+   9.418213403173924e-13,
+   6.830743173451332e-10
+  ],
+  "max_abs_dimacs_brisk_norm": 6.830743173451332e-10,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   2.105891391048143e-06,
+   -6.551166356634791e-08,
+   0.0,
+   6.820681837860379e-10
+  ],
+  "lmin_Z": 5.94939376172978e-10,
+  "lmin_Z_block": 1,
+  "eig_rounding_Z": 2.4006494483459707e-10,
+  "lmax_abs_Z": 1055.8167930681739,
+  "err4_rounding_bound": 1.2003247241729853e-10,
+  "XZ": 1.3181238460572277e-07,
+  "XZ_abs_sum": 205.12662297457797,
+  "Rd_fro": 4.211782782096286e-06,
+  "Rd_fro_blocks": [
+   4.211782782096286e-06
+  ],
+  "Rd_max_abs": 1.3161850631604466e-07,
+  "Zn_fro": 5885.739514185774,
+  "Zr_fro": 5885.7395120107285,
+  "Rd_rel_to_Zr_fro": 7.155910949680181e-10,
+  "Rd_over_1_plus_Cmax": 2.105891391048143e-06,
+  "Rd_over_1_plus_C1": 4.016665234976817e-12,
+  "C_fro": 1024.0,
+  "Rd_over_1_plus_Cfro": 4.109056372776864e-09,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/1dc.1024.Zn",
+   "file_lines": 524800,
+   "source": {
+    "point": "the best iterate",
+    "iteration": 13,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 1024,
+     "type": "sdp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_native_z/tests/znative/61881995/1dc.1024.Zn"
+ },
+ "seconds_total": 1.78147554397583
+}

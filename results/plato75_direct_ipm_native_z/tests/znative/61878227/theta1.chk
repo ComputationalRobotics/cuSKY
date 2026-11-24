@@ -1,0 +1,2 @@
+dimacs_check: native Z: INVALID (native-Z unavailable: the native Z could not be mapped to the problem as read (0 blocks against 1))
+dimacs_check: max |DIMACS| 2.15e-09: 4.01e-15 0.00e+00 0.00e+00 2.15e-09 2.18e-13 2.13e-13 | BRISK-normalized max 1.72e-12 | <C,X> -2.2999999997e+01 b'y -2.2999999997e+01

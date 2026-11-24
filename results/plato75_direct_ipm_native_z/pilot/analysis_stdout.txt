@@ -1,0 +1,208 @@
+{
+ "Direct-default": {
+  "n": 7,
+  "audit_ok": 7,
+  "stops": 0,
+  "timeouts": 0,
+  "native_available": 6,
+  "verify_equal": 7,
+  "cpu_fallback": 0,
+  "solved_native_1e-04": 6,
+  "solved_recon_1e-04": 7,
+  "solved_native_sum_1e-04": 6,
+  "solved_native_1e-06": 4,
+  "solved_recon_1e-06": 6,
+  "solved_native_sum_1e-06": 6,
+  "solved_native_1e-08": 0,
+  "solved_recon_1e-08": 1,
+  "solved_native_sum_1e-08": 6,
+  "sgm_native": 44.599794817509746,
+  "sgm_recon": 14.277932432680597,
+  "sgm_hist": 16.200546804266896,
+  "sgm_lor": 4471.4943372964,
+  "flags_native": {
+   "": 6,
+   "a": 0,
+   "f": 1,
+   "t": 0
+  },
+  "flags_lor": {
+   "": 0,
+   "a": 1,
+   "f": 6,
+   "t": 0
+  },
+  "flags_hist": {
+   "": 7,
+   "a": 0,
+   "f": 0,
+   "t": 0
+  },
+  "sgm_n": 7
+ },
+ "Direct-S4": {
+  "n": 7,
+  "audit_ok": 7,
+  "stops": 0,
+  "timeouts": 0,
+  "native_available": 6,
+  "verify_equal": 7,
+  "cpu_fallback": 0,
+  "solved_native_1e-04": 1,
+  "solved_recon_1e-04": 2,
+  "solved_native_sum_1e-04": 6,
+  "solved_native_1e-06": 0,
+  "solved_recon_1e-06": 0,
+  "solved_native_sum_1e-06": 0,
+  "solved_native_1e-08": 0,
+  "solved_recon_1e-08": 0,
+  "solved_native_sum_1e-08": 0,
+  "sgm_native": 4427.883587530696,
+  "sgm_recon": 1803.4597695732186,
+  "sgm_hist": 10800.0,
+  "sgm_lor": 10800.0,
+  "hist_solved": 0,
+  "lor_solved": 0,
+  "sgm_n": 7
+ },
+ "Direct-S6": {
+  "n": 7,
+  "audit_ok": 7,
+  "stops": 0,
+  "timeouts": 0,
+  "native_available": 6,
+  "verify_equal": 7,
+  "cpu_fallback": 0,
+  "solved_native_1e-04": 1,
+  "solved_recon_1e-04": 7,
+  "solved_native_sum_1e-04": 6,
+  "solved_native_1e-06": 0,
+  "solved_recon_1e-06": 1,
+  "solved_native_sum_1e-06": 6,
+  "solved_native_1e-08": 0,
+  "solved_recon_1e-08": 0,
+  "solved_native_sum_1e-08": 0,
+  "sgm_native": 10800.0,
+  "sgm_recon": 4407.339006521395,
+  "sgm_hist": 3988.6336782873736,
+  "sgm_lor": 10800.0,
+  "hist_solved": 1,
+  "lor_solved": 0,
+  "sgm_n": 7
+ },
+ "Direct-S8": {
+  "n": 7,
+  "audit_ok": 7,
+  "stops": 0,
+  "timeouts": 0,
+  "native_available": 6,
+  "verify_equal": 7,
+  "cpu_fallback": 0,
+  "solved_native_1e-04": 6,
+  "solved_recon_1e-04": 7,
+  "solved_native_sum_1e-04": 6,
+  "solved_native_1e-06": 4,
+  "solved_recon_1e-06": 6,
+  "solved_native_sum_1e-06": 6,
+  "solved_native_1e-08": 0,
+  "solved_recon_1e-08": 1,
+  "solved_native_sum_1e-08": 6,
+  "sgm_native": 10800.0,
+  "sgm_recon": 4278.940436730085,
+  "sgm_hist": 3991.0274064589426,
+  "sgm_lor": 10800.0,
+  "hist_solved": 1,
+  "lor_solved": 0,
+  "sgm_n": 7
+ }
+}
+{
+ "Direct-default": {
+  "native_unavailable_reasons": {
+   "facial reduction changed block k": 1
+  },
+  "fail_reasons": {
+   "native Z unavailable": 1,
+   "stopping normalization (sum-normalized errors pass, node3 does not)": 6
+  },
+  "native_over_recon_log10_median": 1.4667600817473474,
+  "native_over_recon_log10_max": 1.561801542167082,
+  "native_err3_dominates": 6,
+  "native_err4_gt_recon_err4": 0,
+  "n_both": 6,
+  "hist_engines": {
+   "Burer-Monteiro": 1,
+   "direct IPM": 4,
+   "matrix-free attempt, then direct IPM": 2
+  },
+  "gpumem_used_mib_max": 63689.0,
+  "rss_gb_max": 63.985204,
+  "wall_total_s": 123.071
+ },
+ "Direct-S4": {
+  "native_unavailable_reasons": {
+   "facial reduction changed block k": 1
+  },
+  "fail_reasons": {
+   "native Z unavailable": 1,
+   "stopping normalization (sum-normalized errors pass, node3 does not)": 5
+  },
+  "native_over_recon_log10_median": 1.459136636284021,
+  "native_over_recon_log10_max": 1.5689601995422404,
+  "native_err3_dominates": 6,
+  "native_err4_gt_recon_err4": 0,
+  "n_both": 6,
+  "hist_engines": {
+   "Burer-Monteiro": 1,
+   "direct IPM": 4,
+   "matrix-free IPM (kept)": 2
+  },
+  "gpumem_used_mib_max": 63689.0,
+  "rss_gb_max": 63.971316,
+  "wall_total_s": 93.295
+ },
+ "Direct-S6": {
+  "native_unavailable_reasons": {
+   "facial reduction changed block k": 1
+  },
+  "fail_reasons": {
+   "native Z unavailable": 1,
+   "stopping normalization (sum-normalized errors pass, node3 does not)": 6
+  },
+  "native_over_recon_log10_median": 1.444442069045414,
+  "native_over_recon_log10_max": 1.5628695725770947,
+  "native_err3_dominates": 6,
+  "native_err4_gt_recon_err4": 0,
+  "n_both": 6,
+  "hist_engines": {
+   "Burer-Monteiro": 1,
+   "direct IPM": 4,
+   "matrix-free attempt, then direct IPM": 2
+  },
+  "gpumem_used_mib_max": 63689.0,
+  "rss_gb_max": 63.964136,
+  "wall_total_s": 117.911
+ },
+ "Direct-S8": {
+  "native_unavailable_reasons": {
+   "facial reduction changed block k": 1
+  },
+  "fail_reasons": {
+   "native Z unavailable": 1,
+   "stopping normalization (sum-normalized errors pass, node3 does not)": 6
+  },
+  "native_over_recon_log10_median": 1.4667600817473474,
+  "native_over_recon_log10_max": 1.561801542167082,
+  "native_err3_dominates": 6,
+  "native_err4_gt_recon_err4": 0,
+  "n_both": 6,
+  "hist_engines": {
+   "Burer-Monteiro": 1,
+   "direct IPM": 4,
+   "matrix-free attempt, then direct IPM": 2
+  },
+  "gpumem_used_mib_max": 63689.0,
+  "rss_gb_max": 63.98342,
+  "wall_total_s": 123.505
+ }
+}

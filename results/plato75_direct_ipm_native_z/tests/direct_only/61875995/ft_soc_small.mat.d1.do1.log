@@ -1,0 +1,4 @@
+BRISK 1.6.5
+SeDuMi problem /n/home00/yukuanwei/cuSKY/third_party/brisk-1.6.5/examples/soc_small.mat: m = 1, n = 3; K.f = 0, K.l = 0, K.q: 1, K.r: 0 (largest 3), K.s: 0 (largest 0)
+cuSKY direct-only: STOP: the SOCP solver (socp_solve) entered. No other optimization engine may run (CUSKY_DIRECT_ONLY=1): a direct-only failure.
+status: DIRECT-ONLY FAILURE (the SOCP solver (socp_solve) entered)

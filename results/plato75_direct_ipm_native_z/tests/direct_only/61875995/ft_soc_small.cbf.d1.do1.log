@@ -1,0 +1,3 @@
+BRISK 1.6.5
+cuSKY direct-only: STOP: a CBF file goes to the conic solver. No other optimization engine may run (CUSKY_DIRECT_ONLY=1): a direct-only failure.
+status: DIRECT-ONLY FAILURE (a CBF file goes to the conic solver)

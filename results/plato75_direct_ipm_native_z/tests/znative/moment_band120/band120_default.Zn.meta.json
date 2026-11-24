@@ -1,0 +1,11 @@
+{
+ "format": "cusky-native-z/1",
+ "native_z_available": false,
+ "reason": "the moment-form chordal conversion: the original Z is the solved problem's primal, which BRISK returned polished (not the iterate's)",
+ "file": "results/plato75_direct_ipm_native_z/tests/znative/moment_band120/band120_default.Zn",
+ "file_lines": 0,
+ "source": {"point": "the restoration candidate", "iteration": 7, "x": "X of the point in hand", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "",
+ "status": "OPTIMAL",
+ "blocks": [{"block": 1, "n": 120, "type": "sdp", "native": false}]
+}

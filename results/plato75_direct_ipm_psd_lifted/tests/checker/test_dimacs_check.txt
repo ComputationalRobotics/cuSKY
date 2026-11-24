@@ -1,0 +1,36 @@
+test_dimacs_check: 2026-11-18T16:17:42-05:00 boslogin06.rc.fas.harvard.edu; checker sha256 b8da1328f3cc1ea756e10a654c3764a0c97958e6b3f3aefa3b5c1d3324b32290
+PASS native Z with its metadata reads
+PASS reconstructed: err3 = 0
+PASS reconstructed: the six formulas
+PASS native: valid
+PASS native: the six formulas (err3 = ||Rd||_F/(1+||C||_max))
+PASS native: ||Rd||_F recovered from the data
+PASS native: nonzero err3 with a nonzero Rd
+PASS native: sum-normalized err3
+PASS native: max |err|
+PASS native Z = C - A*(y): the native errors equal the reconstructed ones
+PASS fail closed: no metadata file (native-Z metadata missing or unreadable (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/test_dimacs_check_2nz9tn1y/missing.json'))
+PASS fail closed: native_z_available false (native-Z unavailable: facial reduction)
+PASS fail closed: native_z_available missing (native-Z unavailable: the metadata does not say native_z_available true)
+PASS fail closed: a block not native (native-Z unavailable for 1 block(s), e.g. block 2: FR: not unique)
+PASS fail closed: block count mismatch (native-Z metadata lists 2 blocks, the problem has 3)
+PASS fail closed: no file_lines (native-Z metadata without file_lines (the line count the writer wrote))
+PASS fail closed: 5 columns (native-Z file unreadable (ValueError: the number of columns changed from 4 to 5 at row 19; use `usecols` to select a subset and avoid this error))
+PASS fail closed: block out of range (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_2nz9tn1y/bad_block_out_of_range.Zn: block number outside 1..3))
+PASS fail closed: index out of range (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_2nz9tn1y/bad_index_out_of_range.Zn: block 1: index outside 1..4))
+PASS fail closed: LP off-diagonal (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_2nz9tn1y/bad_LP_off-diagonal.Zn: LP block 3: off-diagonal entry))
+PASS fail closed: duplicate entry (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_2nz9tn1y/bad_duplicate_entry.Zn: block 1: an entry given twice))
+PASS fail closed: NaN (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_2nz9tn1y/bad_NaN.Zn: non-finite values))
+PASS fail closed: non-integer index (native-Z file unreadable (ValueError: /tmp/test_dimacs_check_2nz9tn1y/bad_non-integer_index.Zn: non-integer block or index))
+PASS fail closed: truncated file (line count differs from the metadata) (native-Z file has 7 lines, its metadata says 18 (truncated or replaced))
+PASS a complete sparse file (unlisted entries zero, line count vouched) reads
+PASS fail closed: no matrix file (native-Z file unreadable (FileNotFoundError: [Errno 2] No such file or directory: '/tmp/test_dimacs_check_2nz9tn1y/nofile.Zn'))
+PASS CLI: metadata missing -> native invalid, reconstructed valid
+PASS CLI: native check with the default metadata path
+PASS CLI: malformed X -> invalid, native invalid
+PASS basis check: an exact lift passes ({'lift_identity': '2.5e-16', 'formula': '4.4e-17', 'off_face': '3.5e-16', 'orientation': '1.9e-17', 'identity_blocks': '0.0e+00', 'lp_selection': '0.0e+00'})
+PASS basis check: Z off the face detected (off_face 1.0e-03), T'ZT unchanged
+PASS basis check: a wrongly oriented X detected
+PASS basis check: not applicable after later stages
+PASS basis check: a basis file of the wrong length fails closed
+test_dimacs_check: 0 failure(s)

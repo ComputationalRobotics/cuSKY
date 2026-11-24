@@ -1,0 +1,154 @@
+{
+ "problem": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/shmup5.dat-s",
+ "problem_sha256": "d80ccfb3c659c20dc733901b376482b0ebbfffc356c773affa2f10b333db77ce",
+ "problem_summary": {
+  "m": 1800,
+  "psd_blocks": 2,
+  "psd_max": 3721,
+  "psd_sum": 7441,
+  "psd_sizes": "3721,3720",
+  "lp_size": 3600,
+  "nnz_C": 1803,
+  "nnz_A": 117420,
+  "duplicates_coalesced": 0,
+  "b_max": 1.0,
+  "b_1": 1800.0,
+  "C_max": 20.0,
+  "C_1": 36007.0
+ },
+ "seconds_read": 0.12842249870300293,
+ "solver_format": "brisk",
+ "solution": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/shmup5",
+ "valid": true,
+ "CX": -23856.370488434815,
+ "by": -23859.425831127068,
+ "dimacs": [
+  4.864751883484923e-07,
+  0.0,
+  0.0,
+  0.0,
+  6.403075914381725e-05,
+  6.403450140616116e-05
+ ],
+ "max_abs_dimacs": 6.403450140616116e-05,
+ "dimacs_brisk_norm": [
+  5.402278604647333e-10,
+  0.0,
+  0.0,
+  0.0,
+  6.403075914381725e-05,
+  6.403450140616116e-05
+ ],
+ "max_abs_dimacs_brisk_norm": 6.403450140616116e-05,
+ "lmin_X": 2.1033739913930947e-06,
+ "lmin_X_block": 1,
+ "eig_rounding_X": 8.677975978030161e-07,
+ "lmax_abs_X": 3243850.3668216704,
+ "lmin_Z": 1.8996279367231024e-09,
+ "lmin_Z_block": 2,
+ "eig_rounding_Z": 1.3045784619165694e-10,
+ "lmax_abs_Z": 157.94213927036498,
+ "XZ": 3.0555212610224904,
+ "XZ_abs_sum": 316510054.0589548,
+ "rp_norm2": 9.729503766969847e-07,
+ "AX_rounding_scale": 3.0457241649330307e-11,
+ "trace_X": 4295234.925084244,
+ "y_norm2": 649.9118214862432,
+ "norms": {
+  "b_max": 1.0,
+  "b_1": 1800.0,
+  "C_max": 20.0,
+  "C_1": 36007.0
+ },
+ "seconds_check": 14.752103328704834,
+ "native_z": {
+  "valid": true,
+  "convention": "native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
+  "dimacs": [
+   4.864751883484923e-07,
+   0.0,
+   9.690143372635736e-13,
+   0.0,
+   6.403075914381725e-05,
+   6.40345184100154e-05
+  ],
+  "max_abs_dimacs": 6.40345184100154e-05,
+  "dimacs_brisk_norm": [
+   5.402278604647333e-10,
+   0.0,
+   5.651327783418975e-16,
+   0.0,
+   6.403075914381725e-05,
+   6.40345184100154e-05
+  ],
+  "max_abs_dimacs_brisk_norm": 6.40345184100154e-05,
+  "dimacs_minus_reconstructed": [
+   0.0,
+   0.0,
+   9.690143372635736e-13,
+   0.0,
+   0.0,
+   1.7003854243689484e-11
+  ],
+  "lmin_Z": 1.8997576801613177e-09,
+  "lmin_Z_block": 2,
+  "eig_rounding_Z": 1.30457846191657e-10,
+  "lmax_abs_Z": 157.94213927036498,
+  "err4_rounding_bound": 6.2122783900789045e-12,
+  "XZ": 3.0555220723919403,
+  "XZ_abs_sum": 316510054.0589555,
+  "Rd_fro": 2.0349301082535044e-11,
+  "Rd_fro_blocks": [
+   1.3767820323945331e-11,
+   1.3336610222758083e-11,
+   6.831984034044898e-12
+  ],
+  "Rd_max_abs": 5.753661436180835e-13,
+  "Zn_fro": 5678.511419295295,
+  "Zr_fro": 5678.511419295284,
+  "Rd_rel_to_Zr_fro": 3.5835625888484056e-15,
+  "Rd_over_1_plus_Cmax": 9.690143372635736e-13,
+  "Rd_over_1_plus_C1": 5.651327783418975e-16,
+  "C_fro": 848.5346192112612,
+  "Rd_over_1_plus_Cfro": 2.3953468902100864e-14,
+  "note": "Zn - Zr = -Rd exactly, so ||Zn - Zr||_F = Rd_fro",
+  "metadata": {
+   "format": "cusky-native-z/1",
+   "native_z_available": true,
+   "reason": "",
+   "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/shmup5.Zn",
+   "file_lines": 64501,
+   "source": {
+    "point": "the restoration candidate",
+    "iteration": 39,
+    "x": "X of the point in hand",
+    "y": "the point's own y (bitwise the stored point's)",
+    "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"
+   },
+   "maps": "postsolve stage: identity (no facial reduction, no chordal conversion); symmetry reduction: Z_k = sum_r sum_i W_ri (Z_r / (d_r bscale_k)) W_ri' (the adapted basis and the exchanged blocks; sym_unmap's map of X on the rescaled blocks), an LP orbit z / |orbit|, the group average",
+   "status": "OPTIMAL",
+   "blocks": [
+    {
+     "block": 1,
+     "n": 3721,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 2,
+     "n": 3720,
+     "type": "sdp",
+     "native": true
+    },
+    {
+     "block": 3,
+     "n": 3600,
+     "type": "lp",
+     "native": true
+    }
+   ]
+  },
+  "file": "/n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_direct_solutions/Direct-S4/verify/shmup5.Zn"
+ },
+ "seconds_total": 32.949986696243286
+}

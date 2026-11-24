@@ -1,0 +1,1 @@
+cuSKY direct-only: STOP: the dense Schur complement (m = 1106, 0.0 GB) exceeds half the memory limit (0.0 GB) and neither the sparse nor the envelope factorization takes it; BRISK would restart with the first-order engine

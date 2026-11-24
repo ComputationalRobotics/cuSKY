@@ -1,0 +1,18 @@
+{
+ "format": "cusky-native-z/3",
+ "native_z_available": true,
+ "z_kind": "native (the IPM's Z, mapped by exact maps)",
+ "reason": "",
+ "file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/spar060.Zn",
+ "file_lines": 9151,
+ "source": {"point": "the restoration candidate", "iteration": 15, "x": "X of that point after BRISK's polish (y unchanged)", "y": "the point's own y (bitwise the stored point's)", "z": "the point's own Z, times the internal scale cs, symmetrized, mapped as listed"},
+ "maps": "postsolve stage: not used (dual form: the original Z is built from the solved primal at the dual stage, after BRISK's maps of X, facial reduction's X = T X~ T' included); dual form: the original Z = the solved problem's primal X' of the CAPTURED point (the returned X' is a polish of it): Xcap mapped as BRISK maps X (the postsolve's T X~ T', the trace-bound slack dropped, the free elimination's LP layout), then Z_k = X'_sdpmap(k), LP slots from the nonnegative block, free pairs 0",
+ "status": "OPTIMAL",
+ "x_native": false, "x_polished": true, "x_z_same_iterate": false,
+ "complementarity": {"captured_point_reduced": 0.0034925954323548249, "returned_x_reduced": 0.0034474864441659476, "note": "<X, Z> on the solved problem P: the captured point's own X, and the returned X; the lift and the exact maps keep <X, Z>"},
+ "lift": "", "t_lift_s": 0.000000,
+ "postsolve_problem_is_file": false,
+ "corrections": "none: no eigenvalue clipping, no regularization, no shift (Z~ symmetrized as (Z~ + Z~')/2 and scaled by cs, as BRISK writes X)",
+ "reduced": {"available": true, "z_file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/spar060.Zn.reduced", "z_lines": 9152, "x_file": "/n/home00/yukuanwei/cuSKY/results/plato75_direct_ipm_psd_lifted/tests/psd_lift/61920236/spar060.Zn.xcap.reduced", "x_lines": 9152, "blocks": [{"block": 1, "n": 61, "type": "sdp"}, {"block": 2, "n": 7260, "type": "lp"}, {"block": 3, "n": 1, "type": "lp"}]},
+ "blocks": [{"block": 1, "n": 61, "type": "sdp", "native": true}, {"block": 2, "n": 7260, "type": "lp", "native": true}]
+}

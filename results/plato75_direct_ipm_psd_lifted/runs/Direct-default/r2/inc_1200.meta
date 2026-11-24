@@ -1,0 +1,4 @@
+config Direct-default solver cusky tolerance [1e-8 (BRISK default), direct-only] instance inc_1200 input /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/inc_1200.dat-s
+node holygpu8a12301.rc.fas.harvard.edu job 61931188 gpu GPU-d20bd064-55d5-1f11-9aee-695ae63d9da5 cores 56,57,58,59,60,61,62,63,64,65,66,67
+command env CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1  OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c 56,57,58,59,60,61,62,63,64,65,66,67 /n/home00/yukuanwei/cuSKY/bin/cusky-d7 /n/netscratch/hankyang_lab/Lab/yukuanwei/plato75_inputs/canonical/inc_1200.dat-s -threads 12 -v -timelimit 3600 -mixed 0 
+start 1795039872.815199170 end 1795039899.785185954 wall 26.970 exit 14 loadavg_before 6.50 loadavg_after 5.71 gpumem_base_mib 0 gpumem_peak_mib 1535 leftover_killed 0
