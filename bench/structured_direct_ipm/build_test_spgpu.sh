@@ -2,7 +2,7 @@
 # Builds tools/test_spgpu.c against a cuSKY build directory (BRISK's sparse Cholesky with the structured hooks, the GPU
 # factorization object). usage: build_test_spgpu.sh <build tag, e.g. d10>  ->  bin/test_spgpu-<tag>
 set -euo pipefail
-R=$HOME/cuSKY; TAG=$1; B=$R/build/cusky-src-$TAG
+R=$(cd "$(dirname "$0")/../.." && pwd); TAG=$1; B=$R/build/cusky-src-$TAG   # (the checkout this script is in)
 source /etc/profile.d/lmod.sh 2>/dev/null; module load gcc/12.2.0-fasrc01 cuda/12.9.1-fasrc01 >/dev/null 2>&1
 CUDA_HOME=$(dirname $(dirname $(command -v nvcc))); OB=$HOME/cuadmm-env/lib
 cd $B
