@@ -9,7 +9,7 @@ evaluation: the times PLATO lists), phases, exit status, time-limit hit, status 
 solver-reported errors, peak GPU memory (nvidia-smi samples, MiB, whole device minus the base before the run), peak RSS.
 usage: parse_runs.py [runs dir]"""
 import csv, glob, json, os, re, sys
-O = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/cuSKY/results/plato75/runs")
+O = sys.argv[1] if (__name__ == "__main__" and len(sys.argv) > 1) else os.path.expanduser("~/cuSKY/results/plato75/runs")
 NUM = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
 
 
@@ -85,17 +85,22 @@ def parse_run(cfg, rep, name, base):
     return rec
 
 
-recs = []
-for d in sorted(glob.glob(os.path.join(O, "*", "*"))):
-    cfg, rep = d.split(os.sep)[-2], d.split(os.sep)[-1]
-    if cfg in ("claims", "env") or not os.path.isdir(d): continue
-    for m in sorted(glob.glob(os.path.join(d, "*.meta"))):
-        recs.append(parse_run(cfg, rep, os.path.basename(m)[:-5], m[:-5]))
-json.dump(recs, open(os.path.join(os.path.dirname(O), "runs_parsed.json"), "w"), indent=1)
-keys = []
-for r in recs:
-    for k in r:
-        if k not in keys: keys.append(k)
-with open(os.path.join(os.path.dirname(O), "runs_parsed.csv"), "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(recs)
-print(f"parse_runs: {len(recs)} runs")
+def write(recs, out_dir):
+    json.dump(recs, open(os.path.join(out_dir, "runs_parsed.json"), "w"), indent=1)
+    keys = []
+    for r in recs:
+        for k in r:
+            if k not in keys: keys.append(k)
+    with open(os.path.join(out_dir, "runs_parsed.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(recs)
+
+
+if __name__ == "__main__":          # (importable: bench/plato75_current/build.py uses parse_run and write)
+    recs = []
+    for d in sorted(glob.glob(os.path.join(O, "*", "*"))):
+        cfg, rep = d.split(os.sep)[-2], d.split(os.sep)[-1]
+        if cfg in ("claims", "env") or not os.path.isdir(d): continue
+        for m in sorted(glob.glob(os.path.join(d, "*.meta"))):
+            recs.append(parse_run(cfg, rep, os.path.basename(m)[:-5], m[:-5]))
+    write(recs, os.path.dirname(O))
+    print(f"parse_runs: {len(recs)} runs")

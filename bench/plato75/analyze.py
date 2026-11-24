@@ -19,7 +19,7 @@ Rules (bench/plato75/scoring.py; docs/BENCHMARK_PLATO75.md):
     errors with node3's normalization (1 + max|b_i|, 1 + max|C_ij|: "official"); every view also with BRISK's and
     cuLoRADS's printed normalization (1 + sum|b_i|, 1 + sum|C_ij|: "sum"), labelled as the alternative
   * SGM10 over the instances that have results for both solvers; ratios as PLATO's (1 = fastest)
-usage: analyze.py"""
+usage: analyze.py   (environment: PLATO75_DIR, PLATO75_CHECKS, PLATO75_OUT, PLATO75_ERR6, PLATO75_WALL_LIMIT_S, PLATO75_CUSKY_D)"""
 import collections, csv, json, math, os, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scoring as S
@@ -41,15 +41,18 @@ MAN = {m["file"]: m for m in man}
 SOLVER_OF = {"S8": "cuSKY", "S6": "cuSKY", "S4": "cuSKY", "S8D": "cuSKY", "S8p": "cuSKY",
              "L5": "cuLoRADS", "L4": "cuLoRADS", "L6": "cuLoRADS", "L8": "cuLoRADS"}
 CHECK_CFG = {"S8D": "S8"}       # S8D re-runs S8 (deterministic) paired with L8 on one GPU; its solution is S8's
+# PLATO75_CUSKY_D: cuSKY's configuration in view D (default S8D; S8 when its 1e-8 runs are S8's, as in plato75_current)
+CUSKY_D = os.environ.get("PLATO75_CUSKY_D", "S8D")
+assert CUSKY_D in ("S8D", "S8"), CUSKY_D
 # view key, title, cuSKY config, cuLoRADS config, threshold (None: PLATO-style flags), normalization
 VIEWS = [("A", "PLATO-style (each solver's default)", "S8", "L5", None, "official"),
          ("B", "accuracy-qualified at 1e-4", "S4", "L4", 1e-4, "official"),
          ("C", "accuracy-qualified at 1e-6", "S6", "L6", 1e-6, "official"),
-         ("D", "accuracy-qualified at 1e-8", "S8D", "L8", 1e-8, "official"),
+         ("D", "accuracy-qualified at 1e-8", CUSKY_D, "L8", 1e-8, "official"),
          ("A_sum", "PLATO-style, sum-normalized errors (alternative)", "S8", "L5", None, "sum"),
          ("B_sum", "1e-4, sum-normalized errors (alternative)", "S4", "L4", 1e-4, "sum"),
          ("C_sum", "1e-6, sum-normalized errors (alternative)", "S6", "L6", 1e-6, "sum"),
-         ("D_sum", "1e-8, sum-normalized errors (alternative)", "S8D", "L8", 1e-8, "sum")]
+         ("D_sum", "1e-8, sum-normalized errors (alternative)", CUSKY_D, "L8", 1e-8, "sum")]
 TIMEKEYS = {"primary": "inner_wall_s", "reported": "solver_time_s", "outer": "wall_s"}
 SPECIAL = ["theta123", "theta102", "G60_mb", "G60mc", "NH3_1-A1_STO-6GN10r16g1T2_5", "NH4+.1A1.STO6GN.r18", "biomedP", "diamond_patch"]
 

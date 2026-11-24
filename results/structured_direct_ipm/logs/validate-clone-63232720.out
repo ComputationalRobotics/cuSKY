@@ -1,0 +1,44 @@
+validate: 2026-11-23T19:43:36-05:00 holygpu8a16301.rc.fas.harvard.edu job 63232720; clone of /n/home00/yukuanwei/cuSKY (feat/structured-direct-ipm) into /n/netscratch/hankyang_lab/Lab/yukuanwei/cusky_validate/63232720
+GPU 0: NVIDIA H200 (UUID: GPU-219059ed-fd65-fb9c-150b-48f2edfb43b9)
+commit c7a84f3942f18defd3c870cc2664ffbf34be20a7 (Website (PLATO only): the structured Direct IPM, corrected-checker numbers, group-name text removed)
+uncommitted paths in the clone: 0
+apply_gpu_hooks: solver.c and main.c patched
+apply_prof_hooks: solver.c: 29 timer(s)
+apply_prof_hooks: mfipm.c: 1 timer(s)
+apply_prof_hooks: ddend.c: 1 timer(s)
+apply_prof_hooks: postsolve.c: 4 timer(s)
+apply_prof_hooks: presolve.c: 4 timer(s)
+apply_prof_hooks: sparsechol.c: 7 sized timer(s), 3 scope timer(s)
+apply_dump_hooks: solver.c patched
+apply_asm_hooks: solver.c patched
+apply_dense_hooks: sparsechol.c: 7 hook(s)
+apply_dense_hooks: solver.c: sym_eig, prod_pat, aug_maxstep and Lanczos hooks
+apply_dense_hooks: sparsechol.c: schol_fgen
+apply_dense_hooks: solver.c: sparse-Z products, inverse uploads, forget
+apply_dense_hooks: solver.c: sqrt_restore and polish_xmetric's direct LAPACK calls
+apply_dense_hooks: postsolve.c: 16 direct LAPACK/BLAS calls offered to the GPU
+apply_cpu_hooks: presolve.c: sp_from_entries sorted by counting passes
+apply_cpu_hooks: solver.c: Aop_ZR0X on the threads
+apply_policy_hooks: main.c: the matrix-free attempt's rule priced with the device (CUSKY_MFTRY_GPU)
+apply_policy_hooks: solver.c: the Schur complement's dispatch (CUSKY_GPU_SOFTM)
+apply_direct_hooks: fom.c: 1 tripwire(s)
+apply_direct_hooks: mfipm.c: 3 tripwire(s)
+apply_direct_hooks: solver.c: 1 tripwire(s)
+apply_direct_hooks: dualscale.c: 1 tripwire(s)
+apply_direct_hooks: bm.c: 1 tripwire(s)
+apply_direct_hooks: bmip.c: 1 tripwire(s)
+apply_direct_hooks: lralm.c: 1 tripwire(s)
+apply_direct_hooks: hpsolve.c: 1 tripwire(s)
+apply_direct_hooks: crossover.c: 1 tripwire(s)
+apply_direct_hooks: socp.c: 1 tripwire(s)
+apply_direct_hooks: lpsolve.c: 1 tripwire(s)
+apply_direct_hooks: main.c: options forced, the first-order restarts stopped, the result flag
+apply_znative_hooks: solver.c: snapshots, the capture at the output, the retry
+apply_znative_hooks: main.c: the capture into the run, the map (identity stage; others: unavailable), the output
+apply_zreduced_hooks: problem.c: the copy at problem_prepare's entry, the writer with its self-check
+apply_zreduced_hooks: main.c: the output of the reduced problem and the point on it
+apply_struct_hooks: sparsechol.c, solver.c patched
+prepare_sources: brisk/ = BRISK 1.6.5 + cuSKY hooks
+      |                                                   ^~~
+build.sh all: done
+bench/structured_direct_ipm/build_test_spgpu.sh: line 8: cd: /n/home00/yukuanwei/cuSKY/build/cusky-src-clone: No such file or directory
