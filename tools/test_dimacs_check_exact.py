@@ -88,18 +88,25 @@ def main():
     # primary: Z := C - A*(y) on every variable; z_f must be 0 (cone {0}): -max|z_f| joins lambda_min, x_f'z_f joins <X,Z>
     want = [np.linalg.norm(rpv) / (1 + bmax), max(0, -min(lams_x)) / (1 + bmax), 0.0,
             max(0, -min(min(lams_z), -np.max(np.abs(z[:nf])))) / (1 + cmax), (cx - by) / den, (xz + x[:nf] @ z[:nf]) / den]
-    got = res["dimacs"]
+    got = res["dimacs_node3"]
     ok(all(close(a, w, 1e-10) for a, w in zip(got, want)), "free variables: the six errors (node3, Z := C - A*(y)) = the definitions:\n     got  "
        + " ".join(f"{a:.6e}" for a in got) + "\n     want " + " ".join(f"{w:.6e}" for w in want))
     # alternative: z_f := 0: the residual in err3 (2-norm), err4 and err6 over the cone blocks
     want0 = [want[0], want[1], np.linalg.norm(z[:nf]) / (1 + cmax), max(0, -min(lams_z)) / (1 + cmax), want[4], xz / den]
-    got0 = res["free"]["zero_slack"]["dimacs"]
+    got0 = res["free"]["zero_slack"]["dimacs_node3"]
     ok(all(close(a, w, 1e-10) for a, w in zip(got0, want0)), "free variables: the z_f := 0 convention:\n     got  "
        + " ".join(f"{a:.6e}" for a in got0) + "\n     want " + " ".join(f"{w:.6e}" for w in want0))
     ok(close(res["dimacs_brisk_norm"][0], np.linalg.norm(rpv) / (1 + b1), 1e-10), "free variables: sum-normalized err1")
     ok(close(res["free"]["dual_residual_max_abs"], np.max(np.abs(z[:nf])), 1e-10) and res["free"]["n"] == nf, "free variables: residual max")
     ok(close(res["free"]["xz_free"], x[:nf] @ z[:nf], 1e-10, 1e-12), "free variables: x_f'z_f")
-    ok(res["max_abs_dimacs"] == max(abs(v) for v in got), "max |DIMACS|")
+    ok(res["max_abs_dimacs_node3"] == max(abs(v) for v in got), "max |DIMACS| (node3)")
+    # the default (sum): the same errors with 1 + ||b||_1 and 1 + ||C||_1 (the checker's ||C||_1: the full symmetric matrices)
+    nrm = res["norms"]; sb, sc = (1 + bmax) / (1 + nrm["b_1"]), (1 + cmax) / (1 + nrm["C_1"])
+    want_s = [want[0] * sb, want[1] * sb, 0.0, want[3] * sc, want[4], want[5]]
+    ok(res["normalization"] == "sum" and all(close(a, w, 1e-10) for a, w in zip(res["dimacs"], want_s)) and res["max_abs_dimacs"] == max(abs(v) for v in res["dimacs"]),
+       "free variables: the six errors in the default (sum) normalization")
+    want0_s = [want0[0] * sb, want0[1] * sb, want0[2] * sc, want0[3] * sc, want0[4], want0[5]]
+    ok(all(close(a, w, 1e-10) for a, w in zip(res["free"]["zero_slack"]["dimacs"], want0_s)), "free variables: z_f := 0, default (sum) normalization")
     # a hand case where the free variable decides err4: K.f = 1, K.l = 1, A = [1 1], b = 1, c = (2, 3), x = (0.5, 0.5),
     # y = 1: z = c - A'y = (1, 2); z_f = 1 violates {0}: err4 = 1/(1 + 3); err6 = (0.5*1 + 0.5*2)/(1 + 2.5 + 1);
     # with z_f := 0: err3 = 1/(1 + 3), err4 = 0, err6 = 0.5*2/4.5
@@ -109,8 +116,12 @@ def main():
     P2 = dc.read_problem(p2)
     r2 = dc.check(P2, [np.array([0.5]), np.array([0.5])], np.array([1.0]))
     w2 = [0.0, 0.0, 0.0, 0.25, 1.5 / 4.5, 1.5 / 4.5]; w0 = [0.0, 0.0, 0.25, 0.0, 1.5 / 4.5, 1.0 / 4.5]
-    ok(all(close(a, w) for a, w in zip(r2["dimacs"], w2)) and all(close(a, w) for a, w in zip(r2["free"]["zero_slack"]["dimacs"], w0)),
-       f"hand case: free variable decides err4: {r2['dimacs']} / z_f := 0: {r2['free']['zero_slack']['dimacs']}")
+    ok(all(close(a, w) for a, w in zip(r2["dimacs_node3"], w2)) and all(close(a, w) for a, w in zip(r2["free"]["zero_slack"]["dimacs_node3"], w0)),
+       f"hand case (node3): free variable decides err4: {r2['dimacs_node3']} / z_f := 0: {r2['free']['zero_slack']['dimacs_node3']}")
+    # default (sum): ||b||_1 = 1, ||C||_1 = 2 + 3 = 5: err4 = 1/6; z_f := 0: err3 = 1/6
+    w2s = [0.0, 0.0, 0.0, 1.0 / 6.0, 1.5 / 4.5, 1.5 / 4.5]; w0s = [0.0, 0.0, 1.0 / 6.0, 0.0, 1.5 / 4.5, 1.0 / 4.5]
+    ok(all(close(a, w) for a, w in zip(r2["dimacs"], w2s)) and all(close(a, w) for a, w in zip(r2["free"]["zero_slack"]["dimacs"], w0s)),
+       f"hand case (default, sum): {r2['dimacs']} / z_f := 0: {r2['free']['zero_slack']['dimacs']}")
     nz = dc.check_native(P, P.flat(Xb), [np.zeros(n) if k in 'lf' else np.zeros((n, n)) for k, n in P.blocks], None, {}, None)
     ok(nz.get("valid") is False and "free" in nz.get("reason", ""), "native Z with free variables: refused")
     # ---------------------------------------------------------------- many blocks
@@ -140,7 +151,10 @@ def main():
     nr = P.norms()
     want = [np.linalg.norm(ax - bvec) / (1 + nr["b_max"]), max(0, -lx) / (1 + nr["b_max"]), 0.0, max(0, -lz) / (1 + nr["C_max"]),
             (cxb - byb) / den, sum(np.sum(Xs[k] * Zb[k]) for k in range(len(orders))) / den]
-    ok(all(close(a, w, 1e-9, 1e-13) for a, w in zip(res["dimacs"], want)), f"many blocks (3001): the six errors = per-block brute force ({dt:.2f} s)")
+    ok(all(close(a, w, 1e-9, 1e-13) for a, w in zip(res["dimacs_node3"], want)), f"many blocks (3001): the six errors (node3) = per-block brute force ({dt:.2f} s)")
+    C1b = sum(float(np.sum(np.abs(Cm[k]))) for k in range(len(orders))); b1b = float(np.sum(np.abs(bvec)))
+    want_s = [np.linalg.norm(ax - bvec) / (1 + b1b), max(0, -lx) / (1 + b1b), 0.0, max(0, -lz) / (1 + C1b), want[4], want[5]]
+    ok(all(close(a, w, 1e-9, 1e-13) for a, w in zip(res["dimacs"], want_s)), "many blocks: the six errors in the default (sum) normalization = brute force")
     ok(dt < 30, f"many blocks: check took {dt:.2f} s")
     # a "block i j value" file, lines shuffled
     lines = []

@@ -21,6 +21,7 @@ against the exact recheck in that normalization; <C~,X~> (+ the free elimination
 the problem as read (an exact identity for the maps between them, except the dual form, where it is not compared).
 usage: analyze_reduced.py --queue Q --sol SOLROOT --checks CK [--verify-tsv TSV] [--lift-cells CSV] --out DIR [--tag T]"""
 import argparse, csv, json, math, os, sys
+N3MAX = lambda d: d.get("max_abs_dimacs_node3", d.get("max_abs_dimacs"))   # node3, either checker revision
 
 THR = {"Direct-default": 1e-8, "Direct-S4": 1e-4, "Direct-S6": 1e-6, "Direct-S8": 1e-8}
 
@@ -103,8 +104,8 @@ def main():
         # its rhs R is excluded from max|b| and the row measured relative to R (tb_variant.py): the primary value there
         tbv = jl(os.path.join(a.checks, cn, name + ".redtb.json")) or {}
         c["tb_variant"] = bool(tbv.get("applicable"))
-        e = nz.get("dimacs") or [None] * 6
-        c["E_red_native_literal"] = nz.get("max_abs_dimacs"); c["E_red_recon_literal"] = red.get("max_abs_dimacs")
+        e = nz.get("dimacs_node3", nz.get("dimacs")) or [None] * 6
+        c["E_red_native_literal"] = N3MAX(nz); c["E_red_recon_literal"] = N3MAX(red)
         if tb and not c["tb_variant"]:
             c["valid"] = False; c["reason"] = (c["reason"] + "; " if c["reason"] else "") + "trace-bound variant missing"
         if c["tb_variant"]:
@@ -112,7 +113,7 @@ def main():
             c["E_red_native"] = (tbv.get("native_z") or {}).get("max_abs_dimacs")
             c["E_red_recon"] = (tbv.get("reconstructed") or {}).get("max_abs_dimacs")
         else:
-            c["E_red_native"] = nz.get("max_abs_dimacs"); c["E_red_recon"] = red.get("max_abs_dimacs")
+            c["E_red_native"] = N3MAX(nz); c["E_red_recon"] = N3MAX(red)
         for i in range(6): c[f"red_native_e{i + 1}"] = e[i]
         c["E_red_native_worst"] = (f"err{max(range(6), key=lambda i: abs(e[i]) if e[i] is not None else -1) + 1}" if nz.get("valid") else None)
         # sensitivity: the objective constant of the free elimination (obj_off). The SDPA file cannot carry it, so
@@ -129,7 +130,7 @@ def main():
         else:
             c["red_native_e5_off"] = c["red_native_e6_off"] = c["E_red_native_off"] = None
         c["lmin_Zred"] = nz.get("lmin_Z"); c["psd_pass_Zred"] = nz.get("psd_pass"); c["Rd_red_fro"] = nz.get("Rd_fro")
-        c["E_redcap_native"] = nzc.get("max_abs_dimacs")   # (literal normalization: the trace-bound variant is computed for the returned X only)
+        c["E_redcap_native"] = N3MAX(nzc)   # (literal normalization: the trace-bound variant is computed for the returned X only)
         c["E_red_native_sum"] = nz.get("max_abs_dimacs_brisk_norm")
         # objective consistency with the problem as read
         off = pr.get("obj_off") or 0.0
@@ -140,7 +141,7 @@ def main():
         # the earlier results on the problem as read (lift_cells.csv: the d8 final verification runs, checks/final)
         if orig:
             on = orig.get("native_z") or {}
-            c["E_orig_lifted"] = on.get("max_abs_dimacs") if on.get("valid") else None; c["E_orig_recon"] = orig.get("max_abs_dimacs")
+            c["E_orig_lifted"] = N3MAX(on) if on.get("valid") else None; c["E_orig_recon"] = N3MAX(orig)
             c["orig_source"] = "this run (orig.json)"
         else:
             c["E_orig_lifted"] = f(L.get("native_max_node3")) if L.get("native_valid") in ("True", "true", "1") else None

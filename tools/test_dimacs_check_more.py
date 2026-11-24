@@ -88,9 +88,10 @@ def main():
     nr = Pz.norms()
     e1 = 2.0 ** -20; e4 = 0.5; e6 = (-0.5 * 1.0 + 0.5 * (1.0 + 2.0 ** -20))
     want = [e1, 0.0, 0.0, e4, 0.0, e6]
-    ok(nr["b_max"] == 0 and nr["C_max"] == 0 and all(abs(a - w_) <= 1e-15 * max(1, abs(w_)) for a, w_ in zip(rz["dimacs"], want)),
-       f"zero norms: node3 errors {rz['dimacs']} = {want}")
-    ok(all(abs(a - w_) <= 1e-15 * max(1, abs(w_)) for a, w_ in zip(rz["dimacs_brisk_norm"], want)), "zero norms: sum-normalized errors equal (denominators 1)")
+    ok(nr["b_max"] == 0 and nr["C_max"] == 0 and all(abs(a - w_) <= 1e-15 * max(1, abs(w_)) for a, w_ in zip(rz["dimacs_node3"], want)),
+       f"zero norms: node3 errors {rz['dimacs_node3']} = {want}")
+    ok(all(abs(a - w_) <= 1e-15 * max(1, abs(w_)) for a, w_ in zip(rz["dimacs"], want)) and rz["dimacs"] == rz["dimacs_brisk_norm"],
+       "zero norms: the default (sum) errors equal (denominators 1)")
     # ---------------------------------------------------------------- PSD eigenvalue rounding
     n = 40
     vv = rng.standard_normal(n); Xr = np.outer(vv, vv)
@@ -99,10 +100,12 @@ def main():
     Pp = dc.Problem(1, [('s', n)], [float(np.sum(np.where(iu == ju, 1, 2) * A * Xr[iu, ju]))], np.zeros(iu.size, int), np.zeros(iu.size, int), iu, ju, A, dict(format="test"))
     rp_ = dc.check(Pp, [Xr], np.array([0.0]))
     bm = Pp.norms()["b_max"]
-    ok(rp_["dimacs"][1] * (1 + bm) <= rp_["eig_rounding_X"] + 1e-300, f"rank-one PSD X: err2 {rp_['dimacs'][1]:.2e} within the rounding scale {rp_['eig_rounding_X']:.2e} / (1 + max|b|)")
+    ok(rp_["dimacs_node3"][1] * (1 + bm) <= rp_["eig_rounding_X"] + 1e-300, f"rank-one PSD X: err2 {rp_['dimacs_node3'][1]:.2e} within the rounding scale {rp_['eig_rounding_X']:.2e} / (1 + max|b|)")
     Xm = Xr - 1e-6 * np.eye(n)
     rm = dc.check(Pp, [Xm], np.array([0.0]))
-    ok(abs(rm["dimacs"][1] * (1 + bm) - 1e-6) <= rm["eig_rounding_X"] + 1e-300, f"X - 1e-6 I: err2 (1 + max|b|) = {rm['dimacs'][1] * (1 + bm):.6e} = 1e-6 to the rounding scale")
+    ok(abs(rm["dimacs_node3"][1] * (1 + bm) - 1e-6) <= rm["eig_rounding_X"] + 1e-300, f"X - 1e-6 I: err2 (1 + max|b|) = {rm['dimacs_node3'][1] * (1 + bm):.6e} = 1e-6 to the rounding scale")
+    b1p = Pp.norms()["b_1"]
+    ok(abs(rm["dimacs"][1] * (1 + b1p) - 1e-6) <= rm["eig_rounding_X"] + 1e-300, f"X - 1e-6 I, default (sum): err2 (1 + sum|b|) = {rm['dimacs'][1] * (1 + b1p):.6e} = 1e-6")
     # ---------------------------------------------------------------- next to the thresholds
     for t in (1e-4, 1e-6, 1e-8):
         for side, f in (("below", 1 - 1e-6), ("above", 1 + 1e-6)):
@@ -112,7 +115,7 @@ def main():
             rt = dc.check(Pt, [np.array([x])], np.array([0.0]))
             exact_e = (x - 1.0) / 2.0                            # x - 1 is exact (Sterbenz), so is / 2
             mx = rt["max_abs_dimacs"]
-            ok(mx == exact_e and (mx <= t) == (side == "below") and rt["max_abs_dimacs_brisk_norm"] == exact_e,
+            ok(mx == exact_e and (mx <= t) == (side == "below") and rt["max_abs_dimacs_brisk_norm"] == exact_e and rt["max_abs_dimacs_node3"] == exact_e,
                f"threshold {t:g}, {side}: max |DIMACS| {mx:.17g} -> qualifies {mx <= t}")
     print(f"test_dimacs_check_more: {len(fails)} failure(s)")
     return 1 if fails else 0

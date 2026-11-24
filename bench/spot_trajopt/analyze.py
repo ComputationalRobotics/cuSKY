@@ -50,18 +50,18 @@ for line in open(Q):
              gpumem_peak_mib=re.search(r"gpumem_peak_mib (\S+)", meta).group(1),
              brisk_printed=pe.group(1).strip() if pe else None, valid=bool(chk.get("valid")))
     if chk.get("valid"):
-        e, es = chk["dimacs"], chk["dimacs_brisk_norm"]
+        e, es = chk.get("dimacs_node3", chk["dimacs"]), chk["dimacs_brisk_norm"]
         z0 = (chk.get("free") or {}).get("zero_slack") or {}
-        c.update(gamma_primal=-chk["CX"], gamma_dual=-chk["by"], E_off=chk["max_abs_dimacs"], E_sum=chk["max_abs_dimacs_brisk_norm"],
+        c.update(gamma_primal=-chk["CX"], gamma_dual=-chk["by"], E_off=chk.get("max_abs_dimacs_node3", chk["max_abs_dimacs"]), E_sum=chk["max_abs_dimacs_brisk_norm"],
                  worst_off=f"err{max(range(6), key=lambda i: abs(e[i])) + 1}", worst_sum=f"err{max(range(6), key=lambda i: abs(es[i])) + 1}",
-                 E_off_z0=z0.get("max_abs_dimacs"), E_sum_z0=z0.get("max_abs_dimacs_brisk_norm"),
+                 E_off_z0=z0.get("max_abs_dimacs_node3", z0.get("max_abs_dimacs")), E_sum_z0=z0.get("max_abs_dimacs_brisk_norm"),
                  free_resid_norm2=(chk.get("free") or {}).get("dual_residual_norm2"), free_resid_max=(chk.get("free") or {}).get("dual_residual_max_abs"),
                  xz_free=(chk.get("free") or {}).get("xz_free"), x_free_norm2=(chk.get("free") or {}).get("x_free_norm2"),
                  b_max=chk["norms"]["b_max"], b_1=chk["norms"]["b_1"], C_max=chk["norms"]["C_max"], C_1=chk["norms"]["C_1"],
                  lmin_X=chk["lmin_X"], lmin_Z=chk["lmin_Z"], eig_rounding_X=chk["eig_rounding_X"])
         for k in range(6): c[f"off_e{k + 1}"] = e[k]; c[f"sum_e{k + 1}"] = es[k]
         if z0:
-            for k in range(6): c[f"z0_off_e{k + 1}"] = z0["dimacs"][k]
+            for k in range(6): c[f"z0_off_e{k + 1}"] = z0.get("dimacs_node3", z0["dimacs"])[k]
         for t in LEV:
             c[f"off_ok_{t:.0e}"] = c["E_off"] <= t; c[f"sum_ok_{t:.0e}"] = c["E_sum"] <= t
             c[f"z0_off_ok_{t:.0e}"] = (c["E_off_z0"] is not None and c["E_off_z0"] <= t)

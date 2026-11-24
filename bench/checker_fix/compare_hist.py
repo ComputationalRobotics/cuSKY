@@ -22,12 +22,14 @@ for name, old_root, new_root in SETS:
         if not (a.get("valid") and b.get("valid")):
             rows.append(dict(set=name, cell=relp, valid_old=a.get("valid"), valid_new=b.get("valid"))); continue
         r = dict(set=name, cell=relp, valid_old=True, valid_new=True)
-        for key, tag in (("max_abs_dimacs", "node3"), ("max_abs_dimacs_brisk_norm", "sum")):
-            r[f"{tag}_old"], r[f"{tag}_new"] = a[key], b[key]
-            r[f"{tag}_rel"] = rel(a[key], b[key])
-            for t in TH: r[f"{tag}_ok_{t:g}_old"], r[f"{tag}_ok_{t:g}_new"] = a[key] <= t, b[key] <= t
+        # node3 under its explicit key from checker revision 2026-11-24 on, under the top-level key before
+        g = lambda d, key: d.get("max_abs_dimacs_node3", d["max_abs_dimacs"]) if key == "node3" else d["max_abs_dimacs_brisk_norm"]
+        for tag in ("node3", "sum"):
+            r[f"{tag}_old"], r[f"{tag}_new"] = g(a, tag), g(b, tag)
+            r[f"{tag}_rel"] = rel(g(a, tag), g(b, tag))
+            for t in TH: r[f"{tag}_ok_{t:g}_old"], r[f"{tag}_ok_{t:g}_new"] = g(a, tag) <= t, g(b, tag) <= t
         for k in range(6):
-            r[f"err{k+1}_node3_rel"] = rel(a["dimacs"][k], b["dimacs"][k])
+            r[f"err{k+1}_node3_rel"] = rel(a.get("dimacs_node3", a["dimacs"])[k], b.get("dimacs_node3", b["dimacs"])[k])
         r["CX_same"] = a["CX"] == b["CX"]; r["by_same"] = a["by"] == b["by"]
         r["CX_rel"] = rel(a["CX"], b["CX"]); r["by_rel"] = rel(a["by"], b["by"])
         rows.append(r)

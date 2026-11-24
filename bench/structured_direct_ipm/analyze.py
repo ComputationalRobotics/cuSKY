@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Analysis of the structured Direct-IPM A/B campaign (2026-11-23): runs.csv, checks.csv, summary.csv, summary.json.
 
-Inputs (defaults; SDIPM_* override): the queues bench/structured_direct_ipm/queue_{plato,traj}.txt (the planned cells:
+Inputs (defaults; SDIPM_* override, SDIPM_QUEUES="set=file,..."): the queues bench/structured_direct_ipm/queue_{plato,traj}.txt (the planned cells:
 every (instance, tolerance) with both arms), the runs results/structured_direct_ipm/runs/<cfg>/[r2|r3/]<name>.{log,meta,
 time_v} and the checks results/structured_direct_ipm/checks/<cfg>/<name>.json (tools/dimacs_check.py, Z := C - A*(y)).
 
@@ -25,6 +25,8 @@ OUT = os.environ.get("SDIPM_OUT", os.path.join(R, "results/structured_direct_ipm
 RUNS = os.environ.get("SDIPM_RUNS", os.path.join(OUT, "runs"))
 CHECKS = os.environ.get("SDIPM_CHECKS", os.path.join(OUT, "checks"))
 QUEUES = [("plato", os.path.join(B, "queue_plato.txt")), ("traj", os.path.join(B, "queue_traj.txt"))]
+if os.environ.get("SDIPM_QUEUES"):          # other campaigns with the same runner: "set=queue[,set=queue...]"
+    QUEUES = [tuple(x.split("=", 1)) for x in os.environ["SDIPM_QUEUES"].split(",")]
 TOL = {"S4": 1e-4, "S6": 1e-6, "S8": 1e-8}
 WALL_LIMIT = 4500.0
 
@@ -154,8 +156,8 @@ def main():
             d = json.load(open(j))
             ck["valid"] = bool(d.get("valid"))
             if ck["valid"]:
-                for k in range(6): ck[f"err{k+1}_node3"] = d["dimacs"][k]; ck[f"err{k+1}_sum"] = d["dimacs_brisk_norm"][k]
-                ck.update(max_node3=d["max_abs_dimacs"], max_sum=d["max_abs_dimacs_brisk_norm"], CX=d["CX"], by=d["by"],
+                for k in range(6): ck[f"err{k+1}_node3"] = d.get("dimacs_node3", d["dimacs"])[k]; ck[f"err{k+1}_sum"] = d["dimacs_brisk_norm"][k]
+                ck.update(max_node3=d.get("max_abs_dimacs_node3", d["max_abs_dimacs"]), max_sum=d["max_abs_dimacs_brisk_norm"], CX=d["CX"], by=d["by"],
                           checker_revision=d.get("checker_revision", ""), free_n=(d.get("free") or {}).get("n", 0),
                           seconds_check=d.get("seconds_total"))
             else: ck["reason"] = d.get("reason", "")

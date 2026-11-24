@@ -6,6 +6,7 @@ solver's status and the SOS bound -c'x. The paper's MIST, MOSEK and BRISK column
 (paper_reported.json, transcribed from the screenshots; their hardware). Writes results/spot_horizons/analysis/
 {cells.csv, tables.md, tables.tex}.   usage: tables.py [results dir]"""
 import csv, json, math, os, re, sys
+N3MAX = lambda d: d.get("max_abs_dimacs_node3", d.get("max_abs_dimacs"))   # node3, either checker revision
 
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/cuSKY/results/spot_horizons")
 R = os.path.expanduser("~/cuSKY")
@@ -48,10 +49,10 @@ def run_of(tag):
              exit=int(re.search(r"exit (\d+)", meta).group(1)), time_solver_s=float(tt.group(1)) if tt else None,
              gpumem_peak_mib=re.search(r"gpumem_peak_mib (\S+)", meta).group(1), valid=bool(chk.get("valid")))
     if chk.get("valid"):
-        e, es = chk["dimacs"], chk["dimacs_brisk_norm"]
-        r.update(E_off=chk["max_abs_dimacs"], E_sum=chk["max_abs_dimacs_brisk_norm"], bound=-chk["CX"], dual_bound=-chk["by"],
+        e, es = chk.get("dimacs_node3", chk["dimacs"]), chk["dimacs_brisk_norm"]
+        r.update(E_off=chk.get("max_abs_dimacs_node3", chk["max_abs_dimacs"]), E_sum=chk["max_abs_dimacs_brisk_norm"], bound=-chk["CX"], dual_bound=-chk["by"],
                  worst_off=f"err{max(range(6), key=lambda i: abs(e[i])) + 1}", worst_sum=f"err{max(range(6), key=lambda i: abs(es[i])) + 1}",
-                 E_off_z0=((chk.get("free") or {}).get("zero_slack") or {}).get("max_abs_dimacs"),
+                 E_off_z0=N3MAX((chk.get("free") or {}).get("zero_slack") or {}),
                  **{f"off_e{k + 1}": e[k] for k in range(6)}, **{f"sum_e{k + 1}": es[k] for k in range(6)})
     return r
 

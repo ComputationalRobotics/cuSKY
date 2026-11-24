@@ -41,10 +41,10 @@ def main():
     bad, info = [], []
     if "valid" in need and nz.get("valid") is not True: bad.append(f"native Z not valid: {nz.get('reason')}")
     if nz.get("valid"):
-        info.append(f"lmin(Z) {nz['lmin_Z']:.2e} (rounding {nz['eig_rounding_Z']:.1e}), err3 {nz['dimacs'][2]:.2e}, max native {nz['max_abs_dimacs']:.2e}"
-                    f" vs reconstructed {r.get('max_abs_dimacs', float('nan')):.2e}, ||Rd||_F {nz['Rd_fro']:.2e}")
+        info.append(f"lmin(Z) {nz['lmin_Z']:.2e} (rounding {nz['eig_rounding_Z']:.1e}), err3 {nz.get('dimacs_node3', nz['dimacs'])[2]:.2e}, max native {nz.get('max_abs_dimacs_node3', nz['max_abs_dimacs']):.2e}"
+                    f" vs reconstructed {r.get('max_abs_dimacs_node3', r.get('max_abs_dimacs', float('nan'))):.2e}, ||Rd||_F {nz['Rd_fro']:.2e}")
         if "psd" in need and nz.get("psd_pass") is not True: bad.append(f"PSD fails: lmin {nz['lmin_Z']:.3e} < -10 x {nz['eig_rounding_Z']:.1e}")
-        if a.min_err3 is not None and not nz["dimacs"][2] >= a.min_err3: bad.append(f"err3 {nz['dimacs'][2]:.2e} < {a.min_err3:.0e}")
+        if a.min_err3 is not None and not nz.get("dimacs_node3", nz["dimacs"])[2] >= a.min_err3: bad.append(f"err3 {nz.get('dimacs_node3', nz['dimacs'])[2]:.2e} < {a.min_err3:.0e}")
     lifted = "PSD-preserving lift" in (m.get("maps") or "")
     lc = m.get("lift_counts") or {}; sdp_lifted = (lc.get("factor", 0) + lc.get("congruence", 0)) > 0
     nmax = max([int(b.get("n_orig", 0)) for b in m.get("lift_blocks", []) if b.get("type") == "sdp"] + [1])

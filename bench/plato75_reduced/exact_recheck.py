@@ -153,7 +153,7 @@ def main():
         nat["max_abs_dimacs_brisk_norm"] = max(abs(v) for v in nat["dimacs_brisk_norm"])
         nat.update(Rd_fro_ld=rd, Rd_fro_checker=nzc.get("Rd_fro"), Rd_ld_rounding_bound=bnd_ld, Rd_double_rounding_bound=bnd_d,
                    XZ_ld=float(xzn), XZ_checker=nzc.get("XZ"), lmin_Z=nzc["lmin_Z"], eig_rounding_Z=nzc.get("eig_rounding_Z"),
-                   checker_dimacs=nzc.get("dimacs"), checker_max_abs_dimacs=nzc.get("max_abs_dimacs"))
+                   checker_dimacs=nzc.get("dimacs_node3", nzc.get("dimacs")), checker_max_abs_dimacs=nzc.get("max_abs_dimacs_node3", nzc.get("max_abs_dimacs")))
         res["native_z"] = nat
     else:
         res["Zr_rounding_bound_double"] = bnd_d

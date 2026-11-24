@@ -37,16 +37,16 @@ def main():
     nz = chk.get("native_z") or {}
     out_n = None
     if nz.get("valid"):
-        e = list(nz["dimacs"]); e[0] = max(e1_rows, e1_tb); e[1] = e2
+        e = list(nz.get("dimacs_node3", nz["dimacs"])); e[0] = max(e1_rows, e1_tb); e[1] = e2
         out_n = dict(dimacs=e, max_abs_dimacs=max(abs(v) for v in e))
-    er = list(chk.get("dimacs") or [0.0] * 6); er[0] = max(e1_rows, e1_tb); er[1] = e2
+    er = list(chk.get("dimacs_node3", chk.get("dimacs")) or [0.0] * 6); er[0] = max(e1_rows, e1_tb); er[1] = e2
     res.update(applicable=True, rows=[int(r) + 1 for r in rows], b_max_without_row=bmax, b_max_literal=float(np.max(np.abs(P.b))),
                err1_other_rows=e1_rows, err1_row_relative_to_R=e1_tb, row_residual=[float(rp[r]) for r in rows],
                lmin_X=lminX, err2=e2, native_z=out_n, reconstructed=dict(dimacs=er, max_abs_dimacs=max(abs(v) for v in er)),
-               literal=dict(native=nz.get("max_abs_dimacs"), reconstructed=chk.get("max_abs_dimacs")))
+               literal=dict(native=nz.get("max_abs_dimacs_node3", nz.get("max_abs_dimacs")), reconstructed=chk.get("max_abs_dimacs_node3", chk.get("max_abs_dimacs"))))
     json.dump(res, open(out, "w"), indent=1)
     print(f"tb_variant: R {R:.3e}, rows {res['rows']}: err1 {e1_rows:.2e} (other rows) / {e1_tb:.2e} (the row / R), err2 {e2:.2e}; "
-          f"native E {out_n['max_abs_dimacs'] if out_n else float('nan'):.2e} (literal {nz.get('max_abs_dimacs')})")
+          f"native E {out_n['max_abs_dimacs'] if out_n else float('nan'):.2e} (literal {nz.get('max_abs_dimacs_node3', nz.get('max_abs_dimacs'))})")
 
 
 if __name__ == "__main__":

@@ -38,8 +38,8 @@ for r in lift:
         note("CX", n["CX"], e["CX_exact"], cell, 1e-15 * sc); note("by", n["by"], e["by_exact"], cell, 1e-15 * sc)
         note("rp_norm2", n["rp_norm2"], e["rp_norm2_exact"], cell, 1e-300)
         lit = kind == "red" and inst in tb                 # trace-row variant in the exact recheck: err1/err2 differ by design
-        for conv, nv, ev in (("native", (n.get("native_z") or {}).get("dimacs"), (e.get("native_z") or {}).get("dimacs")),
-                             ("recon", n["dimacs"], e["recon"]["dimacs"])):
+        for conv, nv, ev in (("native", (lambda z: z.get("dimacs_node3", z.get("dimacs")))(n.get("native_z") or {}), (e.get("native_z") or {}).get("dimacs")),
+                             ("recon", n.get("dimacs_node3", n["dimacs"]), e["recon"]["dimacs"])):
             if nv is None or ev is None:
                 if (n.get("native_z") or {}).get("valid") != (e.get("native_z") is not None): missing.append(cell + " " + conv)
                 continue

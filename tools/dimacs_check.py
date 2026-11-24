@@ -26,24 +26,29 @@ Solutions:
     j = min(k,3); not always), so it is divided by 10^j, j identified from b'y_saved / (the log's dual objective)
     being an exact power of ten (fallback 10^min(k,3), flagged) and b'y / (the log's dual objective) is recorded as a cross-check ("dual_scale").
 
-Errors (plato.asu.edu/dimacs/node3.html: the 7th DIMACS Challenge definitions the PLATO page uses):
-  err1 = ||A(X) - b||_2 / (1 + ||b||_max)
-  err2 = max(0, -lambda_min,K(X)) / (1 + ||b||_max)
-  err3 = ||A*(y) + Z - C|| / (1 + ||C||_max)        = 0: Z := C - A*(y) for every solver (node3: codes without Z)
-  err4 = max(0, -lambda_min,K(Z)) / (1 + ||C||_max)
+Errors (the six DIMACS errors of the 7th DIMACS Challenge):
+  err1 = ||A(X) - b||_2 / (1 + ||b||_1)
+  err2 = max(0, -lambda_min,K(X)) / (1 + ||b||_1)
+  err3 = ||A*(y) + Z - C|| / (1 + ||C||_1)          = 0: Z := C - A*(y) for every solver
+  err4 = max(0, -lambda_min,K(Z)) / (1 + ||C||_1)
   err5 = (<C,X> - b'y) / (1 + |<C,X>| + |b'y|)
   err6 = <X,Z> / (1 + |<C,X>| + |b'y|)
-node3 writes ||a||_1 for "the absolute value of the largest component of a" (here ||a||_max); lambda_min,K is the
-smallest eigenvalue over the PSD blocks and the smallest LP component. The qualification measure is max_j |err_j|.
-Also reported: the same six errors with BRISK's normalization (sums of absolute values ||b||_1 and ||C||_1 over the
-full symmetric matrices, problem.c:1772 of BRISK 1.6.5) to compare with BRISK's log, and diagnostics: objectives,
-eigenvalue ranges, the rounding scale eps * n * max|lambda| of each eigenvalue computation, sum |X_ij Z_ij| (the
-rounding scale of <X,Z>), traces, the input's SHA-256.
+||b||_1 = sum_i |b_i| and ||C||_1 = sum_ij |C_ij| over the full symmetric matrices (LP and free parts as vectors): the
+sum normalization, BRISK's (problem.c:1772 of BRISK 1.6.5), so the values reproduce cuSKY's printed errors.
+lambda_min,K is the smallest eigenvalue over the PSD blocks and the smallest LP component. The DIMACS error of a point
+is max_j |err_j|. The sum normalization is the default since revision 2026-11-24: the keys dimacs and max_abs_dimacs
+(also in native_z and free.zero_slack) hold it, normalization = "sum" says so, and dimacs_brisk_norm /
+max_abs_dimacs_brisk_norm keep the same values under their earlier names. Until 2026-11-23 dimacs and max_abs_dimacs
+held the max-abs normalization of plato.asu.edu/dimacs/node3.html (||b||_max and ||C||_max, the largest absolute
+entries), which is still reported as dimacs_node3 / max_abs_dimacs_node3; a reader of both revisions takes the node3
+values as d.get("max_abs_dimacs_node3", d["max_abs_dimacs"]) (a file without the key normalization is the earlier
+layout). Also reported: diagnostics: objectives, eigenvalue ranges, the rounding scale eps * n * max|lambda| of each
+eigenvalue computation, sum |X_ij Z_ij| (the rounding scale of <X,Z>), traces, the input's SHA-256.
 
 Two dual-slack conventions (2026-11-18, the Direct-IPM experiment):
   * reconstructed (all earlier results; the top-level keys dimacs, max_abs_dimacs, ...): Z := C - A*(y), so err3 = 0;
   * native (--native-z, cuSKY only; key native_z): the solver's own Z of the returned iterate, as exported with its
-    metadata. Then err3 = ||C - A*(y) - Z||_F / (1 + ||C||_max) is evaluated from the data (Rd = C - A*(y) - Z, the full
+    metadata. Then err3 = ||C - A*(y) - Z||_F / (1 + ||C||_1) is evaluated from the data (Rd = C - A*(y) - Z, the full
     symmetric matrices, LP blocks as vectors), err4 and err6 use that Z, and err1, err2, err5 are unchanged. Z - Zr = -Rd
     exactly. The two conventions measure different notions of dual feasibility: a comparison of a native-Z result with
     a reconstructed-Z result (cuLoRADS, which has no Z) is asymmetric and is labelled so.
@@ -76,7 +81,8 @@ EPS = np.finfo(float).eps
 LD = np.longdouble
 EPS_LD = float(np.finfo(LD).eps)
 _SPLIT = 134217729.0                                       # 2^27 + 1: Dekker's splitting constant for doubles
-REVISION = "2026-11-23 (exact sums, extended-precision C - A*(y), free variables)"
+REVISION = "2026-11-24 (default: the sum normalization; exact sums, extended-precision C - A*(y), free variables)"
+NORMALIZATION = "sum"
 
 
 def two_prod(a, b):
@@ -495,6 +501,14 @@ def _lmin_of(d):
     return d[k][0], k, d[k][2], max(v[1] for v in d.values())
 
 
+def _errkeys(es, e3):
+    """The result keys of one set of six errors: es in the sum normalization (the default: dimacs, max_abs_dimacs, and
+    the same values under the earlier names dimacs_brisk_norm, max_abs_dimacs_brisk_norm), e3 in node3's max-abs one."""
+    ms, m3 = max(abs(v) for v in es), max(abs(v) for v in e3)
+    return dict(dimacs=list(es), max_abs_dimacs=ms, dimacs_node3=list(e3), max_abs_dimacs_node3=m3,
+                dimacs_brisk_norm=list(es), max_abs_dimacs_brisk_norm=ms)
+
+
 def check(P, X, y, Zn=None, zmeta=None):
     t0 = time.time()
     y = np.asarray(y, float).ravel()
@@ -528,9 +542,8 @@ def check(P, X, y, Zn=None, zmeta=None):
     nz0 = lambda v: v if v is not None else 0.0
     def errs(bn, cn, e3, lz_, xz_):
         return [rpn / (1 + bn), max(0.0, -nz0(lminX)) / (1 + bn), e3 / (1 + cn), max(0.0, -nz0(lz_)) / (1 + cn), (CX - by) / den, xz_ / den]
-    e = errs(nr["b_max"], nr["C_max"], 0.0, lminZ, XZ); eb = errs(nr["b_1"], nr["C_1"], 0.0, lminZ, XZ)
-    res = dict(valid=True, CX=float(CX), by=float(by), dimacs=e, max_abs_dimacs=max(abs(v) for v in e),
-               dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
+    e3 = errs(nr["b_max"], nr["C_max"], 0.0, lminZ, XZ); eb = errs(nr["b_1"], nr["C_1"], 0.0, lminZ, XZ)
+    res = dict(valid=True, CX=float(CX), by=float(by), normalization=NORMALIZATION, **_errkeys(eb, e3),
                lmin_X=lminX, lmin_X_block=(kx + 1 if kx is not None else None), eig_rounding_X=rX, lmax_abs_X=amX,
                lmin_Z=lminZ, lmin_Z_block=(kz + 1 if kz is not None else None), eig_rounding_Z=rZ, lmax_abs_Z=amZ,
                XZ=XZ, XZ_abs_sum=xz_abs, rp_norm2=rpn, rp_max_abs=float(np.max(np.abs(rp))) if rp.size else 0.0,
@@ -540,9 +553,8 @@ def check(P, X, y, Zn=None, zmeta=None):
                summation="exact (TwoProduct + math.fsum): <C,X>, A(X) - b, b'y; extended precision: C - A*(y), <X,Z>")
     if not cone.all():
         xf = xflat[~cone]
-        zs = dict(dimacs=errs(nr["b_max"], nr["C_max"], fr, lminZc, XZc), dimacs_brisk_norm=errs(nr["b_1"], nr["C_1"], fr, lminZc, XZc))
-        zs.update(max_abs_dimacs=max(abs(v) for v in zs["dimacs"]), max_abs_dimacs_brisk_norm=max(abs(v) for v in zs["dimacs_brisk_norm"]),
-                  convention="z_f := 0 (dual cone {0}): c_f - A_f'y in err3 (2-norm); err4 and err6 over the LP and PSD blocks")
+        zs = dict(normalization=NORMALIZATION, **_errkeys(errs(nr["b_1"], nr["C_1"], fr, lminZc, XZc), errs(nr["b_max"], nr["C_max"], fr, lminZc, XZc)))
+        zs.update(convention="z_f := 0 (dual cone {0}): c_f - A_f'y in err3 (2-norm); err4 and err6 over the LP and PSD blocks")
         res["free"] = dict(n=int(zf.size), dual_residual_norm2=fr, dual_residual_max_abs=frmax, xz_free=float(XZ - XZc),
                            x_free_norm2=float(np.linalg.norm(xf)), x_free_max_abs=float(np.max(np.abs(xf))),
                            lmin_Z_cones=lminZc, XZ_cones=XZc, zero_slack=zs,
@@ -561,7 +573,7 @@ def check(P, X, y, Zn=None, zmeta=None):
 def check_native(P, xflat, Zn, zld, s, zmeta):
     """The six errors with a solver's own dual slack Z (cuSKY's native Z, 2026-11-18): the X terms (err1, err2) and err5
     are those above; err3 = ||C - A*(y) - Z||_F / (1 + ||C||_max) is the dual equality residual Rd = C - A*(y) - Z,
-    evaluated here from the data (node3's ||A^T y + Z - C||_F; the Frobenius norm of the full symmetric matrices, LP
+    evaluated here from the data (the definition's ||A^T y + Z - C||_F; the Frobenius norm of the full symmetric matrices, LP
     blocks as vectors; C - A*(y) in extended precision since 2026-11-23); err4 = max(0, -lambda_min(Z)) / (1 + ||C||_max);
     err6 = <X,Z> / (1 + |<C,X>| + |b'y|). The reconstructed slack Zr = C - A*(y) of the main check has Rd = 0 by
     construction, so Z - Zr = -Rd: the two conventions differ exactly by the dual residual, and err3, err4 and err6 measure
@@ -588,16 +600,16 @@ def check_native(P, xflat, Zn, zld, s, zmeta):
     def errs(bn, cn):
         return [s["rpn"] / (1 + bn), max(0.0, -lminX) / (1 + bn), rd / (1 + cn),
                 max(0.0, -lminZ) / (1 + cn), (s["CX"] - s["by"]) / den, XZn / den]
-    e = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
+    e3 = errs(nr["b_max"], nr["C_max"]); eb = errs(nr["b_1"], nr["C_1"])
     # the reconstructed-Z errors of the main check, for the differences (same X, y; err3 = 0 there by construction)
     lminZr = _lmin_of(s["lz"])[0]
-    er = [s["rpn"] / (1 + nr["b_max"]), max(0.0, -lminX) / (1 + nr["b_max"]), 0.0,
-          max(0.0, -lminZr) / (1 + nr["C_max"]), (s["CX"] - s["by"]) / den, s["XZ"] / den]
+    rec = lambda bn, cn: [s["rpn"] / (1 + bn), max(0.0, -lminX) / (1 + bn), 0.0, max(0.0, -lminZr) / (1 + cn), (s["CX"] - s["by"]) / den, s["XZ"] / den]
+    er, er3 = rec(nr["b_1"], nr["C_1"]), rec(nr["b_max"], nr["C_max"])
     out = dict(valid=True, convention="native: Z as exported by the solver (asymmetric to Z := C - A*(y))",
-               dimacs=e, max_abs_dimacs=max(abs(v) for v in e), dimacs_brisk_norm=eb, max_abs_dimacs_brisk_norm=max(abs(v) for v in eb),
-               dimacs_minus_reconstructed=[a - b for a, b in zip(e, er)],
+               normalization=NORMALIZATION, **_errkeys(eb, e3),
+               dimacs_minus_reconstructed=[a - b for a, b in zip(eb, er)], dimacs_node3_minus_reconstructed=[a - b for a, b in zip(e3, er3)],
                lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=rz, lmax_abs_Z=amz,
-               err4_rounding_bound=rz / (1 + nr["C_max"]),
+               err4_rounding_bound=rz / (1 + nr["C_1"]), err4_node3_rounding_bound=rz / (1 + nr["C_max"]),
                psd_pass=bool(lminZ >= -10.0 * rz), psd_margin_over_rounding=(lminZ / rz if rz > 0 else None),
                XZ=XZn, XZ_abs_sum=xz_abs,
                Rd_fro=rd, Rd_fro_blocks=rdk, Rd_max_abs=rdmax, Rd_rounding_bound_fro=s["zr_bound"],
@@ -859,13 +871,13 @@ def main():
     if a.out: json.dump(res, open(a.out, "w"), indent=1)
     if "native_z" in res:
         nz = res["native_z"]
-        print("dimacs_check: native Z: " + (f"max |DIMACS| {nz['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in nz["dimacs"])
+        print("dimacs_check: native Z: " + (f"DIMACS error {nz['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in nz["dimacs"])
               + f" | ||Rd||_F {nz['Rd_fro']:.3e} | lambda_min(Z) {nz['lmin_Z']:.3e}" if nz.get("valid") else f"INVALID ({nz.get('reason')})"))
     if "dimacs" in res:
-        print(f"dimacs_check: max |DIMACS| {res['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in res["dimacs"])
-              + f" | BRISK-normalized max {res['max_abs_dimacs_brisk_norm']:.2e} | <C,X> {res['CX']:.10e} b'y {res['by']:.10e}"
+        print(f"dimacs_check: DIMACS error {res['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in res["dimacs"])
+              + f" | node3 (max-abs) normalization {res['max_abs_dimacs_node3']:.2e} | <C,X> {res['CX']:.10e} b'y {res['by']:.10e}"
               + (f" | free: ||c_f - A_f'y|| {res['free']['dual_residual_norm2']:.2e} (max {res['free']['dual_residual_max_abs']:.2e}),"
-                 f" with z_f := 0 max |DIMACS| {res['free']['zero_slack']['max_abs_dimacs']:.2e}" if "free" in res else "")
+                 f" with z_f := 0 DIMACS error {res['free']['zero_slack']['max_abs_dimacs']:.2e}" if "free" in res else "")
               + (f" | dual /10^{res['dual_scale']['k']} (b'y_saved/log dobj {res['dual_scale']['alpha_by_saved_over_log_dobj']:.6g},"
                  f" consistent {res['dual_scale']['consistent']})" if res.get("dual_scale", {}).get("k") is not None else ""))
     elif a.summary:

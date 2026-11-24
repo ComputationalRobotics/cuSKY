@@ -103,10 +103,10 @@ def obj_err(c, name):
 def run_err(c, norm):
     if not c or not c.get("valid"): return None
     if ERR6 == "in_cone":
-        e = c["dimacs"] if norm == "official" else c["dimacs_brisk_norm"]
+        e = c.get("dimacs_node3", c["dimacs"]) if norm == "official" else c["dimacs_brisk_norm"]
         in_cone = max(0.0, -c["lmin_X"]) <= c["eig_rounding_X"] and max(0.0, -c["lmin_Z"]) <= c["eig_rounding_Z"]
         return max(e[0], e[1], e[3], abs(e[4]), abs(e[5]) if in_cone else 0.0)
-    return c["max_abs_dimacs"] if norm == "official" else c["max_abs_dimacs_brisk_norm"]
+    return c.get("max_abs_dimacs_node3", c["max_abs_dimacs"]) if norm == "official" else c["max_abs_dimacs_brisk_norm"]
 
 
 def timed_out(r):

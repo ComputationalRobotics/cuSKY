@@ -130,13 +130,13 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
 
 ## Verifying solutions
 
-`tools/dimacs_check.py` recomputes the six 7th-DIMACS errors from the original problem data, with numpy and scipy and no solver code. It takes BRISK's or cuSKY's X and y, or cuLoRADS's low-rank factors (X = UUᵀ), and reports both normalizations:
+`tools/dimacs_check.py` recomputes the six 7th-DIMACS errors from the original problem data, with numpy and scipy and no solver code. It takes BRISK's or cuSKY's X and y, or cuLoRADS's low-rank factors (X = UUᵀ):
 
 ```sh
 python3 tools/dimacs_check.py problem.dat-s --brisk sol --out check.json      # reads sol.X and sol.y
 ```
 
-**cuSKY's printed errors are not the official ones.** cuSKY prints the six errors with BRISK's normalization, 1 + Σ|b_i| and 1 + Σ|C_ij|, and decides its status on them. The 7th DIMACS Challenge divides by 1 + max|b_i| and 1 + max|C_ij|. The checker reports both. An audit against cuSKY's and cuLoRADS's printed errors found the checker's computation correct ([results/plato75/dimacs_audit/](results/plato75/dimacs_audit/README.md)).
+**The DIMACS error.** Since checker revision 2026-11-24 the default is the sum normalization: err1 and err2 are divided by 1 + Σ|b_i|, err3 and err4 by 1 + Σ|C_ij| (the full symmetric matrices), and the DIMACS error of a point is the largest |err_j|. This is the normalization cuSKY (BRISK) prints and stops on, so the checker's value reproduces cuSKY's printed errors. The JSON keys `dimacs` and `max_abs_dimacs` hold it. The max-abs normalization of plato.asu.edu/dimacs/node3.html (1 + max|b_i|, 1 + max|C_ij|), which earlier revisions put under those keys, is still reported as `dimacs_node3` and `max_abs_dimacs_node3`, so a reader of both revisions takes `d.get("max_abs_dimacs_node3", d["max_abs_dimacs"])`. An audit against cuSKY's and cuLoRADS's printed errors found the checker's computation correct ([results/plato75/dimacs_audit/](results/plato75/dimacs_audit/README.md)).
 
 **What a small error does and does not show.** A small DIMACS error does not certify the objective when the solution's norm is very large. The reports therefore list objective agreement with a reference separately; see [BENCHMARK_PLATO75.md](docs/BENCHMARK_PLATO75.md), section 5.
 

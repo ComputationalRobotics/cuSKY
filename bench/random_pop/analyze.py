@@ -210,9 +210,9 @@ def main():
                 if chk is not None:
                     r["check_valid"] = bool(chk.get("valid"))
                     if chk.get("valid"):
-                        e = chk["dimacs"]
+                        e = chk.get("dimacs_node3", chk["dimacs"])
                         for i in range(6): r[f"err{i + 1}"] = e[i]
-                        r["max_err"] = chk["max_abs_dimacs"]; r["max_err_sumnorm"] = chk["max_abs_dimacs_brisk_norm"]
+                        r["max_err"] = chk.get("max_abs_dimacs_node3", chk["max_abs_dimacs"]); r["max_err_sumnorm"] = chk["max_abs_dimacs_brisk_norm"]
                         r["CX"], r["by"] = chk["CX"], chk["by"]
                         r["lmin_X"], r["lmin_Z"] = chk.get("lmin_X"), chk.get("lmin_Z")
                         r["y_norm2"], r["trace_X"] = chk.get("y_norm2"), chk.get("trace_X")
@@ -225,8 +225,8 @@ def main():
                     if nz is not None:
                         r["native_valid"] = bool(nz.get("valid"))
                         if nz.get("valid"):
-                            r["native_max_err"] = nz["max_abs_dimacs"]
-                            for i in range(6): r[f"native_err{i + 1}"] = nz["dimacs"][i]
+                            r["native_max_err"] = nz.get("max_abs_dimacs_node3", nz["max_abs_dimacs"])
+                            for i in range(6): r[f"native_err{i + 1}"] = nz.get("dimacs_node3", nz["dimacs"])[i]
                         else:
                             r["native_reason"] = nz.get("reason")
                 if tig is not None and tig.get("valid"):

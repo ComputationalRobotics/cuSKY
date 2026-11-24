@@ -5,6 +5,9 @@
 changes. Fields only in the fixed checker (revision, summation, rounding bounds, free) are listed, not compared.
 usage: compare_oldnew.py <oldnew dir> [--out summary.json]"""
 import glob, json, os, sys
+# node3 (max-abs) values of a check of either revision: explicit keys from 2026-11-24, the top-level ones before
+N3 = lambda d: d.get("max_abs_dimacs_node3", d.get("max_abs_dimacs"))
+N3V = lambda d: d.get("dimacs_node3", d.get("dimacs"))
 
 D = sys.argv[1]; OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(D, "compare_oldnew.json")
 rel = lambda a, b: abs(a - b) / max(abs(a), abs(b), 1e-300)
@@ -17,21 +20,22 @@ for po in sorted(glob.glob(os.path.join(D, "old", "*.json"))):
     if not (o.get("valid") and n.get("valid")): rows.append(r); continue
     d = {}
     for key in ("CX", "by", "rp_norm2", "lmin_X", "lmin_Z", "XZ", "max_abs_dimacs", "max_abs_dimacs_brisk_norm"):
-        if o.get(key) is not None and n.get(key) is not None: d[key] = rel(o[key], n[key])
+        g = N3 if key == "max_abs_dimacs" else (lambda d: d.get(key))      # max_abs_dimacs: the node3 value
+        if g(o) is not None and g(n) is not None: d[key] = rel(g(o), g(n))
     for k in range(6):
-        d[f"err{k + 1}"] = rel(o["dimacs"][k], n["dimacs"][k]); d[f"sum_err{k + 1}"] = rel(o["dimacs_brisk_norm"][k], n["dimacs_brisk_norm"][k])
+        d[f"err{k + 1}"] = rel(N3V(o)[k], N3V(n)[k]); d[f"sum_err{k + 1}"] = rel(o["dimacs_brisk_norm"][k], n["dimacs_brisk_norm"][k])
     on, nn = o.get("native_z") or {}, n.get("native_z") or {}
     if on.get("valid") and nn.get("valid"):
-        for k in range(6): d[f"native_err{k + 1}"] = rel(on["dimacs"][k], nn["dimacs"][k])
-        d["native_max"] = rel(on["max_abs_dimacs"], nn["max_abs_dimacs"])
+        for k in range(6): d[f"native_err{k + 1}"] = rel(N3V(on)[k], N3V(nn)[k])
+        d["native_max"] = rel(N3(on), N3(nn))
     elif on.get("valid") != nn.get("valid"): r["native_validity_changed"] = (on.get("valid"), nn.get("valid"))
     flips = []
     for t in (1e-4, 1e-6, 1e-8):
-        for key, a, b in (("node3", o["max_abs_dimacs"], n["max_abs_dimacs"]), ("sum", o["max_abs_dimacs_brisk_norm"], n["max_abs_dimacs_brisk_norm"]),
-                          ("native", on.get("max_abs_dimacs"), nn.get("max_abs_dimacs"))):
+        for key, a, b in (("node3", N3(o), N3(n)), ("sum", o["max_abs_dimacs_brisk_norm"], n["max_abs_dimacs_brisk_norm"]),
+                          ("native", N3(on), N3(nn))):
             if a is not None and b is not None and (a <= t) != (b <= t): flips.append(f"{key} {t:.0e}: {a:.3e} -> {b:.3e}")
     r.update(max_rel=max(d.values()), worst=max(d, key=d.get), diffs=d, flips=flips, new_only=sorted(set(n) - set(o)),
-             old_E=o["max_abs_dimacs"], new_E=n["max_abs_dimacs"], old_rp=o["rp_norm2"], new_rp=n["rp_norm2"],
+             old_E=N3(o), new_E=N3(n), old_rp=o["rp_norm2"], new_rp=n["rp_norm2"],
              seconds_old=o.get("seconds_total"), seconds_new=n.get("seconds_total"))
     rows.append(r)
 json.dump(rows, open(OUT, "w"), indent=1)
