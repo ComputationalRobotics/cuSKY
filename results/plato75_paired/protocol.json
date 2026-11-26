@@ -1,0 +1,48 @@
+{
+ "cpu": "AMD EPYC 9374F 32-Core Processor",
+ "binary_sha256": "bdd3a94d5ff13f701a0cb6f089e8799c6e92958185f7781f57d122627dd24618",
+ "pilots": [
+  {
+   "cpu": "AMD EPYC 9374F 32-Core Processor",
+   "job": "63927066",
+   "binary_sha256": "bdd3a94d5ff13f701a0cb6f089e8799c6e92958185f7781f57d122627dd24618",
+   "seconds": {
+    "L4/G48mc": 11.192172288894653,
+    "L4/prob_2_4_1": 32.19672250747681,
+    "L4/theta12": 23.449235677719116,
+    "S4/G48mc": 9.375,
+    "S4/prob_2_4_1": 8.306,
+    "S4/theta12": 5.14
+   },
+   "geometric_mean_s": 12.25171383018139
+  },
+  {
+   "cpu": "Intel(R) Xeon(R) Platinum 8480CL",
+   "job": "63927778",
+   "binary_sha256": "bdd3a94d5ff13f701a0cb6f089e8799c6e92958185f7781f57d122627dd24618",
+   "seconds": {
+    "L4/G48mc": 13.300558805465698,
+    "L4/prob_2_4_1": 45.811118602752686,
+    "L4/theta12": 22.360294342041016,
+    "S4/G48mc": 13.021,
+    "S4/prob_2_4_1": 12.743,
+    "S4/theta12": 4.968
+   },
+   "geometric_mean_s": 14.964744909931863
+  }
+ ],
+ "rule": "Lowest geometric mean of six end-to-end process times, equal weight for each solver and input.",
+ "dates": [
+  "2026-11-26",
+  "2026-11-26"
+ ],
+ "gpu": "NVIDIA H200",
+ "drivers": [
+  "610.57.04"
+ ],
+ "pairs": 300,
+ "timed_runs": 1472,
+ "solution_checks": 882,
+ "culorads_version": "1.1.0",
+ "checker_sha256": "98bd5fb174fcbbe042b28837c45e133304db348628c0d968a74f45a21b192083"
+}

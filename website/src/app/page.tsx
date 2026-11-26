@@ -134,7 +134,7 @@ export default function Home() {
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <MoreLink href="/benchmarks/">Open the interactive dashboard</MoreLink>
-          <MoreLink href={blob("results/plato75_current/README.md")}>Read the results on GitHub</MoreLink>
+          <MoreLink href={blob("results/plato75_paired/README.md")}>Read the results on GitHub</MoreLink>
         </div>
       </section>
 

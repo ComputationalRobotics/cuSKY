@@ -60,7 +60,7 @@ export default function Benchmarks() {
       <div className="container-page space-y-20 py-12">
         <section aria-labelledby="methodology" className="space-y-10">
           <SectionTitle id="methodology" eyebrow="Methodology" title="How the numbers are made"
-            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the results with their sources are in <a className="link" href={blob("results/plato75_current/README.md")}>results/plato75_current</a>.</>} />
+            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the results with their sources are in <a className="link" href={blob("results/plato75_paired/README.md")}>results/plato75_paired</a>.</>} />
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Shifted geometric mean</h3>
@@ -166,7 +166,7 @@ export default function Benchmarks() {
           </ul>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <MoreLink href={tree("bench/plato75")}>The benchmark scripts (GitHub)</MoreLink>
-            <MoreLink href={tree("results/plato75_current")}>The raw results (GitHub)</MoreLink>
+            <MoreLink href={tree("results/plato75_paired")}>The raw results (GitHub)</MoreLink>
             <MoreLink href="/docs/reproducibility/">How to reproduce</MoreLink>
           </div>
           <p className="text-xs text-ink-3">GitHub links need access to the private repository.</p>

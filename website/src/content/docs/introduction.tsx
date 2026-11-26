@@ -54,7 +54,7 @@ export default function Introduction() {
       <H2 slug={S} id="status" />
       <p>
         cuSKY is GPU acceleration for BRISK&apos;s Direct SDP interior-point method, and research software under development. There is no release and no publication yet, and the repository is private. The measurements on this
-        site are documented in the repository&apos;s <a href={blob("results/plato75_current/README.md")}>results/plato75_current</a> and <a href={blob("docs/RESULTS.md")}>RESULTS.md</a>.
+        site are documented in the repository&apos;s <a href={blob("results/plato75_paired/README.md")}>results/plato75_paired</a> and <a href={blob("docs/RESULTS.md")}>RESULTS.md</a>.
       </p>
     </>
   );

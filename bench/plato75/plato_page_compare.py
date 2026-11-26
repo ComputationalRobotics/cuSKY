@@ -6,15 +6,25 @@ Inputs: the archived page text (results/plato75/source/sparse_sdp_<date>.txt), t
 <dir>/analysis/plato75_per_instance.csv. Writes <dir>/analysis/plato_page_compare.{md,csv}.
 usage: plato_page_compare.py"""
 import csv, json, math, os, re, statistics
-R = os.environ.get("PLATO75_DIR", os.path.expanduser("~/cuSKY/results/plato75"))
-H = os.path.expanduser("~/cuSKY/results/plato75")
-lines = open(os.path.join(H, "source", "sparse_sdp_2026-11-14.txt"), errors="replace").read().splitlines()
-start = next(i for i, l in enumerate(lines) if l.startswith("problem") and "BRISK" in l)
-codes = ["BRISK", "COPT", "CSDP", "MOSEK", "SDPA", "SDPT3", "SeDuMi", "cuLoRADS", "COPTPUB"]
+R = os.environ.get("PLATO75_DIR", os.path.join(os.path.dirname(__file__), "../../results/plato75"))
+H = os.path.join(os.path.dirname(__file__), "../../results/plato75")
+archive = os.path.join(H, "source", "sparse_sdp_2026-11-14.txt")
 page = {}
-for l in lines[start + 2:]:
-    if l.startswith("="): break
-    f = l.split(); page[f[0]] = dict(zip(codes, f[1:]))
+if os.path.exists(archive):
+    lines = open(archive, errors="replace").read().splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("problem") and "BRISK" in line)
+    codes = ["BRISK", "COPT", "CSDP", "MOSEK", "SDPA", "SDPT3", "SeDuMi", "cuLoRADS", "COPTPUB"]
+    for line in lines[start + 2:]:
+        if line.startswith("="):
+            break
+        fields = line.split()
+        page[fields[0]] = dict(zip(codes, fields[1:]))
+else:
+    # The archive is not redistributed. Its two benchmark columns were published with the earlier campaign.
+    with open(os.path.join(H, "../plato75_current/analysis/plato_page_compare.csv")) as f:
+        for row in csv.DictReader(f):
+            if row["plato_culorads"]:
+                page[row["page_name"]] = {"cuLoRADS": row["plato_culorads"], "BRISK": row["plato_brisk"]}
 man = json.load(open(os.path.join(H, "manifest.json")))
 inst = {r["instance"]: r for r in csv.DictReader(open(os.path.join(R, "analysis", "plato75_per_instance.csv")))}
 

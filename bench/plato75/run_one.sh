@@ -21,7 +21,7 @@ $GPUQ -lms 100 > $OUT/$NAME.gpumem 2>/dev/null &
 SPID=$!
 l0=$(cut -d' ' -f1 /proc/loadavg); t0=$(date +%s.%N)
 if [ "$SOLVER" = cusky ]; then
-  BIN=$R/bin/cusky-$CUSKY_TAG
+  BIN=${PLATO75_CUSKY_BIN:-$R/bin/cusky-$CUSKY_TAG}
   SOLF=""; [ "$SOLD" != "-" ] && { mkdir -p $SOLD; SOLF="-x $SOLD/$NAME.X -y $SOLD/$NAME.y"; }
   CMD="env $VENV OMP_NUM_THREADS=$NT OPENBLAS_NUM_THREADS=1 CUSKY_VERBOSE=1 taskset -c $CORES $BIN $F -threads $NT -v -timelimit $SOLVER_LIMIT_S $VFLAGS $SOLF"
   /usr/bin/time -v -o $OUT/$NAME.time_v timeout --foreground --signal=INT --kill-after=300 --preserve-status $WALL_LIMIT_S \
@@ -32,10 +32,10 @@ else
   [ "$SOLD" = "-" ] && SOLD=$OUT/sol
   mkdir -p $SOLD
   CACHE=${CULORADS_CACHE:-/tmp/culorads-cache-${SLURM_JOB_ID:-x}}; mkdir -p $CACHE
-  CMD="singularity exec --nv --cleanenv -B /n/netscratch,/n/home00 --env CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} --env CULORADS_CACHE_DIR=$CACHE $CULORADS_SIF $CULORADS_PKG/bin/cuLoRADS --filePath $F --outputPath $SOLD --timeSecLimit $SOLVER_LIMIT_S $VFLAGS"
+  CMD="singularity exec --nv --cleanenv -B /n/netscratch,/n/home00 --env CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} --env CULORADS_CACHE_DIR=$CACHE ${PLATO75_CONTAINER_THREADS:-} $CULORADS_SIF $CULORADS_PKG/bin/cuLoRADS --filePath $F --outputPath $SOLD --timeSecLimit $SOLVER_LIMIT_S $VFLAGS"
   /usr/bin/time -v -o $OUT/$NAME.time_v timeout --foreground --signal=INT --kill-after=300 --preserve-status $WALL_LIMIT_S \
     taskset -c $CORES singularity exec --nv --cleanenv -B /n/netscratch,/n/home00 \
-      --env CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} --env CULORADS_CACHE_DIR=$CACHE \
+      --env CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} --env CULORADS_CACHE_DIR=$CACHE ${PLATO75_CONTAINER_THREADS:-} \
       $CULORADS_SIF bash -c 't0=$(date +%s.%N); "$0" "$@"; rc=$?; echo "$t0 $(date +%s.%N) $rc" > '$OUT/$NAME.inner'; exit $rc' \
       $CULORADS_PKG/bin/cuLoRADS --filePath $F --outputPath $SOLD --timeSecLimit $SOLVER_LIMIT_S $VFLAGS \
     > $OUT/$NAME.log 2> $OUT/$NAME.err < /dev/null

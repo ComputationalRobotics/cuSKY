@@ -41,11 +41,11 @@ Sort the table by any column. The CSV and JSON buttons export the current select
 
 All numbers come from `data/plato75.json` and `data/historical73.json`. `npm run data` (`scripts/export-data.mjs`) writes them from:
 
-* `results/plato75/analysis/plato75_analysis.json`;
-* `results/plato75/analysis/plato75_runs.csv`;
-* `results/plato75/analysis/plato_page_compare.csv`;
-* `results/plato75/dimacs_audit/err6_in_cone/`;
-* `results/plato75/checks_final/S8/` (the norms);
+* `results/plato75_paired/analysis/plato75_analysis.json`;
+* `results/plato75_paired/analysis/plato75_runs.csv`;
+* `results/plato75_paired/analysis/plato_page_compare.csv`;
+* `results/plato75_paired/err6_in_cone/`;
+* `results/plato75_paired/checks/S8/` (the norms);
 * `results/plato_h200_final/summary_final.csv`.
 
 The export stops if its numbers disagree with the analysis:

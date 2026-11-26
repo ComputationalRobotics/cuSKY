@@ -5,14 +5,12 @@
 // 1 + sum_i |b_i| (err1, err2) and 1 + sum_ij |C_ij| (err3, err4), Z = C - A*(y), recomputed from the original data
 // (tools/dimacs_check.py). Only results judged by it are exported.
 //
-// Sources (read-only; paths relative to the repository root). The 75-instance numbers come from results/plato75_current
-// (bench/plato75_current/build.sh): cuSKY build d11's runs (results/structured_direct_ipm, configuration A: -mixed 0,
-// CUSKY_DIRECT_ONLY=1, -tol 1e-4/1e-6/1e-8) and cuLoRADS 1.1.0's runs (results/plato75), every saved solution checked
-// with the exact-sum checker, and the unchanged analysis (bench/plato75/analyze.py, plato_page_compare.py); its views
-// A_sum-D_sum are this site's views A-D:
-//   results/plato75_current/analysis/plato75_analysis.json       the 75-instance analysis
-//   results/plato75_current/analysis/plato75_runs.csv            every timed run with its check
-//   results/plato75_current/err6_in_cone/plato75_analysis.json   the err6 sensitivity
+// Sources (read-only; paths relative to the repository root). The 75-instance numbers come from results/plato75_paired
+// (bench/plato75_current/analyze_pairs.sh): both solvers ran on the same H200 and pinned cores in each pair.
+// The website's A-D views are the analysis's sum-normalized A_sum-D_sum views.
+//   results/plato75_paired/analysis/plato75_analysis.json       the 75-instance analysis
+//   results/plato75_paired/analysis/plato75_runs.csv            every timed run with its check
+//   results/plato75_paired/err6_in_cone/plato75_analysis.json   the err6 sensitivity
 //   results/structured_direct_ipm/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
 //   results/plato_h200_final/summary_final.csv       the historical 73-instance campaign (bench/summarize_final.py)
 // Outputs:
@@ -34,8 +32,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, "..");
 const ROOT = path.resolve(WEB, "..");
 const P75 = path.join(ROOT, "results/plato75");
-const COR = path.join(ROOT, "results/plato75_current");
+const COR = path.join(ROOT, "results/plato75_paired");
+const protocol = JSON.parse(fs.readFileSync(path.join(COR, "protocol.json"), "utf8"));
 const SRC = {
+  protocol: path.join(COR, "protocol.json"),
   analysis: path.join(COR, "analysis/plato75_analysis.json"),
   runs: path.join(COR, "analysis/plato75_runs.csv"),
   err6: path.join(COR, "err6_in_cone/plato75_analysis.json"),
@@ -79,7 +79,7 @@ const VIEWS = {
   A: { src: "A_sum", mem: "A", title: "PLATO-style: each solver's default tolerance", threshold: null, cusky: "S8", culorads: "L5" },
   B: { src: "B_sum", mem: "B", title: "Accuracy-qualified at 1e-4", threshold: 1e-4, cusky: "S4", culorads: "L4" },
   C: { src: "C_sum", mem: "C", title: "Accuracy-qualified at 1e-6", threshold: 1e-6, cusky: "S6", culorads: "L6" },
-  D: { src: "D_sum", mem: "D", title: "Accuracy-qualified at 1e-8", threshold: 1e-8, cusky: "S8", culorads: "L8" },
+  D: { src: "D_sum", mem: "D", title: "Accuracy-qualified at 1e-8", threshold: 1e-8, cusky: "S8D", culorads: "L8" },
 };
 for (const [v, d] of Object.entries(VIEWS)) {
   const s = A.views[d.src];
@@ -89,6 +89,7 @@ for (const [v, d] of Object.entries(VIEWS)) {
 const DIMACS_ERROR = "max_j |err_j| of the six DIMACS errors, err1 and err2 divided by 1 + sum_i |b_i|, err3 and err4 by 1 + sum_ij |C_ij| (the full symmetric matrices), with Z = C - A*(y), recomputed from the original problem data (tools/dimacs_check.py)";
 const CONFIGS = {
   S8: { solver: "cuSKY", tolerance: "1e-8 (BRISK's default)", options: "-mixed 0 -tol 1e-8" },
+  S8D: { solver: "cuSKY", tolerance: "1e-8", options: "-mixed 0 -tol 1e-8" },
   S4: { solver: "cuSKY", tolerance: "1e-4", options: "-mixed 0 -tol 1e-4" },
   S6: { solver: "cuSKY", tolerance: "1e-6", options: "-mixed 0 -tol 1e-6" },
   L5: { solver: "cuLoRADS", tolerance: "1e-5 (cuLoRADS's default, PLATO's setting)", options: "(none)" },
@@ -137,7 +138,10 @@ function deriveCell(cfg, inst, thr, timekey = "inner_wall_s") {
   });
   per.sort((a, b) => a.counted - b.counted || (a.t ?? 1e18) - (b.t ?? 1e18));
   const m = per[Math.floor(per.length / 2)];
-  const mx = (k) => Math.max(...per.map((x) => num(x.r[k]) || 0));
+  const mx = (k) => {
+    const samples = per.map((x) => num(x.r[k])).filter((value) => value != null);
+    return samples.length ? Math.max(...samples) : null;
+  };
   return { time: m.counted, raw: m.t, flag: m.flag, err: m.e, mem: mx("gpumem_used_mib"), rssKB: mx("max_rss_kb"), runs: per.length,
            status: m.r.status, iters: num(m.r.iterations), repeat: m.r.repeat };
 }
@@ -151,7 +155,7 @@ const instances = A.instances.map((x) => {
     for (const s of Object.keys(SOLVERS)) {
       const e = deriveCell(d[s], x.instance, d.threshold), r = deriveCell(d[s], x.instance, d.threshold, "solver_time_s");
       if (!e) fail(`no runs: ${x.instance} ${v} ${s}`);
-      const c = { time: e.time, raw: e.raw, flag: e.flag, err: e.err, mem: e.mem, rssMiB: round(e.rssKB / 1024, 5), iters: e.iters, runs: e.runs,
+      const c = { time: e.time, raw: e.raw, flag: e.flag, err: e.err, mem: e.mem, rssMiB: e.rssKB == null ? null : round(e.rssKB / 1024, 5), iters: e.iters, runs: e.runs,
                   status: e.status, reported: r.time, reportedRaw: r.raw };
       // the largest memory over the runs does not depend on the normalization: the analysis's record of the same runs
       if (!close(c.mem, x[`${d.mem}_${s}_gpumem_mib`]) || !close(e.rssKB, x[`${d.mem}_${s}_rss_kb`]))
@@ -223,17 +227,17 @@ const pr = pc.map((r) => num(r.ratio_ours_over_plato)).sort((a, b) => a - b);
 const q = (p) => { const x = (pr.length - 1) * p, lo = Math.floor(x), hi = Math.ceil(x); return pr[lo] + (pr[hi] - pr[lo]) * (x - lo); };
 const platoPage = { instances: pr.length, geomean: Math.exp(pr.reduce((a, r) => a + Math.log(r), 0) / pr.length), median: q(0.5), p10: q(0.1), p90: q(0.9),
                     note: "cuLoRADS's reported solve time at its default (L5) on our H200 over the time PLATO's page lists for cuLoRADS on a B200 (instances with a page time of at least 1 s)" };
-if (platoPage.instances !== 72 || platoPage.geomean.toFixed(3) !== "0.914" || platoPage.median.toFixed(3) !== "0.903")
-  fail(`plato page comparison: ${JSON.stringify(platoPage)} vs the published 72, 0.914, 0.903`);
+if (!pc.length || pc.some((r) => !close(num(r.ratio_ours_over_plato), num(r.our_L5_reported) / num(r.plato_culorads_time))))
+  fail("PLATO page ratios disagree with the reported times");
 SRC.pagecmp = PCMP;
 
 const plato75 = {
   experiment: "plato75",
   title: "cuSKY vs cuLoRADS 1.1.0 on the 75 PLATO sparse-SDP instances",
-  dates: "2026-11-15 to 2026-11-23",
-  hardware: { gpu: "NVIDIA H200 (141 GB), driver 610.57.04, CUDA 12.9.1", host: "2 x Intel Xeon Platinum 8480CL; each run pinned to 12 cores on the GPU's NUMA node", nodes: Object.keys(A.audits.nodes).length },
+  dates: [...new Set(protocol.dates)].join(" to "),
+  hardware: { gpu: `${protocol.gpu} (141 GB), driver ${protocol.drivers.join(", ")}, CUDA 12.9.1`, host: `${protocol.cpu}, with each pair pinned to the same 12 CPU cores`, nodes: Object.keys(A.audits.nodes).length },
   solvers: {
-    cusky: { name: "cuSKY", build: "bin/cusky-d11 (BRISK 1.6.5 + the GPU layer)", environment: CUSKY_ENV_75 },
+    cusky: { name: "cuSKY", build: `cuSKY 9b1c39a2 (binary SHA-256 ${protocol.binary_sha256})`, environment: CUSKY_ENV_75 },
     culorads: { name: "cuLoRADS 1.1.0", build: "the released Linux x86-64 binary, in an Ubuntu 22.04 container" },
   },
   rules: {
@@ -246,7 +250,7 @@ const plato75 = {
   oracle, breakdown: A.cusky_breakdown,
   audits: { gpuHours: A.audits.gpu_hours_by_solver, determinismMismatches: A.audits.cusky_determinism_mismatches, dualScale: A.audits.culorads_dual_scale_consistency, runsPerConfig: A.audits.runs_per_config },
   instances,
-  source: Object.fromEntries(["analysis", "runs", "err6", "pagecmp"].map((k) => [k, { file: rel(SRC[k]), sha256: sha256(SRC[k]) }])),
+  source: Object.fromEntries(["protocol", "analysis", "runs", "err6", "pagecmp"].map((k) => [k, { file: rel(SRC[k]), sha256: sha256(SRC[k]) }])),
   checks: { derivedCellsMatchingAnalysis: checked, note: "cells derived from the runs: view A equal to the analysis's cells, views B-D reproducing its summaries; every cell's memory equal to its record" },
 };
 

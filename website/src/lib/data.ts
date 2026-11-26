@@ -20,7 +20,7 @@ export type View = {
   sgm: Record<SolverKey75, number>; sgmReported: Record<SolverKey75, number>; sgmRatio: number; sgmRatioReported: number; sgmRatioPlato: Record<string, number>; winner: string;
   solved: Record<SolverKey75, number | null>; flags: Record<SolverKey75, Record<string, number> | null>;
   timeouts: Record<SolverKey75, number>; sumCounted: Record<SolverKey75, number>; sumRaw: Record<SolverKey75, number>;
-  gpuMemMedianMiB: Record<SolverKey75, number>; gpuMemMaxMiB: Record<SolverKey75, number>;
+  gpuMemMedianMiB: Record<SolverKey75, number | null>; gpuMemMaxMiB: Record<SolverKey75, number | null>;
   fasterCount: Record<SolverKey75, number>; bothSolved: number; medianSpeedup: number | null;
   onlyCusky: number | string[]; onlyCulorads: number | string[]; neither: number | string[];
   families: Record<string, FamilyStat>;

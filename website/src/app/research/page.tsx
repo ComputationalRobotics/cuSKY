@@ -59,7 +59,7 @@ export default function Research() {
               {" "}{P75.views.D.solved.cusky} instances against {P75.views.D.solved.culorads}. Against BRISK 1.6.5 on the CPU, in the earlier 73-instance campaign, cuSKY cut the total time
               {" "}{ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} and the SGM₁₀ {ratio(HEAD.h8.sgm.brisk / HEAD.h8.sgm.cusky)} at 1e-8.
             </p>
-            <p>The methodology, every view and the per-instance data are on the <Link href="/benchmarks/">benchmark page</Link>; the results and their sources are in <a href={blob("results/plato75_current/README.md")}>results/plato75_current</a>.</p>
+            <p>The methodology, every view and the per-instance data are on the <Link href="/benchmarks/">benchmark page</Link>; the results and their sources are in <a href={blob("results/plato75_paired/README.md")}>results/plato75_paired</a>.</p>
           </div>
         </section>
 

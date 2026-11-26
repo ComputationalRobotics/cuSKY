@@ -24,7 +24,7 @@ import collections, csv, json, math, os, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scoring as S
 
-HOME = os.path.expanduser("~/cuSKY/results/plato75")
+HOME = os.path.join(os.path.dirname(__file__), "../../results/plato75")
 R = os.environ.get("PLATO75_DIR", HOME)
 CHK = os.environ.get("PLATO75_CHECKS", os.path.join(R, "checks"))   # the final analysis reads checks_final/ (one checker version)
 A = os.environ.get("PLATO75_OUT", os.path.join(R, "analysis")); os.makedirs(A, exist_ok=True)
@@ -40,7 +40,7 @@ NAMES = [m["file"] for m in man]
 MAN = {m["file"]: m for m in man}
 SOLVER_OF = {"S8": "cuSKY", "S6": "cuSKY", "S4": "cuSKY", "S8D": "cuSKY", "S8p": "cuSKY",
              "L5": "cuLoRADS", "L4": "cuLoRADS", "L6": "cuLoRADS", "L8": "cuLoRADS"}
-CHECK_CFG = {"S8D": "S8"}       # S8D re-runs S8 (deterministic) paired with L8 on one GPU; its solution is S8's
+CHECK_CFG = {} if os.path.isdir(os.path.join(CHK, "S8D")) else {"S8D": "S8"}       # S8D re-runs S8 (deterministic) paired with L8 on one GPU; its solution is S8's
 # PLATO75_CUSKY_D: cuSKY's configuration in view D (default S8D; S8 when its 1e-8 runs are S8's, as in plato75_current)
 CUSKY_D = os.environ.get("PLATO75_CUSKY_D", "S8D")
 assert CUSKY_D in ("S8D", "S8"), CUSKY_D
@@ -144,10 +144,13 @@ def cell(cfg, name, view_thr, norm, timekey="inner_wall_s", timeout_pen=S.PENALT
     per.sort(key=lambda x: (x["counted"], x["t"] if x["t"] is not None else 1e18))
     med = per[len(per) // 2]                                  # 1 or 3 runs: the median run
     rr = med["run"]; ck = med["check"] or {}
+    def peak(key):
+        return max((x["run"][key] for x in per if x["run"].get(key) is not None), default=None)
+
     return dict(time=med["counted"], raw_time=med["t"], runs=len(per), flag=med["flag"], flags=[x["flag"] for x in per],
                 err=med["err"], errs=[x["err"] for x in per], repeat=rr["repeat"],
                 outer_wall=rr.get("wall_s"), inner_wall=rr.get("inner_wall_s"), solver_time=rr.get("solver_time_s"),
-                gpumem_mib=max((x["run"].get("gpumem_used_mib") or 0) for x in per), rss_kb=max((x["run"].get("max_rss_kb") or 0) for x in per),
+                gpumem_mib=peak("gpumem_used_mib"), rss_kb=peak("max_rss_kb"),
                 status=rr.get("status"), exit=rr.get("exit"), iterations=rr.get("iterations"), pobj=rr.get("pobj"), dobj=rr.get("dobj"),
                 CX=ck.get("CX"), by=ck.get("by"), reported_errors=rr.get("reported_errors"), time_limit_hit=bool(rr.get("time_limit_hit")),
                 dual_scale_consistent=(ck.get("dual_scale") or {}).get("consistent"), reopt_rounds=(ck.get("dual_scale") or {}).get("k"),
@@ -169,8 +172,9 @@ def view_summary(vk, title, sc, lc, thr, norm, rows):
         v[f"{side}_sum_raw_s"] = math.fsum(x[side]["raw_time"] or 0 for x in have)
         v[f"{side}_flags"] = dict(collections.Counter(x[side]["flag"] for x in have))
         v[f"{side}_timeouts"] = sum(1 for x in have if x[side]["time_limit_hit"] or x[side]["flag"] == "t")
-        v[f"{side}_gpumem_max_mib"] = max(x[side]["gpumem_mib"] for x in have)
-        v[f"{side}_gpumem_median_mib"] = statistics.median(x[side]["gpumem_mib"] for x in have)
+        memory = [x[side]["gpumem_mib"] for x in have if x[side]["gpumem_mib"] is not None]
+        v[f"{side}_gpumem_max_mib"] = max(memory, default=None)
+        v[f"{side}_gpumem_median_mib"] = statistics.median(memory) if memory else None
         v[f"{side}_sgm10_reported"] = S.sgm([x[f"{side}_reported"]["time"] for x in have])     # every view: the solvers' own times
         v[f"{side}_sum_reported_raw_s"] = math.fsum(x[f"{side}_reported"]["raw_time"] or 0 for x in have)
         if thr is None:
