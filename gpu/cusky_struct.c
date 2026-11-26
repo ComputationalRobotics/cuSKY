@@ -20,6 +20,7 @@
  * border last. The sparse factorization with this order is the exact Schur condensation onto the interfaces and border
  * followed by block cyclic reduction; whether it is used is decided by its symbolic flops against BRISK's own order
  * (sparse_build). */
+#include "cusky_gpu.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,7 +41,7 @@ static double env_dbl(const char *n, double d) { const char *e = getenv(n); retu
 
 int cusky_struct_on(void) { static int v = -1; if (v < 0) v = env_int("CUSKY_STRUCT", 0) != 0; return v; }
 int cusky_struct_order_on(void) { return cusky_struct_on() && env_int("CUSKY_STRUCT_ORDER", 1) != 0; }
-int cusky_struct_gpu_on(void) { const char *e = getenv("CUSKY_SPGPU"); if (e && *e) return atoi(e) != 0; return cusky_struct_on(); }
+int cusky_struct_gpu_on(void) { if (!cusky_gpu_enabled()) return 0; const char *e = getenv("CUSKY_SPGPU"); if (e && *e) return atoi(e) != 0; return cusky_struct_on(); }
 double cusky_struct_order_factor(void) { return env_dbl("CUSKY_STRUCT_ORDER_FACTOR", 1.0); }   /* taken iff flops < factor x BRISK's */
 /* the raised adjacency cap of schur_pattern (BRISK: 2e8 entries, fixed): the fill cap that BRISK already scales with the
  * memory (g_fillmax = 1e8 x memory / 8 GB; L holds at least half the adjacency), times 2 */
@@ -106,6 +107,29 @@ static int cmp_key3(const void *a, const void *b) {
 }
 
 int cusky_struct_detect(int m, int ncl, const int *cptr, const int *cidx, const int *nptr, const int *ncl_of, int verbose) {
+    /* Equal dimensions and incidence counts can describe different graphs.
+     * The reverse incidence is constructed deterministically from cptr/cidx. */
+    static int *saved_ptr, *saved_idx, saved_order, saved_border_cap;
+    static double saved_border_factor;
+    const int want_order = cusky_struct_order_on();
+    const int bcap = env_int("CUSKY_STRUCT_BORDER_CAP", 256);
+    const double border_factor = env_dbl("CUSKY_STRUCT_BORDER_FACTOR", 8.0);
+    const size_t ptr_bytes = ((size_t)ncl + 1) * sizeof(int);
+    const size_t idx_bytes = ncl > 0 ? (size_t)cptr[ncl] * sizeof(int) : 0;
+    if (m > 0 && ncl > 0 && saved_ptr && saved_idx && g_si.m == m && g_si.hyperedges == ncl &&
+        saved_order == want_order && saved_border_cap == bcap && saved_border_factor == border_factor &&
+        !memcmp(saved_ptr, cptr, ptr_bytes) && !memcmp(saved_idx, cidx, idx_bytes))
+        return g_si.found;
+    free(saved_ptr); free(saved_idx); saved_ptr = NULL; saved_idx = NULL;
+    saved_order = want_order; saved_border_cap = bcap; saved_border_factor = border_factor;
+    if (m > 0 && ncl > 0) {
+        saved_ptr = malloc(ptr_bytes);
+        saved_idx = malloc(idx_bytes ? idx_bytes : sizeof(int));
+        if (saved_ptr && saved_idx) {
+            memcpy(saved_ptr, cptr, ptr_bytes);
+            if (idx_bytes) memcpy(saved_idx, cidx, idx_bytes);
+        }
+    }
     const double t0 = omp_get_wtime();
     memset(&g_si, 0, sizeof(g_si));
     free(g_perm); g_perm = NULL; g_perm_m = -1;
@@ -122,10 +146,9 @@ int cusky_struct_detect(int m, int ncl, const int *cptr, const int *cidx, const 
         for (int i = 0; i < m; i++) if (deg[i] > 0) dd[q++] = deg[i];
         qsort(dd, (size_t)npos, sizeof(int), cmp_int);
         const double p99 = dd[(int)floor(0.99 * (npos - 1))];
-        thr = fmax(16.0, env_dbl("CUSKY_STRUCT_BORDER_FACTOR", 8.0) * p99);
+        thr = fmax(16.0, border_factor * p99);
         free(dd);
     }
-    const int bcap = env_int("CUSKY_STRUCT_BORDER_CAP", 256);
     int nb = 0;
     for (int i = 0; i < m; i++) if (deg[i] > thr) { isb[i] = 1; nb++; }
     if (nb > bcap) { snprintf(g_si.why, sizeof(g_si.why), "border of %d constraints above the cap %d", nb, bcap); g_si.border = nb; free(deg); free(isb); g_si.seconds = omp_get_wtime() - t0; return 0; }
@@ -205,7 +228,7 @@ int cusky_struct_detect(int m, int ncl, const int *cptr, const int *cidx, const 
     } else snprintf(g_si.why, sizeof(g_si.why), "chain found");
     g_si.found = found;
     /* 5. the order */
-    if (found && cusky_struct_order_on()) {
+    if (found && want_order) {
         int *perm = malloc(sizeof(int) * (size_t)m), np = 0;
         Key3 *keys = malloc(sizeof(Key3) * (size_t)m); int nk = 0;
         for (int v = 0; v < m; v++) if (vk[v] == 2) perm[np++] = v;                     /* isolated */

@@ -129,7 +129,12 @@ class Problem:
             new[1:] = (con[1:] != con[:-1]) | (blk[1:] != blk[:-1]) | (lo[1:] != lo[:-1]) | (hi[1:] != hi[:-1])
             self.duplicates = int(con.size - new.sum())
             starts = np.flatnonzero(new)
-            v = np.add.reduceat(v, starts) if starts.size else v
+            if self.duplicates:
+                ends = np.r_[starts[1:], v.size]
+                sums = v[starts].copy()
+                for group in np.flatnonzero(ends - starts > 1):
+                    sums[group] = math.fsum(v[starts[group]:ends[group]])
+                v = sums
             con, blk, lo, hi = con[starts], blk[starts], lo[starts], hi[starts]
         else:
             self.duplicates = 0
@@ -269,7 +274,7 @@ def read_sdpa(path):
         end = data.find(b"\n", pos); end = len(data) if end < 0 else end
         line = data[pos:end]; pos = end + 1
         s = line.strip()
-        if m is None and (not s or s[:1] in (b'"', b'*')): continue
+        if not s or s[:1] in (b'"', b'*'): continue
         t = _nums(s)
         if not t: continue
         if m is None: m = int(float(t[0])); continue
@@ -280,7 +285,7 @@ def read_sdpa(path):
     c = np.array(c[:m])
     body = data[pos:]
     letters = re.search(rb"[A-CF-Za-cf-z]", body)   # anything but digits, signs, '.', e/E, d/D and spaces
-    if letters or b"D" in body or b"d" in body:
+    if letters or b"D" in body or b"d" in body or b'*' in body or b'"' in body:
         keep = []
         for ln in body.split(b"\n"):
             t = [x for x in _SEP.split(ln.strip()) if x]
@@ -610,7 +615,7 @@ def check_native(P, xflat, Zn, zld, s, zmeta):
                dimacs_minus_reconstructed=[a - b for a, b in zip(eb, er)], dimacs_node3_minus_reconstructed=[a - b for a, b in zip(e3, er3)],
                lmin_Z=lminZ, lmin_Z_block=kz + 1, eig_rounding_Z=rz, lmax_abs_Z=amz,
                err4_rounding_bound=rz / (1 + nr["C_1"]), err4_node3_rounding_bound=rz / (1 + nr["C_max"]),
-               psd_pass=bool(lminZ >= -10.0 * rz), psd_margin_over_rounding=(lminZ / rz if rz > 0 else None),
+               psd_pass=all(lo >= -10.0 * rounding for lo, _, rounding in lzn.values()), psd_margin_over_rounding=(lminZ / rz if rz > 0 else None),
                XZ=XZn, XZ_abs_sum=xz_abs,
                Rd_fro=rd, Rd_fro_blocks=rdk, Rd_max_abs=rdmax, Rd_rounding_bound_fro=s["zr_bound"],
                Zn_fro=math.sqrt(zn2), Zr_fro=math.sqrt(zr2), Rd_rel_to_Zr_fro=rd / max(math.sqrt(zr2), 1e-300),
@@ -666,7 +671,7 @@ def reduced_check(meta, nz):
     comp = math.fsum(float(np.sum(a * b)) for a, b in zip(Xc, Zr))
     sol = (meta.get("complementarity") or {}).get("captured_point_reduced")
     out.update(valid=True, lmin_Z_reduced=(lz[k][0] if lz else None), eig_rounding_Z_reduced=(lz[k][2] if lz else None),
-               psd_pass_reduced=(bool(lz[k][0] >= -10.0 * lz[k][2]) if lz else None),
+               psd_pass_reduced=(all(lo >= -10.0 * rounding for lo, _, rounding in lz) if lz else None),
                comp_captured_reduced=comp, comp_captured_solver=sol,
                comp_captured_rel_diff=(abs(comp - sol) / max(1e-300, abs(sol)) if sol not in (None, 0) else None),
                comp_returned_reduced_solver=(meta.get("complementarity") or {}).get("returned_x_reduced"))
@@ -874,12 +879,17 @@ def main():
         print("dimacs_check: native Z: " + (f"DIMACS error {nz['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in nz["dimacs"])
               + f" | ||Rd||_F {nz['Rd_fro']:.3e} | lambda_min(Z) {nz['lmin_Z']:.3e}" if nz.get("valid") else f"INVALID ({nz.get('reason')})"))
     if "dimacs" in res:
+        scale = res.get("dual_scale", {})
+        scale_text = ""
+        if scale.get("k") is not None:
+            ratio = scale.get("alpha_by_saved_over_log_dobj")
+            ratio_text = "unavailable" if ratio is None else f"{ratio:.6g}"
+            scale_text = f" | dual /{scale['factor']:g} (b'y_saved/log dobj {ratio_text}, consistent {scale['consistent']})"
         print(f"dimacs_check: DIMACS error {res['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in res["dimacs"])
               + f" | node3 (max-abs) normalization {res['max_abs_dimacs_node3']:.2e} | <C,X> {res['CX']:.10e} b'y {res['by']:.10e}"
               + (f" | free: ||c_f - A_f'y|| {res['free']['dual_residual_norm2']:.2e} (max {res['free']['dual_residual_max_abs']:.2e}),"
                  f" with z_f := 0 DIMACS error {res['free']['zero_slack']['max_abs_dimacs']:.2e}" if "free" in res else "")
-              + (f" | dual /10^{res['dual_scale']['k']} (b'y_saved/log dobj {res['dual_scale']['alpha_by_saved_over_log_dobj']:.6g},"
-                 f" consistent {res['dual_scale']['consistent']})" if res.get("dual_scale", {}).get("k") is not None else ""))
+              + scale_text)
     elif a.summary:
         print(json.dumps(res["problem_summary"]))
     else:

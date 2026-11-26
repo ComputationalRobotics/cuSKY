@@ -1,11 +1,12 @@
 #!/bin/bash
 # Regenerates cuSKY's modified BRISK tree (brisk/) from the pristine release (third_party/brisk-1.6.5):
-# the files are copied, then the hooks are applied by the two scripts (exact-text edits that fail loudly
-# if the upstream text changed). Hand edits in brisk/ would be overwritten: change the scripts instead.
+# Copy the release, apply the SeDuMi reader fix and then the cuSKY hooks.
+# Keep changes in the patch or hook scripts; brisk/ is regenerated.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cp -a $ROOT/third_party/brisk-1.6.5/. $ROOT/brisk/
 chmod -R u+w $ROOT/brisk
+patch --batch --fuzz=0 -d "$ROOT/brisk" -p1 < "$ROOT/tools/sedumi_sparse_vectors.patch"
 python3 -I $ROOT/tools/apply_gpu_hooks.py $ROOT/third_party/brisk-1.6.5 $ROOT/brisk
 python3 -I $ROOT/tools/apply_prof_hooks.py $ROOT/brisk
 python3 -I $ROOT/tools/apply_dump_hooks.py $ROOT/brisk

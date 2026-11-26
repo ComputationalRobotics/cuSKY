@@ -13,7 +13,8 @@
   * values next to the thresholds: max |DIMACS| = t (1 -/+ 1e-6) for t = 1e-4, 1e-6, 1e-8 is computed to better than
     1e-12 relative, so the verdict max |DIMACS| <= t (bench/plato75/scoring.py) is the designed one on both sides.
 usage: python3 tools/test_dimacs_check_more.py      (exit status 0: all passed)"""
-import math, os, sys, tempfile
+import json, math, os, subprocess, sys, tempfile
+from pathlib import Path
 from fractions import Fraction
 import numpy as np
 
@@ -43,6 +44,37 @@ def lp_problem(Arows, b, c):
 
 def main():
     tmp = tempfile.mkdtemp(prefix="test_dimacs_check_more_")
+    with tempfile.TemporaryDirectory() as fixture_dir:
+        root = Path(fixture_dir)
+        f = root / "comments.dat-s"
+        f.write_text('1\n" 98 header revisions\n1\n-1\n* previous value 42\n0\n'
+                     '1 1 1 1 1e16\n* 2 3 4 5 6\n1 1 1 1 1\n1 1 1 1 -1e16\n')
+        prob = dc.read_sdpa(str(f))
+        ok(prob.b.tolist() == [0.0] and prob.v.tolist() == [1.0] and prob.duplicates == 2,
+           "SDPA comments and cancellation in duplicate entries")
+        f.write_text('1\n2\n2 -1\n0\n1 1 1 1 1\n0 1 1 1 2\n0 1 2 2 -1e16\n0 2 1 1 1\n')
+        prob = dc.read_sdpa(str(f))
+        Z = [np.diag([-2.0, 1e16]), np.array([-1.0])]
+        X = [np.zeros((2, 2)), np.zeros(1)]
+        ok(not dc.check(prob, X, np.zeros(1), Zn=Z)["native_z"]["psd_pass"],
+           "native slack checks each cone at its own rounding scale")
+        zfile, xfile = root / "z", root / "x"
+        zfile.write_text("1 1 1 -2\n1 2 2 1e16\n2 1 1 -1\n")
+        xfile.write_text("1 1 1 0\n")
+        rd = dict(blocks=[dict(type="sdp", n=2), dict(type="lp", n=1)],
+                  z_file=str(zfile), x_file=str(xfile), z_lines=3, x_lines=1)
+        ok(dc.reduced_check({"reduced": rd}, None)["psd_pass_reduced"] is False,
+           "reduced slack checks each cone at its own rounding scale")
+        from scipy.io import savemat
+        f.write_text('1\n1\n1\n1\n1 1 1 1 1\n')
+        mat, log, report = root / "point.mat", root / "run.log", root / "check.json"
+        savemat(mat, dict(primal_sdp=np.array([[1.0]]), dual=np.array([0.])))
+        log.write_text("dual objective value │ 0.000000e+00\n")
+        cmd = [sys.executable, str(Path(HERE) / "dimacs_check.py"), str(f), "--culorads",
+               str(mat), "--culorads-log", str(log), "--out", str(report)]
+        run = subprocess.run(cmd, capture_output=True, text=True)
+        ok(run.returncode == 0 and "unavailable" in run.stdout and json.loads(report.read_text())["valid"],
+           "checker CLI prints an undefined log-objective ratio")
     # ---------------------------------------------------------------- a biomedP-like dense cancelling constraint
     n = 60
     iu, ju = np.triu_indices(n)

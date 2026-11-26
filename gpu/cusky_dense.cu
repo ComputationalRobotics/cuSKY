@@ -28,7 +28,7 @@ static double now(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts
 static int envi(const char *k, int d) { const char *e = getenv(k); return e && *e ? atoi(e) : d; }
 static void read_cfg(void) {
     if (g_cfg_read) return;
-    g_gpu_on = envi("CUSKY_GPU", 1);
+    g_gpu_on = cusky_gpu_enabled();
     g_minm = envi("CUSKY_GPU_MINM", 1000);
     g_dev = envi("CUSKY_DEVICE", 0);
     { const char *e = getenv("CUSKY_MV"); g_mv_gpu = !(e && strcmp(e, "cpu") == 0); }

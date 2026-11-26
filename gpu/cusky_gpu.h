@@ -26,6 +26,11 @@
 #ifndef CUSKY_GPU_H
 #define CUSKY_GPU_H
 #include <stddef.h>
+#include <stdlib.h>
+static inline int cusky_gpu_enabled(void) {
+    const char *value = getenv("CUSKY_GPU");
+    return !value || !*value || atoi(value) != 0;
+}
 #ifdef __cplusplus
 extern "C" {
 #endif

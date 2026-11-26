@@ -1,4 +1,5 @@
 /* cuSKY stage 4, first step: see cusky_dn.h */
+#include "cusky_gpu.h"
 #include "cusky_dn.h"
 #include <cuda_runtime.h>
 #include <cublas_v2.h>
@@ -76,7 +77,7 @@ static void report(void) {
     fflush(stdout);
 }
 static void off(const char *why) { (void)cudaGetLastError(); if (G.state != -1) { fprintf(stderr, "cuSKY dense offload: off (%s)\n", why); G.state = -1; } }
-static int dn_enabled(void) { const char *e = getenv("CUSKY_DENSE"); return e && atoi(e) != 0; }
+static int dn_enabled(void) { if (!cusky_gpu_enabled()) return 0; const char *e = getenv("CUSKY_DENSE"); return e && atoi(e) != 0; }
 static int ready(void) {
     if (G.state) return G.state > 0;
     if (!dn_enabled()) { G.state = -1; return 0; }

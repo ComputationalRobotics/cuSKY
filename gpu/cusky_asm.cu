@@ -1,4 +1,5 @@
 /* cuSKY stage 3 prototype: see cusky_asm.h */
+#include "cusky_gpu.h"
 #include "cusky_asm.h"
 #include <cuda_runtime.h>
 #include <cublas_v2.h>
@@ -38,6 +39,7 @@ struct CuskyAsm {
 extern "C" void cusky_cuda_warm(void) __attribute__((weak));
 static void mark_warm(void) { if (cusky_cuda_warm) cusky_cuda_warm(); }
 extern "C" CuskyAsm *cusky_asm_create(int m, int nblk) {
+    if (!cusky_gpu_enabled()) return NULL;
     CuskyAsm *A = (CuskyAsm *)calloc(1, sizeof(CuskyAsm));
     A->m = m; A->nblk = nblk;
     A->b = (BlkDev *)calloc(nblk, sizeof(BlkDev)); A->lp = (LpDev *)calloc(nblk, sizeof(LpDev));
@@ -50,6 +52,7 @@ extern "C" CuskyAsm *cusky_asm_create(int m, int nblk) {
 }
 /* the same, assembling into an external device array (the dense backend's, leading dimension m) on device dev */
 extern "C" CuskyAsm *cusky_asm_create_ext(int m, int nblk, double *dM, int dev) {
+    if (!cusky_gpu_enabled()) return NULL;
     cudaSetDevice(dev);
     CuskyAsm *A = (CuskyAsm *)calloc(1, sizeof(CuskyAsm));
     A->m = m; A->nblk = nblk; A->dM = dM; A->ext = 1; A->dev = dev;

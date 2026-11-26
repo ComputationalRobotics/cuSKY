@@ -25,6 +25,7 @@ typedef struct {
     double flops;                     /* BRISK's count for this factor (statistics) */
     int download;                     /* 1: the factor into pan now; 0: left on the device (cusky_sp_download, the owner flush) */
     int pmat_registered;              /* pmat is pinned (cusky_sp_register): the upload is one DMA */
+    int cache_products;               /* caller tracks writes to pmat */
 } CuskySpView;
 
 /* 0: factored on the GPU, V->pan holds L, *ntiny the replaced pivots; 1: a pivot <= 0 without the tiny-pivot rule (the
@@ -38,8 +39,8 @@ int cusky_sp_download(long uid, long fgen, double *pan);   /* the device factor 
 int cusky_sp_register(void *p, size_t ndouble);           /* pins the assembled values in place (0 done); unpinned before they are freed */
 void cusky_sp_unregister(void *p);
 /* y = M x, ya = |M||x| (ya may be NULL), permuted order, with the device copy of the values of the last GPU factorization
- * of analysis uid, if the host values pmat still equal it at sampled entries; 0 done, else the caller computes */
-int cusky_sp_mv(long uid, const double *pmat, const double *x, double *y, double *ya);
+ * of analysis uid, while the caller holds a valid assembly snapshot; 0 done, else the caller computes */
+int cusky_sp_mv(long uid, const double *x, double *y, double *ya);
 int cusky_sp_has_M(long uid);                       /* the device holds the values of analysis uid (cheap check) */
 /* the factor left on the device with a stale host copy: before the device buffer holds another analysis's factor, the
  * owner's is downloaded into pan and *stale cleared */

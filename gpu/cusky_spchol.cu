@@ -14,6 +14,7 @@
 //     border last (cusky_struct.c), this is the exact Schur condensation S = H_RR - sum F_j' D_j^-1 F_j (by factors and
 //     triangular solves, no inverse) followed by block cyclic reduction on the interface chain; recovery = the solves.
 // Build: nvcc (build.sh). Instrumentation: cusky_sp_print.
+#include "cusky_gpu.h"
 #include <cuda_runtime.h>
 #include <cublas_v2.h>
 #include <cstdio>
@@ -40,7 +41,7 @@ const size_t STG = (size_t)8 << 20;   // doubles per staging chunk (64 MB)
 
 struct Stats {
     long nfact = 0, nfail_pd = 0, nsolve_calls = 0, nsolve_rhs = 0, nplans = 0, ngraph = 0, ndown = 0, nflush = 0;
-    double t_down = 0, gb_up = 0, gb_down = 0, t_mv = 0; long nmv = 0, nmv_stale = 0;
+    double t_down = 0, gb_up = 0, gb_down = 0, t_mv = 0; long nmv = 0;
     std::map<std::string, long> fallback;          // reasons
     double t_plan = 0, t_h2d = 0, t_kern = 0, t_d2h = 0, t_solve = 0, flops = 0;
     double max_dev_gb = 0;
@@ -56,7 +57,7 @@ int g_avail = -1;
 cudaStream_t g_stream[NSTREAM];
 cublasHandle_t g_h[NSTREAM];
 cudaEvent_t g_ev[NSTREAM + 1];
-void *g_cublas_ws = nullptr;
+void *g_cublas_ws[NSTREAM] = {};
 
 struct Plan {
     long uid = -1; int m = 0, ns = 0, H = 0; bool ok = false; const char *why = "";
@@ -67,7 +68,7 @@ struct Plan {
     std::vector<size_t> uoff, chunkoff, chunksz;
     std::vector<int> relptr, lvslot;
     std::vector<int> slotptr;
-    int maxrest = 0;
+    int maxrest = 0, solve_streams = 1;
     // device
     int *d_ss = nullptr, *d_pnr = nullptr, *d_spar = nullptr, *d_relptr = nullptr, *d_rel = nullptr, *d_small = nullptr, *d_prp = nullptr, *d_rows = nullptr;
     size_t *d_pbase = nullptr, *d_uoff = nullptr, *d_diagoff = nullptr;
@@ -88,7 +89,7 @@ long g_use = 0;
 double *d_pan = nullptr; size_t d_pan_cap = 0;          // the panels (shared by the plans: the last factored one)
 double *d_U = nullptr; size_t d_U_cap = 0;
 double *d_M = nullptr; size_t d_M_cap = 0;               // the assembled values of the last GPU factorization (cusky_sp_mv)
-long g_M_uid = -1; std::vector<size_t> g_M_pos; std::vector<double> g_M_val;   // its analysis and sampled entries (the staleness guard)
+long g_M_uid = -1;
 int g_mv_on = -1;
 long g_pan_uid = -1;                                     // whose factor d_pan holds
 double *h_stage = nullptr; size_t h_stage_cap = 0;      // pinned staging for the solves
@@ -282,7 +283,7 @@ __global__ void k_zero_dropped(double *B, int ld, int rows, int b, const unsigne
     }
 }
 
-// the solve's scatter and gather (one supernode at a time: deterministic)
+// Forward scatters run in order. Backward gathers for independent fronts can overlap.
 __global__ void k_scatter_sub(double *x, int ldx, const int *rows, const double *t, int ldt, int rest, int nrhs) {
     for (int c = blockIdx.y; c < nrhs; c += gridDim.y)
         for (int q = blockIdx.x * blockDim.x + threadIdx.x; q < rest; q += gridDim.x * blockDim.x) x[rows[q] + (size_t)c * ldx] -= t[q + (size_t)c * ldt];
@@ -333,6 +334,7 @@ __global__ void k_mv_combine(int m, const int *occp, const int *occi, const doub
 
 // ------------------------------------------------------------------------------------------------------------- setup
 int avail() {
+    if (!cusky_gpu_enabled()) return 0;
     if (g_avail >= 0) return g_avail;
     g_avail = 0;
     int n = 0;
@@ -344,7 +346,13 @@ int avail() {
         cublasSetPointerMode(g_h[i], CUBLAS_POINTER_MODE_HOST);
     }
     for (int i = 0; i <= NSTREAM; i++) cudaEventCreateWithFlags(&g_ev[i], cudaEventDisableTiming);
-    if (cudaMalloc(&g_cublas_ws, (size_t)32 << 20) == cudaSuccess) cublasSetWorkspace(g_h[0], g_cublas_ws, (size_t)32 << 20);
+    // Independent cuBLAS workspaces make multi-stream graph capture reproducible.
+    const size_t workspace_bytes = (size_t)32 << 20;
+    for (int i = 0; i < NSTREAM; ++i) {
+        if (cudaMalloc(&g_cublas_ws[i], workspace_bytes) == cudaSuccess)
+            cublasSetWorkspace(g_h[i], g_cublas_ws[i], workspace_bytes);
+        else cudaGetLastError();  // cuBLAS can still use its default workspace
+    }
     g_avail = 1;
     return 1;
 }
@@ -420,6 +428,7 @@ Plan *build_plan(const CuskySpView *V) {
         for (int k : lvs[h]) P->lvsmall.push_back(k);
         for (int k : lvl[h]) P->lvlarge.push_back(k);
         P->lvsmall_ptr.push_back((int)P->lvsmall.size()); P->lvlarge_ptr.push_back((int)P->lvlarge.size());
+        P->solve_streams = std::max(P->solve_streams, std::min(NSTREAM, (int)lvl[h].size()));
         nsmall += (int)lvs[h].size(); nlarge += (int)lvl[h].size();
     }
     // U: one chunk per level, live from its level until its last parent's assembly; first fit in one arena
@@ -543,17 +552,10 @@ extern "C" int cusky_sp_factor(const CuskySpView *V, int *ntiny, const char **wh
         CKR(h2d(d_pan, V->pmat, P->pansz, s0, V->pmat_registered), "upload");
         if (g_mv_on < 0) { const char *e = getenv("CUSKY_SPGPU_MV"); g_mv_on = !(e && atoi(e) == 0); }
         g_M_uid = -1;
-        if (g_mv_on) {   // the values kept for the product with M (before the shift): when the device has room
+        if (g_mv_on && V->cache_products) {   // the values kept for the product with M (before the shift): when the device has room
             size_t fr = 0, to = 0; cudaMemGetInfo(&fr, &to);
             if ((d_M_cap >= P->pansz || (double)fr - 8.0 * (double)P->pansz > 4e9) && ensure(&d_M, &d_M_cap, P->pansz)) {
                 CKR(cudaMemcpyAsync(d_M, d_pan, sizeof(double) * P->pansz, cudaMemcpyDeviceToDevice, s0), "copy of M");
-                // the guard: every diagonal entry and 1024 others (any re-assembly changes them; BRISK does not change the
-                // values between a factorization and its solves otherwise)
-                const size_t K = std::min<size_t>(1024, P->pansz);
-                g_M_pos.resize(K + (size_t)P->m); g_M_val.resize(K + (size_t)P->m);
-                for (size_t i = 0; i < K; i++) g_M_pos[i] = (size_t)(((unsigned long long)i * 2654435761ull + 12345ull) % P->pansz);
-                for (int k = 0; k < P->ns; k++) { const int j0 = P->ss[k], w = P->ss[k + 1] - j0, nr = P->pnr[k]; for (int c = 0; c < w; c++) g_M_pos[K + j0 + c] = P->pbase[k] + (size_t)c * nr + c; }
-                for (size_t i = 0; i < g_M_pos.size(); i++) g_M_val[i] = V->pmat[g_M_pos[i]];
                 g_M_uid = P->uid;
             } else g_st.notes["product with M left to the CPU (device memory)"] += 1;
         }
@@ -691,11 +693,10 @@ bool mv_setup(Plan *P) {
 }  // namespace
 
 // y = M x and ya = |M||x| (permuted order, ya may be NULL) with the device copy of the values of analysis uid, when the
-// host's values pmat still equal it at the sampled entries; 0 done, else not (the caller computes on the CPU)
+// caller has tracked every write since the factorization; 0 done, else not (the caller computes on the CPU)
 extern "C" int cusky_sp_has_M(long uid) { return g_avail == 1 && g_M_uid == uid && d_M != nullptr; }
-extern "C" int cusky_sp_mv(long uid, const double *pmat, const double *x, double *y, double *ya) {
+extern "C" int cusky_sp_mv(long uid, const double *x, double *y, double *ya) {
     if (g_avail != 1 || g_M_uid != uid || !d_M) return 1;
-    for (size_t i = 0; i < g_M_pos.size(); i++) if (!(pmat[g_M_pos[i]] == g_M_val[i]) && !(pmat[g_M_pos[i]] != pmat[g_M_pos[i]] && g_M_val[i] != g_M_val[i])) { g_st.nmv_stale++; return 1; }
     Plan *P = nullptr; for (Plan *Q : g_plans) if (Q->uid == uid) P = Q;
     if (!P || !P->ok || !mv_setup(P)) return 1;
     const double t0 = now();
@@ -723,8 +724,36 @@ extern "C" void cusky_sp_set_fgen(long uid, long fgen) { for (Plan *P : g_plans)
 extern "C" void cusky_sp_invalidate(long uid) { for (Plan *P : g_plans) if (P->uid == uid) P->fgen = -1; }
 
 namespace {
-// the solve on the device: one supernode at a time on stream 0 (forward: trsv/trsm, gemv/gemm, scatter; backward: gather,
-// gemv/gemm, trsv/trsm), as BRISK's sequential solve
+// Each block solves one small front and one right-hand side. Fronts at a common
+// height read only solved ancestors and write disjoint ranges of x.
+__global__ void k_backward_fronts(const int *nodes, const int *ss, const int *pnr,
+                                  const int *prp, const int *rows, const size_t *base,
+                                  const double *factor, double *x, int m) {
+    const int k = nodes[blockIdx.x], j = ss[k], w = ss[k + 1] - j, nr = pnr[k];
+    const double *L = factor + base[k];
+    double *rhs = x + (size_t)blockIdx.y * m;
+    const int lane = threadIdx.x % 32;
+    __shared__ double partial[SMALL_W];
+    for (int c = threadIdx.x / 32; c < w; c += blockDim.x / 32) {
+        double sum = 0.0;
+        for (int r = w + lane; r < nr; r += 32)
+            sum += L[(size_t)c * nr + r] * rhs[rows[prp[k] + r]];
+        for (int step = 16; step; step /= 2)
+            sum += __shfl_down_sync(0xffffffffu, sum, step);
+        if (lane == 0) partial[c] = rhs[j + c] - sum;
+    }
+    __syncthreads();
+    if (threadIdx.x < 32) {
+        double v = lane < w ? partial[lane] : 0.0;
+        for (int pivot = w - 1; pivot >= 0; --pivot) {
+            if (lane == pivot) v /= L[(size_t)pivot * nr + pivot];
+            const double solved = __shfl_sync(0xffffffffu, v, pivot);
+            if (lane < pivot) v -= L[(size_t)lane * nr + pivot] * solved;
+        }
+        if (lane < w) rhs[j + lane] = v;
+    }
+}
+
 int solve_launch(Plan *P, double *dx, double *dt, int nrhs) {
     cudaStream_t s0 = g_stream[0]; cublasHandle_t hb = g_h[0];
     const double one = 1.0, mone = -1.0, zero = 0.0;
@@ -741,17 +770,40 @@ int solve_launch(Plan *P, double *dx, double *dt, int nrhs) {
             k_scatter_sub<<<g, 256, 0, s0>>>(dx, m, P->d_rows + P->prp[k] + w, dt, ldt, rest, nrhs);
         }
     }
-    for (int k = P->ns - 1; k >= 0; k--) {
-        const int j0 = P->ss[k], w = P->ss[k + 1] - j0, nr = P->pnr[k], rest = nr - w;
-        const double *Pk = d_pan + P->pbase[k];
-        if (rest > 0) {
-            dim3 g(std::min((rest + 255) / 256, 1024), std::min(nrhs, 64));
-            k_gather<<<g, 256, 0, s0>>>(dx, m, P->d_rows + P->prp[k] + w, dt, ldt, rest, nrhs);
-            if (nrhs == 1) { if (cublasDgemv(hb, CUBLAS_OP_T, rest, w, &mone, Pk + w, nr, dt, 1, &one, dx + j0, 1) != CUBLAS_STATUS_SUCCESS) return 1; }
-            else if (cublasDgemm(hb, CUBLAS_OP_T, CUBLAS_OP_N, w, nrhs, rest, &mone, Pk + w, nr, dt, ldt, &one, dx + j0, m) != CUBLAS_STATUS_SUCCESS) return 1;
+    for (int level = P->H - 1; level >= 0; --level) {
+        const int first = P->lvsmall_ptr[level], end = P->lvsmall_ptr[level + 1];
+        const int large = P->lvlarge_ptr[level], large_end = P->lvlarge_ptr[level + 1];
+        const int streams = std::min(P->solve_streams, large_end - large);
+        if (streams > 1) {
+            if (cudaEventRecord(g_ev[0], s0) != cudaSuccess) return 1;
+            for (int i = 1; i < streams; ++i)
+                if (cudaStreamWaitEvent(g_stream[i], g_ev[0], 0) != cudaSuccess) return 1;
         }
-        if (nrhs == 1) { if (cublasDtrsv(hb, CUBLAS_FILL_MODE_LOWER, CUBLAS_OP_T, CUBLAS_DIAG_NON_UNIT, w, Pk, nr, dx + j0, 1) != CUBLAS_STATUS_SUCCESS) return 1; }
-        else if (cublasDtrsm(hb, CUBLAS_SIDE_LEFT, CUBLAS_FILL_MODE_LOWER, CUBLAS_OP_T, CUBLAS_DIAG_NON_UNIT, w, nrhs, &one, Pk, nr, dx + j0, m) != CUBLAS_STATUS_SUCCESS) return 1;
+        if (end > first) {
+            k_backward_fronts<<<dim3(end - first, nrhs), 128, 0, s0>>>(P->d_small + first,
+                P->d_ss, P->d_pnr, P->d_prp, P->d_rows, P->d_pbase, d_pan, dx, m);
+        }
+        for (int index = large; index < large_end; ++index) {
+            const int stream = (index - large) % streams;
+            const auto handle = g_h[stream];
+            double *tmp = dt + (size_t)stream * ldt * nrhs;
+            const int k = P->lvlarge[index];
+            const int j0 = P->ss[k], w = P->ss[k + 1] - j0, nr = P->pnr[k], rest = nr - w;
+            const double *Pk = d_pan + P->pbase[k];
+            if (rest > 0) {
+                dim3 g(std::min((rest + 255) / 256, 1024), std::min(nrhs, 64));
+                k_gather<<<g, 256, 0, g_stream[stream]>>>(dx, m, P->d_rows + P->prp[k] + w, tmp, ldt, rest, nrhs);
+                if (nrhs == 1) { if (cublasDgemv(handle, CUBLAS_OP_T, rest, w, &mone, Pk + w, nr, tmp, 1, &one, dx + j0, 1) != CUBLAS_STATUS_SUCCESS) return 1; }
+                else if (cublasDgemm(handle, CUBLAS_OP_T, CUBLAS_OP_N, w, nrhs, rest, &mone, Pk + w, nr, tmp, ldt, &one, dx + j0, m) != CUBLAS_STATUS_SUCCESS) return 1;
+            }
+            if (nrhs == 1) { if (cublasDtrsv(handle, CUBLAS_FILL_MODE_LOWER, CUBLAS_OP_T, CUBLAS_DIAG_NON_UNIT, w, Pk, nr, dx + j0, 1) != CUBLAS_STATUS_SUCCESS) return 1; }
+            else if (cublasDtrsm(handle, CUBLAS_SIDE_LEFT, CUBLAS_FILL_MODE_LOWER, CUBLAS_OP_T, CUBLAS_DIAG_NON_UNIT, w, nrhs, &one, Pk, nr, dx + j0, m) != CUBLAS_STATUS_SUCCESS) return 1;
+        }
+        // A child on the next level can read a solution from any stream here.
+        for (int i = 1; i < streams; ++i) {
+            if (cudaEventRecord(g_ev[i], g_stream[i]) != cudaSuccess ||
+                cudaStreamWaitEvent(s0, g_ev[i], 0) != cudaSuccess) return 1;
+        }
     }
     return cudaGetLastError() == cudaSuccess ? 0 : 1;
 }
@@ -767,7 +819,7 @@ extern "C" int cusky_sp_solve(long uid, long fgen, double *x, int nrhs) {
     if (P->xcap < nrhs) {
         cudaFree(P->d_x); cudaFree(P->d_t); P->d_x = P->d_t = nullptr; P->xcap = 0;
         if (P->gexec) { cudaGraphExecDestroy(P->gexec); P->gexec = nullptr; }
-        if (cudaMalloc(&P->d_x, sizeof(double) * (size_t)m * nrhs) != cudaSuccess || cudaMalloc(&P->d_t, sizeof(double) * (size_t)std::max(P->maxrest, 1) * nrhs) != cudaSuccess) { cudaGetLastError(); return 1; }
+        if (cudaMalloc(&P->d_x, sizeof(double) * (size_t)m * nrhs) != cudaSuccess || cudaMalloc(&P->d_t, sizeof(double) * (size_t)std::max(P->maxrest, 1) * nrhs * P->solve_streams) != cudaSuccess) { cudaGetLastError(); return 1; }
         P->xcap = nrhs;
     }
     const size_t bytes = sizeof(double) * (size_t)m * nrhs;
@@ -795,7 +847,7 @@ extern "C" int cusky_sp_solve(long uid, long fgen, double *x, int nrhs) {
     } else rc = solve_launch(P, P->d_x, P->d_t, nrhs);
     if (rc == 0 && cudaMemcpyAsync(h_stage, P->d_x, bytes, cudaMemcpyDeviceToHost, s0) != cudaSuccess) rc = 1;
     if (rc == 0 && cudaStreamSynchronize(s0) != cudaSuccess) rc = 1;
-    if (rc) { cudaGetLastError(); return 1; }
+    if (rc) { cudaDeviceSynchronize(); cudaGetLastError(); return 1; }
     memcpy(x, h_stage, bytes);
     g_st.nsolve_calls++; g_st.nsolve_rhs += nrhs; g_st.t_solve += now() - t0;
     return 0;
@@ -809,9 +861,9 @@ extern "C" void cusky_sp_note(const char *what, double value) {
 extern "C" void cusky_sp_print(void) {
     printf("cuSKY sparse GPU: %ld factorizations on the GPU (%.3g flops), %ld not positive definite there (CPU decided), "
            "plan %.3f s, upload %.3f s, kernels %.3f s, download %.3f s; %ld solves (%ld right-hand sides) %.3f s, %ld graphs; "
-           "%ld factor downloads (%.3f s on demand, %ld flushes), %.2f GB up, %.2f GB down, pinned %d, strips %d; %ld products with M %.3f s (%ld left to the CPU: values changed)\n",
+           "%ld factor downloads (%.3f s on demand, %ld flushes), %.2f GB up, %.2f GB down, pinned %d, strips %d; %ld products with M %.3f s\n",
            g_st.nfact, g_st.flops, g_st.nfail_pd, g_st.t_plan, g_st.t_h2d, g_st.t_kern, g_st.t_d2h, g_st.nsolve_calls, g_st.nsolve_rhs, g_st.t_solve, g_st.ngraph,
-           g_st.ndown, g_st.t_down, g_st.nflush, g_st.gb_up, g_st.gb_down, g_pinned, g_nb2, g_st.nmv, g_st.t_mv, g_st.nmv_stale);
+           g_st.ndown, g_st.t_down, g_st.nflush, g_st.gb_up, g_st.gb_down, g_pinned, g_nb2, g_st.nmv, g_st.t_mv);
     if (g_st.nplans)
         printf("cuSKY sparse GPU: last plan m %ld, %d supernodes, %d levels, %d small / %d large fronts, largest front %d rows, widest %d columns, "
                "panels %.2f GB, update arena %.2f GB (%.2f GB without reuse), device peak %.2f GB, %ld plans\n",

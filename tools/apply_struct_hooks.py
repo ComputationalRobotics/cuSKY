@@ -14,13 +14,16 @@ Switches (environment):
                              factor against M (b = M v, x = M^-1 b, |b - M x| / (|M||x| + |b|) <= 1e-9, else the CPU
                              refactors); CUSKY_SPGPU_RECHECK=0: no CPU re-check of failed solves (below);
                              CUSKY_SPGPU_MV=0: the products with M (residual checks, refinement) on the CPU (default: on
-                             the GPU from a device copy of the factored values, when the host's values still equal it at
-                             every diagonal entry and 1024 sampled others; CUSKY_SPGPU_MVCHECK=1: the CPU's product too,
+                             the GPU from a device copy of the factored values, until the next host write or unrestricted
+                             access to its storage; CUSKY_SPGPU_MVCHECK=1: the CPU's product too,
                              compared); CUSKY_SPGPU_MINFLOPS (1e11) and CUSKY_SPGPU_MINSN (1e8 per supernode): the factors
                              the GPU path takes; CUSKY_SPGPU_LAZY=0: the factor downloaded after every factorization;
                              CUSKY_SPGPU_REGISTER=0: the values not pinned in place; CUSKY_SPGPU_PINNED=0: no pinned staging;
                              CUSKY_SPGPU_SKIPCOPY=0: the values copied on the host as before; CUSKY_SPGPU_NB2=<n>: the strip
                              width of the two-level blocking (256; 64 = one level)
+  CUSKY_STAGE_ASM=1          batch local PSD contributions to a sparse Schur matrix by global constraint column.
+                             Requires CUSKY_STRUCT=1, CUSKY_GPUASM=1 and a detected chain. FP64, opt-in.
+                             Other cones and unsupported blocks use their existing assembly paths.
   CUSKY_ADJCAP=<n>           schur_pattern's adjacency cap (BRISK: 2e8 fixed). With CUSKY_STRUCT and a chain found on the
                              pattern: 2 x BRISK's memory-scaled fill cap (2 x 1e8 x memory / 8 GB), at most 2.0e9 (the
                              analysis's 32-bit indices); without a chain BRISK's 2e8 (no rerouting of other problems).
@@ -49,6 +52,7 @@ f = d / "sparsechol.c"; s = f.read_text()
 if "cuSKY structured" in s: sys.exit("apply_struct_hooks: sparsechol.c already patched")
 s = once(s, "sparsechol.c", "    struct SWk *wk;          /* (26 October 2026, ISSUES 526) the work buffers of the factorization and the solves */\n",
          "    int cusky_gpu; long cusky_fgen_gpu; double cusky_shift, cusky_tinypiv;   /* cuSKY structured (apply_struct_hooks.py): the GPU path */\n"
+         "    int cusky_mv_valid, cusky_values_exposed; /* assembled values mirrored on device; persistent writable alias */\n"
          "    int cusky_stale, cusky_copy_skipped, cusky_reg;   /* the host copy of a GPU factor not downloaded yet; the values' copy skipped; pmat pinned */\n")
 s = once(s, "sparsechol.c", "static const double DONE = 1.0, DZERO = 0.0;\n",
          "#ifdef CUSKY_SPGPU   /* cuSKY structured: the GPU path's entry points (defined at the end of this file) */\n"
@@ -59,6 +63,26 @@ s = once(s, "sparsechol.c", "static const double DONE = 1.0, DZERO = 0.0;\n",
          "#define CUSKY_SKIP_COPY(S) cusky_sp_skip_copy(S)\n#define CUSKY_FORGET(S) cusky_sp_forget(S)\n"
          "#else\n#define CUSKY_SYNC(S) do { } while (0)\n#define CUSKY_SKIP_COPY(S) 0\n#define CUSKY_FORGET(S) do { } while (0)\n#endif\n",
          where="before")
+# Assembly-scoped accessors can be cached after the next factorization. An unrestricted
+# pointer can outlive that factorization, so its matrix must keep reading host values.
+s = once(s, "sparsechol.c", "double *schol_values(SChol *S) { sc_ensure(S); S->mval_ok = 0; return S->pmat; }",
+         """static void schol_values_changed(SChol *S) {
+    if (__atomic_load_n(&S->cusky_mv_valid, __ATOMIC_RELAXED))
+        __atomic_store_n(&S->cusky_mv_valid, 0, __ATOMIC_RELAXED);
+}
+double *schol_assembly_values(SChol *S) {
+    sc_ensure(S); schol_values_changed(S); S->mval_ok = 0; return S->pmat;
+}
+const double *schol_read_values(SChol *S) { sc_ensure(S); return S->pmat; }
+double *schol_values(SChol *S) {
+    S->cusky_values_exposed = 1;
+    return schol_assembly_values(S);
+}""", where="replace")
+for signature in ("void schol_zero(SChol *S)", "void schol_gather_dense(SChol *S, const double *M)",
+                  "void schol_add(SChol *S, size_t r, size_t c, double v)"):
+    s = once(s, "sparsechol.c", signature + " {\n", "    schol_values_changed(S);\n")
+s = once(s, "sparsechol.c", "static void mv_prepare(const SChol *S) {\n",
+         "    if (S->cusky_values_exposed && S->pan != S->pmat) ((SChol *)S)->mval_ok = 0;\n")
 s = once(s, "sparsechol.c", "void schol_release_factor(SChol *S) { if (S->pan != S->pmat) free(S->pan); S->pan = NULL; }",
          "void schol_release_factor(SChol *S) { CUSKY_FORGET(S); if (S->pan != S->pmat) free(S->pan); S->pan = NULL; }", where="replace")
 s = once(s, "sparsechol.c", "void schol_free(SChol *S) {\n    if (!S) return;\n", "    CUSKY_FORGET(S);\n#ifdef CUSKY_SPGPU\n    if (S->cusky_reg == 1) { cusky_sp_unregister(S->pmat); S->cusky_reg = 0; }   /* (pinned in place: unpinned before it is freed) */\n#endif\n")
@@ -119,6 +143,7 @@ void schol_set_gpu(SChol *S, int on) {
 int schol_gpu_factored(const SChol *S) { return S && S->cusky_gpu > 0 && S->pan && S->cusky_fgen_gpu == S->fgen; }
 /* a new factorization, a release or a free: any device factor of S is no longer wanted on the host */
 static void cusky_sp_forget(SChol *S) {
+    schol_values_changed(S);
     if (S->cusky_stale || S->cusky_fgen_gpu >= 0) { S->cusky_stale = 0; cusky_sp_drop_owner(S->uid); }
 }
 /* the host copy of the GPU factor, on the first reader that needs it (or before the device holds another factor) */
@@ -177,7 +202,7 @@ static _Thread_local int g_cusky_mv_bypass = 0;
 static int cusky_sp_mv_hook(const SChol *S, const double *x, double *y, double *ya) {   /* M x (|M||x|) on the GPU: 1 done */
     static int on = -1; if (on < 0) on = cusky_env_on("CUSKY_SPGPU_MV", 1);
     static int chk = -1; if (chk < 0) chk = cusky_env_on("CUSKY_SPGPU_MVCHECK", 0);
-    if (!on || g_cusky_mv_bypass || !S->pmat || !S->perm || !cusky_sp_has_M(S->uid)) return 0;
+    if (!on || g_cusky_mv_bypass || !S->pmat || !S->perm || !__atomic_load_n(&S->cusky_mv_valid, __ATOMIC_RELAXED)) return 0;
     if (pthread_mutex_trylock(&g_cusky_sp_mx) != 0) return 0;
     const int m = S->m;
     double *buf = malloc(sizeof(double) * 3 * (size_t)m);
@@ -185,7 +210,7 @@ static int cusky_sp_mv_hook(const SChol *S, const double *x, double *y, double *
     if (buf) {
         double *xp = buf, *yp = buf + m, *yap = buf + 2 * (size_t)m;
         for (int i = 0; i < m; i++) xp[i] = x[S->perm[i]];
-        if (cusky_sp_mv(S->uid, S->pmat, xp, yp, ya ? yap : NULL) == 0) {
+        if (cusky_sp_mv(S->uid, xp, yp, ya ? yap : NULL) == 0) {
             for (int i = 0; i < m; i++) y[S->perm[i]] = yp[i];
             if (ya) for (int i = 0; i < m; i++) ya[S->perm[i]] = yap[i];
             ok = 1;
@@ -254,11 +279,12 @@ static int cusky_sp_try(SChol *S, double shift) {
     const int dl = !lazy || verify;            /* lazy: the factor stays on the device until a reader needs its host copy */
     if (S->cusky_reg == 0) S->cusky_reg = cusky_env_on("CUSKY_SPGPU_REGISTER", 1) && cusky_sp_register(S->pmat, S->pansz) == 0 ? 1 : -1;
     CuskySpView V = { S->uid, S->m, S->ns, S->ss, S->pnr, S->prow, S->prp, S->spar, S->pbase, S->pansz, S->pmat, S->pan,
-                      shift, S->tinypiv, S->tinyreg, S->tinyfloor, S->tflag, S->flops, dl, S->cusky_reg == 1 };
+                      shift, S->tinypiv, S->tinyreg, S->tinyfloor, S->tflag, S->flops, dl, S->cusky_reg == 1, !S->cusky_values_exposed };
     int nt = 0; why = "";
     const double t0 = omp_get_wtime();
     int r = cusky_sp_factor(&V, &nt, &why);
     if (r == 0) {
+        __atomic_store_n(&S->cusky_mv_valid, !S->cusky_values_exposed && cusky_sp_has_M(S->uid), __ATOMIC_RELAXED);
         S->ntiny += nt;
         S->cusky_fgen_gpu = S->fgen;
         cusky_sp_set_fgen(S->uid, S->fgen);
@@ -337,8 +363,7 @@ v = once(v, "solver.c", "        if (adj_tot > 200000000L) {", "        if (adj_
 v = once(v, "solver.c", "    for (int cc = 0; cc < ncl; cc++)\n        for (int q = cptr[cc]; q < cptr[cc + 1]; q++) ncl_of[fill[cidx[q]]++] = cc;\n    free(fill);\n",
          "#ifdef CUSKY_STRUCT\n"
          "    if (cusky_struct_on()) {   /* cuSKY structured: the structure of the Newton coupling (once per pattern) */\n"
-         "        static int pm = -1, pn = -1; static long pt = -1;\n"
-         "        if (!(pm == m && pn == ncl && pt == tot)) { cusky_struct_detect(m, ncl, cptr, cidx, nptr, ncl_of, 1); pm = m; pn = ncl; pt = tot; }\n"
+         "        cusky_struct_detect(m, ncl, cptr, cidx, nptr, ncl_of, 1);\n"
          "    }\n#endif\n")
 v = once(v, "solver.c", "    schol_set_peo(peo_prev);\n    if (SC && schol_peo_used()",
          "#ifdef CUSKY_STRUCT\n"
@@ -394,5 +419,115 @@ v = once(v, "solver.c", "    if (S->is_float && (used > g_fl_maxpcg || best > to
          "    if (S->SC && schol_gpu_factored(S->SC) && !(rel * nb <= 10.0 * fmax(tol, floor_r))) { const double r2 = cusky_gpu_recheck(S, rhs, x, tol_rel, rel); if (r2 >= 0) rel = r2; }\n"
          "#endif\n"
          "    return rel;\n}", where="replace")
+v = once(v, "solver.c", "static double *g_pm = NULL;",
+         "double *schol_assembly_values(SChol *S);\nconst double *schol_read_values(SChol *S);\n", where="before")
+for access in ("g_pm = schol_values(S->SC)", "double *pm = schol_values(g_schol)"):
+    v = once(v, "solver.c", access, access.replace("schol_values", "schol_assembly_values"), where="replace")
+v = once(v, "solver.c", "static void schur_asm_end(Schur *S) {\n", "    g_pm = NULL;\n")
+v = v.replace("const double *mv = schol_values(Sc->SC)", "const double *mv = schol_read_values(Sc->SC)")
+v = once(v, "solver.c", '#include "cusky_struct.h"', '#include "cusky_stage_asm.h"\n', where="before")
+v = once(v, "solver.c", "    void *gpu;                /* cuSKY:",
+         "#ifdef CUSKY_STRUCT\n    CuskyStageAsm *stage_asm; int stage_tried; const double **stage_state;\n#endif\n", where="before")
+v = once(v, "solver.c", "static void schur_pos_free(Schur *S) {\n",
+         "#ifdef CUSKY_STRUCT\n    cusky_stage_destroy(S->stage_asm); S->stage_asm = NULL; free(S->stage_state); S->stage_state = NULL;\n#endif\n")
+stage_glue = r"""
+/* The local SDP contributions occupy disjoint global-column work groups.
+ * All untouched cones still use their original assembly code and scaling. */
+static int stage_asm_try(const Problem *P, BS *S, double **Zv, int nt, Schur *Sc, double *Ma) {
+    if (!Sc->SC || Sc->Masm || g_schol != Sc->SC) return 0;
+    if (!Sc->stage_tried) {
+        Sc->stage_tried = 1;
+        const char *enabled = getenv("CUSKY_STAGE_ASM");
+        const char *assembly = getenv("CUSKY_GPUASM");
+        const CuskyStructInfo *info = cusky_struct_info();
+        if (!enabled || !atoi(enabled) || !assembly || !atoi(assembly) || !cusky_struct_on() ||
+            !cusky_gpu_enabled() || !info->found || info->m != Sc->m) return 0;
+        Sc->stage_state = calloc((size_t)2 * P->nblk, sizeof(*Sc->stage_state));
+        if (Sc->stage_state) Sc->stage_asm = cusky_stage_create(P, Sc->SC, Sc->bpos);
+    }
+    if (!Sc->stage_asm) return 0;
+    const double **x = Sc->stage_state, **zi = x + P->nblk;
+    for (int k = 0; k < P->nblk; ++k) {
+        BS tmp;
+        BS *v = nt_view(&S[k], &tmp, Zv ? Zv[k] != NULL : nt);
+        x[k] = v->X; zi[k] = v->Zi;
+    }
+    if (!cusky_stage_run(Sc->stage_asm, x, zi, schol_assembly_values(Sc->SC))) {
+        cusky_stage_destroy(Sc->stage_asm); Sc->stage_asm = NULL;
+        schol_zero(Sc->SC);
+        return 0;
+    }
+    for (int k = 0; k < P->nblk; ++k) {
+        if (cusky_stage_covers(Sc->stage_asm, k)) continue;
+        const Block *b = &P->blk[k];
+        BS tmp;
+        BS *v = nt_view(&S[k], &tmp, Zv ? Zv[k] != NULL : nt);
+        if (b->type == BLK_LP) schur_lp(b, &S[k], Sc->m, Ma);
+        else if (b->type == BLK_SOC) schur_soc(b, &S[k], Sc->m, Ma);
+        else schur_sdp(b, v, Sc->m, Ma);
+    }
+    return 1;
+}
+"""
+stage_entry = "static int gpuasm_try(const Problem *P, BS *S, double **Zv, int ntflag, int m, double *Ma, Schur *Sc, const char *why, int need_host) {\n"
+v = once(v, "solver.c", stage_entry, "#ifdef CUSKY_STRUCT\n" + stage_glue + "#endif\n", where="before")
+v = once(v, "solver.c", stage_entry, "#ifdef CUSKY_STRUCT\n    if (stage_asm_try(P, S, Zv, ntflag, Sc, Ma)) return 1;\n#endif\n")
+# Prefix sums give each row a disjoint range in the bordered factor's sparse map.
+# Keep the original within-row ordering and omission of missing offsets.
+map_start = "    size_t w = 0;\n    for (int i = 0; i < m; i++) {\n        for (long q = aptr[i]; q <= aptr[i + 1]; q++) {"
+map_end = "    F->nkm = w;\n"
+i = v.index(map_start, v.index("static int free_ks_setup("))
+j = v.index(map_end, i)
+serial_map = v[i:j]
+parallel_map = r"""
+#ifdef CUSKY_STRUCT
+    const double tmap = wtime();
+    size_t *start = Sc->stage_asm && nthreads() > 1 ? calloc((size_t)m + 1, sizeof(*start)) : NULL;
+    if (start) {
+        #pragma omp parallel for schedule(static)
+        for (int i = 0; i < m; ++i) {
+            size_t count = 1;
+            for (long q = aptr[i]; q < aptr[i+1]; ++q) count += adj[q] < i;
+            start[i+1] = count;
+        }
+        for (int i = 0; i < m; ++i) start[i+1] += start[i];
+        size_t missing = 0;
+        #pragma omp parallel for schedule(dynamic, 64) reduction(+:missing)
+        for (int i = 0; i < m; ++i) {
+            size_t pos = start[i];
+            for (long q = aptr[i]; q <= aptr[i+1]; ++q) {
+                const int col = q == aptr[i+1] ? i : adj[q];
+                if (col > i) continue;
+                const size_t src = schol_offset(Sc->SC, i, col), dst = schol_offset(F->KS, i, col);
+                F->km_sc[pos] = src; F->km_k[pos] = dst;
+                F->km_r[pos] = i; F->km_c[pos] = col; ++pos;
+                missing += src == SIZE_MAX || dst == SIZE_MAX;
+            }
+        }
+        w = start[m];
+        free(start);
+        if (missing) {
+            size_t kept = 0;
+            for (size_t q = 0; q < w; ++q) {
+                if (F->km_sc[q] == SIZE_MAX || F->km_k[q] == SIZE_MAX) continue;
+                F->km_sc[kept] = F->km_sc[q]; F->km_k[kept] = F->km_k[q];
+                F->km_r[kept] = F->km_r[q]; F->km_c[kept] = F->km_c[q]; ++kept;
+            }
+            w = kept;
+        }
+        if (getenv("CUSKY_VERBOSE"))
+            printf("cuSKY bordered map: %zu entries, %.3f s\n", w, wtime()-tmap);
+    } else
+#endif
+"""
+v = once(v, "solver.c", serial_map, "    size_t w = 0;\n" + parallel_map +
+         serial_map[len("    size_t w = 0;\n"):], where="replace")
+# Each recorded (row,column) has exactly one destination. Sums into shared
+# coordinates of Af remain in their original order.
+copy_map = "        for (size_t q = 0; q < F->nkm; q++) kv[F->km_k[q]] = mv[F->km_sc[q]] * d[F->km_r[q]] * d[F->km_c[q]];"
+if v.count(copy_map) != 2: sys.exit("solver.c: unexpected bordered map consumers")
+v = v.replace(copy_map, "#if defined(CUSKY_STRUCT) && defined(_OPENMP)\n"
+              "        #pragma omp parallel for schedule(static) if (Sc->stage_asm && F->nkm >= 1000000)\n"
+              "#endif\n" + copy_map)
 f.write_text(v)
 print("apply_struct_hooks: sparsechol.c, solver.c patched")

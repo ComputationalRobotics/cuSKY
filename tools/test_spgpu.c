@@ -99,7 +99,16 @@ static void compare(const char *name, Pat *P, const double *diag, double shift, 
     schol_free(S); free(b); free(xg); free(xc); free(w);
 }
 
+#ifdef CUSKY_TEST_STAGE
+int test_stage_asm(void);
+int test_stage_pattern_cache(void);
+#endif
+
 int main(void) {
+#ifdef CUSKY_TEST_STAGE
+    ok(!test_stage_pattern_cache(), "same-size graphs with different stage couplings", 0);
+    ok(!test_stage_asm(), "local Schur assembly vs independent dense contraction and repeat", 0);
+#endif
     /* 1. a block chain with a border: nb blocks of bs, consecutive blocks coupled through r shared nodes, a border of 2
      *    nodes coupled to every block */
     {
@@ -191,13 +200,26 @@ int main(void) {
             for (int i = 0; i < m; i++) { e1 = fmax(e1, fabs((double)(y[i] - yr[i]))); e2 = fmax(e2, fabs((double)(ya[i] - yar[i]))); sc = fmax(sc, (double)yar[i]); }
             ok(e1 <= 1e-14 * sc && e2 <= 1e-14 * sc, "product M x and |M||x| (GPU) = the reference from the entries (relative to max |M||x|)", fmax(e1, e2) / sc);
             /* changed values: the device copy is stale, the CPU computes */
-            schol_add(S, 5, 5, 1.0); d[5] += 1.0;
+            schol_add(S, P.ei[0], P.ej[0], 1.0); P.ev[0] += 1.0;
             for (int i = 0; i < m; i++) yr[i] = 0;
             for (long e = 0; e < P.ne; e++) { const int a = P.ei[e], b = P.ej[e]; yr[a] += (long double)P.ev[e] * x[b]; yr[b] += (long double)P.ev[e] * x[a]; }
             for (int i = 0; i < m; i++) yr[i] += (long double)d[i] * x[i];
             schol_mv(S, x, y);
             e1 = 0; for (int i = 0; i < m; i++) e1 = fmax(e1, fabs((double)(y[i] - yr[i])));
             ok(e1 <= 1e-14 * sc, "changed values: the product follows them (the stale device copy not used)", e1 / sc);
+            /* A caller may retain the raw values across a factor and two products. */
+            double *values = schol_values(S);
+            size_t offset = schol_offset(S, P.ei[0], P.ej[0]);
+            int rc = schol_factor(S, 0);
+            ok(rc == 0, "refactor after unrestricted access", rc);
+            schol_mv(S, x, y);
+            values[offset] += 0.5;
+            yr[P.ei[0]] += 0.5L * x[P.ej[0]];
+            yr[P.ej[0]] += 0.5L * x[P.ei[0]];
+            schol_mv(S, x, y);
+            e1 = 0;
+            for (int i = 0; i < m; ++i) e1 = fmax(e1, fabs((double)(y[i] - yr[i])));
+            ok(e1 <= 1e-14 * sc, "retained pointer updates reach the next product", e1 / sc);
             free(x); free(y); free(ya); free(yr); free(yar);
         }
         schol_free(S); free(B); free(X1); free(wk); free(xa); free(xb); free(d); pat_free(&P);

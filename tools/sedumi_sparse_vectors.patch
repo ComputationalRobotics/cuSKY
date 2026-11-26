@@ -1,0 +1,17 @@
+--- a/sedumi.c
++++ b/sedumi.c
+@@ -296,7 +296,13 @@ static double *mat_vector(const MatVar *v, long *n) {
+     if (tot > 2147483647L) { *n = -1; return NULL; }      /* (31 October 2026, audit A9) more entries than an int counts */
+     double *x = (double *)calloc((size_t)(tot + 1), sizeof(double));
+     if (!x) { *n = -1; return NULL; }
+-    if (v->sparse) { for (int j = 0; j < v->dims[1]; j++) for (int p = v->jc[j]; p < v->jc[j + 1]; p++) x[(long)j * v->dims[0] + v->ir[p]] = v->pr[p]; }
++    if (v->sparse) {
++        for (int j = 0; j < v->dims[1]; j++) {
++            const long base = (long)j * v->dims[0];
++            for (int p = v->jc[j]; p < v->jc[j + 1]; p++)
++                x[base + v->ir[p]] += v->pr[p];
++        }
++    }
+     else for (long i = 0; i < tot && i < v->npr; i++) x[i] = v->pr[i];
+     *n = tot;
+     return x;
