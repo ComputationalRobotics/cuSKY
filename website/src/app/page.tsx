@@ -58,10 +58,10 @@ export default function Home() {
           {/* at a glance: the 75-instance comparison */}
           <aside className="card animate-rise p-6 [animation-delay:120ms]" aria-label="Results at a glance">
             <p className="eyebrow">At a glance · 75 PLATO instances · H200</p>
-            <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, each at its default tolerance.</p>
+            <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, at 1e-8 for cuSKY and 1e-5 for cuLoRADS.</p>
             <dl className="mt-5 space-y-4">
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, each solver&apos;s default tolerance</span></dt>
+                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, defaults of the tested builds</span></dt>
                 <dd className="shrink-0 text-right">
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink"><Swatch series="cusky" /> {secs(A.sgm.cusky)}</span>
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink-2"><Swatch series="culorads" /> {secs(A.sgm.culorads)}</span>
@@ -112,7 +112,7 @@ export default function Home() {
               <span className="chip">Paired H200 runs</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, each solver at its default tolerance.`} />
+              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, cuSKY at 1e-8 and cuLoRADS at 1e-5.`} />
               <Stat value={`${solved("C", "cusky")} vs ${solved("C", "culorads")}`} label="instances solved to 1e-6" note="DIMACS error ≤ 1e-6, each solver set to that tolerance." />
               <Stat value={`${solved("B", "cusky")} · ${solved("C", "cusky")} · ${solved("D", "cusky")}`} label="cuSKY solved at 1e-4 · 1e-6 · 1e-8" note={`cuLoRADS: ${solved("B", "culorads")} · ${solved("C", "culorads")} · ${solved("D", "culorads")}, of 75.`} />
               <Stat value={`${rep.culoradsFaster.length} of ${rep.bothSolved}`} label="faster for cuLoRADS by the solvers' own times"

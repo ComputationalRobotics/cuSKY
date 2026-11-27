@@ -8,7 +8,7 @@ const BOXES: Box[] = [
   { id: "input", x: 24, y: 64, w: 150, h: 92, title: "Input", lines: ["SDPA .dat-s, SeDuMi .mat,", "CBF, MPS, QPS"] },
   { id: "presolve", x: 24, y: 196, w: 150, h: 118, title: "Presolve", lines: ["symmetry, facial", "reduction, chordal,", "dependent rows", "(BRISK, CPU)"] },
   { id: "iterate", x: 236, y: 64, w: 196, h: 92, title: "Iterate and policies", lines: ["X, y, Z; predictor–", "corrector, regularization"] },
-  { id: "check", x: 640, y: 64, w: 196, h: 92, title: "Convergence check", lines: ["BRISK's stopping rules,", "tolerance 1e-8 by default"] },
+  { id: "check", x: 640, y: 64, w: 196, h: 92, title: "Convergence check", lines: ["BRISK's stopping rules,", "tolerance 1e-4 by default"] },
   { id: "asm", x: 236, y: 300, w: 182, h: 118, gpu: true, title: "Schur assembly", lines: ["M (m × m) from the", "constraint data, with", "the sparse-Z products"] },
   { id: "chol", x: 436, y: 300, w: 160, h: 118, gpu: true, title: "Cholesky of M", lines: ["cuSOLVER Xpotrf,", "FP64 (-mixed 0)"] },
   { id: "newton", x: 614, y: 300, w: 196, h: 118, gpu: true, title: "Newton direction", lines: ["Xpotrs solves for Δy;", "ΔX and ΔZ with the", "dense block algebra"] },

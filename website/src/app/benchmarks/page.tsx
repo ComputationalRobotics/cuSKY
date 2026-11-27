@@ -71,7 +71,7 @@ export default function Benchmarks() {
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Failures, flags and time-outs</h3>
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
-                <li><strong className="text-ink">PLATO-style view.</strong> Each solver at its default tolerance. A result is flagged <em>a</em> when its DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
+                <li><strong className="text-ink">PLATO-style view.</strong> cuSKY at 1e-8 and cuLoRADS at 1e-5. A result is flagged <em>a</em> when its DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
                 <li><strong className="text-ink">Accuracy-qualified views.</strong> Each solver set to 1e-4, 1e-6 or 1e-8. A result counts as solved only if the run ended within the limit and its independently recomputed DIMACS error is at most the threshold; otherwise it counts {int(P75.rules.penalty)} s. Solver status messages are not used.</li>
                 <li><strong className="text-ink">Time-outs.</strong> Each solver&apos;s own limit was {int(P75.rules.solverTimeLimit)} s, PLATO&apos;s GPU limit; a time-out counts {int(P75.rules.penalty)} s. Counted at 3,600 s instead, cuLoRADS&apos;s view-A SGM₁₀ is {secs(A.sgmTimeout3600?.culorads)} instead of {secs(A.sgm.culorads)}.</li>
                 <li><strong className="text-ink">Repeats.</strong> {P75.rules.cell}.</li>

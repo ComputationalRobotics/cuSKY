@@ -1,0 +1,90 @@
+--- a/brisk.h
++++ b/brisk.h
+@@ -12,4 +12,9 @@
+
+ #define BRISK_VERSION "1.6.5"
++#ifdef CUSKY_GPU
++#define SDP_DEFAULT_TOL 1e-4
++#else
++#define SDP_DEFAULT_TOL 1e-8
++#endif
+
+ #include <stddef.h>
+@@ -434,5 +439,5 @@
+     int dd_done;         /* internal: the endgame already ran (not repeated in the retry) */
+     double work_done;    /* internal: estimated flops spent so far (all runs) */
+-    int acc_level;       /* -acc: 0 low (tol 1e-6), 1 default (1e-8), 2 high (1e-10) */
++    int acc_level;       /* -acc: 0 low (tol 1e-6), 1 default (SDP_DEFAULT_TOL), 2 high (1e-10) */
+     double red_acc;      /* "solved to reduced accuracy" below this (1e-6; 1e-4 at -acc low) */
+     double retry_hsd1;   /* embedding-first attempt re-solved if worse than this (1e-6 = 100 tol) */
+--- a/solver.c
++++ b/solver.c
+@@ -138,5 +138,5 @@
+     memset(p, 0, sizeof(*p));
+     p->fom_start_x = p->fom_start_y = NULL; p->bound_anchor = NULL; p->fom_X0 = NULL; p->fom_y0 = NULL;
+-    p->tol = 1e-8;
++    p->tol = SDP_DEFAULT_TOL;
+     p->maxit = 100;
+     p->verbose = 1;
+@@ -276,5 +276,5 @@
+         p->tol = 1e-10; p->retry_acc = 1e-7; p->red_acc = 1e-6; p->retry_hsd1 = 1e-6; p->slow_gate = 1e-5;
+     } else {
+-        p->tol = 1e-8; p->retry_acc = 1e-7; p->red_acc = 1e-6; p->retry_hsd1 = 1e-6; p->slow_gate = 1e-5;
++        p->tol = SDP_DEFAULT_TOL; p->retry_acc = 1e-7; p->red_acc = 1e-6; p->retry_hsd1 = 1e-6; p->slow_gate = 1e-5;
+     }
+ }
+--- a/main.c
++++ b/main.c
+@@ -148,12 +148,12 @@
+         "  -z <file>        write Z = C - A'y of the original problem, same format\n"
+         "termination\n"
+-        "  -acc <level>     accuracy: low (tol 1e-6), default (1e-8) or high (1e-10). low also scales the\n"
+-        "                   re-solve thresholds (10 tol, 100 tol after the embedding) and the reduced-\n"
+-        "                   accuracy class (100 tol); high keeps the default ones. -tol/-retryacc override it.\n"
++        "  -acc <level>     SDP accuracy: low (1e-6), default (%.0e) or high (1e-10). -tol and -retryacc\n"
++        "                   override the preset. A looser SDP tolerance scales the re-solve\n"
++        "                   and reduced-accuracy thresholds.\n"
+         "                   For a second-order cone program, at 1e-6 or looser the solve also stops at the limit\n"
+         "                   of double precision (reduced accuracy, the best point); at default and high it goes on,\n"
+         "                   on the normal equations when every free variable was substituted away, otherwise in\n"
+         "                   double-double arithmetic\n"
+-        "  -tol <t>         relative gap / infeasibility tolerance (1e-8); a looser one moves the re-solve and reduced-accuracy\n                   thresholds with it (10 t and 100 t)\n"
++        "  -tol <t>         relative gap / infeasibility tolerance (SDP default %.0e); a looser one moves the re-solve and reduced-accuracy\n                   thresholds with it (10 t and 100 t)\n"
+         "  -maxit <k>       iteration limit (100); below 100 it is the run's budget: no re-solve after it\n"
+         "  -timelimit <s>   wall-clock limit in seconds (0 = none)\n"
+@@ -511,5 +511,5 @@
+         "           13 iteration limit, 14 numerical difficulties, 15 time limit, 16 solved but a file of the\n"
+         "           solution (-x, -y, -z) not written completely (a full disk: said in the Summary), 1 usage,\n"
+-        "           2 input error\n");
++        "           2 input error\n", SDP_DEFAULT_TOL, SDP_DEFAULT_TOL);
+ }
+
+@@ -5667,5 +5667,5 @@
+         int tol_given = 0, retry_given = 0;
+         for (int i = 1; i + 1 < argc; i++) { if (!strcmp(argv[i], "-tol")) tol_given = 1; if (!strcmp(argv[i], "-retryacc")) retry_given = 1; }
+-        if (tol_given && par.tol > 0) {
++        if ((tol_given || par.acc_level == 1) && par.tol > 0) {
+             if (!retry_given && 10.0 * par.tol > par.retry_acc) par.retry_acc = 10.0 * par.tol;
+             if (100.0 * par.tol > par.red_acc) par.red_acc = 100.0 * par.tol;
+@@ -6062,5 +6062,5 @@
+      * less margin that recovery has (gpp500-1: lambda_min(Z) -2e-7 after the default solve,
+      * -7.5e-5 after the high one; 8e-9 against 3e-8 on the original data). When the high
+-     * result misses 1e-8 there, the default-accuracy solve is run as well and the better
++     * result misses 1e-8 there, a solve at 1e-8 is run as well and the better
+      * one kept. */
+     if (!par.fom && !par.mfipm && par.acc_level == 2 && do_fr && u->fr_removed > 0 && u->measured && u->acc > 1e-8
+@@ -6071,11 +6071,12 @@
+         Params p2 = par;
+         params_accuracy(&p2, 1);
++        p2.tol = 1e-8;
+         if (par.verbose >= 0)
+-            printf("postsolve: the high-accuracy result is %.1e on the original data after facial reduction, solving at the default accuracy as well\n", u->acc);
++            printf("postsolve: the high-accuracy result is %.1e on the original data after facial reduction, solving at 1e-8 as well\n", u->acc);
+         Run second;
+         const double tfirst = u->R.t_total + u->tpre + u->pr.t + u->tread;
+         if (run_resolve(fname, &p2, do_fr, force_route, &second) == 0) {
+             const double tsecond = second.R.t_total + second.tpre + second.pr.t + second.tread;
+-            att_log("the default accuracy", tsecond, &second);
++            att_log("tolerance 1e-8", tsecond, &second);
+             if (run_better(&second, u)) {
+                 g_att[g_att_res].kept = 1;

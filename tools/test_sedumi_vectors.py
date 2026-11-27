@@ -39,7 +39,7 @@ def main():
             for key, expected in (("b", rhs), ("c", objective)):
                 if issparse(expected):
                     assert actual[key].nnz == expected.nnz, f"{name}: fixture coalesced {key}"
-            result = subprocess.run([str(solver), str(problem), "-threads", "1",
+            result = subprocess.run([str(solver), str(problem), "-tol", "1e-8", "-threads", "1",
                                      "-x", str(prefix.with_suffix(".X")),
                                      "-y", str(prefix.with_suffix(".y"))],
                                     capture_output=True, text=True)

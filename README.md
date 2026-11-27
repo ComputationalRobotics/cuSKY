@@ -57,7 +57,7 @@ This compares cuSKY with the GPU code on [Mittelmann's sparse-SDP benchmark](htt
 | total end-to-end time at the defaults, before scoring penalties (sum view) | **0.24 h** | 4.04 h |
 | peak GPU memory at the defaults, median / maximum | 999 / 63,689 MiB | **821 / 1,943 MiB** |
 
-The default tolerances were 1e-8 for cuSKY and 1e-5 for cuLoRADS. Of the 69 instances for which both solvers received a time under the default sum-based scoring rules, cuLoRADS was faster on 23 by the solvers' reported times and on 4 end to end. Its largest reported-time advantage was 26.6× on G60mc.
+The benchmark used 1e-8 for cuSKY and 1e-5 for cuLoRADS, the defaults for the tested builds. Of the 69 instances for which both solvers received a time under the default sum-based scoring rules, cuLoRADS was faster on 23 by the solvers' reported times and on 4 end to end. Its largest reported-time advantage was 26.6× on G60mc.
 
 [Paired-run protocol](results/plato75_paired/README.md) · [All 75 results by instance](website/public/data/plato75_instances.csv) · [Detailed analysis](results/plato75_paired/analysis/plato75_analysis.json)
 
@@ -81,7 +81,7 @@ The unmodified BRISK release ran on the same 12 AMD EPYC 9374F cores as cuSKY fo
 * **Memory.** The dense Schur complement needs 8m² bytes on the GPU in FP64: 64 GB for theta123 (m = 90,020). Problems with m above about 130,000 do not fit one H200.
 * **Large dense blocks.** Problems whose solutions have low rank and whose blocks are large (n ≥ 5,000) remain dominated by O(n³) block operations. A low-rank method's core solve is faster there.
 * **CPU phases.** In the first cuSKY run at default settings for each instance, presolve, postsolve, setup, input reading and BRISK's “other” work together accounted for 36% of end-to-end time. The [timing breakdown](website/public/data/plato75.json) lists each component separately.
-* **Stopping test.** cuSKY uses BRISK's sum-normalized errors. At the default settings, 15 instances met 1e-8 under sum normalization and exceeded it under node3. The largest node3 error among those 15 was 4.38e-5.
+* **Stopping test.** cuSKY uses BRISK's sum-normalized errors. At the benchmark's 1e-8 setting, 15 instances met 1e-8 under sum normalization and exceeded it under node3. The largest node3 error among those 15 was 4.38e-5.
 
 ## Requirements
 
@@ -126,7 +126,7 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
 
 * **Input formats.** cuSKY reads what BRISK reads: SDPA sparse files (`.dat-s`), SeDuMi MAT-files, CBF, MPS and QPS. The GPU paths serve semidefinite problems; LPs, QPs and SOCPs without SDP blocks run BRISK's own code.
 * **Options.** They are BRISK's ([OPTIONS.md](third_party/brisk-1.6.5/OPTIONS.md)):
-  * `-tol` and `-acc low|default|high` set the accuracy (1e-6, 1e-8, 1e-10);
+  * `-tol` and `-acc low|default|high` set the SDP accuracy (1e-6, 1e-4, 1e-10 for the three presets);
   * `-mixed 0` keeps every factorization in FP64, as the GPU paths were validated;
   * `-x` and `-y` write the solution;
   * `-timelimit` sets the time limit.

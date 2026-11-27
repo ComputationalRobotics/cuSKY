@@ -10,11 +10,11 @@ The final 73-instance campaign and the 75-instance comparison ran:
 CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 \
 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 \
 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 \
-bin/cusky problem.dat-s -mixed 0 -threads 12 -v
+bin/cusky problem.dat-s -mixed 0 -threads 12 -tol 1e-8 -v
 ```
 
 * **`-mixed 0` makes every factorization FP64.** By default BRISK picks FP32 factors from Schur order 1,000. The GPU paths were validated with FP64 factors.
-* **Tolerances.** The default is BRISK's 1e-8. `-acc low` gives 1e-6, and `-tol 1e-4` gives 1e-4. All are tested in BRISK's normalization of the DIMACS errors, which divides by 1 + Σ|b_i| and 1 + Σ|C_ij|; see [BENCHMARK_PLATO75.md](BENCHMARK_PLATO75.md), section 5.
+* **Tolerances.** The cuSKY SDP default is 1e-4. `-acc low` selects 1e-6, and `-tol 1e-8` selects the 1e-8 setting used in the benchmark above. All are tested in BRISK's normalization of the DIMACS errors, which divides by 1 + Σ|b_i| and 1 + Σ|C_ij|; see [BENCHMARK_PLATO75.md](BENCHMARK_PLATO75.md), section 5.
 * **Output.** `-x file` and `-y file` write X and y for an independent check (`tools/dimacs_check.py`). `-timelimit s` sets the time limit.
 
 ## Environment variables

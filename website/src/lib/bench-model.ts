@@ -21,7 +21,7 @@ export const SOLVERS: Record<Experiment, { a: { key: string; name: string; serie
 
 export const SETTINGS: Record<Experiment, { key: Setting; label: string; short: string }[]> = {
   plato75: [
-    { key: "A", label: "PLATO-style, each solver's default tolerance", short: "PLATO-style" },
+    { key: "A", label: "PLATO-style, cuSKY 1e-8 and cuLoRADS 1e-5", short: "PLATO-style" },
     { key: "B", label: "Accuracy-qualified at 1e-4", short: "1e-4" },
     { key: "C", label: "Accuracy-qualified at 1e-6", short: "1e-6" },
     { key: "D", label: "Accuracy-qualified at 1e-8", short: "1e-8" },

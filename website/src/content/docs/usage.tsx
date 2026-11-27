@@ -36,8 +36,8 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
       <table>
         <thead><tr><th>Option</th><th>Meaning</th><th>Default</th></tr></thead>
         <tbody>
-          <tr><td><code>-acc low|default|high</code></td><td>tolerance 1e-6, 1e-8 or 1e-10</td><td><code>default</code></td></tr>
-          <tr><td><code>-tol t</code></td><td>the tolerance itself (overrides <code>-acc</code>); the benchmarks used <code>-tol 1e-4</code></td><td>1e-8</td></tr>
+          <tr><td><code>-acc low|default|high</code></td><td>SDP tolerance 1e-6, 1e-4 or 1e-10</td><td><code>default</code></td></tr>
+          <tr><td><code>-tol t</code></td><td>explicit SDP tolerance (overrides <code>-acc</code>)</td><td>1e-4</td></tr>
           <tr><td><code>-maxit k</code></td><td>iteration limit</td><td>100</td></tr>
           <tr><td><code>-timelimit s</code></td><td>wall-clock limit in seconds</td><td>none</td></tr>
           <tr><td><code>-threads k</code></td><td>OpenMP threads (a positive k forces k); otherwise <code>OMP_NUM_THREADS</code>, else all cores</td><td>automatic</td></tr>

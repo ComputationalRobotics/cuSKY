@@ -47,7 +47,7 @@ export default function Introduction() {
       <p>
         a dense, symmetric positive definite system of order m, the Schur complement. Forming M can cost as much as m² inner products, and factoring it costs about m³/3 operations;
         ΔZ and ΔX follow with dense block operations of order n³. On large problems these steps dominate, and they are the ones cuSKY runs on the GPU.
-        The step lengths keep X and Z positive definite, and BRISK&apos;s stopping rules end the iteration when the errors reach the tolerance (1e-8 by default).
+        The step lengths keep X and Z positive definite, and BRISK&apos;s stopping rules end the iteration when the errors reach the tolerance (1e-4 by default for SDPs).
       </p>
       <p>The <Link href="/features/#architecture">architecture diagram</Link> shows where each step runs.</p>
 
