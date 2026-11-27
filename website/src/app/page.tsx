@@ -83,7 +83,7 @@ export default function Home() {
               </div>
             </dl>
             <p className="mt-5 text-xs leading-relaxed text-ink-3">
-              <Swatch series="cusky" /> cuSKY <span className="mx-1.5">·</span> <Swatch series="culorads" /> {CULORADS.name} {CULORADS.version}. Measured {P75.dates}.{" "}
+              <Swatch series="cusky" /> cuSKY <span className="mx-1.5">·</span> <Swatch series="culorads" /> {CULORADS.name} {CULORADS.version}. NVIDIA H200 · AMD EPYC 9374F.{" "}
               <Link className="link" href="/benchmarks/">All views and caveats</Link>
             </p>
           </aside>
@@ -103,13 +103,13 @@ export default function Home() {
 
       {/* results */}
       <section className="container-page py-20" aria-labelledby="results">
-        <SectionTitle id="results" eyebrow="Measured results" title="Two benchmark campaigns, kept apart"
-          lead="Every number below is read from the validated result files of the two campaigns. They had different opponents, instance sets and dates, so they are never combined." />
+        <SectionTitle id="results" eyebrow="Measured results" title="Two comparisons on the 75 PLATO instances"
+          lead="Both comparisons used 12 AMD EPYC 9374F cores per solver. cuSKY and cuLoRADS used an NVIDIA H200 GPU, and BRISK ran on the CPU." />
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-sans text-base font-semibold">75 PLATO instances · cuSKY vs {CULORADS.name} {CULORADS.version}</h3>
-              <span className="chip">{P75.dates} · current</span>
+              <span className="chip">Paired H200 runs</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, each solver at its default tolerance.`} />
@@ -121,14 +121,14 @@ export default function Home() {
           </div>
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-sans text-base font-semibold">73 PLATO instances · cuSKY vs BRISK {BRISK.version}</h3>
-              <span className="chip">2026-11-14 · historical</span>
+              <h3 className="font-sans text-base font-semibold">75 PLATO instances · cuSKY vs BRISK {BRISK.version}</h3>
+              <span className="chip">Paired CPU and GPU runs</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Stat accent value={ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} label="total runtime speed-up at 1e-8" note={`${tenth(HEAD.h8.sum.brisk)} s → ${tenth(HEAD.h8.sum.cusky)} s over the 73 instances, at BRISK's default tolerance.`} />
+              <Stat accent value={ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} label="total runtime speed-up at 1e-8" note={`${tenth(HEAD.h8.sum.brisk)} s → ${tenth(HEAD.h8.sum.cusky)} s over the 75 instances, at BRISK's default tolerance.`} />
               <Stat value={ratio(HEAD.h8.sgm.brisk / HEAD.h8.sgm.cusky)} label="improvement in SGM₁₀ at 1e-8" note={`${HEAD.h8.sgm.brisk.toFixed(2)} s → ${HEAD.h8.sgm.cusky.toFixed(2)} s.`} />
               <Stat value={`${ratio(HEAD.h6.sum.brisk / HEAD.h6.sum.cusky)} · ${ratio(HEAD.h6.sgm.brisk / HEAD.h6.sgm.cusky)}`} label="total · SGM₁₀ at 1e-6" note={`${tenth(HEAD.h6.sum.brisk)} s → ${tenth(HEAD.h6.sum.cusky)} s; ${HEAD.h6.sgm.brisk.toFixed(2)} s → ${HEAD.h6.sgm.cusky.toFixed(2)} s.`} />
-              <Stat value={`${HEAD.h8.sameStatus} of 73`} label="same final status as BRISK at 1e-8" note="BRISK on the CPU and cuSKY on one H200, the same 12 cores. That instance set lacked prob_2_4_0 and prob_2_4_1." />
+              <Stat value={`${HEAD.h8.sameStatus} of 75`} label="same final status as BRISK at 1e-8" note="Both solvers ran on the same 12 AMD EPYC 9374F cores for each instance." />
             </div>
           </div>
         </div>

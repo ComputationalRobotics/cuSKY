@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { H73, P75 } from "@/lib/data";
+import { BRISK75, P75 } from "@/lib/data";
 import {
   PENALTY, rowsFor, SETTINGS, SOLVERS, summarize, viewKey, OUTCOME_LABEL,
   type Experiment, type Outcome, type Row, type Selection, type Setting, type TimeMeasure,
@@ -85,7 +85,7 @@ const STATUS_FILTERS: Record<Experiment, { value: string; label: string; f: (r: 
     { value: "none", label: "Neither solved", f: (r) => !r.a.solved && !r.b.solved },
     { value: "timeout", label: "Any time-out", f: (r) => r.a.outcome === "timeout" || r.b.outcome === "timeout" },
   ],
-  historical73: [
+  brisk75: [
     { value: "all", label: "All statuses", f: () => true },
     { value: "same", label: "Same status", f: (r) => r.a.status === r.b.status },
     { value: "diff", label: "Different status", f: (r) => r.a.status !== r.b.status },
@@ -128,21 +128,21 @@ export default function Dashboard() {
     return [...rows].sort((x, y) => { const a = val(x), b = val(y); return (a < b ? -1 : a > b ? 1 : 0) * sort.dir; });
   }, [rows, sort]);
 
-  const thresholds = exp === "plato75" ? (eff === "A" ? [1e-4, 1e-2] : [P75.views[viewKey(eff)].threshold as number]) : [];
+  const thresholds = exp === "plato75" ? (eff === "A" ? [1e-4, 1e-2] : [P75.views[viewKey(eff)].threshold as number]) : [Number(eff)];
   const view = exp === "plato75" ? P75.views[viewKey(eff)] : null;
-  const hist = exp === "historical73" ? H73.settings[eff as "1e-8" | "1e-6"] : null;
+  const briskSetting = exp === "brisk75" ? BRISK75.settings[eff as "1e-8" | "1e-6"] : null;
   const isA = exp === "plato75" && eff === "A";
   const kinds = exp === "plato75"
     ? [{ key: "ok" as const, label: "solved", color: C.ok }, ...(isA ? [{ key: "inaccurate" as const, label: "error > 1e-4 (a)", color: C.warn }] : []), { key: "failed" as const, label: isA ? "failed or > 1e-2 (f)" : "not solved", color: C.bad }, { key: "timeout" as const, label: "time-out", color: C.ink3 }]
-    : [{ key: "ok" as const, label: "OPTIMAL", color: C.ok }, { key: "reduced" as const, label: "reduced accuracy", color: C.warn }, { key: "numerical" as const, label: "numerical difficulties", color: C.bad }];
+    : [{ key: "ok" as const, label: "OPTIMAL", color: C.ok }, { key: "reduced" as const, label: "reduced accuracy", color: C.warn }, { key: "numerical" as const, label: "numerical difficulties", color: C.bad }, ...(s.outcomes.a.timeout || s.outcomes.b.timeout ? [{ key: "timeout" as const, label: "time-out", color: C.ink3 }] : [])];
 
   const exportName = `cusky-benchmark_${exp}_${eff}${exp === "plato75" ? `_${time}` : ""}${filtered ? "_filtered" : ""}`;
   const meta = () => ({
-    experiment: exp === "plato75" ? P75.title : H73.title, setting: SETTINGS[exp].find((x) => x.key === eff)?.label,
-    dimacsError: exp === "plato75" ? P75.rules.dimacsError : H73.rules.errors,
-    timeMeasure: exp === "plato75" ? (time === "e2e" ? "end-to-end process wall time" : "the solver's own reported time") : H73.rules.time,
+    experiment: exp === "plato75" ? P75.title : BRISK75.title, setting: SETTINGS[exp].find((x) => x.key === eff)?.label,
+    dimacsError: exp === "plato75" ? P75.rules.dimacsError : BRISK75.rules.errors,
+    timeMeasure: exp === "plato75" ? (time === "e2e" ? "end-to-end process wall time" : "the solver's own reported time") : BRISK75.rules.time,
     penaltySeconds: exp === "plato75" ? PENALTY : null, filters: { search: q, family, status }, instances: rows.length,
-    source: exp === "plato75" ? P75.source : H73.source,
+    source: exp === "plato75" ? P75.source : BRISK75.source,
   });
   const sortBtn = (key: SortKey, label: ReactNode, align: "left" | "right" = "right") => (
     <th scope="col" aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : "none"} className={`px-3 py-2.5 font-semibold text-ink ${align === "right" ? "text-right" : "text-left"}`}>
@@ -158,13 +158,13 @@ export default function Dashboard() {
       {/* the one control row: everything below follows it */}
       <div className="card space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
-          <Field label="Experiment" tip="The 75-instance comparison with cuLoRADS 1.1.0 is the current benchmark; the 73-instance comparison with BRISK 1.6.5 is an earlier campaign, shown separately.">
+          <Field label="Experiment" tip="Both comparisons use the same 75 PLATO instances and 12 AMD EPYC 9374F cores per solver.">
             <Segmented label="Experiment" testid="ctl-experiment" value={exp} onChange={changeExp}
-              options={[{ value: "plato75", label: "75 instances · vs cuLoRADS" }, { value: "historical73", label: "73 instances · vs BRISK (historical)" }]} />
+              options={[{ value: "plato75", label: "75 instances · vs cuLoRADS" }, { value: "brisk75", label: "75 instances · vs BRISK" }]} />
           </Field>
           <Field label="Accuracy" tip={exp === "plato75"
             ? "PLATO-style: each solver at its default tolerance, results flagged by their DIMACS error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed DIMACS error is at most the threshold."
-            : "The historical campaign ran both solvers at 1e-8 (BRISK's default) and 1e-6 (-acc low). 1e-4 was not run."}>
+            : "BRISK and cuSKY both ran at 1e-8 and 1e-6. Each returned solution was checked independently."}>
             <Segmented label="Accuracy" testid="ctl-accuracy" value={eff} onChange={setSetting}
               options={exp === "plato75"
                 ? [{ value: "A", label: "PLATO-style" }, { value: "B", label: "1e-4" }, { value: "C", label: "1e-6" }, { value: "D", label: "1e-8" }]
@@ -206,8 +206,8 @@ export default function Dashboard() {
 
       {/* the selection in words */}
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-2">
-        <span className="chip">{exp === "plato75" ? `${P75.dates} · current` : "2026-11-13/14 · historical"}</span>
-        <span>{exp === "plato75" ? `${view?.title}; ${time === "e2e" ? "end-to-end" : "solver-reported"} times. Configurations: cuSKY ${view?.configs.cusky}, cuLoRADS ${view?.configs.culorads}.` : `${hist?.label}. Median of 2–3 runs; sums and SGMs over all 73 instances without penalties.`}</span>
+        <span className="chip">NVIDIA H200 · AMD EPYC 9374F</span>
+        <span>{exp === "plato75" ? `${view?.title}; ${time === "e2e" ? "end-to-end" : "solver-reported"} times. Configurations: cuSKY ${view?.configs.cusky}, cuLoRADS ${view?.configs.culorads}.` : `${briskSetting?.label}. Median end-to-end time over one or three runs per solver. Totals and SGMs include all 75 instances without penalties.`}</span>
       </div>
 
       {/* summary */}
@@ -221,12 +221,12 @@ export default function Dashboard() {
           <p className="mt-3 text-xs text-ink-3">ratio <span className="font-medium text-ink-2" data-testid="sgm-ratio">{ratio(s.ratio)}</span>{s.ratio != null && (s.ratio >= 1 ? ` in ${names.a}'s favor` : ` in ${names.b}'s favor`)}</p>
         </div>
         <div className="card p-5" data-testid="sum-solved">
-          <p className="text-sm font-medium text-ink">{exp === "plato75" ? (isA ? "Accurate (≤ 1e-4) / flagged" : "Solved to the threshold") : "Ended OPTIMAL"}</p>
+          <p className="text-sm font-medium text-ink">{exp === "plato75" ? (isA ? "Accurate (≤ 1e-4) / flagged" : "Solved to the threshold") : "Reached requested accuracy"}</p>
           <div className="mt-3 space-y-1.5 text-sm">
-            <p className="flex justify-between gap-3"><span className="text-ink-2">{names.a}</span><span className="pnum font-semibold text-ink" data-testid="solved-a">{isA ? `${s.outcomes.a.ok} / ${s.outcomes.a.inaccurate + s.outcomes.a.failed + s.outcomes.a.timeout}` : s.outcomes.a.ok} <span className="font-normal text-ink-3">of {s.n}</span></span></p>
-            <p className="flex justify-between gap-3"><span className="text-ink-2">{names.b}</span><span className="pnum font-semibold text-ink" data-testid="solved-b">{isA ? `${s.outcomes.b.ok} / ${s.outcomes.b.inaccurate + s.outcomes.b.failed + s.outcomes.b.timeout}` : s.outcomes.b.ok} <span className="font-normal text-ink-3">of {s.n}</span></span></p>
+            <p className="flex justify-between gap-3"><span className="text-ink-2">{names.a}</span><span className="pnum font-semibold text-ink" data-testid="solved-a">{isA ? `${s.outcomes.a.ok} / ${s.outcomes.a.inaccurate + s.outcomes.a.failed + s.outcomes.a.timeout}` : exp === "brisk75" ? rows.filter((r) => r.a.solved).length : s.outcomes.a.ok} <span className="font-normal text-ink-3">of {s.n}</span></span></p>
+            <p className="flex justify-between gap-3"><span className="text-ink-2">{names.b}</span><span className="pnum font-semibold text-ink" data-testid="solved-b">{isA ? `${s.outcomes.b.ok} / ${s.outcomes.b.inaccurate + s.outcomes.b.failed + s.outcomes.b.timeout}` : exp === "brisk75" ? rows.filter((r) => r.b.solved).length : s.outcomes.b.ok} <span className="font-normal text-ink-3">of {s.n}</span></span></p>
           </div>
-          <p className="mt-3 text-xs text-ink-3">{isA ? "flags: a (error > 1e-4), f (> 1e-2 or failed), t (time-out)" : exp === "plato75" ? `recomputed DIMACS error ≤ ${sci(thresholds[0], 0)}` : "the solvers' own statuses"}</p>
+          <p className="mt-3 text-xs text-ink-3">{isA ? "flags: a (error > 1e-4), f (> 1e-2 or failed), t (time-out)" : `recomputed DIMACS error ≤ ${sci(thresholds[0], 0)}`}</p>
         </div>
         <div className="card p-5" data-testid="sum-total">
           <p className="text-sm font-medium text-ink">Total counted time</p>
@@ -242,7 +242,7 @@ export default function Dashboard() {
             <p className="flex justify-between gap-3"><span className="text-ink-2">{names.a} faster</span><span className="pnum font-semibold text-ink" data-testid="faster-a">{s.aFaster} <span className="font-normal text-ink-3">of {s.bothSolved}</span></span></p>
             <p className="flex justify-between gap-3"><span className="text-ink-2">{names.b} faster</span><span className="pnum font-semibold text-ink" data-testid="faster-b">{s.bFaster} <span className="font-normal text-ink-3">of {s.bothSolved}</span></span></p>
           </div>
-          <p className="mt-3 text-xs text-ink-3">instances both solve{exp === "plato75" ? `; median GPU memory ${mib(s.memMedian.a)} vs ${mib(s.memMedian.b)}` : ""}</p>
+          <p className="mt-3 text-xs text-ink-3">{exp === "plato75" ? "instances both solve" : "instances where both meet the target"}{exp === "plato75" ? `; median GPU memory ${mib(s.memMedian.a)} vs ${mib(s.memMedian.b)}` : ""}</p>
         </div>
       </div>
 
@@ -255,7 +255,7 @@ export default function Dashboard() {
           <RuntimeScatter rows={rows} names={names} penalty={PENALTY} onPick={(i) => { setPicked(i); document.getElementById(`row-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }} />
           <SpeedupHistogram rows={rows} names={names} />
           <Profile rows={rows} names={names} />
-          <AccuracyRuntime rows={rows} names={names} thresholds={thresholds} errNote={exp === "plato75" ? "recomputed independently" : "as the solvers print it"} />
+          <AccuracyRuntime rows={rows} names={names} thresholds={thresholds} errNote="recomputed independently" />
           <Memory rows={rows} names={names} height={Math.max(330, new Set(rows.map((r) => r.family)).size * 44 + 30)} />
           <Families rows={rows} names={names} />
         </div>
@@ -266,7 +266,7 @@ export default function Dashboard() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
             <h3 id="table-title" className="font-sans text-[0.98rem] font-semibold text-ink">All instances</h3>
-            <p className="text-xs text-ink-3">Times are the median run&apos;s; {exp === "plato75" ? "an unsolved result shows its own time and counts the penalty" : "DIMACS errors as the solvers print them"}. Click a column to sort.</p>
+            <p className="text-xs text-ink-3">Times are the median run&apos;s; {exp === "plato75" ? "an unsolved result shows its own time and counts the penalty" : "the checker recomputes each DIMACS error from the original input"}. Click a column to sort.</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-ghost py-2" data-testid="export-csv"
@@ -315,7 +315,6 @@ export default function Dashboard() {
             </tbody>
           </table>
         </div>
-        {exp === "historical73" && <p className="border-t border-line px-5 py-3 text-xs text-ink-3">† hamming_8_3_4 was solved from an incorrectly converted input (a sign error), not PLATO&apos;s hamming_8_3_4. The instance takes about 1 s.</p>}
       </section>
     </div>
   );

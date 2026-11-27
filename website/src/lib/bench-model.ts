@@ -1,10 +1,10 @@
 // The dashboard's model: one list of rows for the current selection, from which every chart, the summary and the table
 // are computed. Rules follow bench/plato75/scoring.py: SGM10 over counted times (an unsolved result counts 10,800 s);
 // in the PLATO-style view, "a" (error > 1e-4) counts its time and "f"/"t" the penalty.
-import { H73, P75, type Cell, type ViewKey } from "./data";
+import { BRISK75, P75, type BriskSide, type Cell, type ViewKey } from "./data";
 import { sgm } from "./format";
 
-export type Experiment = "plato75" | "historical73";
+export type Experiment = "plato75" | "brisk75";
 export type Setting = "A" | "B" | "C" | "D" | "1e-8" | "1e-6";
 export type TimeMeasure = "e2e" | "reported";
 export type Outcome = "ok" | "inaccurate" | "failed" | "timeout" | "reduced" | "numerical";
@@ -16,7 +16,7 @@ export const PENALTY = P75.rules.penalty;
 
 export const SOLVERS: Record<Experiment, { a: { key: string; name: string; series: "cusky" }; b: { key: string; name: string; series: "culorads" | "brisk" } }> = {
   plato75: { a: { key: "cusky", name: "cuSKY", series: "cusky" }, b: { key: "culorads", name: "cuLoRADS 1.1.0", series: "culorads" } },
-  historical73: { a: { key: "cusky", name: "cuSKY", series: "cusky" }, b: { key: "brisk", name: "BRISK 1.6.5", series: "brisk" } },
+  brisk75: { a: { key: "cusky", name: "cuSKY", series: "cusky" }, b: { key: "brisk", name: "BRISK 1.6.5", series: "brisk" } },
 };
 
 export const SETTINGS: Record<Experiment, { key: Setting; label: string; short: string }[]> = {
@@ -26,9 +26,9 @@ export const SETTINGS: Record<Experiment, { key: Setting; label: string; short: 
     { key: "C", label: "Accuracy-qualified at 1e-6", short: "1e-6" },
     { key: "D", label: "Accuracy-qualified at 1e-8", short: "1e-8" },
   ],
-  historical73: [
+  brisk75: [
     { key: "1e-8", label: "Both at 1e-8 (BRISK's default tolerance)", short: "1e-8" },
-    { key: "1e-6", label: "Both at 1e-6 (-acc low)", short: "1e-6" },
+    { key: "1e-6", label: "Both at 1e-6", short: "1e-6" },
   ],
 };
 
@@ -45,9 +45,9 @@ function side75(c: Cell, viewA: boolean, measure: TimeMeasure): Side {
   };
 }
 
-function sideHist(s: { time: number; status: string; err: number | null; runs: number; iters: number | null }): Side {
-  const outcome: Outcome = s.status === "OPTIMAL" ? "ok" : s.status === "SOLVED TO REDUCED ACCURACY" ? "reduced" : "numerical";
-  return { counted: s.time, time: s.time, outcome, solved: true, err: s.err, mem: null, status: s.status, runs: s.runs, iters: s.iters };
+function sideBrisk(s: BriskSide): Side {
+  const outcome: Outcome = s.status === "OPTIMAL" ? "ok" : s.status === "SOLVED TO REDUCED ACCURACY" ? "reduced" : s.status === "TIME LIMIT" ? "timeout" : "numerical";
+  return { counted: s.time, time: s.time, outcome, solved: s.qualified, err: s.err, mem: null, status: s.status, runs: s.runs, iters: s.iters };
 }
 
 export function rowsFor(sel: Selection): Row[] {
@@ -60,12 +60,12 @@ export function rowsFor(sel: Selection): Row[] {
       return { instance: i.instance, family: i.family, m: i.m, n: i.nMax, a, b, speedup };
     });
   }
-  const st = H73.settings[sel.setting as "1e-8" | "1e-6"];
+  const st = BRISK75.settings[sel.setting as "1e-8" | "1e-6"];
   const meta = new Map(P75.instances.map((i) => [i.instance, i]));
   return st.rows.map((r) => {
-    const a = sideHist(r.cusky), b = sideHist(r.brisk);
+    const a = sideBrisk(r.cusky), b = sideBrisk(r.brisk);
     const mi = meta.get(r.instance);
-    return { instance: r.instance, family: r.family, m: mi?.m ?? null, n: mi?.nMax ?? null, a, b, speedup: b.time && a.time ? b.time / a.time : null, note: r.note };
+    return { instance: r.instance, family: r.family, m: mi?.m ?? null, n: mi?.nMax ?? null, a, b, speedup: a.solved && b.solved && b.time && a.time ? b.time / a.time : null, note: r.note };
   });
 }
 

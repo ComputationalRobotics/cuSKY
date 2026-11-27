@@ -2,7 +2,7 @@ import Link from "next/link";
 import CodeBlock from "@/components/CodeBlock";
 import { H2 } from "@/components/DocsShell";
 import { Callout } from "@/components/ui";
-import { H73, P75 } from "@/lib/data";
+import { BRISK75, P75 } from "@/lib/data";
 import { PLATO, blob, tree } from "@/lib/site";
 
 const S = "reproducibility";
@@ -31,6 +31,7 @@ export default function Reproducibility() {
           <tr><td>The runs</td><td><code>bench/plato75_current/paired.sbatch</code> runs one instance and tolerance pair per H200 allocation, pinning both solvers to the same CPU cores</td></tr>
           <tr><td>Checks</td><td><code>bench/plato75_current/check_pair.sbatch</code>: <code>tools/dimacs_check.py</code> on every saved solution</td></tr>
           <tr><td>Analysis</td><td><code>bench/plato75_current/analyze_pairs.sh</code>: both solvers&apos; runs and checks, then <code>bench/plato75/analyze.py</code> and <code>plato_page_compare.py</code>; the scoring rules are in <code>scoring.py</code>, tested by <code>test_scoring.py</code></td></tr>
+          <tr><td>CPU BRISK comparison</td><td><code>bench/plato75_current/brisk_pair.sbatch</code> times and checks each pair. <code>collect_brisk.py</code> verifies all 150 pairs and writes the summary.</td></tr>
           <tr><td>This website&apos;s data</td><td><code>website/scripts/export-data.mjs</code> (<code>npm run data</code>), checked against the analysis</td></tr>
         </tbody>
       </table>
@@ -40,10 +41,10 @@ cd website && npm run data && npm run verify:data`} />
 
       <H2 slug={S} id="hardware" />
       <ul>
-        <li><strong>75-instance comparison ({P75.dates}):</strong> {P75.hardware.gpu}; {P75.hardware.host}.</li>
-        <li><strong>73-instance comparison ({H73.dates}):</strong> {H73.hardware.gpu}; {H73.hardware.host}.</li>
+        <li><strong>cuLoRADS comparison</strong> {P75.hardware.gpu}; {P75.hardware.host}.</li>
+        <li><strong>BRISK comparison</strong> {BRISK75.hardware.gpu}; {BRISK75.hardware.host}.</li>
       </ul>
-      <p>One run used one GPU at a time, with 12 cores pinned on the GPU&apos;s NUMA node; every node of a comparison was of the same type.</p>
+      <p>cuSKY and cuLoRADS used one GPU per run. BRISK used the same 12 pinned CPU cores as its paired cuSKY run.</p>
 
       <H2 slug={S} id="configs" />
       <table>
@@ -79,10 +80,10 @@ cd website && npm run data && npm run verify:data`} />
           <li>Runs of 60 s or more ran once; cuLoRADS is not deterministic.</li>
           <li>The 10,800 s penalty dominates the SGMs of the accuracy-qualified views; their solved counts are more informative.</li>
           <li>Objective references are BRISK runs, used as diagnostics only.</li>
-          <li>Only cuSKY and cuLoRADS were compared; PLATO&apos;s other codes were not run.</li>
+          <li>The comparison solvers were cuLoRADS 1.1.0 and CPU BRISK 1.6.5.</li>
         </ul>
       </Callout>
-      <p>The raw results: <a href={tree("results/plato75_paired")}>results/plato75_paired</a> (private repository).</p>
+      <p>Run records and solution checks are available for the <a href={tree("results/plato75_paired")}>cuLoRADS comparison</a> and the <a href={tree("results/brisk75_paired")}>BRISK comparison</a>.</p>
     </>
   );
 }

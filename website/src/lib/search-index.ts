@@ -7,7 +7,7 @@ const PAGES: SearchEntry[] = [
   { title: "Features and architecture", href: "/features/", group: "Pages", text: "GPU Schur assembly factorization dense block algebra sparse-Z dispatch fallback architecture diagram presolve postsolve formats" },
   { title: "Method", href: "/features/#method", group: "Features", text: "direct IPM Schur complement GPU FP64 structured path" },
   { title: "Architecture diagram", href: "/features/#architecture", group: "Features", text: "pipeline CPU GPU data movement Newton direction iteration" },
-  { title: "Benchmark dashboard", href: "/benchmarks/", group: "Pages", text: "SGM cuLoRADS BRISK 75 instances 73 instances charts table export CSV JSON" },
+  { title: "Benchmark dashboard", href: "/benchmarks/", group: "Pages", text: "SGM cuLoRADS BRISK 75 instances H200 AMD EPYC 9374F charts table export CSV JSON" },
   { title: "Benchmark methodology", href: "/benchmarks/#methodology", group: "Benchmarks", text: "shifted geometric mean shift penalty 10800 timeout DIMACS tolerance accuracy-qualified hardware" },
   { title: "Downloads: CSV and JSON", href: "/benchmarks/#downloads", group: "Benchmarks", text: "export data csv json sha256" },
   { title: "Get started", href: "/download/", group: "Pages", text: "download clone build quick start example output release" },

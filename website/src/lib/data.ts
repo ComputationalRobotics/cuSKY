@@ -1,6 +1,6 @@
 // Typed access to the benchmark data written by scripts/export-data.mjs. Every number on the site comes from here.
 import plato75Raw from "@data/plato75.json";
-import historicalRaw from "@data/historical73.json";
+import briskRaw from "@data/brisk75.json";
 
 export type SolverKey75 = "cusky" | "culorads";
 export type ViewKey = "A" | "B" | "C" | "D";
@@ -42,29 +42,28 @@ export type Plato75 = {
   source: Record<string, { file: string; sha256: string }>;
   checks: { derivedCellsMatchingAnalysis: number; note: string };
 };
-export type HistSide = { time: number; status: string; err: number | null; iters: number | null; runs: number };
-export type HistRow = { instance: string; family: string; brisk: HistSide; cusky: HistSide; note?: string };
-export type HistSetting = {
-  label: string; option: string; rows: HistRow[];
+export type BriskSide = { qualified: boolean; reported: number | null; time: number; status: string; err: number | null; iters: number | null; runs: number };
+export type BriskRow = { instance: string; family: string; brisk: BriskSide; cusky: BriskSide; note?: string };
+export type BriskSetting = {
+  label: string; option: string; rows: BriskRow[];
   summary: { sum: { brisk: number; cusky: number }; sgm: { brisk: number; cusky: number }; status: Record<"brisk" | "cusky", Record<string, number>>; sameStatus: number };
 };
-export type Historical73 = {
-  title: string; dates: string; hardware: { gpu: string; host: string };
-  solvers: { brisk: { name: string; build: string }; cusky: { name: string; build: string; environment: string } };
-  rules: { shift: number; time: string; errors: string; missing: string };
-  settings: Record<"1e-8" | "1e-6", HistSetting>; unavailable: string[];
-  source: { file: string; sha256: string };
+export type Brisk75 = {
+  title: string; hardware: { gpu: string; host: string };
+  rules: { shift: number; time: string; errors: string };
+  settings: Record<"1e-8" | "1e-6", BriskSetting>;
+  source: Record<string, { file: string; sha256: string }>;
 };
 
 export const P75 = plato75Raw as unknown as Plato75;
-export const H73 = historicalRaw as unknown as Historical73;
+export const BRISK75 = briskRaw as unknown as Brisk75;
 
 export const FAMILIES75 = Array.from(new Set(P75.instances.map((i) => i.family))).sort();
 
 // headline numbers (each used on several pages; computed here once)
 export const HEAD = {
   A: P75.views.A, B: P75.views.B, C: P75.views.C, D: P75.views.D,
-  h8: H73.settings["1e-8"].summary, h6: H73.settings["1e-6"].summary,
+  h8: BRISK75.settings["1e-8"].summary, h6: BRISK75.settings["1e-6"].summary,
   failsAtDefaults: {
     cusky: (P75.views.A.flags.cusky?.f ?? 0) + (P75.views.A.flags.cusky?.t ?? 0),
     culoradsF: P75.views.A.flags.culorads?.f ?? 0,

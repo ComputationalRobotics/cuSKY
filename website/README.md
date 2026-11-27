@@ -21,8 +21,8 @@ The research website of cuSKY. It is a static Next.js site, built from the repos
 
 The dashboard compares solvers for two separate experiments:
 
-* **75 instances:** cuSKY against cuLoRADS 1.1.0. Choose an accuracy (PLATO-style, 1e-4, 1e-6 or 1e-8), an error normalization and a time measure.
-* **73 instances (historical):** cuSKY against BRISK 1.6.5, at 1e-8 and 1e-6.
+* **75 instances:** cuSKY against cuLoRADS 1.1.0. Choose an accuracy (PLATO-style, 1e-4, 1e-6 or 1e-8) and a time measure.
+* **75 instances:** cuSKY against CPU BRISK 1.6.5 at 1e-8 and 1e-6. Each pair uses the same 12 AMD EPYC 9374F cores, with an NVIDIA H200 for cuSKY.
 
 You can search instances and filter them by family and status. Every chart and the table follow the same selection:
 
@@ -39,19 +39,19 @@ Sort the table by any column. The CSV and JSON buttons export the current select
 
 ## Data
 
-All numbers come from `data/plato75.json` and `data/historical73.json`. `npm run data` (`scripts/export-data.mjs`) writes them from:
+All numbers come from `data/plato75.json` and `data/brisk75.json`. `npm run data` (`scripts/export-data.mjs`) writes them from:
 
 * `results/plato75_paired/analysis/plato75_analysis.json`;
 * `results/plato75_paired/analysis/plato75_runs.csv`;
 * `results/plato75_paired/analysis/plato_page_compare.csv`;
 * `results/plato75_paired/err6_in_cone/`;
 * `results/plato75_paired/checks/S8/` (the norms);
-* `results/plato_h200_final/summary_final.csv`.
+* `results/brisk75_paired/{summary,runs}.json`.
 
 The export stops if its numbers disagree with the analysis:
 
 * The cells of views B_sum to D_sum are derived from the runs by the protocol's rule. The same derivation must reproduce the analysis's B–D cells (450 cells) and its sum-view summaries.
-* The historical sums and SGMs must equal the published ones.
+* Each BRISK comparison cell, total and shifted geometric mean must match the independently checked run records.
 
 `npm run verify:data` (`scripts/verify-data.mjs`) recomputes the shown statistics independently from the sources: 200 checks.
 
@@ -109,7 +109,7 @@ cd cusky-site && python3 -m http.server 3000 --bind 127.0.0.1
 * the logo;
 * the author order.
 
-The last run passed 156 of 156 checks (`test-results/report.md`). The first run needs `npx playwright install chromium`.
+The latest run writes its results to `test-results/report.md`. The first run needs `npx playwright install chromium`.
 
 ## Assets and third-party code
 

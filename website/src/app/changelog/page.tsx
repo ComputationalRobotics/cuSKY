@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
-import { HEAD } from "@/lib/data";
-import { ratio } from "@/lib/format";
 import { REPO, blob } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Changelog" };
@@ -27,7 +25,7 @@ export default function Changelog() {
       "All 75 PLATO sparse-SDP instances on H200 nodes, four accuracy views, every solution checked independently.",
     ] },
     { date: "2026-11-13/14", title: "Final 73-instance campaign against BRISK 1.6.5", items: [
-      `Total time ${ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} and SGM₁₀ ${ratio(HEAD.h8.sgm.brisk / HEAD.h8.sgm.cusky)} lower at 1e-8; ${ratio(HEAD.h6.sum.brisk / HEAD.h6.sum.cusky)} and ${ratio(HEAD.h6.sgm.brisk / HEAD.h6.sgm.cusky)} at 1e-6.`,
+      "Total time was 4.18× lower and SGM₁₀ was 1.65× lower at 1e-8. At 1e-6 the factors were 3.66× and 1.60×.",
       "The build of this campaign (b33); it identifies itself as cuSKY 0.1 in its logs. There is no release.",
     ] },
     { date: "2026-11-13", title: "Stage 5 and round 2", items: [

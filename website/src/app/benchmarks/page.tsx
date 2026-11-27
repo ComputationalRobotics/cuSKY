@@ -6,7 +6,7 @@ import { ST75 } from "@/lib/structured";
 import TeX from "@/components/TeX";
 import { Callout, MoreLink, PageHeader, SectionTitle } from "@/components/ui";
 import { DownloadIcon } from "@/components/Icons";
-import { BREAKDOWN_LABEL, H73, P75 } from "@/lib/data";
+import { BREAKDOWN_LABEL, BRISK75, P75 } from "@/lib/data";
 import { hours, int, ratio, secs } from "@/lib/format";
 import { CULORADS, PLATO, blob, tree } from "@/lib/site";
 
@@ -17,8 +17,8 @@ const DOWNLOADS = [
   { file: "structured75.json", what: "the same with the summaries and source checksums" },
   { file: "plato75_instances.csv", what: "75 instances × 4 views, both solvers: counted and raw times, flags, DIMACS errors, GPU memory, statuses" },
   { file: "plato75.json", what: "the same with the view summaries, configurations, the oracle table, audits and source checksums" },
-  { file: "historical73_instances.csv", what: "73 instances × 2 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
-  { file: "historical73.json", what: "the same with the campaign's summaries" },
+  { file: "brisk75_instances.csv", what: "75 instances × 2 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
+  { file: "brisk75.json", what: "the same with the campaign's summaries" },
   { file: "SHA256SUMS", what: "checksums of the six files" },
 ];
 
@@ -33,9 +33,9 @@ export default function Benchmarks() {
   return (
     <>
       <PageHeader eyebrow="Benchmarks" title="Interactive benchmark dashboard"
-        lead={<>Two campaigns on NVIDIA H200 nodes, kept separate: the current comparison of cuSKY with {CULORADS.name} {CULORADS.version} on all
-          75 instances of <a className="link" href={PLATO.url}>PLATO&apos;s sparse-SDP benchmark</a> ({P75.dates}), and the earlier comparison
-          with BRISK 1.6.5 on the 73 instances runnable at the time (2026-11-13/14). Every value is read from their validated result files.</>} />
+        lead={<>cuSKY was compared with {CULORADS.name} {CULORADS.version} and with BRISK 1.6.5 on all 75 instances of{" "}
+          <a className="link" href={PLATO.url}>PLATO&apos;s sparse-SDP benchmark</a>. Each pair used the same 12 AMD EPYC 9374F CPU cores.
+          cuSKY and cuLoRADS used an NVIDIA H200 GPU. BRISK ran on the CPU.</>} />
 
       <div className="container-page py-12">
         <Dashboard />
@@ -100,8 +100,8 @@ export default function Benchmarks() {
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Hardware and timing</h3>
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
-                <li><strong className="text-ink">75 instances:</strong> {P75.hardware.gpu}; {P75.hardware.host}. One run at a time per GPU, on {P75.hardware.nodes} nodes.</li>
-                <li><strong className="text-ink">73 instances:</strong> {H73.hardware.gpu}; {H73.hardware.host}.</li>
+                <li><strong className="text-ink">cuLoRADS comparison</strong> · {P75.hardware.gpu}; {P75.hardware.host}. One run at a time per GPU, on {P75.hardware.nodes} nodes.</li>
+                <li><strong className="text-ink">BRISK comparison</strong> · {BRISK75.hardware.gpu}; {BRISK75.hardware.host}.</li>
                 <li><strong className="text-ink">End-to-end time</strong> is the solver process&apos;s wall time; for cuLoRADS it runs inside an Ubuntu 22.04 container whose start is excluded (with it, cuLoRADS&apos;s view-A SGM₁₀ is {secs(A.sgmOuter?.culorads)}). <strong className="text-ink">Reported time</strong> is the solver&apos;s own, as PLATO lists; cuLoRADS&apos;s leaves out reading the input and its start-up.</li>
                 <li><strong className="text-ink">Against PLATO&apos;s numbers:</strong> PLATO ran cuLoRADS on a B200. Our cuLoRADS times on the H200 are {P75.platoPage.geomean.toFixed(2)}× PLATO&apos;s on average (geometric mean over {P75.platoPage.instances} instances; median {P75.platoPage.median.toFixed(2)}).</li>
               </ul>

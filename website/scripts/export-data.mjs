@@ -12,9 +12,9 @@
 //   results/plato75_paired/analysis/plato75_runs.csv            every timed run with its check
 //   results/plato75_paired/err6_in_cone/plato75_analysis.json   the err6 sensitivity
 //   results/structured_direct_ipm/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
-//   results/plato_h200_final/summary_final.csv       the historical 73-instance campaign (bench/summarize_final.py)
+//   results/brisk75_paired/summary.json, runs.json     CPU BRISK / GPU cuSKY on 75 paired inputs
 // Outputs:
-//   data/plato75.json, data/historical73.json          read by the pages (one source for every number on the site)
+//   data/plato75.json, data/brisk75.json          read by the pages (one source for every number on the site)
 //   public/data/*.json, public/data/*.csv, public/data/SHA256SUMS   the downloads offered on the site
 //
 // Every per-instance cell is derived here from the per-run records by the protocol's rule (bench/plato75/scoring.py,
@@ -39,7 +39,8 @@ const SRC = {
   analysis: path.join(COR, "analysis/plato75_analysis.json"),
   runs: path.join(COR, "analysis/plato75_runs.csv"),
   err6: path.join(COR, "err6_in_cone/plato75_analysis.json"),
-  hist: path.join(ROOT, "results/plato_h200_final/summary_final.csv"),
+  brisk: path.join(ROOT, "results/brisk75_paired/summary.json"),
+  briskRuns: path.join(ROOT, "results/brisk75_paired/runs.json"),
 };
 const PENALTY = 10800, SHIFT = 10, WALL_LIMIT = 4500;
 
@@ -254,49 +255,38 @@ const plato75 = {
   checks: { derivedCellsMatchingAnalysis: checked, note: "cells derived from the runs: view A equal to the analysis's cells, views B-D reproducing its summaries; every cell's memory equal to its record" },
 };
 
-// ------------------------------------------------------------------------------------- historical 73 instances
-const famOf = Object.fromEntries(instances.map((i) => [i.instance, i.family]));
-const H = parseCSV(fs.readFileSync(SRC.hist, "utf8"));
-const settings = {};
-for (const [key, label, opt] of [["1e-8", "1e-8 (BRISK's default)", "(default)"], ["1e-6", "1e-6 (-acc low)", "-acc low"]]) {
-  const rows = H.filter((r) => r.accuracy.startsWith(key)).map((r) => ({
-    instance: r.instance, family: famOf[r.instance] ?? "other",
-    brisk: { time: num(r.ref_time), status: r.ref_status, err: num(r.ref_err), iters: num(r.ref_its), runs: num(r.ref_runs) },
-    cusky: { time: num(r.cand_time), status: r.cand_status, err: num(r.cand_err), iters: num(r.cand_its), runs: num(r.cand_runs) },
-    note: r.instance === "hamming_8_3_4" ? "solved from an incorrectly converted input (a sign error): not PLATO's hamming_8_3_4" : undefined,
-  }));
-  if (rows.length !== 73) fail(`historical ${key}: ${rows.length} rows`);
-  const tb = rows.map((r) => r.brisk.time), tc = rows.map((r) => r.cusky.time);
-  const sum = (a) => a.reduce((x, y) => x + y, 0);
-  const st = (k) => Object.fromEntries(["OPTIMAL", "SOLVED TO REDUCED ACCURACY", "NUMERICAL DIFFICULTIES"].map((s) => [s, rows.filter((r) => r[k].status === s).length]));
-  settings[key] = { label, option: opt, rows,
-    summary: { sum: { brisk: sum(tb), cusky: sum(tc) }, sgm: { brisk: sgm(tb), cusky: sgm(tc) }, status: { brisk: st("brisk"), cusky: st("cusky") },
-               sameStatus: rows.filter((r) => r.brisk.status === r.cusky.status).length } };
+// CPU BRISK / GPU cuSKY, independently collected from every hardware-matched pair.
+const brisk75 = JSON.parse(fs.readFileSync(SRC.brisk, "utf8"));
+const { settings } = brisk75;
+const names75 = new Set(instances.map((i) => i.instance));
+for (const tol of ["1e-8", "1e-6"]) {
+  const rows = settings[tol].rows;
+  if (rows.length !== 75 || new Set(rows.map((r) => r.instance)).size !== 75 ||
+      rows.some((r) => !names75.has(r.instance))) fail(`BRISK ${tol}: incomplete instance set`);
 }
-// the published headline numbers (README, docs/RESULTS.md) must follow from the rows
-const expect = { "1e-8": [4133.8, 990.0, 14.14, 8.57], "1e-6": [2927.2, 800.6, 11.57, 7.23] };
-for (const [k, [sb, sc, gb, gc]] of Object.entries(expect)) {
-  const s = settings[k].summary;
-  if (s.sum.brisk.toFixed(1) !== sb.toFixed(1) || s.sum.cusky.toFixed(1) !== sc.toFixed(1) || s.sgm.brisk.toFixed(2) !== gb.toFixed(2) || s.sgm.cusky.toFixed(2) !== gc.toFixed(2))
-    fail(`historical ${k}: ${JSON.stringify(s)} vs the published ${[sb, sc, gb, gc]}`);
+brisk75.source = Object.fromEntries([["summary", SRC.brisk], ["runs", SRC.briskRuns]].map(
+  ([key, file]) => [key, { file: rel(file), sha256: sha256(file) }]));
+
+// GitHub renders the root README directly. Refresh its BRISK table from the same validated rows.
+const readmeFile = path.join(ROOT, "README.md");
+const doc = fs.readFileSync(readmeFile, "utf8");
+const tableBlock = /<!-- brisk75-table -->[\s\S]*?<!-- \/brisk75-table -->/g;
+if (Array.from(doc.matchAll(tableBlock)).length !== 1) fail("Missing or duplicate BRISK table in README");
+const briskTable = ["<!-- brisk75-table -->", "", "| Tolerance | BRISK total / SGM₁₀ (s) | cuSKY total / SGM₁₀ (s) | Speed-up, total / SGM₁₀ | BRISK / cuSKY at target | Same final status |",
+  "|---|---:|---:|---:|---:|---:|"];
+for (const tol of ["1e-8", "1e-6"]) {
+  const { sum, sgm, qualified, sameStatus } = settings[tol].summary;
+  briskTable.push(`| ${tol} | ${sum.brisk.toFixed(1)} / ${sgm.brisk.toFixed(2)} | ${sum.cusky.toFixed(1)} / ${sgm.cusky.toFixed(2)} | ${(sum.brisk / sum.cusky).toFixed(2)}× / ${(sgm.brisk / sgm.cusky).toFixed(2)}× | ${qualified.brisk} / ${qualified.cusky} | ${sameStatus}/75 |`);
 }
-const historical73 = {
-  experiment: "historical73",
-  title: "cuSKY vs BRISK 1.6.5 on 73 PLATO instances (historical)",
-  dates: "2026-11-13 20:23 to 2026-11-14 02:22",
-  hardware: { gpu: "one NVIDIA H200 (141 GB)", host: "12 cores of an Intel Xeon Platinum 8480CL on the GPU's NUMA node; both solvers on the same node and cores" },
-  solvers: { brisk: { name: "BRISK 1.6.5", build: "bin/brisk-ref-b6, its default flags (CPU)" }, cusky: { name: "cuSKY", build: "bin/cusky-b33 with -mixed 0", environment: CUSKY_ENV } },
-  rules: { shift: SHIFT, time: "the median of 2 or 3 runs; sums and SGMs over all 73 instances (no penalties)", errors: "the DIMACS error as the solvers print it (1 + sum|b_i|, 1 + sum|C_ij|)", missing: "prob_2_4_0 and prob_2_4_1 (then only MATLAB generators)" },
-  settings, unavailable: ["1e-4 (not run in this campaign)", "GPU memory (not recorded in this campaign)"],
-  source: { file: rel(SRC.hist), sha256: sha256(SRC.hist) },
-};
+const synced = doc.replace(tableBlock, [...briskTable, "", "<!-- /brisk75-table -->"].join("\n"));
+if (doc !== synced) fs.writeFileSync(readmeFile, synced);
 
 // --------------------------------------------------------------------------------------------------- outputs
 fs.mkdirSync(path.join(WEB, "data"), { recursive: true });
 fs.mkdirSync(path.join(WEB, "public/data"), { recursive: true });
 const generated = { generatedBy: "website/scripts/export-data.mjs" };
 fs.writeFileSync(path.join(WEB, "data/plato75.json"), JSON.stringify({ ...generated, ...plato75 }));
-fs.writeFileSync(path.join(WEB, "data/historical73.json"), JSON.stringify({ ...generated, ...historical73 }));
+fs.writeFileSync(path.join(WEB, "data/brisk75.json"), JSON.stringify({ ...generated, ...brisk75 }));
 
 const csvq = (v) => (v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 const toCSV = (head, rows) => [head.join(","), ...rows.map((r) => head.map((h) => csvq(r[h])).join(","))].join("\n") + "\n";
@@ -316,9 +306,9 @@ fs.writeFileSync(path.join(WEB, "public/data/plato75.json"), JSON.stringify({ ..
 const hflat = [];
 for (const [k, s] of Object.entries(settings)) for (const r of s.rows)
   hflat.push({ accuracy: k, instance: r.instance, family: r.family, brisk_time_s: r.brisk.time, brisk_status: r.brisk.status, brisk_max_dimacs: r.brisk.err,
-               brisk_runs: r.brisk.runs, cusky_time_s: r.cusky.time, cusky_status: r.cusky.status, cusky_max_dimacs: r.cusky.err, cusky_runs: r.cusky.runs, note: r.note });
-fs.writeFileSync(path.join(WEB, "public/data/historical73_instances.csv"), toCSV(Object.keys(hflat[0]), hflat));
-fs.writeFileSync(path.join(WEB, "public/data/historical73.json"), JSON.stringify({ ...generated, ...historical73 }, null, 1));
+               brisk_runs: r.brisk.runs, brisk_reported_time_s: r.brisk.reported, brisk_qualified: r.brisk.qualified, cusky_time_s: r.cusky.time, cusky_status: r.cusky.status, cusky_max_dimacs: r.cusky.err, cusky_runs: r.cusky.runs, cusky_reported_time_s: r.cusky.reported, cusky_qualified: r.cusky.qualified });
+fs.writeFileSync(path.join(WEB, "public/data/brisk75_instances.csv"), toCSV(Object.keys(hflat[0]), hflat));
+fs.writeFileSync(path.join(WEB, "public/data/brisk75.json"), JSON.stringify({ ...generated, ...brisk75 }, null, 1));
 // ------------------------------------------- the structured Direct-IPM A/B campaign: PLATO75 rows ONLY (never the trajectory SDPs)
 const SDI = path.join(ROOT, "results/structured_direct_ipm");
 SRC.structCells = path.join(SDI, "cells.csv"); SRC.structSummary = path.join(SDI, "summary.json"); SRC.structBuilds = path.join(SDI, "builds.json");
@@ -384,6 +374,6 @@ for (const i of structured75.instances) for (const t of ["S4", "S6", "S8"]) for 
 fs.writeFileSync(path.join(WEB, "public/data/structured75_instances.csv"), toCSV(Object.keys(sflat[0]), sflat));
 fs.writeFileSync(path.join(WEB, "public/data/structured75.json"), JSON.stringify({ ...generated, ...structured75 }, null, 1));
 
-const outs = ["plato75_instances.csv", "plato75.json", "historical73_instances.csv", "historical73.json", "structured75_instances.csv", "structured75.json"];
+const outs = ["plato75_instances.csv", "plato75.json", "brisk75_instances.csv", "brisk75.json", "structured75_instances.csv", "structured75.json"];
 fs.writeFileSync(path.join(WEB, "public/data/SHA256SUMS"), outs.map((f) => `${sha256(path.join(WEB, "public/data", f))}  ${f}`).join("\n") + "\n");
-console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells and summaries checked against the analysis), 73 historical instances x 2 settings; wrote data/ and public/data/`);
+console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells and summaries checked against the analysis), 75 BRISK pairs x 2 settings; wrote data/ and public/data/`);
