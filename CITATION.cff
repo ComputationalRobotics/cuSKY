@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: >-
   If you use cuSKY in your work, please cite the software as below and also cite BRISK, on which it is
-  built. There is no cuSKY publication or release yet.
+  built.
 title: "cuSKY: a GPU-accelerated semidefinite programming solver"
 type: software
 authors:
@@ -17,7 +17,7 @@ authors:
   - given-names: Heng
     family-names: Yang
     affiliation: "Harvard Computational Robotics Group, Harvard John A. Paulson School of Engineering and Applied Sciences"
-repository-code: "https://github.com/yukuan-wei/cuSKY"
+repository-code: "https://github.com/ComputationalRobotics/cuSKY"
 license: Apache-2.0
 keywords:
   - semidefinite programming

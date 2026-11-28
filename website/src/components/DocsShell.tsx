@@ -22,7 +22,7 @@ export default function DocsShell({ slug, children }: { slug: string; children: 
             </li>
           ))}
         </ul>
-        <a href={REPO.url} className="mt-6 inline-flex items-center gap-2 px-2.5 text-xs text-ink-3 hover:text-ink"><GitHubIcon size={14} /> Source on GitHub (private)</a>
+        <a href={REPO.source} className="mt-6 inline-flex items-center gap-2 px-2.5 text-xs text-ink-3 hover:text-ink"><GitHubIcon size={14} /> Source on GitHub</a>
       </nav>
 
       <article className="min-w-0">

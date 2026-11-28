@@ -1,0 +1,16 @@
+{
+ "solver_revision": "e2fb539e527f638c1655fb077444d3df2f3b2825",
+ "binary_sha256": "2c2de1e1d6fab7e7d75fd11f8e7acadfebcebe4c71de4aa87d300b869f01ed46",
+ "gpu": "NVIDIA H200",
+ "cpu": "AMD EPYC 9374F 32-Core Processor",
+ "build_cpu": "Intel Xeon Platinum 8480CL",
+ "cpu_cores_per_run": 12,
+ "host_memory_gib": 128,
+ "cusky_runs": 667,
+ "cusky_checks": 225,
+ "previous_checks": 225,
+ "cusky_default_tolerance": "1e-4",
+ "cusky_solution_output": "first repetition",
+ "reference": "results/plato75_paired",
+ "previous_direct_ipm": "results/plato75_refresh"
+}

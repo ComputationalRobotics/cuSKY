@@ -32,7 +32,7 @@ def parse_cusky(t):
             r["reported_errors"] = list(map(float, values))
     # BRISK 1.6.5's statuses (main.c:26): OPTIMAL, PRIMAL/DUAL INFEASIBLE, ITERATION LIMIT, NUMERICAL DIFFICULTIES,
     # SOLVED TO REDUCED ACCURACY, TIME LIMIT (exit code 15)
-    r["time_limit_hit"] = r["status"] == "TIME LIMIT"
+    r["time_limit_hit"] = r["status"] == "TIME LIMIT" or "cuSKY: time limit reached" in t
     # cuSKY's time breakdown (CUSKY_VERBOSE): "time: total T s (read r, presolve+analysis p) | schur s chol/solve c
     # dense d step t postsolve q setup u other o"; the matrix-free first attempt's time (part of "other")
     tm = re.search(r"^time: total (" + NUM + r")s \(read (" + NUM + r"), presolve\+analysis (" + NUM + r")\) \| schur (" + NUM

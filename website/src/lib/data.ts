@@ -28,7 +28,7 @@ export type View = {
   reported: { bothSolved: number; cuskyFaster: number; culoradsFaster: { instance: string; ratio: number }[]; medianSpeedup: number | null };
 };
 export type Plato75 = {
-  title: string; ordinary: Record<string, Record<"baseline" | "fixed", { ok: number; raw_sgm: number; total: number }>>; hardware: { gpu: string; host: string; nodes: number };
+  title: string; releaseComparison: Record<string, Record<"baseline" | "fixed", { ok: number; raw_sgm: number; total: number }>>; hardware: { gpu: string; host: string; nodes: number };
   solvers: Record<SolverKey75, { name: string; build: string; environment?: string }>;
   rules: { shift: number; penalty: number; solverTimeLimit: number; wallLimit: number; repeatBelowS: number; cell: string; flags: Record<string, string>; dimacsError: string };
   configs: Record<string, { solver: string; tolerance: string; options: string; note?: string }>;

@@ -398,13 +398,13 @@ for r in out["instances"]:
     for k in r:
         if k not in keys: keys.append(k)
 with open(os.path.join(A, "plato75_per_instance.csv"), "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(out["instances"])
+    w = csv.DictWriter(f, lineterminator="\n", fieldnames=keys); w.writeheader(); w.writerows(out["instances"])
 # per-run export (every timed run with its check): the website's and the plots' raw material
 with open(os.path.join(A, "plato75_runs.csv"), "w", newline="") as f:
     cols = ["config", "solver", "instance", "repeat", "node", "job", "gpu_uuid", "wall_s", "inner_wall_s", "solver_time_s", "exit", "status",
             "time_limit_hit", "iterations", "pobj", "dobj", "gpumem_used_mib", "max_rss_kb", "max_dimacs_official", "max_dimacs_sum", "check_valid",
             "reopt_rounds", "dual_scale_consistent", "obj_rel_err_vs_ref"]
-    w = csv.writer(f); w.writerow(cols)
+    w = csv.writer(f, lineterminator="\n"); w.writerow(cols)
     for r in sorted(runs, key=lambda r: (r["instance"], r["config"], r["repeat"])):
         if r["repeat"] not in ("r1", "r2", "r3") or r["config"] not in SOLVER_OF: continue
         c = run_check(r["config"], r) if r["config"] != "S8p" else None

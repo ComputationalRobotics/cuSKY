@@ -17,8 +17,8 @@ export default function Introduction() {
         the Schur complement, the large dense operations on the semidefinite blocks, and the step-length computation.
       </p>
       <p>
-        Everything else is BRISK&apos;s and unchanged: reading the problem, the presolve, the iteration and its policies, the stopping rules and the postsolve.
-        cuSKY is built as a command-line program, <code>bin/cusky</code>, which takes BRISK&apos;s options and reads the same files. Its source is
+        After presolve the solver uses a direct Newton factorization. It restores the original variables and evaluates the residuals on the input data.
+        cuSKY is built as a command-line program, <code>bin/cusky</code>, which reads SDPA sparse and SeDuMi input. Its source is
         released under the Apache License 2.0, like BRISK.
       </p>
 
@@ -53,8 +53,8 @@ export default function Introduction() {
 
       <H2 slug={S} id="status" />
       <p>
-        cuSKY is GPU acceleration for BRISK&apos;s Direct SDP interior-point method, and research software under development. There is no release and no publication yet, and the repository is private. The measurements on this
-        site are documented in the repository&apos;s <a href={blob("results/plato75_refresh/README.md")}>results/plato75_refresh</a> and <a href={blob("docs/RESULTS.md")}>RESULTS.md</a>.
+        The source distribution includes the direct solver, the solution checker and the benchmark scripts. The measurements on this
+        site are documented in the repository&apos;s <a href={blob("results/plato75_release/README.md")}>results/plato75_release</a> and <a href={blob("docs/RESULTS.md")}>RESULTS.md</a>.
       </p>
     </>
   );

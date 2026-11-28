@@ -3,7 +3,7 @@
 export const BIBTEX_CUSKY = `@software{cusky,
   author = {Wei, Yukuan and Kang, Shucheng and Sun, Haoran and Yang, Heng},
   title  = {{cuSKY}: a {GPU}-accelerated semidefinite programming solver},
-  url    = {https://github.com/yukuan-wei/cuSKY},
+  url    = {https://github.com/ComputationalRobotics/cuSKY},
   year   = {2026},
   note   = {Built on BRISK 1.6.5 by Milan Korda}
 }`;
@@ -16,4 +16,4 @@ export const BIBTEX_BRISK = `@software{brisk,
   note    = {Source code: https://github.com/MilanKorda/brisk}
 }`;
 
-export const CFF_NOTE = "There is no cuSKY paper or release yet. Cite the software, and BRISK, on which it is built.";
+export const CFF_NOTE = "Cite the software, and BRISK, on which it is built.";

@@ -16,6 +16,7 @@ const PORT = 3100, BASE = `http://localhost:${PORT}`;
 const P75 = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const BRISK75 = JSON.parse(fs.readFileSync(path.join(WEB, "data/brisk75.json"), "utf8"));
 const REPO = "https://github.com/ComputationalRobotics/cuSKY";
+const SOURCE = REPO + "/tree/release/direct-ipm-20261128";
 const PAGES = ["/", "/features/", "/benchmarks/", "/docs/", "/docs/introduction/", "/docs/installation/", "/docs/usage/", "/docs/configuration/",
   "/docs/accuracy/", "/docs/reproducibility/", "/download/", "/research/", "/about/", "/faq/", "/changelog/"];
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, tablet: { width: 834, height: 1112 }, mobile: { width: 390, height: 844 } };
@@ -96,8 +97,9 @@ try {
   for (const f of downloads) { const r = await lp.request.get(`${BASE}/data/${f}`); check(`download /data/${f}`, r.status() === 200 && (await r.body()).length > 100, `HTTP ${r.status()}`); }
   await lp.goto(BASE + "/");
   const glance = await lp.locator('[aria-label="Results at a glance"]').innerText();
-  check("homepage gives ordinary and direct-IPM times at the current tolerance",
-    glance.includes("default (1e-4)") && glance.includes(fmtSecs(P75.ordinary["1e-4"].fixed.raw_sgm)) && glance.includes(fmtSecs(P75.views.A.sgm.cusky)));
+  check("homepage shows both default scores in one comparison row",
+    !glance.includes("Time to solve at the cuSKY default") && glance.includes("Shifted geometric mean, end to end") &&
+    glance.includes(fmtSecs(P75.views.A.sgm.cusky)) && glance.includes(fmtSecs(P75.views.A.sgm.culorads)));
   const nf = await lp.request.get(`${BASE}/does-not-exist/`); check("unknown path gives the 404 page", nf.status() === 404 && (await nf.text()).includes("This page does not exist"));
 
   // ---------------------------------------------------------------- 3. header: navigation, theme, search, GitHub icon
@@ -106,10 +108,10 @@ try {
     await lp.click(`nav[aria-label="Main"] >> text="${label}"`); await lp.waitForURL(BASE + href);
     check(`nav "${label}" → ${href}`, lp.url() === BASE + href);
   }
-  check("nav GitHub icon → repository", (await lp.getAttribute('[data-testid="nav-github"]', "href")) === REPO);
+  check("nav GitHub icon → repository", (await lp.getAttribute('[data-testid="nav-github"]', "href")) === SOURCE);
   await lp.goto(BASE + "/", { waitUntil: "networkidle" });
-  check("home GitHub button → repository", (await lp.getAttribute('[data-testid="hero-github"]', "href")) === REPO);
-  check("footer GitHub link → repository", (await lp.getAttribute('[data-testid="footer-github"]', "href")) === REPO);
+  check("home GitHub button → repository", (await lp.getAttribute('[data-testid="hero-github"]', "href")) === SOURCE);
+  check("footer GitHub link → repository", (await lp.getAttribute('[data-testid="footer-github"]', "href")) === SOURCE);
   check("group logo links to the group website", (await lp.getAttribute('[data-testid="group-logo"]', "href")) === "https://computationalrobotics.seas.harvard.edu/");
   const logoOk = await lp.$eval('[data-testid="group-logo"] img', (img) => img.complete && img.naturalWidth === 2286 && Math.abs(img.width / img.height - 2286 / 299) < 0.02);
   check("group logo loads at its own proportions", logoOk);
@@ -142,8 +144,8 @@ try {
   await cp.click('[data-testid="tab-linux"]');
   check("tabs: the selected panel shows", await cp.isVisible("text=CUSKY_MODULES=\"\" OPENBLAS_LIB"));
   await cp.click('[data-testid="tab-theta3-bench"]');
-  check("tabs: the example logs switch", await cp.isVisible("text=below CUSKY_GPU_SOFTM = 3000"));
-  check("release status says no release", (await cp.textContent('[data-testid="release-status"]')).includes("No release yet"));
+  check("tabs: the example logs switch", (await cp.locator('[data-testid="tab-theta3-bench"]').getAttribute("aria-selected")) === "true" && (await cp.locator('[role="tabpanel"]:visible').allTextContents()).some(text => text.includes("cuSKY Direct-IPM")));
+  check("source distribution names the direct solver", (await cp.textContent('[data-testid="release-status"]')).includes("Direct-IPM solver"));
   await cp.goto(BASE + "/research/", { waitUntil: "networkidle" });
   check("research: KaTeX formulas render", (await cp.$$eval(".katex", (e) => e.length)) >= 2 && (await cp.$$eval(".katex-error", (e) => e.length)) === 0);
   await cp.goto(BASE + "/docs/accuracy/", { waitUntil: "networkidle" });

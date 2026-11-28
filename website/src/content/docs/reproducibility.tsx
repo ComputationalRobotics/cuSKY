@@ -28,14 +28,14 @@ export default function Reproducibility() {
         <tbody>
           <tr><td>Inputs</td><td><code>bench/plato75/make_manifest.py</code>: download, verify and describe the instances</td></tr>
           <tr><td>cuLoRADS</td><td><code>bench/plato75/culorads/*.sbatch</code>: the release, its container (pulled by digest) and smoke tests</td></tr>
-          <tr><td>The runs</td><td><code>bench/plato75_current/paired.sbatch</code> recorded the cuLoRADS reference. The current cuSKY measurements use the same hardware models and are imported by <code>import_refresh.py</code></td></tr>
+          <tr><td>The runs</td><td><code>bench/plato75_current/paired.sbatch</code> recorded the cuLoRADS reference. The current cuSKY measurements use the same hardware models and are imported by <code>import_release.py</code></td></tr>
           <tr><td>Checks</td><td><code>bench/plato75_current/check_pair.sbatch</code>: <code>tools/dimacs_check.py</code> on every saved solution</td></tr>
           <tr><td>Analysis</td><td><code>bench/plato75_current/analyze_pairs.sh</code>: both solvers&apos; runs and checks, then <code>bench/plato75/analyze.py</code> and <code>plato_page_compare.py</code>; the scoring rules are in <code>scoring.py</code>, tested by <code>test_scoring.py</code></td></tr>
-          <tr><td>CPU BRISK comparison</td><td><code>bench/plato75_current/brisk_pair.sbatch</code> times and checks each pair. <code>collect_brisk.py</code> verifies all 225 pairs and writes the summary.</td></tr>
+          <tr><td>CPU BRISK comparison</td><td><code>bench/plato75_current/brisk_pair.sbatch</code> records the CPU BRISK runs. The website matches their measurements with cuSKY by input hash and tolerance.</td></tr>
           <tr><td>This website&apos;s data</td><td><code>website/scripts/export-data.mjs</code> (<code>npm run data</code>), checked against the analysis</td></tr>
         </tbody>
       </table>
-      <CodeBlock caption="recompute the analysis from the runs and checks" code={`bash bench/plato75_current/analyze_pairs.sh     # results/plato75_refresh/{analysis,err6_in_cone}
+      <CodeBlock caption="recompute the analysis from the runs and checks" code={`bash bench/plato75_current/analyze_pairs.sh     # results/plato75_release/{analysis,err6_in_cone}
 cd website && npm run data && npm run verify:data`} />
       <p>The step-by-step procedure, with the cluster paths to change, is in <a href={blob("bench/README.md")}>bench/README.md</a> and <a href={blob("results/plato75/README.md")}>results/plato75/README.md</a>.</p>
 
@@ -44,7 +44,7 @@ cd website && npm run data && npm run verify:data`} />
         <li><strong>cuLoRADS comparison</strong> {P75.hardware.gpu}; {P75.hardware.host}.</li>
         <li><strong>BRISK comparison</strong> {BRISK75.hardware.gpu}; {BRISK75.hardware.host}.</li>
       </ul>
-      <p>cuSKY and cuLoRADS used one GPU per run. BRISK used the same 12 pinned CPU cores as its paired cuSKY run.</p>
+      <p>cuSKY and cuLoRADS used one GPU per run. Each solver used 12 pinned AMD EPYC 9374F cores.</p>
 
       <H2 slug={S} id="configs" />
       <table>
@@ -83,7 +83,7 @@ cd website && npm run data && npm run verify:data`} />
           <li>The comparison solvers were cuLoRADS 1.1.0 and CPU BRISK 1.6.5.</li>
         </ul>
       </Callout>
-      <p>Run records and solution checks are available for the <a href={tree("results/plato75_refresh")}>cuLoRADS comparison</a> and the <a href={tree("results/brisk75_paired")}>BRISK comparison</a>.</p>
+      <p>The <a href={tree("results/plato75_release")}>cuSKY measurements</a> and <a href={blob("results/brisk75_paired/runs.json")}>CPU BRISK runs</a> supply the <a href="/data/brisk75_runs.json" download>per-instance comparison download</a>.</p>
     </>
   );
 }

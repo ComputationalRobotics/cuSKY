@@ -7,7 +7,7 @@ import GroupLogo from "@/components/GroupLogo";
 import CodeBlock from "@/components/CodeBlock";
 import Tabs from "@/components/Tabs";
 import { Callout, MoreLink, SectionTitle, Stat, Swatch } from "@/components/ui";
-import { ArrowRight, GitHubIcon, LockIcon } from "@/components/Icons";
+import { ArrowRight, GitHubIcon } from "@/components/Icons";
 import { Mark } from "@/components/Wordmark";
 
 const A = HEAD.A;
@@ -45,13 +45,13 @@ export default function Home() {
               <p className="mt-1">{GROUP.school}, {GROUP.affiliation}</p>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={REPO.url} className="btn-primary" data-testid="hero-github"><GitHubIcon size={16} /> View source on GitHub</a>
+              <a href={REPO.source} className="btn-primary" data-testid="hero-github"><GitHubIcon size={16} /> View source on GitHub</a>
               <Link href="/benchmarks/" className="btn-ghost">Benchmarks <ArrowRight size={15} /></Link>
               <Link href="/download/" className="btn-ghost">Get started</Link>
               <Link href="/docs/" className="btn-ghost">Documentation</Link>
             </div>
             <p className="mt-4 inline-flex items-start gap-2 text-xs leading-relaxed text-ink-3">
-              <LockIcon size={14} className="mt-px shrink-0" /> The repository is private: viewing it needs an invitation. {PROJECT.status}
+              {PROJECT.status}
             </p>
           </div>
 
@@ -61,11 +61,7 @@ export default function Home() {
             <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, at 1e-4 for cuSKY and 1e-5 for cuLoRADS.</p>
             <dl className="mt-5 space-y-4">
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Time to solve at the cuSKY default (1e-4)<br /><span className="text-xs text-ink-3">Ordinary solver settings, end-to-end SGM₁₀ · {P75.ordinary["1e-4"].fixed.ok}/75 at target</span></dt>
-                <dd className="shrink-0 text-right text-[1.02rem]">{secs(P75.ordinary["1e-4"].fixed.raw_sgm)}</dd>
-              </div>
-              <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">Direct-IPM benchmark preset, default tolerances</span></dt>
+                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO score at each solver’s default tolerance</span></dt>
                 <dd className="shrink-0 text-right">
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink"><Swatch series="cusky" /> {secs(A.sgm.cusky)}</span>
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink-2"><Swatch series="culorads" /> {secs(A.sgm.culorads)}</span>
@@ -126,19 +122,19 @@ export default function Home() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-sans text-base font-semibold">75 PLATO instances · cuSKY vs BRISK {BRISK.version}</h3>
-              <span className="chip">Paired CPU and GPU runs</span>
+              <span className="chip">CPU and GPU runs</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Stat accent value={ratio(HEAD.h4.sum.brisk / HEAD.h4.sum.cusky)} label="total runtime speed-up at 1e-4" note={`${tenth(HEAD.h4.sum.brisk)} s → ${tenth(HEAD.h4.sum.cusky)} s over the 75 instances, at cuSKY's default tolerance.`} />
               <Stat value={ratio(HEAD.h4.sgm.brisk / HEAD.h4.sgm.cusky)} label="improvement in SGM₁₀ at 1e-4" note={`${HEAD.h4.sgm.brisk.toFixed(2)} s → ${HEAD.h4.sgm.cusky.toFixed(2)} s.`} />
               <Stat value={`${ratio(HEAD.h6.sum.brisk / HEAD.h6.sum.cusky)} · ${ratio(HEAD.h6.sgm.brisk / HEAD.h6.sgm.cusky)}`} label="total · SGM₁₀ at 1e-6" note={`${tenth(HEAD.h6.sum.brisk)} s → ${tenth(HEAD.h6.sum.cusky)} s; ${HEAD.h6.sgm.brisk.toFixed(2)} s → ${HEAD.h6.sgm.cusky.toFixed(2)} s.`} />
-              <Stat value={`${HEAD.h4.sameStatus} of 75`} label="same final status as BRISK at 1e-4" note="Both solvers ran on the same 12 AMD EPYC 9374F cores for each instance." />
+              <Stat value={`${HEAD.h4.sameStatus} of 75`} label="same final status as BRISK at 1e-4" note="Both solvers used 12 AMD EPYC 9374F cores." />
             </div>
           </div>
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <MoreLink href="/benchmarks/">Open the interactive dashboard</MoreLink>
-          <MoreLink href={blob("results/plato75_refresh/README.md")}>Read the results on GitHub</MoreLink>
+          <MoreLink href={blob("results/plato75_release/README.md")}>Read the results on GitHub</MoreLink>
         </div>
       </section>
 
@@ -166,11 +162,11 @@ export default function Home() {
         <div>
           <SectionTitle eyebrow="Get started" title="Build from source"
             lead={<>cuSKY builds with GCC 12.2, CUDA 12.9 and OpenBLAS on Linux, for NVIDIA GPUs of compute capability 8.0 or 9.0. A fresh clone was built and validated with these commands on an H200 node.</>} />
-          <div className="mt-6"><Callout kind="private" title="Private repository">Cloning needs access to ComputationalRobotics/cuSKY on GitHub. There is no binary release.</Callout></div>
+          <div className="mt-6"><Callout title="Build requirements">Linux, GCC, CUDA, OpenBLAS and GMP development headers.</Callout></div>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3"><MoreLink href="/download/">Getting started</MoreLink><MoreLink href="/docs/installation/">Installation guide</MoreLink></div>
         </div>
         <Tabs label="Quick start" tabs={[
-          { id: "build", label: "Clone and build", content: <CodeBlock caption="on a GPU compute node" code={`git clone ${REPO.ssh}\ncd cuSKY\nbash tools/prepare_sources.sh            # brisk/ = BRISK 1.6.5 + cuSKY's hooks\nBUILD_TAG=v1 bash build.sh all           # bin/cusky, bin/brisk-ref, bin/test_backend\nbin/test_backend unit                    # GPU unit tests against LAPACK`} /> },
+          { id: "build", label: "Clone and build", content: <CodeBlock caption="on a GPU compute node" code={`git clone -b ${REPO.branch} ${REPO.ssh}\ncd cuSKY\nbash tools/prepare_sources.sh            # brisk/ = BRISK 1.6.5 + cuSKY's hooks\nBUILD_TAG=v1 bash build.sh all           # bin/cusky and bin/test_backend\nbin/test_backend unit                    # GPU unit tests against LAPACK`} /> },
           { id: "run", label: "Run", content: <CodeBlock caption="solve a bundled example" code={`export OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1\nbin/cusky third_party/brisk-1.6.5/examples/theta3.dat-s -mixed 0 -threads 12 -v`} /> },
           { id: "verify", label: "Verify", content: <CodeBlock caption="independent DIMACS check" code={`bin/cusky problem.dat-s -mixed 0 -x sol.X -y sol.y\npython3 tools/dimacs_check.py problem.dat-s --brisk sol --out check.json`} /> },
         ]} />

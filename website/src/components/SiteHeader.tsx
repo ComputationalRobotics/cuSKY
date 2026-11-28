@@ -41,8 +41,8 @@ export default function SiteHeader() {
         <div className="ml-auto flex items-center gap-1.5">
           <SearchDialog />
           <ThemeToggle />
-          <a href={REPO.url} className="grid h-9 w-9 place-items-center rounded-lg text-ink-2 transition hover:bg-surface-2 hover:text-ink"
-            aria-label="cuSKY on GitHub (private repository)" title="cuSKY on GitHub (private repository)" data-testid="nav-github">
+          <a href={REPO.source} className="grid h-9 w-9 place-items-center rounded-lg text-ink-2 transition hover:bg-surface-2 hover:text-ink"
+            aria-label="cuSKY on GitHub" title="cuSKY on GitHub" data-testid="nav-github">
             <GitHubIcon />
           </a>
           <button type="button" className="grid h-9 w-9 place-items-center rounded-lg text-ink-2 hover:bg-surface-2 lg:hidden"
@@ -64,7 +64,7 @@ export default function SiteHeader() {
               </li>
             ))}
             <li>
-              <a href={REPO.url} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-ink-2"><GitHubIcon size={16} /> GitHub (private)</a>
+              <a href={REPO.source} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-ink-2"><GitHubIcon size={16} /> GitHub</a>
             </li>
           </ul>
         </nav>
