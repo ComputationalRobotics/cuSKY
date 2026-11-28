@@ -47,8 +47,16 @@ def main(work):
             assert dc.read_brisk_blocks(prefix+".Z", model.blocks)[0][6] == 1
         if name == "mat_export":
             assert np.loadtxt(prefix+".Z")[3] == 1
+    for n in (2, 129, 300, 401):
+        diagonal = work / f"positive-{n}.dat-s"
+        entries = "".join(f"0 1 {i} {i} -1\n" for i in range(1, n+1))
+        diagonal.write_text(f"0\n1\n{n}\n" + entries)
+        res = run(diagonal, "-tol", "1e-14")
+        assert res.returncode == 0, (n, res.stdout[-1000:])
     problem = ROOT / "brisk/examples/theta3.dat-s"
-    assert run(problem, "-mfipm", "1", CUSKY_DIRECT_ONLY="0").returncode == 17
+    for flag in ("-mfipm", "-mftry", "-fom", "-bm", "-lralm", "-crossover", "-conesolver", "-dual"):
+        assert run(problem, flag, "1", CUSKY_DIRECT_ONLY="0").returncode == 17, flag
+    assert run(problem, "-prec", "dd", CUSKY_DIRECT_ONLY="0").returncode == 17
     assert run(problem, CUSKY_ZNATIVE=str(work/"missing"/"native.Z")).returncode == 16
     timed = run(problem, "-timelimit", "0.001")
     assert timed.returncode == 15 and "time limit reached" in timed.stdout + timed.stderr
