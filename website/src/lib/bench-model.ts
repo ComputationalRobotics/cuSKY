@@ -5,7 +5,7 @@ import { BRISK75, P75, type BriskSide, type Cell, type ViewKey } from "./data";
 import { sgm } from "./format";
 
 export type Experiment = "plato75" | "brisk75";
-export type Setting = "A" | "B" | "C" | "D" | "1e-8" | "1e-6";
+export type Setting = "A" | "B" | "C" | "D" | "1e-4" | "1e-6" | "1e-8";
 export type TimeMeasure = "e2e" | "reported";
 export type Outcome = "ok" | "inaccurate" | "failed" | "timeout" | "reduced" | "numerical";
 export type Side = { counted: number; time: number | null; outcome: Outcome; solved: boolean; err: number | null; mem: number | null; status: string | null; runs: number; iters: number | null };
@@ -21,12 +21,13 @@ export const SOLVERS: Record<Experiment, { a: { key: string; name: string; serie
 
 export const SETTINGS: Record<Experiment, { key: Setting; label: string; short: string }[]> = {
   plato75: [
-    { key: "A", label: "PLATO-style, cuSKY 1e-8 and cuLoRADS 1e-5", short: "PLATO-style" },
+    { key: "A", label: "PLATO-style, cuSKY 1e-4 and cuLoRADS 1e-5", short: "PLATO-style" },
     { key: "B", label: "Accuracy-qualified at 1e-4", short: "1e-4" },
     { key: "C", label: "Accuracy-qualified at 1e-6", short: "1e-6" },
     { key: "D", label: "Accuracy-qualified at 1e-8", short: "1e-8" },
   ],
   brisk75: [
+    { key: "1e-4", label: "Both at 1e-4 (cuSKY default tolerance)", short: "1e-4" },
     { key: "1e-8", label: "Both at 1e-8 (BRISK's default tolerance)", short: "1e-8" },
     { key: "1e-6", label: "Both at 1e-6", short: "1e-6" },
   ],
@@ -60,7 +61,7 @@ export function rowsFor(sel: Selection): Row[] {
       return { instance: i.instance, family: i.family, m: i.m, n: i.nMax, a, b, speedup };
     });
   }
-  const st = BRISK75.settings[sel.setting as "1e-8" | "1e-6"];
+  const st = BRISK75.settings[sel.setting as "1e-4" | "1e-6" | "1e-8"];
   const meta = new Map(P75.instances.map((i) => [i.instance, i]));
   return st.rows.map((r) => {
     const a = sideBrisk(r.cusky), b = sideBrisk(r.brisk);

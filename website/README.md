@@ -22,7 +22,7 @@ The research website of cuSKY. It is a static Next.js site, built from the repos
 The dashboard compares solvers for two separate experiments:
 
 * **75 instances:** cuSKY against cuLoRADS 1.1.0. Choose an accuracy (PLATO-style, 1e-4, 1e-6 or 1e-8) and a time measure.
-* **75 instances:** cuSKY against CPU BRISK 1.6.5 at 1e-8 and 1e-6. Each pair uses the same 12 AMD EPYC 9374F cores, with an NVIDIA H200 for cuSKY.
+* **75 instances:** cuSKY against CPU BRISK 1.6.5 at 1e-4, 1e-6 and 1e-8. Each pair uses the same 12 AMD EPYC 9374F cores, with an NVIDIA H200 for cuSKY.
 
 You can search instances and filter them by family and status. Every chart and the table follow the same selection:
 
@@ -39,25 +39,26 @@ Sort the table by any column. The CSV and JSON buttons export the current select
 
 ## Data
 
-All numbers come from `data/plato75.json` and `data/brisk75.json`. `npm run data` (`scripts/export-data.mjs`) writes them from:
+The pages use `data/plato75.json`, `data/brisk75.json` and `data/structured75.json`. `npm run data` (`scripts/export-data.mjs`) writes them from:
 
-* `results/plato75_paired/analysis/plato75_analysis.json`;
-* `results/plato75_paired/analysis/plato75_runs.csv`;
-* `results/plato75_paired/analysis/plato_page_compare.csv`;
-* `results/plato75_paired/err6_in_cone/`;
-* `results/plato75_paired/checks/S8/` (the norms);
-* `results/brisk75_paired/{summary,runs}.json`.
+* `results/plato75_refresh/analysis/plato75_analysis.json`;
+* `results/plato75_refresh/analysis/plato75_runs.csv`;
+* `results/plato75_refresh/analysis/plato_page_compare.csv`;
+* `results/plato75_refresh/err6_in_cone/`;
+* `results/plato75_refresh/checks/{S4,S6,S8D}/` (verification outputs);
+* `results/brisk75_paired/{summary,runs}.json`;
+* `results/plato75_refresh/structured/`, `audit_summary.json` and the ordinary-settings run files.
 
 The export stops if its numbers disagree with the analysis:
 
 * The cells of views B_sum to D_sum are derived from the runs by the protocol's rule. The same derivation must reproduce the analysis's B–D cells (450 cells) and its sum-view summaries.
 * Each BRISK comparison cell, total and shifted geometric mean must match the independently checked run records.
 
-`npm run verify:data` (`scripts/verify-data.mjs`) recomputes the shown statistics independently from the sources: 200 checks.
+`npm run verify:data` (`scripts/verify-data.mjs`) recomputes the shown statistics independently from the sources for every instance and accuracy.
 
 The downloads in `public/data/` are written by the same export and listed with their SHA-256 sums.
 
-`content/examples/` holds real cuSKY logs: job 61194008, on an H200, with the campaigns' build. `run_examples.sbatch` reproduces them.
+`content/examples/` holds real cuSKY logs: job 64497424, on an H200, with the campaigns' build. `run_examples.sbatch` reproduces them.
 
 ## Install, build, run
 

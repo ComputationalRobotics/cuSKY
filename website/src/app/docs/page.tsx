@@ -11,7 +11,7 @@ const REPO_DOCS = [
   ["README.md", "the project, requirements, building and running"],
   ["docs/CONFIGURATION.md", "every switch of the GPU layer"],
   ["docs/BENCHMARK_PLATO75.md", "the 75-instance benchmark's protocol"],
-  ["results/plato75_paired/README.md", "cuLoRADS results and sources for all 75 instances"],
+  ["results/plato75_refresh/README.md", "cuLoRADS results and sources for all 75 instances"],
   ["results/brisk75_paired/README.md", "CPU BRISK results and sources for the same 75 instances"],
   ["docs/RESULTS.md", "the development stages and the historical campaign"],
   ["docs/THIRD_PARTY.md", "third-party software and licenses"],

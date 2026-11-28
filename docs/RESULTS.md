@@ -1,5 +1,8 @@
 # cuSKY results
 
+The current H200 measurements for the SDP default of `1e-4` and the two stricter tolerances are in the [current results](../results/plato75_refresh/README.md) and [paired BRISK comparison](../results/brisk75_paired/README.md). The experiments documented below give the historical measurements for their respective builds.
+
+
 ## Stage 1: reference and feasibility (2026-11-11)
 
 ### Build and equivalence

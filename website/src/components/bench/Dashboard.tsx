@@ -130,7 +130,7 @@ export default function Dashboard() {
 
   const thresholds = exp === "plato75" ? (eff === "A" ? [1e-4, 1e-2] : [P75.views[viewKey(eff)].threshold as number]) : [Number(eff)];
   const view = exp === "plato75" ? P75.views[viewKey(eff)] : null;
-  const briskSetting = exp === "brisk75" ? BRISK75.settings[eff as "1e-8" | "1e-6"] : null;
+  const briskSetting = exp === "brisk75" ? BRISK75.settings[eff as "1e-4" | "1e-6" | "1e-8"] : null;
   const isA = exp === "plato75" && eff === "A";
   const kinds = exp === "plato75"
     ? [{ key: "ok" as const, label: "solved", color: C.ok }, ...(isA ? [{ key: "inaccurate" as const, label: "error > 1e-4 (a)", color: C.warn }] : []), { key: "failed" as const, label: isA ? "failed or > 1e-2 (f)" : "not solved", color: C.bad }, { key: "timeout" as const, label: "time-out", color: C.ink3 }]
@@ -163,12 +163,12 @@ export default function Dashboard() {
               options={[{ value: "plato75", label: "75 instances · vs cuLoRADS" }, { value: "brisk75", label: "75 instances · vs BRISK" }]} />
           </Field>
           <Field label="Accuracy" tip={exp === "plato75"
-            ? "PLATO-style: cuSKY at 1e-8 and cuLoRADS at 1e-5, results flagged by their DIMACS error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed DIMACS error is at most the threshold."
-            : "BRISK and cuSKY both ran at 1e-8 and 1e-6. Each returned solution was checked independently."}>
+            ? "PLATO-style: cuSKY at 1e-4 and cuLoRADS at 1e-5, results flagged by their DIMACS error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed DIMACS error is at most the threshold."
+            : "BRISK and cuSKY both ran at 1e-4, 1e-6 and 1e-8. Each returned solution was checked independently."}>
             <Segmented label="Accuracy" testid="ctl-accuracy" value={eff} onChange={setSetting}
               options={exp === "plato75"
                 ? [{ value: "A", label: "PLATO-style" }, { value: "B", label: "1e-4" }, { value: "C", label: "1e-6" }, { value: "D", label: "1e-8" }]
-                : [{ value: "A", label: "PLATO-style", disabled: true, title: "Not part of this campaign" }, { value: "B", label: "1e-4", disabled: true, title: "Not run in this campaign" }, { value: "1e-6", label: "1e-6" }, { value: "1e-8", label: "1e-8" }]} />
+                : [{ value: "A", label: "PLATO-style", disabled: true, title: "Not part of this campaign" }, { value: "1e-4", label: "1e-4" }, { value: "1e-6", label: "1e-6" }, { value: "1e-8", label: "1e-8" }]} />
           </Field>
           {exp === "plato75" && (
             <>

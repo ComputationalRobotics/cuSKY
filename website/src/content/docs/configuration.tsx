@@ -18,9 +18,9 @@ export default function Configuration() {
       <p>cuSKY takes BRISK&apos;s command-line options unchanged. Its GPU layer reads its own settings from the environment, documented here from the repository&apos;s <a href={blob("docs/CONFIGURATION.md")}>CONFIGURATION.md</a>. The defaults leave every opt-in path off: the binary then runs BRISK&apos;s algorithm with only the dense Schur complement on the GPU.</p>
 
       <H2 slug={S} id="benchmark" />
-      <p>Both benchmark campaigns ran this configuration:</p>
+      <p>The GPU comparison preset uses the following configuration. The ordinary-settings timing leaves these environment switches at their defaults.</p>
       <CodeBlock caption="the benchmark configuration" code={`CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 \\
-CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 \\
+CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 \\
 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 \\
 bin/cusky problem.dat-s -mixed 0 -threads 12 -v`} />
 

@@ -12,7 +12,7 @@ const PORT = Number(i > 0 ? process.argv[i + 1] : process.env.PORT || 3000);
 const HOST = "127.0.0.1";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml",
   ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".txt": "text/plain; charset=utf-8",
-  ".csv": "text/csv; charset=utf-8", ".ico": "image/x-icon", "": "text/plain; charset=utf-8" };
+  ".pdf": "application/pdf", ".zip": "application/zip", ".csv": "text/csv; charset=utf-8", ".ico": "image/x-icon", "": "text/plain; charset=utf-8" };
 
 if (!fs.existsSync(OUT)) { console.error("serve-static: out/ not found; run `npm run build` first"); process.exit(1); }
 http.createServer((req, res) => {

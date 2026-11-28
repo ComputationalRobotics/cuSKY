@@ -6,8 +6,11 @@ export const metadata: Metadata = { title: "Changelog" };
 
 export default function Changelog() {
   const ENTRIES: { date: string; title: string; items: string[] }[] = [
-    { date: "2026-11-24", title: "The DIMACS error; current results", items: [
-      "The 75-instance benchmark shows cuSKY build d11, BRISK's direct interior-point method (CUSKY_DIRECT_ONLY=1): solved 75 / 73 / 69 of 75 at 1e-4 / 1e-6 / 1e-8.",
+    { date: "2026-11-28", title: "H200 tolerance measurements", items: [
+      "The benchmark dashboard uses 1e-4 for the current cuSKY SDP default. It includes ordinary-settings measurements and three matched tolerances against CPU BRISK on all 75 inputs.",
+    ] },
+    { date: "2026-11-24", title: "The DIMACS error and the d11 measurements", items: [
+      "The 75-instance experiment used cuSKY build d11, BRISK's direct interior-point method (CUSKY_DIRECT_ONLY=1): solved 75 / 73 / 69 of 75 at 1e-4 / 1e-6 / 1e-8.",
       "The checker's default and this site's only accuracy measure is the DIMACS error: the largest of the six DIMACS errors, normalized by 1 + Σ|b_i| and 1 + Σ|C_ij|, the measure cuSKY prints and stops on. Every view, count and time on the site is judged by it.",
     ] },
     { date: "2026-11-23", title: "Structured Direct IPM and a corrected checker", items: [

@@ -16,7 +16,7 @@ Rules (bench/plato75/scoring.py, the PLATO75 campaigns' rules, unchanged):
     runs) is reported as missing, never as a failure; the common-feasible subset: cells qualified in both arms.
 usage: analyze.py   (writes into results/structured_direct_ipm/)"""
 import csv, glob, json, math, os, re, statistics, sys
-R = os.path.expanduser("~/cuSKY")
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, os.path.join(R, "bench/plato75"))
 import scoring as S  # noqa: E402
 

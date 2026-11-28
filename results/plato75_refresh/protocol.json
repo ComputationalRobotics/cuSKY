@@ -1,0 +1,17 @@
+{
+ "solver_revision": "4dbce0a105e01e41e83c94e140e09d40473544ef",
+ "binary_sha256": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+ "gpu": "NVIDIA H200",
+ "cpu": "AMD EPYC 9374F 32-Core Processor",
+ "drivers": [
+  "610.57.04"
+ ],
+ "cusky_runs": 671,
+ "cusky_checks": 225,
+ "reference": "results/plato75_paired",
+ "cusky_default_tolerance": "1e-4",
+ "build_cpu": "Intel Xeon Platinum 8480CL",
+ "cpu_cores_per_run": 12,
+ "cusky_solution_output": "first repetition",
+ "reference_scope": "cuLoRADS 1.1.0 archived runs; same CPU/GPU models in separate allocations"
+}

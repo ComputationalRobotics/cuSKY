@@ -12,14 +12,14 @@ Rules (bench/plato75/scoring.py; docs/BENCHMARK_PLATO75.md):
   * per run: the time (primary: the solver process's wall time, for cuLoRADS inside the container; also the solver's
     own reported time and the outer wall time incl. the container's start), the recomputed max |DIMACS| of its solution
   * a configuration has 1 run, or 3 when the first took < 60 s; its cell is the median run (by counted time)
-  * views:  A  S8 vs L5 (each solver's default), PLATO's flags from the recomputed errors (a > 1e-4, f > 1e-2 or failed,
+  * views:  A  the selected cuSKY default vs L5, PLATO's flags from the recomputed errors (a > 1e-4, f > 1e-2 or failed,
                t time-out), f and t count 10,800 s, a counts its time (sensitivity: t counts 3,600 s)
             B  S4 vs L4, solved = ended normally and max |DIMACS| <= 1e-4; else 10,800 s
             C  S6 vs L6, 1e-6           D  S8D vs L8, 1e-8
     errors with node3's normalization (1 + max|b_i|, 1 + max|C_ij|: "official"); every view also with BRISK's and
     cuLoRADS's printed normalization (1 + sum|b_i|, 1 + sum|C_ij|: "sum"), labelled as the alternative
   * SGM10 over the instances that have results for both solvers; ratios as PLATO's (1 = fastest)
-usage: analyze.py   (environment: PLATO75_DIR, PLATO75_CHECKS, PLATO75_OUT, PLATO75_ERR6, PLATO75_WALL_LIMIT_S, PLATO75_CUSKY_D)"""
+usage: analyze.py   (environment: PLATO75_DIR, PLATO75_CHECKS, PLATO75_OUT, PLATO75_ERR6, PLATO75_WALL_LIMIT_S, PLATO75_CUSKY_D, PLATO75_CUSKY_DEFAULT, PLATO75_REF_DIR)"""
 import collections, csv, json, math, os, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scoring as S
@@ -36,6 +36,12 @@ assert ERR6 in ("always", "in_cone"), ERR6
 WALL_LIMIT = float(os.environ.get("PLATO75_WALL_LIMIT_S", "4500"))
 man = json.load(open(os.path.join(HOME, "manifest.json")))
 runs = json.load(open(os.path.join(R, "runs_parsed.json"))) if os.path.exists(os.path.join(R, "runs_parsed.json")) else []
+REF = os.environ.get("PLATO75_REF_DIR")
+DEFAULT = os.environ.get("PLATO75_CUSKY_DEFAULT", "S8")
+assert DEFAULT in ("S4", "S8")
+if REF:
+    with open(os.path.join(REF, "runs_parsed.json")) as f:
+        runs.extend(r for r in json.load(f) if r["config"].startswith("L"))
 NAMES = [m["file"] for m in man]
 MAN = {m["file"]: m for m in man}
 SOLVER_OF = {"S8": "cuSKY", "S6": "cuSKY", "S4": "cuSKY", "S8D": "cuSKY", "S8p": "cuSKY",
@@ -45,11 +51,11 @@ CHECK_CFG = {} if os.path.isdir(os.path.join(CHK, "S8D")) else {"S8D": "S8"}    
 CUSKY_D = os.environ.get("PLATO75_CUSKY_D", "S8D")
 assert CUSKY_D in ("S8D", "S8"), CUSKY_D
 # view key, title, cuSKY config, cuLoRADS config, threshold (None: PLATO-style flags), normalization
-VIEWS = [("A", "PLATO-style (each solver's default)", "S8", "L5", None, "official"),
+VIEWS = [("A", "PLATO-style (each solver's default)", DEFAULT, "L5", None, "official"),
          ("B", "accuracy-qualified at 1e-4", "S4", "L4", 1e-4, "official"),
          ("C", "accuracy-qualified at 1e-6", "S6", "L6", 1e-6, "official"),
          ("D", "accuracy-qualified at 1e-8", CUSKY_D, "L8", 1e-8, "official"),
-         ("A_sum", "PLATO-style, sum-normalized errors (alternative)", "S8", "L5", None, "sum"),
+         ("A_sum", "PLATO-style, sum-normalized errors (alternative)", DEFAULT, "L5", None, "sum"),
          ("B_sum", "1e-4, sum-normalized errors (alternative)", "S4", "L4", 1e-4, "sum"),
          ("C_sum", "1e-6, sum-normalized errors (alternative)", "S6", "L6", 1e-6, "sum"),
          ("D_sum", "1e-8, sum-normalized errors (alternative)", CUSKY_D, "L8", 1e-8, "sum")]
@@ -79,7 +85,8 @@ _cache = {}
 
 
 def load_check(cfg, name, rep=None):
-    p = os.path.join(CHK, CHECK_CFG.get(cfg, cfg), f"{name}.json" if rep is None else f"{name}.{rep}.json")
+    check_dir = os.path.join(REF, "checks") if REF and cfg.startswith("L") else CHK
+    p = os.path.join(check_dir, CHECK_CFG.get(cfg, cfg), f"{name}.json" if rep is None else f"{name}.{rep}.json")
     if p not in _cache:
         try: _cache[p] = json.load(open(p))
         except (OSError, ValueError): _cache[p] = None
@@ -325,13 +332,13 @@ corr = {}
 for k in ("m", "psd_max", "psd_sum", "psd_blocks", "lp_size", "nnz_A", "culorads_max_rank", "culorads_rank_ratio", "m_over_psd_max"):
     pts = [(s[k], s["log10_ratio"]) for s in st if s.get(k) is not None]
     corr[k] = dict(n=len(pts), spearman=spearman([p[0] for p in pts], [p[1] for p in pts]) if pts else None)
-out["structure"] = dict(note="log10(cuLoRADS time / cuSKY time) > 0: cuSKY faster; S8 vs L5 primary times of the median runs, instances where both ended by themselves (any accuracy)",
+out["structure"] = dict(note=f"log10(cuLoRADS time / cuSKY time) > 0: cuSKY faster; {DEFAULT} vs L5 primary times of the median runs, instances where both ended by themselves (any accuracy)",
                         instances=st, spearman=corr)
 
 # --- where cuSKY's time goes (question 10): its own breakdown of the S8 runs (first run of each instance), summed
 comp = collections.Counter(); per_inst = []
 for n in NAMES:
-    rs = sorted((r for r in by.get(("S8", n), []) if r["repeat"] == "r1" and r.get("breakdown_s")), key=lambda r: r["repeat"])
+    rs = sorted((r for r in by.get((DEFAULT, n), []) if r["repeat"] == "r1" and r.get("breakdown_s")), key=lambda r: r["repeat"])
     if not rs: continue
     bd = dict(rs[0]["breakdown_s"]); mf = rs[0].get("mf_first_s") or 0.0
     bd["matrix_free_first"] = mf; bd["other"] = max(0.0, bd["other"] - mf)
@@ -340,7 +347,7 @@ for n in NAMES:
         if k != "total": comp[k] += v
     per_inst.append(dict(instance=n, wall=rs[0].get("inner_wall_s"), **bd))
 tot = math.fsum(comp.values())
-out["cusky_breakdown"] = dict(note="S8 first runs; seconds summed over instances; 'outside_solver' = process wall - (total + read): start-up, CUDA init, exit",
+out["cusky_breakdown"] = dict(note=f"{DEFAULT} first runs; seconds summed over instances; 'outside_solver' = process wall - (total + read): start-up, CUDA init, exit",
                               components={k: dict(seconds=v, share=v / tot if tot else None) for k, v in comp.most_common()},
                               instances=sorted(per_inst, key=lambda d: -(d["wall"] or 0)))
 

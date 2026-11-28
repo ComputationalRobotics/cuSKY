@@ -5,13 +5,13 @@
 // 1 + sum_i |b_i| (err1, err2) and 1 + sum_ij |C_ij| (err3, err4), Z = C - A*(y), recomputed from the original data
 // (tools/dimacs_check.py). Only results judged by it are exported.
 //
-// Sources (read-only; paths relative to the repository root). The 75-instance numbers come from results/plato75_paired
-// (bench/plato75_current/analyze_pairs.sh): both solvers ran on the same H200 and pinned cores in each pair.
+// Sources (read-only; paths relative to the repository root). The 75-instance numbers come from results/plato75_refresh
+// (bench/plato75_current/analyze_pairs.sh): the refreshed cuSKY runs and the cuLoRADS reference used the same CPU and GPU models.
 // The website's A-D views are the analysis's sum-normalized A_sum-D_sum views.
-//   results/plato75_paired/analysis/plato75_analysis.json       the 75-instance analysis
-//   results/plato75_paired/analysis/plato75_runs.csv            every timed run with its check
-//   results/plato75_paired/err6_in_cone/plato75_analysis.json   the err6 sensitivity
-//   results/structured_direct_ipm/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
+//   results/plato75_refresh/analysis/plato75_analysis.json       the 75-instance analysis
+//   results/plato75_refresh/analysis/plato75_runs.csv            every timed run with its check
+//   results/plato75_refresh/err6_in_cone/plato75_analysis.json   the err6 sensitivity
+//   results/plato75_refresh/structured/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
 //   results/brisk75_paired/summary.json, runs.json     CPU BRISK / GPU cuSKY on 75 paired inputs
 // Outputs:
 //   data/plato75.json, data/brisk75.json          read by the pages (one source for every number on the site)
@@ -32,7 +32,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, "..");
 const ROOT = path.resolve(WEB, "..");
 const P75 = path.join(ROOT, "results/plato75");
-const COR = path.join(ROOT, "results/plato75_paired");
+const COR = path.join(ROOT, "results/plato75_refresh");
 const protocol = JSON.parse(fs.readFileSync(path.join(COR, "protocol.json"), "utf8"));
 const SRC = {
   protocol: path.join(COR, "protocol.json"),
@@ -77,7 +77,7 @@ const runs = parseCSV(fs.readFileSync(SRC.runs, "utf8"));
 
 // the site's views: the analysis's sum-normalized views (A_sum-D_sum), named A-D
 const VIEWS = {
-  A: { src: "A_sum", mem: "A", title: "PLATO-style: each solver's default tolerance", threshold: null, cusky: "S8", culorads: "L5" },
+  A: { src: "A_sum", mem: "A", title: "PLATO-style: each solver's default tolerance", threshold: null, cusky: "S4", culorads: "L5" },
   B: { src: "B_sum", mem: "B", title: "Accuracy-qualified at 1e-4", threshold: 1e-4, cusky: "S4", culorads: "L4" },
   C: { src: "C_sum", mem: "C", title: "Accuracy-qualified at 1e-6", threshold: 1e-6, cusky: "S6", culorads: "L6" },
   D: { src: "D_sum", mem: "D", title: "Accuracy-qualified at 1e-8", threshold: 1e-8, cusky: "S8D", culorads: "L8" },
@@ -89,9 +89,8 @@ for (const [v, d] of Object.entries(VIEWS)) {
 }
 const DIMACS_ERROR = "max_j |err_j| of the six DIMACS errors, err1 and err2 divided by 1 + sum_i |b_i|, err3 and err4 by 1 + sum_ij |C_ij| (the full symmetric matrices), with Z = C - A*(y), recomputed from the original problem data (tools/dimacs_check.py)";
 const CONFIGS = {
-  S8: { solver: "cuSKY", tolerance: "1e-8 (BRISK's default)", options: "-mixed 0 -tol 1e-8" },
   S8D: { solver: "cuSKY", tolerance: "1e-8", options: "-mixed 0 -tol 1e-8" },
-  S4: { solver: "cuSKY", tolerance: "1e-4", options: "-mixed 0 -tol 1e-4" },
+  S4: { solver: "cuSKY", tolerance: "1e-4 (cuSKY default)", options: "-mixed 0 -tol 1e-4" },
   S6: { solver: "cuSKY", tolerance: "1e-6", options: "-mixed 0 -tol 1e-6" },
   L5: { solver: "cuLoRADS", tolerance: "1e-5 (cuLoRADS's default, PLATO's setting)", options: "(none)" },
   L4: { solver: "cuLoRADS", tolerance: "1e-4", options: "--phase2Tol 1e-4" },
@@ -235,10 +234,10 @@ SRC.pagecmp = PCMP;
 const plato75 = {
   experiment: "plato75",
   title: "cuSKY vs cuLoRADS 1.1.0 on the 75 PLATO sparse-SDP instances",
-  dates: [...new Set(protocol.dates)].join(" to "),
-  hardware: { gpu: `${protocol.gpu} (141 GB), driver ${protocol.drivers.join(", ")}, CUDA 12.9.1`, host: `${protocol.cpu}, with each pair pinned to the same 12 CPU cores`, nodes: Object.keys(A.audits.nodes).length },
+  ordinary: JSON.parse(fs.readFileSync(path.join(COR, "audit_summary.json"), "utf8")).default,
+  hardware: { gpu: `${protocol.gpu} (141 GB), CUDA 12.9.1`, host: `${protocol.cpu}, 12 pinned CPU cores per run in separate allocations`, nodes: Object.keys(A.audits.nodes).length },
   solvers: {
-    cusky: { name: "cuSKY", build: `cuSKY 9b1c39a2 (binary SHA-256 ${protocol.binary_sha256})`, environment: CUSKY_ENV_75 },
+    cusky: { name: "cuSKY", build: `cuSKY ${protocol.solver_revision.slice(0, 8)} (binary SHA-256 ${protocol.binary_sha256})`, environment: CUSKY_ENV_75 },
     culorads: { name: "cuLoRADS 1.1.0", build: "the released Linux x86-64 binary, in an Ubuntu 22.04 container" },
   },
   rules: {
@@ -259,7 +258,7 @@ const plato75 = {
 const brisk75 = JSON.parse(fs.readFileSync(SRC.brisk, "utf8"));
 const { settings } = brisk75;
 const names75 = new Set(instances.map((i) => i.instance));
-for (const tol of ["1e-8", "1e-6"]) {
+for (const tol of ["1e-4", "1e-6", "1e-8"]) {
   const rows = settings[tol].rows;
   if (rows.length !== 75 || new Set(rows.map((r) => r.instance)).size !== 75 ||
       rows.some((r) => !names75.has(r.instance))) fail(`BRISK ${tol}: incomplete instance set`);
@@ -274,11 +273,43 @@ const tableBlock = /<!-- brisk75-table -->[\s\S]*?<!-- \/brisk75-table -->/g;
 if (Array.from(doc.matchAll(tableBlock)).length !== 1) fail("Missing or duplicate BRISK table in README");
 const briskTable = ["<!-- brisk75-table -->", "", "| Tolerance | BRISK total / SGM₁₀ (s) | cuSKY total / SGM₁₀ (s) | Speed-up, total / SGM₁₀ | BRISK / cuSKY at target | Same final status |",
   "|---|---:|---:|---:|---:|---:|"];
-for (const tol of ["1e-8", "1e-6"]) {
+for (const tol of ["1e-4", "1e-6", "1e-8"]) {
   const { sum, sgm, qualified, sameStatus } = settings[tol].summary;
   briskTable.push(`| ${tol} | ${sum.brisk.toFixed(1)} / ${sgm.brisk.toFixed(2)} | ${sum.cusky.toFixed(1)} / ${sgm.cusky.toFixed(2)} | ${(sum.brisk / sum.cusky).toFixed(2)}× / ${(sgm.brisk / sgm.cusky).toFixed(2)}× | ${qualified.brisk} / ${qualified.cusky} | ${sameStatus}/75 |`);
 }
-const synced = doc.replace(tableBlock, [...briskTable, "", "<!-- /brisk75-table -->"].join("\n"));
+const defaults = views.A;
+const ordinary = plato75.ordinary["1e-4"].fixed;
+const plain = (v) => v.toFixed(2);
+const display = (v) => v.toLocaleString("en-US");
+const norm = (side, field) => plain(A.views.A_sum[side + "_" + field]) + " / " + plain(A.views.A[side + "_" + field]) + " s";
+const counts = (side, suffix) => ["B", "C", "D"].map(key => A.views[key + suffix][side + "_solved"]).join(" / ");
+const flags = side => (defaults.flags[side].f ?? 0) + " / " + (defaults.flags[side].t ?? 0);
+const memory = side => display(defaults.gpuMemMedianMiB[side]) + " / " + display(defaults.gpuMemMaxMiB[side]) + " MiB";
+const sourceCounts = Object.values(plato75.audits.runsPerConfig).reduce((a, b) => a + b, 0);
+const top = defaults.reported.culoradsFaster[0];
+const rows = [
+  ["PLATO-style SGM₁₀ at each solver's default, end to end (sum / node3)", norm("cusky", "sgm10"), norm("culorads", "sgm10")],
+  ["Same score using solver-reported time (sum / node3)", norm("cusky", "sgm10_reported"), norm("culorads", "sgm10_reported")],
+  ["Instances reaching 1e-4 at each solver's default (sum)", defaults.flags.cusky[""], defaults.flags.culorads[""]],
+  ["Instances reaching 1e-4 / 1e-6 / 1e-8 at the matching tolerance (sum)", counts("cusky", "_sum"), counts("culorads", "_sum")],
+  ["Same targets (node3)", counts("cusky", ""), counts("culorads", "")],
+  ["Failures / timeouts at the defaults (sum)", flags("cusky"), flags("culorads")],
+  ["Total end-to-end time at the defaults, before penalties", plain(defaults.sumRaw.cusky / 3600) + " h", plain(defaults.sumRaw.culorads / 3600) + " h"],
+  ["Peak GPU memory at the defaults, median / maximum", memory("cusky"), memory("culorads")],
+];
+const platoTable = [
+  "<!-- plato75-table -->", "",
+  "**Time to solve at the cuSKY default of 1e-4.** With ordinary settings and solution output, cuSKY reached the target on " + ordinary.ok + "/75 instances. End-to-end SGM₁₀ was **" + plain(ordinary.raw_sgm) + " s**. The GPU comparison below uses the direct-IPM benchmark preset.",
+  "",
+  "| | cuSKY | cuLoRADS 1.1.0 |", "|---|---:|---:|",
+  ...rows.map(([label, a, b]) => "| " + label + " | **" + a + "** | " + b + " |"),
+  "",
+  "The table uses " + display(sourceCounts) + " timed runs at the indicated tolerances. The default view uses cuSKY at 1e-4 and cuLoRADS at 1e-5. Of the " + defaults.bothSolved + " instances with a countable time for both solvers, cuLoRADS was faster on " + defaults.reported.culoradsFaster.length + " by solver-reported time and on " + defaults.fasterCount.culorads + " end to end. Its largest reported-time advantage was " + top.ratio.toFixed(1) + "× on " + top.instance + ".",
+  "", "<!-- /plato75-table -->",
+];
+const platoBlock = /<!-- plato75-table -->[\s\S]*?<!-- \/plato75-table -->/g;
+if (Array.from(doc.matchAll(platoBlock)).length !== 1) fail("Missing or duplicate PLATO table in README");
+const synced = doc.replace(platoBlock, platoTable.join("\n")).replace(tableBlock, [...briskTable, "", "<!-- /brisk75-table -->"].join("\n"));
 if (doc !== synced) fs.writeFileSync(readmeFile, synced);
 
 // --------------------------------------------------------------------------------------------------- outputs
@@ -310,7 +341,7 @@ for (const [k, s] of Object.entries(settings)) for (const r of s.rows)
 fs.writeFileSync(path.join(WEB, "public/data/brisk75_instances.csv"), toCSV(Object.keys(hflat[0]), hflat));
 fs.writeFileSync(path.join(WEB, "public/data/brisk75.json"), JSON.stringify({ ...generated, ...brisk75 }, null, 1));
 // ------------------------------------------- the structured Direct-IPM A/B campaign: PLATO75 rows ONLY (never the trajectory SDPs)
-const SDI = path.join(ROOT, "results/structured_direct_ipm");
+const SDI = path.join(ROOT, "results/plato75_refresh/structured");
 SRC.structCells = path.join(SDI, "cells.csv"); SRC.structSummary = path.join(SDI, "summary.json"); SRC.structBuilds = path.join(SDI, "builds.json");
 const scellsAll = parseCSV(fs.readFileSync(SRC.structCells, "utf8"));
 const scells = scellsAll.filter((r) => r.set === "plato");
@@ -318,6 +349,7 @@ for (const r of scells) if (/push/i.test(r.name) || /push/i.test(r.input) || /sp
 const instSet = new Set(instances.map((i) => i.instance));
 for (const r of scells) if (!instSet.has(r.name)) fail(`structured: not a PLATO75 instance: ${r.name}`);
 if (new Set(scells.map((r) => r.name)).size !== 75) fail(`structured: ${new Set(scells.map((r) => r.name)).size} PLATO instances, expected 75`);
+if (scells.length !== 450 || new Set(scells.map(r => [r.name, r.arm, r.tol].join("|"))).size !== 450) fail("Structured experiment requires all 450 distinct arm cells");
 const ssum = JSON.parse(fs.readFileSync(SRC.structSummary, "utf8")).summary.filter((x) => x.set === "plato");
 const B_ = (v) => v === "True";
 const sinst = {};
@@ -351,7 +383,8 @@ const ssumOut = ssum.map((x) => ({
   common_feasible_sgm10: x.common_feasible_sgm10_sum, chain_found: x.chain_found, order_taken: x.order_taken, gpu_factorized: x.gpu_factorized,
   median_peak_rss_gb: x.median_peak_rss_gb, max_gpumem_peak_mib: x.max_gpumem_peak_mib,
 }));
-const sbuilds = fs.existsSync(SRC.structBuilds) ? JSON.parse(fs.readFileSync(SRC.structBuilds, "utf8")) : null;
+const sbuilds = JSON.parse(fs.readFileSync(SRC.structBuilds, "utf8"));
+if (sbuilds.campaign_build.sha256 !== protocol.binary_sha256) fail("Structured experiment used a different cuSKY binary");
 const structured75 = {
   title: "The structured Direct-IPM path on PLATO75: baseline (A, the path off) against improved (B, CUSKY_STRUCT=1)",
   build: sbuilds ? { tag: sbuilds.campaign_build.tag, sha256: sbuilds.campaign_build.sha256 } : null,
@@ -374,6 +407,14 @@ for (const i of structured75.instances) for (const t of ["S4", "S6", "S8"]) for 
 fs.writeFileSync(path.join(WEB, "public/data/structured75_instances.csv"), toCSV(Object.keys(sflat[0]), sflat));
 fs.writeFileSync(path.join(WEB, "public/data/structured75.json"), JSON.stringify({ ...generated, ...structured75 }, null, 1));
 
-const outs = ["plato75_instances.csv", "plato75.json", "brisk75_instances.csv", "brisk75.json", "structured75_instances.csv", "structured75.json"];
+const extra = ["PLATO-H200-default-runs.csv", "PLATO-H200-by-instance.csv", "audit_summary.json", "cuSKY-H200-comparison.pdf", "audit-measurements.zip"];
+for (const f of extra) fs.copyFileSync(path.join(COR, f), path.join(WEB, "public/data", f));
+const runFiles = {
+  "plato75_runs.csv": SRC.runs, "brisk75_runs.json": SRC.briskRuns,
+  "structured75_runs.csv": path.join(SDI, "runs.csv"), "structured75_checks.csv": path.join(SDI, "checks.csv"),
+  "structured75_pairs.json": path.join(SDI, "pairs.json"),
+};
+for (const [name, source] of Object.entries(runFiles)) fs.copyFileSync(source, path.join(WEB, "public/data", name));
+const outs = [...extra, ...Object.keys(runFiles),"plato75_instances.csv", "plato75.json", "brisk75_instances.csv", "brisk75.json", "structured75_instances.csv", "structured75.json"];
 fs.writeFileSync(path.join(WEB, "public/data/SHA256SUMS"), outs.map((f) => `${sha256(path.join(WEB, "public/data", f))}  ${f}`).join("\n") + "\n");
-console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells and summaries checked against the analysis), 75 BRISK pairs x 2 settings; wrote data/ and public/data/`);
+console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells and summaries checked against the analysis), 75 BRISK pairs x 3 settings; wrote data/ and public/data/`);

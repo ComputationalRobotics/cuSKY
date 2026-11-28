@@ -92,8 +92,12 @@ try {
   const gh = [...external].filter((u) => /github\.com\/(yukuan-wei|ComputationalRobotics)\//i.test(u)); // old links fail
   check(`GitHub links: ${gh.length} distinct, all to ${REPO}`, gh.length > 0 && gh.every((u) => u === REPO || u.startsWith(REPO + "/") || u === REPO + ".git"), gh.filter((u) => !u.startsWith(REPO)).join(" "));
   fs.writeFileSync(path.join(OUTDIR, "external-links.txt"), [...external].sort().join("\n") + "\n");
-  const downloads = ["plato75_instances.csv", "plato75.json", "brisk75_instances.csv", "brisk75.json", "structured75_instances.csv", "structured75.json", "SHA256SUMS"];
+  const downloads = ["SHA256SUMS", ...fs.readFileSync(path.join(WEB, "public/data/SHA256SUMS"), "utf8").trim().split("\n").map(line => line.split("  ")[1])];
   for (const f of downloads) { const r = await lp.request.get(`${BASE}/data/${f}`); check(`download /data/${f}`, r.status() === 200 && (await r.body()).length > 100, `HTTP ${r.status()}`); }
+  await lp.goto(BASE + "/");
+  const glance = await lp.locator('[aria-label="Results at a glance"]').innerText();
+  check("homepage gives ordinary and direct-IPM times at the current tolerance",
+    glance.includes("default (1e-4)") && glance.includes(fmtSecs(P75.ordinary["1e-4"].fixed.raw_sgm)) && glance.includes(fmtSecs(P75.views.A.sgm.cusky)));
   const nf = await lp.request.get(`${BASE}/does-not-exist/`); check("unknown path gives the 404 page", nf.status() === 404 && (await nf.text()).includes("This page does not exist"));
 
   // ---------------------------------------------------------------- 3. header: navigation, theme, search, GitHub icon
@@ -204,13 +208,14 @@ try {
   check("benchmark introduction names both hardware models without campaign dates",
     subtitle.includes("NVIDIA H200") && subtitle.includes("AMD EPYC 9374F") && !/20\d{2}-\d{2}/.test(subtitle));
   const ha = await txt('[data-testid="sgm-a"]'), hb = await txt('[data-testid="sgm-b"]');
-  const h8 = BRISK75.settings["1e-8"].summary;
-  check("dashboard BRISK 1e-8 agrees with validated SGM₁₀", ha === fmtSecs(h8.sgm.cusky) && hb === fmtSecs(h8.sgm.brisk), `${ha} / ${hb}`);
+  const h4 = BRISK75.settings["1e-4"].summary;
+  check("dashboard BRISK 1e-4 agrees with validated SGM₁₀", ha === fmtSecs(h4.sgm.cusky) && hb === fmtSecs(h4.sgm.brisk), `${ha} / ${hb}`);
   check("dashboard BRISK independent accuracy counts match both solvers",
-    (await txt('[data-testid="solved-a"]')).startsWith(String(h8.qualified.cusky) + " ") &&
-    (await txt('[data-testid="solved-b"]')).startsWith(String(h8.qualified.brisk) + " "));
+    (await txt('[data-testid="solved-a"]')).startsWith(String(h4.qualified.cusky) + " ") &&
+    (await txt('[data-testid="solved-b"]')).startsWith(String(h4.qualified.brisk) + " "));
   check("dashboard BRISK table lists all 75 instances", (await dp.$$eval('[data-testid="bench-table"] tbody tr', (r) => r.length)) === 75);
-  check("dashboard BRISK: 1e-4 is disabled (not run)", await dp.isDisabled('[data-testid="ctl-accuracy"] [data-value="B"]'));
+  await dp.click('[data-testid="ctl-accuracy"] [data-value="1e-8"]'); await dp.waitForTimeout(250);
+  check("dashboard BRISK explicit 1e-8 agrees", (await txt('[data-testid="sgm-a"]')) === fmtSecs(BRISK75.settings["1e-8"].summary.sgm.cusky));
   await dp.click('[data-testid="ctl-accuracy"] [data-value="1e-6"]'); await dp.waitForTimeout(250);
   const h6 = BRISK75.settings["1e-6"].summary;
   check("dashboard BRISK 1e-6 agrees with validated SGM₁₀", (await txt('[data-testid="sgm-a"]')) === fmtSecs(h6.sgm.cusky) && (await txt('[data-testid="sgm-b"]')) === fmtSecs(h6.sgm.brisk));

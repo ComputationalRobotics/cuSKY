@@ -6,11 +6,11 @@ import json
 import math
 from pathlib import Path
 
-from brisk_pair import attempt_dirs, selected_complete
+from brisk_pair import TOLERANCES, attempt_dirs, selected_complete
 
 ROOT = Path(__file__).resolve().parents[2]
 SOLVERS = ("brisk", "cusky")
-TOLS = ("1e-8", "1e-6")
+TOLS = TOLERANCES
 
 
 def cell(record, solver):
@@ -38,7 +38,7 @@ def collect(scratch):
     families = {i["instance"]: i["family"] for i in json.loads((ROOT / "website/data/plato75.json").read_text())["instances"]}
     assert len(cases) == len(families) == 75
     hashes = {k: hashlib.sha256((ROOT / "bin" / v).read_bytes()).hexdigest()
-              for k, v in [("brisk", "brisk-ref-brisk75paired"), ("cusky", "cusky-reader")]}
+              for k, v in [("brisk", "brisk-ref-brisk75paired"), ("cusky", "cusky-website")]}
     plan = scratch / "retest-plan.json"
     retests = set(json.loads(plan.read_text())["pairs"]) if plan.exists() else set()
     overlaps = {}
@@ -78,10 +78,10 @@ def collect(scratch):
             summary["status"][s] = dict(Counter(r[s]["status"] for r in rows))
             summary["qualified"][s] = sum(r[s]["qualified"] for r in rows)
         summary["sameStatus"] = sum(r["brisk"]["status"] == r["cusky"]["status"] for r in rows)
-        settings[tol] = dict(label=tol + (" (BRISK's default)" if tol == "1e-8" else ""),
+        settings[tol] = dict(label=tol + {"1e-4": " (cuSKY default)", "1e-8": " (BRISK default)"}.get(tol, ""),
                              option="-tol " + tol, rows=rows, summary=summary)
-    assert len(records) == len({(r["instance"], r["tolerance"]) for r in records}) == 150
-    assert Counter(r["order"][0] for r in records) == {"brisk": 75, "cusky": 75}
+    assert len(records) == len({(r["instance"], r["tolerance"]) for r in records}) == len(cases) * len(TOLS)
+    assert Counter(r["order"][0] for r in records) == {"brisk": (len(records) + 1) // 2, "cusky": len(records) // 2}
     assert set(overlaps) == retests
     audit = dict(retimedPairs=len(retests), excludedAttempts=sum(map(len, overlaps.values())),
                  excludedAssignments=overlaps, pairs=len(records), timedRuns=sum(len(r["runs"]) for r in records),
@@ -92,7 +92,7 @@ def collect(scratch):
         hardware=dict(gpu="NVIDIA H200 (141 GB) for cuSKY",
                       host="12 pinned AMD EPYC 9374F cores shared by the two solvers in each pair"),
         solvers=dict(brisk=dict(name="BRISK 1.6.5", build="Unmodified CPU release, compiled on AMD EPYC 9374F"),
-                     cusky=dict(name="cuSKY", build="9b1c39a2, FP64 direct IPM")),
+                     cusky=dict(name="cuSKY", build="4dbce0a1, FP64 direct IPM")),
         rules=dict(shift=10, time="Median end-to-end time per solver and instance, including input and solution I/O. Totals and shifted geometric means include all outcomes without penalties.",
                    errors="Maximum absolute DIMACS error recomputed independently from each saved solution."),
         settings=settings, audit=audit)

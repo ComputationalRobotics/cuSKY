@@ -1,5 +1,8 @@
 # cuSKY vs cuLoRADS on the 75 PLATO sparse-SDP instances: results
 
+The current H200 measurements for the SDP default of `1e-4` and the two stricter tolerances are in the [current results](../results/plato75_refresh/README.md) and [paired BRISK comparison](../results/brisk75_paired/README.md). The experiments documented below give the historical measurements for their respective builds.
+
+
 > **Current numbers (2026-11-24):** [results/plato75_current/README.md](../results/plato75_current/README.md): cuSKY build d11 (`CUSKY_DIRECT_ONLY=1`) and the same cuLoRADS runs, judged by the DIMACS error. This report describes the cuSKY build b33 runs of 2026-11-15/16.
 
 This report compares cuSKY with cuLoRADS 1.1.0, the GPU code on PLATO's sparse-SDP page, on all 75 of the page's instances. Both solvers ran on the same H200 GPUs under the same limits, and every saved solution was checked by one independent checker.

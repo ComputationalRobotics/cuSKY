@@ -42,24 +42,28 @@ with several semidefinite blocks, LP blocks and free variables. BRISK's presolve
 
 This compares cuSKY with the GPU code on [Mittelmann's sparse-SDP benchmark](https://plato.asu.edu/ftp/sparse_sdp.html) (PLATO) on all 75 of its instances.
 
-* **Hardware and timing.** For each instance and setting, both solvers ran consecutively on the same NVIDIA H200 (141 GB) and the same 12 AMD EPYC 9374F cores, with a 3,600 s solver time limit.
-* **Checks.** The campaign recorded 1,472 timed runs across 300 pairs. An independent checker recomputed the six DIMACS errors from the original inputs for all 882 saved solutions.
-* **Accuracy and scoring.** The website uses the checker's default sum normalization. The table also gives the node3 normalization cited by PLATO. SGM₁₀ is the shifted geometric mean with a 10 s shift. Failures and time-outs count as 10,800 s.
+Each run used an NVIDIA H200 and 12 pinned AMD EPYC 9374F cores. The current cuSKY GPU preset and the archived cuLoRADS reference used separate allocations. The GPU comparison uses a 3,600 s solver limit. PLATO-style scores use a 10 s shift and count a failure or timeout as 10,800 s.
+
+<!-- plato75-table -->
+
+**Time to solve at the cuSKY default of 1e-4.** With ordinary settings and solution output, cuSKY reached the target on 75/75 instances. End-to-end SGM₁₀ was **8.94 s**. The GPU comparison below uses the direct-IPM benchmark preset.
 
 | | cuSKY | cuLoRADS 1.1.0 |
-|---|---|---|
-| PLATO-style SGM₁₀ at each solver's default, end to end (sum / node3) | **8.22 / 8.22 s** | 98.20 / 290.77 s |
-| same score using the solvers' reported times (sum / node3) | **7.59 / 7.59 s** | 54.12 / 184.01 s |
-| instances reaching error ≤ 1e-4 at each solver's default (sum) | **75** | 48 |
-| instances reaching 1e-4 / 1e-6 / 1e-8 with both solvers set to each target (sum) | **75 / 73 / 68** | 41 / 22 / 11 |
-| same targets (node3) | **70 / 67 / 53** | 11 / 3 / 1 |
-| failures / time-outs at the defaults (sum) | **0 / 0** | 5 / 1 |
-| total end-to-end time at the defaults, before scoring penalties (sum view) | **0.24 h** | 4.04 h |
-| peak GPU memory at the defaults, median / maximum | 999 / 63,689 MiB | **821 / 1,943 MiB** |
+|---|---:|---:|
+| PLATO-style SGM₁₀ at each solver's default, end to end (sum / node3) | **6.21 / 6.21 s** | 98.20 / 290.77 s |
+| Same score using solver-reported time (sum / node3) | **5.64 / 5.64 s** | 54.12 / 184.01 s |
+| Instances reaching 1e-4 at each solver's default (sum) | **75** | 48 |
+| Instances reaching 1e-4 / 1e-6 / 1e-8 at the matching tolerance (sum) | **75 / 73 / 68** | 41 / 22 / 11 |
+| Same targets (node3) | **70 / 67 / 53** | 11 / 3 / 1 |
+| Failures / timeouts at the defaults (sum) | **0 / 0** | 5 / 1 |
+| Total end-to-end time at the defaults, before penalties | **0.16 h** | 4.04 h |
+| Peak GPU memory at the defaults, median / maximum | **969 / 63,689 MiB** | 821 / 1,943 MiB |
 
-The benchmark used 1e-8 for cuSKY and 1e-5 for cuLoRADS, the defaults for the tested builds. Of the 69 instances for which both solvers received a time under the default sum-based scoring rules, cuLoRADS was faster on 23 by the solvers' reported times and on 4 end to end. Its largest reported-time advantage was 26.6× on G60mc.
+The table uses 1,253 timed runs at the indicated tolerances. The default view uses cuSKY at 1e-4 and cuLoRADS at 1e-5. Of the 69 instances with a countable time for both solvers, cuLoRADS was faster on 22 by solver-reported time and on 2 end to end. Its largest reported-time advantage was 23.6× on G60mc.
 
-[Paired-run protocol](results/plato75_paired/README.md) · [All 75 results by instance](website/public/data/plato75_instances.csv) · [Detailed analysis](results/plato75_paired/analysis/plato75_analysis.json)
+<!-- /plato75-table -->
+
+[Measurements and protocol](results/plato75_refresh/README.md) · [All 75 results by instance](website/public/data/plato75_instances.csv) · [Independent checker analysis](results/plato75_refresh/analysis/plato75_analysis.json) · [900 ordinary-settings runs](website/public/data/PLATO-H200-default-runs.csv)
 
 ### The 75 PLATO sparse-SDP instances: cuSKY against CPU BRISK 1.6.5
 
@@ -69,8 +73,9 @@ The unmodified BRISK release ran on the same 12 AMD EPYC 9374F cores as cuSKY fo
 
 | Tolerance | BRISK total / SGM₁₀ (s) | cuSKY total / SGM₁₀ (s) | Speed-up, total / SGM₁₀ | BRISK / cuSKY at target | Same final status |
 |---|---:|---:|---:|---:|---:|
-| 1e-8 | 4774.2 / 16.28 | 981.0 / 9.22 | 4.87× / 1.76× | 68 / 68 | 73/75 |
-| 1e-6 | 2989.0 / 12.69 | 749.0 / 7.60 | 3.99× / 1.67× | 72 / 73 | 74/75 |
+| 1e-4 | 1450.3 / 8.69 | 632.1 / 6.38 | 2.29× / 1.36× | 73 / 75 | 73/75 |
+| 1e-6 | 2962.2 / 11.81 | 718.8 / 7.26 | 4.12× / 1.63× | 72 / 73 | 74/75 |
+| 1e-8 | 3826.0 / 14.01 | 970.2 / 8.97 | 3.94× / 1.56× | 68 / 68 | 73/75 |
 
 <!-- /brisk75-table -->
 
@@ -80,8 +85,8 @@ The unmodified BRISK release ran on the same 12 AMD EPYC 9374F cores as cuSKY fo
 
 * **Memory.** The dense Schur complement needs 8m² bytes on the GPU in FP64: 64 GB for theta123 (m = 90,020). Problems with m above about 130,000 do not fit one H200.
 * **Large dense blocks.** Problems whose solutions have low rank and whose blocks are large (n ≥ 5,000) remain dominated by O(n³) block operations. A low-rank method's core solve is faster there.
-* **CPU phases.** In the first cuSKY run at default settings for each instance, presolve, postsolve, setup, input reading and BRISK's “other” work together accounted for 36% of end-to-end time. The [timing breakdown](website/public/data/plato75.json) lists each component separately.
-* **Stopping test.** cuSKY uses BRISK's sum-normalized errors. At the benchmark's 1e-8 setting, 15 instances met 1e-8 under sum normalization and exceeded it under node3. The largest node3 error among those 15 was 4.38e-5.
+* **CPU phases.** The [component times](website/public/data/plato75.json) give presolve, postsolve, setup and input reading for the first GPU-preset run of every instance at the default tolerance.
+* **Stopping test.** cuSKY uses sum-normalized errors. The table above gives counts under both the sum and node3 normalizations.
 
 ## Requirements
 
@@ -98,7 +103,7 @@ The unmodified BRISK release ran on the same 12 AMD EPYC 9374F cores as cuSKY fo
 Run this on a compute node with the GPU's toolkit, not on a login node:
 
 ```sh
-git clone git@github.com:yukuan-wei/cuSKY.git
+git clone git@github.com:ComputationalRobotics/cuSKY.git
 cd cuSKY
 bash tools/prepare_sources.sh            # brisk/ = the pristine BRISK 1.6.5 + cuSKY's hooks
 BUILD_TAG=v1 bash build.sh all           # bin/cusky-v1, bin/brisk-ref-v1 (the unmodified BRISK), bin/test_backend
@@ -121,7 +126,7 @@ bin/cusky third_party/brisk-1.6.5/examples/theta3.dat-s -mixed 0 -threads 12 -v
 
 # the configuration of the benchmarks
 CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 \
-CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v -x sol.X -y sol.y
+CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 bin/cusky problem.dat-s -mixed 0 -threads 12 -v -x sol.X -y sol.y
 ```
 
 * **Input formats.** cuSKY reads what BRISK reads: SDPA sparse files (`.dat-s`), SeDuMi MAT-files, CBF, MPS and QPS. The GPU paths serve semidefinite problems; LPs, QPs and SOCPs without SDP blocks run BRISK's own code.
@@ -145,8 +150,8 @@ python3 tools/dimacs_check.py problem.dat-s --brisk sol --out check.json      # 
 
 ## Reproducing the benchmarks
 
-* **The 75-instance comparison.** The [paired-run protocol](results/plato75_paired/README.md) gives the settings, run records and commands for reproducing the current tables. The [input and container instructions](results/plato75/README.md) describe how to obtain the problems and install cuLoRADS.
-* **The CPU BRISK comparison.** The [paired BRISK protocol](results/brisk75_paired/README.md) gives the CPU reference build, the two tolerance settings and the solution checks for all 75 inputs.
+* **The 75-instance comparison.** The [measurement protocol](results/plato75_refresh/README.md) gives the settings, run records and commands for reproducing the current tables. The [input and container instructions](results/plato75/README.md) describe how to obtain the problems and install cuLoRADS.
+* **The CPU BRISK comparison.** The [paired BRISK protocol](results/brisk75_paired/README.md) gives the CPU reference build, the three tolerance settings and the solution checks for all 75 inputs.
 * **Historical campaigns and development measurements:** [bench/README.md](bench/README.md) maps every script to its results and its section of [docs/RESULTS.md](docs/RESULTS.md).
 * **Site settings:** the scripts were written for FASRC's Cannon cluster, and their site-specific paths are listed in [bench/README.md](bench/README.md).
 * **What the repository holds:** the logs, parsed runs, independent checks, tables and plots behind the reports.

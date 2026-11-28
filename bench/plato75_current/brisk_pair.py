@@ -14,7 +14,8 @@ sys.path.insert(0, str(ROOT / "bench/plato75"))
 from parse_runs import parse_cusky
 
 CASES = json.loads((ROOT / "results/plato75/manifest.json").read_text())
-TOLERANCES = ("1e-8", "1e-6")
+TOLERANCES = ("1e-4", "1e-6", "1e-8")
+CUSKY_SHA256 = "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952"
 CUSKY_OPTIONS = dict(CUSKY_DIRECT_ONLY="1", CUSKY_GPUASM="1", CUSKY_GPUASM_MINFLOPS="5e10",
                      CUSKY_GPUASM_NOHOST="1", CUSKY_DENSE="1", CUSKY_DENSE_MINN="1024",
                      CUSKY_ZSP="1", CUSKY_GPU_SOFTM="3000", CUSKY_VERBOSE="1")
@@ -101,11 +102,11 @@ def run_pair(case, tol, pair, index):
         attempt += 1
         data = pair / f"{job}-{attempt}"
     data.mkdir()
-    bins = {"brisk": reference_binary(Path(os.environ["BRISK75_DIR"])), "cusky": ROOT / "bin/cusky-reader"}
+    bins = {"brisk": reference_binary(Path(os.environ["BRISK75_DIR"])), "cusky": ROOT / "bin/cusky-website"}
     hashes = {k: sha(v) for k, v in bins.items()}
-    assert hashes["cusky"] == "bdd3a94d5ff13f701a0cb6f089e8799c6e92958185f7781f57d122627dd24618"
+    assert hashes["cusky"] == CUSKY_SHA256
     order = list(bins)
-    if (index // 2 + index % 2) % 2:
+    if index % 2:
         order.reverse()
     for solver in order:
         warm = timed(solver, bins[solver], ROOT / "third_party/brisk-1.6.5/examples/theta3.dat-s",
@@ -156,7 +157,7 @@ def check_pair(case, complete):
 
 
 def location(index, cases, root):
-    case, tol = cases[index // 2], TOLERANCES[index % 2]
+    case, tol = cases[index // len(TOLERANCES)], TOLERANCES[index % len(TOLERANCES)]
     return case, tol, root / (case["file"] + "-" + tol)
 
 
@@ -194,9 +195,7 @@ if __name__ == "__main__":
     mode = sys.argv[1]
     root = Path(os.environ["BRISK75_DIR"])
     root.mkdir(parents=True, exist_ok=True)
-    inputs = json.loads((ROOT / "website/data/plato75.json").read_text())["instances"]
-    gpu = {r["instance"]: r["cells"]["A"]["cusky"]["raw"] for r in inputs}
-    cases = sorted(CASES, key=lambda c: (-gpu[c["file"]], c["file"]))
+    cases = sorted(CASES, key=lambda c: c["file"])
     indices = range(len(cases) * len(TOLERANCES))
     plan = root / "retest-plan.json"
     retests = set(json.loads(plan.read_text())["pairs"]) if plan.exists() else set()
@@ -228,8 +227,9 @@ if __name__ == "__main__":
                     measure(case, tol, pair / "designated", i)
             elif not plan.exists():
                 measure(case, tol, pair, i)
-    elif mode in ("check", "check-ready"):
-        for i in ([index] if mode == "check" else indices):
+    elif mode in ("check", "check-pack", "check-ready"):
+        work = indices[index::int(os.environ["BRISK75_SHARDS"])] if mode == "check-pack" else indices
+        for i in ([index] if mode == "check" else work):
             case, _, pair = location(i, cases, root)
             if plan.exists() or len(attempt_dirs(pair)) == 1:
                 verify(case, pair, retests)

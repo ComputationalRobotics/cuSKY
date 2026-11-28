@@ -6,7 +6,8 @@ These scripts produced every number in [docs/RESULTS.md](../docs/RESULTS.md) and
 
 | path | what it runs | results | documented in |
 |---|---|---|---|
-| `plato75/` | **the 75-instance comparison, cuSKY vs cuLoRADS 1.1.0** (the current benchmark) | `results/plato75/` | [BENCHMARK_PLATO75.md](../docs/BENCHMARK_PLATO75.md), [RESULTS_PLATO75.md](../docs/RESULTS_PLATO75.md) |
+| `plato75_current/`, `structured_direct_ipm/refresh.py` | Current H200 comparisons, ordinary settings and structured A/B | `results/plato75_refresh/`, `results/brisk75_paired/` | [Current results and protocol](../results/plato75_refresh/README.md) |
+| `plato75/` | **the 75-instance comparison, cuSKY vs cuLoRADS 1.1.0** (archived first campaign) | `results/plato75/` | [BENCHMARK_PLATO75.md](../docs/BENCHMARK_PLATO75.md), [RESULTS_PLATO75.md](../docs/RESULTS_PLATO75.md) |
 | `plato75/culorads/` | cuLoRADS: extraction, the container pull by digest, smoke tests, the `.out.mat` inspector | `results/plato75/culorads_install/` | the protocol, section 3 |
 | `plato75/gen/` | regenerating prob_2_4_0 and prob_2_4_1 with PLATO's MATLAB scripts (MATLAB R2015b) | `results/plato75/generated/` | its README |
 | `plato_h200_final.{sh,conf,sbatch}`, `summarize_final.py` | **the final 73-instance campaign, cuSKY vs BRISK 1.6.5** (historical) | `results/plato_h200_final/` | RESULTS.md, "The final H200 PLATO campaign" |

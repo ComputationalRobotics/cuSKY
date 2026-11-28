@@ -28,7 +28,7 @@ export type View = {
   reported: { bothSolved: number; cuskyFaster: number; culoradsFaster: { instance: string; ratio: number }[]; medianSpeedup: number | null };
 };
 export type Plato75 = {
-  title: string; dates: string; hardware: { gpu: string; host: string; nodes: number };
+  title: string; ordinary: Record<string, Record<"baseline" | "fixed", { ok: number; raw_sgm: number; total: number }>>; hardware: { gpu: string; host: string; nodes: number };
   solvers: Record<SolverKey75, { name: string; build: string; environment?: string }>;
   rules: { shift: number; penalty: number; solverTimeLimit: number; wallLimit: number; repeatBelowS: number; cell: string; flags: Record<string, string>; dimacsError: string };
   configs: Record<string, { solver: string; tolerance: string; options: string; note?: string }>;
@@ -51,7 +51,7 @@ export type BriskSetting = {
 export type Brisk75 = {
   title: string; hardware: { gpu: string; host: string };
   rules: { shift: number; time: string; errors: string };
-  settings: Record<"1e-8" | "1e-6", BriskSetting>;
+  settings: Record<"1e-4" | "1e-6" | "1e-8", BriskSetting>;
   source: Record<string, { file: string; sha256: string }>;
 };
 
@@ -63,7 +63,7 @@ export const FAMILIES75 = Array.from(new Set(P75.instances.map((i) => i.family))
 // headline numbers (each used on several pages; computed here once)
 export const HEAD = {
   A: P75.views.A, B: P75.views.B, C: P75.views.C, D: P75.views.D,
-  h8: BRISK75.settings["1e-8"].summary, h6: BRISK75.settings["1e-6"].summary,
+  h4: BRISK75.settings["1e-4"].summary, h8: BRISK75.settings["1e-8"].summary, h6: BRISK75.settings["1e-6"].summary,
   failsAtDefaults: {
     cusky: (P75.views.A.flags.cusky?.f ?? 0) + (P75.views.A.flags.cusky?.t ?? 0),
     culoradsF: P75.views.A.flags.culorads?.f ?? 0,

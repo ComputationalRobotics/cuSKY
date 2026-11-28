@@ -58,10 +58,14 @@ export default function Home() {
           {/* at a glance: the 75-instance comparison */}
           <aside className="card animate-rise p-6 [animation-delay:120ms]" aria-label="Results at a glance">
             <p className="eyebrow">At a glance · 75 PLATO instances · H200</p>
-            <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, at 1e-8 for cuSKY and 1e-5 for cuLoRADS.</p>
+            <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, at 1e-4 for cuSKY and 1e-5 for cuLoRADS.</p>
             <dl className="mt-5 space-y-4">
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO-style, defaults of the tested builds</span></dt>
+                <dt className="text-sm text-ink-2">Time to solve at the cuSKY default (1e-4)<br /><span className="text-xs text-ink-3">Ordinary solver settings, end-to-end SGM₁₀ · {P75.ordinary["1e-4"].fixed.ok}/75 at target</span></dt>
+                <dd className="shrink-0 text-right text-[1.02rem]">{secs(P75.ordinary["1e-4"].fixed.raw_sgm)}</dd>
+              </div>
+              <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
+                <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">Direct-IPM benchmark preset, default tolerances</span></dt>
                 <dd className="shrink-0 text-right">
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink"><Swatch series="cusky" /> {secs(A.sgm.cusky)}</span>
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink-2"><Swatch series="culorads" /> {secs(A.sgm.culorads)}</span>
@@ -109,10 +113,10 @@ export default function Home() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-sans text-base font-semibold">75 PLATO instances · cuSKY vs {CULORADS.name} {CULORADS.version}</h3>
-              <span className="chip">Paired H200 runs</span>
+              <span className="chip">H200 · 12 pinned CPU cores</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, cuSKY at 1e-8 and cuLoRADS at 1e-5.`} />
+              <Stat accent value={ratio(A.sgmRatio)} label="lower SGM₁₀, PLATO-style" note={`${secs(A.sgm.cusky)} against ${secs(A.sgm.culorads)} end to end, cuSKY at 1e-4 and cuLoRADS at 1e-5.`} />
               <Stat value={`${solved("C", "cusky")} vs ${solved("C", "culorads")}`} label="instances solved to 1e-6" note="DIMACS error ≤ 1e-6, each solver set to that tolerance." />
               <Stat value={`${solved("B", "cusky")} · ${solved("C", "cusky")} · ${solved("D", "cusky")}`} label="cuSKY solved at 1e-4 · 1e-6 · 1e-8" note={`cuLoRADS: ${solved("B", "culorads")} · ${solved("C", "culorads")} · ${solved("D", "culorads")}, of 75.`} />
               <Stat value={`${rep.culoradsFaster.length} of ${rep.bothSolved}`} label="faster for cuLoRADS by the solvers' own times"
@@ -125,16 +129,16 @@ export default function Home() {
               <span className="chip">Paired CPU and GPU runs</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Stat accent value={ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} label="total runtime speed-up at 1e-8" note={`${tenth(HEAD.h8.sum.brisk)} s → ${tenth(HEAD.h8.sum.cusky)} s over the 75 instances, at BRISK's default tolerance.`} />
-              <Stat value={ratio(HEAD.h8.sgm.brisk / HEAD.h8.sgm.cusky)} label="improvement in SGM₁₀ at 1e-8" note={`${HEAD.h8.sgm.brisk.toFixed(2)} s → ${HEAD.h8.sgm.cusky.toFixed(2)} s.`} />
+              <Stat accent value={ratio(HEAD.h4.sum.brisk / HEAD.h4.sum.cusky)} label="total runtime speed-up at 1e-4" note={`${tenth(HEAD.h4.sum.brisk)} s → ${tenth(HEAD.h4.sum.cusky)} s over the 75 instances, at cuSKY's default tolerance.`} />
+              <Stat value={ratio(HEAD.h4.sgm.brisk / HEAD.h4.sgm.cusky)} label="improvement in SGM₁₀ at 1e-4" note={`${HEAD.h4.sgm.brisk.toFixed(2)} s → ${HEAD.h4.sgm.cusky.toFixed(2)} s.`} />
               <Stat value={`${ratio(HEAD.h6.sum.brisk / HEAD.h6.sum.cusky)} · ${ratio(HEAD.h6.sgm.brisk / HEAD.h6.sgm.cusky)}`} label="total · SGM₁₀ at 1e-6" note={`${tenth(HEAD.h6.sum.brisk)} s → ${tenth(HEAD.h6.sum.cusky)} s; ${HEAD.h6.sgm.brisk.toFixed(2)} s → ${HEAD.h6.sgm.cusky.toFixed(2)} s.`} />
-              <Stat value={`${HEAD.h8.sameStatus} of 75`} label="same final status as BRISK at 1e-8" note="Both solvers ran on the same 12 AMD EPYC 9374F cores for each instance." />
+              <Stat value={`${HEAD.h4.sameStatus} of 75`} label="same final status as BRISK at 1e-4" note="Both solvers ran on the same 12 AMD EPYC 9374F cores for each instance." />
             </div>
           </div>
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
           <MoreLink href="/benchmarks/">Open the interactive dashboard</MoreLink>
-          <MoreLink href={blob("results/plato75_paired/README.md")}>Read the results on GitHub</MoreLink>
+          <MoreLink href={blob("results/plato75_refresh/README.md")}>Read the results on GitHub</MoreLink>
         </div>
       </section>
 

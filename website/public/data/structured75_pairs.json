@@ -1,0 +1,5627 @@
+[
+ {
+  "name": "biomedP",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "380e7c528d6cb55b329131a4fd3e1ae04ad5302f96e8de46aaed5db060483654"
+ },
+ {
+  "name": "diamond_patch",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a09c5eb9efbd9900828fb4144d079553f935d2faec4b32dbe6f1b38b21c1f695"
+ },
+ {
+  "name": "diamond_patch",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a09c5eb9efbd9900828fb4144d079553f935d2faec4b32dbe6f1b38b21c1f695"
+ },
+ {
+  "name": "shmup5",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d80ccfb3c659c20dc733901b376482b0ebbfffc356c773affa2f10b333db77ce"
+ },
+ {
+  "name": "diamond_patch",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a09c5eb9efbd9900828fb4144d079553f935d2faec4b32dbe6f1b38b21c1f695"
+ },
+ {
+  "name": "G60_mb",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "58c3e1473c988d04ad776f61af78473abd5e9b896b63b10b512356972258b967"
+ },
+ {
+  "name": "ice_2.0",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "525dafca055d189857c84b5e37507614efc3b3924e62c124c590275568ef2de0"
+ },
+ {
+  "name": "G60mc",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "8b766ba2abe6c297b43da46bf73328afad1ecf3df5464f01adb8e9068714eb1b"
+ },
+ {
+  "name": "biomedP",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "380e7c528d6cb55b329131a4fd3e1ae04ad5302f96e8de46aaed5db060483654"
+ },
+ {
+  "name": "biomedP",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "380e7c528d6cb55b329131a4fd3e1ae04ad5302f96e8de46aaed5db060483654"
+ },
+ {
+  "name": "G60mc",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "8b766ba2abe6c297b43da46bf73328afad1ecf3df5464f01adb8e9068714eb1b"
+ },
+ {
+  "name": "G60_mb",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "58c3e1473c988d04ad776f61af78473abd5e9b896b63b10b512356972258b967"
+ },
+ {
+  "name": "theta123",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "749c531edfb60d19cf26e40faf880e2540705521da6820be8d6107de7e651497"
+ },
+ {
+  "name": "G60_mb",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "58c3e1473c988d04ad776f61af78473abd5e9b896b63b10b512356972258b967"
+ },
+ {
+  "name": "G60mc",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "8b766ba2abe6c297b43da46bf73328afad1ecf3df5464f01adb8e9068714eb1b"
+ },
+ {
+  "name": "theta123",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "749c531edfb60d19cf26e40faf880e2540705521da6820be8d6107de7e651497"
+ },
+ {
+  "name": "AlH_1-Sigma+_STO-6GN14r20g1T2_5",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d9190128-9d60-82ab-8e94-636ceabf3a17",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "fd4da35ff84e4534d0162a651b0bfbe092144690d3dbb9162b7da2db371afad9"
+ },
+ {
+  "name": "theta123",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d83e38ce-6702-f927-073c-31e453b9f1b0",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "749c531edfb60d19cf26e40faf880e2540705521da6820be8d6107de7e651497"
+ },
+ {
+  "name": "NH4+.1A1.STO6GN.r18",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1f43940e2cc09b212c2d8237b791bce8e2f2cdc2da11f040a41da5fa5aeb2ced"
+ },
+ {
+  "name": "buck5",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2266d91b91aee16875b644277a746177a003191440a8d4effcf1c3245f892e54"
+ },
+ {
+  "name": "AlH_1-Sigma+_STO-6GN14r20g1T2_5",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "fd4da35ff84e4534d0162a651b0bfbe092144690d3dbb9162b7da2db371afad9"
+ },
+ {
+  "name": "shmup5",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d80ccfb3c659c20dc733901b376482b0ebbfffc356c773affa2f10b333db77ce"
+ },
+ {
+  "name": "vibra5",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "9097be55292271510f0933e3abbae53c43563f2a04f21b0fa4962927715bb819"
+ },
+ {
+  "name": "inc_1200",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-490cd131-8968-0918-51c6-f0939542d723",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "45fc4a16547fcee814d1765c7211edd9d8b381ab9409d7886e2bec0e8796ea9e"
+ },
+ {
+  "name": "swissroll",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-1ca94916-9250-f7ff-ad1f-f209282e4f25",
+  "cores": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e6ff3bccd3f7ab5954d557f6cafb23f50cb4fa26c114be48ac2cc4a7edeb3e21"
+ },
+ {
+  "name": "swissroll",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e6ff3bccd3f7ab5954d557f6cafb23f50cb4fa26c114be48ac2cc4a7edeb3e21"
+ },
+ {
+  "name": "vibra5",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-afbad8fe-f301-0e7f-1bac-c80b97bda4b1",
+  "cores": [
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "9097be55292271510f0933e3abbae53c43563f2a04f21b0fa4962927715bb819"
+ },
+ {
+  "name": "ice_2.0",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "525dafca055d189857c84b5e37507614efc3b3924e62c124c590275568ef2de0"
+ },
+ {
+  "name": "AlH_1-Sigma+_STO-6GN14r20g1T2_5",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d650ab2e-719d-995b-ed12-6498cd19f27b",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "fd4da35ff84e4534d0162a651b0bfbe092144690d3dbb9162b7da2db371afad9"
+ },
+ {
+  "name": "shmup5",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ab4699c7-54c4-b24e-4dac-5bd17e26d244",
+  "cores": [
+   "32",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d80ccfb3c659c20dc733901b376482b0ebbfffc356c773affa2f10b333db77ce"
+ },
+ {
+  "name": "ice_2.0",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-06b46e98-0625-60f7-48ca-fb8386792ec1",
+  "cores": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "525dafca055d189857c84b5e37507614efc3b3924e62c124c590275568ef2de0"
+ },
+ {
+  "name": "NH4+.1A1.STO6GN.r18",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ec2cfac3-6968-910f-7ce4-2c5f4de73963",
+  "cores": [
+   "4",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1f43940e2cc09b212c2d8237b791bce8e2f2cdc2da11f040a41da5fa5aeb2ced"
+ },
+ {
+  "name": "buck5",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2266d91b91aee16875b644277a746177a003191440a8d4effcf1c3245f892e54"
+ },
+ {
+  "name": "neosfbr30e8",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f0ee785a-349f-752a-a0e3-98551e0cd68a",
+  "cores": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5cff017089458aa93870672fb0e0d8c26546931c71d37a63e3f8b91b8d8f366b"
+ },
+ {
+  "name": "p_auss2_3.0",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-742402cb-b35e-37eb-a828-df4f8087c9b8",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "006688142ffe8a88f337d1b48c8df4b690b9e9f23a87acf4c84af7a7d87a04d5"
+ },
+ {
+  "name": "p_auss2_3.0",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "006688142ffe8a88f337d1b48c8df4b690b9e9f23a87acf4c84af7a7d87a04d5"
+ },
+ {
+  "name": "inc_1200",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "45fc4a16547fcee814d1765c7211edd9d8b381ab9409d7886e2bec0e8796ea9e"
+ },
+ {
+  "name": "neosfbr30e8",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5cff017089458aa93870672fb0e0d8c26546931c71d37a63e3f8b91b8d8f366b"
+ },
+ {
+  "name": "p_auss2_3.0",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-7259940e-ebbd-f877-6278-dbfc37aae133",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "006688142ffe8a88f337d1b48c8df4b690b9e9f23a87acf4c84af7a7d87a04d5"
+ },
+ {
+  "name": "inc_1200",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-1e039201-74ef-3105-80a3-63dd17708ef4",
+  "cores": [
+   "0",
+   "1",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "45fc4a16547fcee814d1765c7211edd9d8b381ab9409d7886e2bec0e8796ea9e"
+ },
+ {
+  "name": "neosfbr30e8",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5cff017089458aa93870672fb0e0d8c26546931c71d37a63e3f8b91b8d8f366b"
+ },
+ {
+  "name": "prob_2_4_0",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a0a7903c998c7cc5597c6f95be7a46ff2819143c004ee54e04a23d796151596a"
+ },
+ {
+  "name": "prob_2_4_1",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "6c5976da7967821f93ad8dabe77f594a022337558bc6889538066517656de7ff"
+ },
+ {
+  "name": "prob_2_4_0",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a0a7903c998c7cc5597c6f95be7a46ff2819143c004ee54e04a23d796151596a"
+ },
+ {
+  "name": "foot",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "248e96c7f1e21c4e9dcf390b1b4481918bd200f1996633ce8d0eb73cdc5d481e"
+ },
+ {
+  "name": "NH3_1-A1_STO-6GN10r16g1T2_5",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ca2c4217d57e1f4cb89fbd61db18f15c8df6bef92d37866cd19d8914e22f8d0d"
+ },
+ {
+  "name": "checker_1.5",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7c684e87d0fe1a4b4b5aff4510d1890176da062c16e71e865d6fcec9a9326117"
+ },
+ {
+  "name": "NH4+.1A1.STO6GN.r18",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1f43940e2cc09b212c2d8237b791bce8e2f2cdc2da11f040a41da5fa5aeb2ced"
+ },
+ {
+  "name": "prob_2_4_1",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "6c5976da7967821f93ad8dabe77f594a022337558bc6889538066517656de7ff"
+ },
+ {
+  "name": "prob_2_4_0",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a0a7903c998c7cc5597c6f95be7a46ff2819143c004ee54e04a23d796151596a"
+ },
+ {
+  "name": "taha1c",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5ce69d75142dfab068c01215425db625dd7a6f8db5fcf6add725759f38b22320"
+ },
+ {
+  "name": "theta102",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "90fff0e9a4c1bb195b2cbd57a207f5af4f06238363e7776f8fa3ec9fef337bb5"
+ },
+ {
+  "name": "H3O+_1-A1_STO-6GN10r16g1T2_5",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ac77d20a8f79fe0164f43d547aed32ac9f95bf99c589fa685e3c359665ed685f"
+ },
+ {
+  "name": "prob_2_4_1",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "6c5976da7967821f93ad8dabe77f594a022337558bc6889538066517656de7ff"
+ },
+ {
+  "name": "trto5",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2e9121db50d279bf047b15f022a2a412c7ea646e567ffc90eb32eac3f8cc9ae2"
+ },
+ {
+  "name": "NH2-.1A1.STO6G.r14",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "8f449d5299918ac3a7883078f8015dd7755b925e783ff8588983c7802d01e77c"
+ },
+ {
+  "name": "H3O+_1-A1_STO-6GN10r16g1T2_5",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-d9190128-9d60-82ab-8e94-636ceabf3a17",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ac77d20a8f79fe0164f43d547aed32ac9f95bf99c589fa685e3c359665ed685f"
+ },
+ {
+  "name": "buck5",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d83e38ce-6702-f927-073c-31e453b9f1b0",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2266d91b91aee16875b644277a746177a003191440a8d4effcf1c3245f892e54"
+ },
+ {
+  "name": "taha1c",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5ce69d75142dfab068c01215425db625dd7a6f8db5fcf6add725759f38b22320"
+ },
+ {
+  "name": "BH2_2A1_STO-6GN7r14g1T2",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b4e608144fcb85f63cf4a19490d55190ee575ea553c3b033ff12f4e935d71435"
+ },
+ {
+  "name": "broyden25",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e0a67797023fa5b9c524e5fd003ca4f3da1d9b370b8ba2fd8ba052ccc22c445f"
+ },
+ {
+  "name": "tiger_texture",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "627f45387cefc36ebc175efb0b1c6ff2bf26f735f4bc2450ab3f990828d06109"
+ },
+ {
+  "name": "NH3_1-A1_STO-6GN10r16g1T2_5",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ca2c4217d57e1f4cb89fbd61db18f15c8df6bef92d37866cd19d8914e22f8d0d"
+ },
+ {
+  "name": "sensor_1000",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-490cd131-8968-0918-51c6-f0939542d723",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "c4fc76c73eda4f8d5dc9658ce958f78b18f61b1ee2719aae803d9d32bb9d10d1"
+ },
+ {
+  "name": "broyden25",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-1ca94916-9250-f7ff-ad1f-f209282e4f25",
+  "cores": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e0a67797023fa5b9c524e5fd003ca4f3da1d9b370b8ba2fd8ba052ccc22c445f"
+ },
+ {
+  "name": "G48_mb",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "827c3bc55c7b8ed2592f85d8baaf125d780875258f288a27d73e3c3a98176808"
+ },
+ {
+  "name": "theta102",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-afbad8fe-f301-0e7f-1bac-c80b97bda4b1",
+  "cores": [
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "90fff0e9a4c1bb195b2cbd57a207f5af4f06238363e7776f8fa3ec9fef337bb5"
+ },
+ {
+  "name": "G48_mb",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "827c3bc55c7b8ed2592f85d8baaf125d780875258f288a27d73e3c3a98176808"
+ },
+ {
+  "name": "shmup4",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d650ab2e-719d-995b-ed12-6498cd19f27b",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b97dd573542952fc40080eec7150f8d54d2cc5066d729e71c9ad83d839bedcd4"
+ },
+ {
+  "name": "G48_mb",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ab4699c7-54c4-b24e-4dac-5bd17e26d244",
+  "cores": [
+   "32",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "827c3bc55c7b8ed2592f85d8baaf125d780875258f288a27d73e3c3a98176808"
+ },
+ {
+  "name": "G48mc",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-06b46e98-0625-60f7-48ca-fb8386792ec1",
+  "cores": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "133a2918c571661b546bed4c01a6bd7062ed6ecdd951601e8ad34677c309cdb9"
+ },
+ {
+  "name": "1tc.2048",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ec2cfac3-6968-910f-7ce4-2c5f4de73963",
+  "cores": [
+   "4",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b53e5e1627d124df4ef101505bbfc9afb38ae6069668d4dc60fcc6dce7defc03"
+ },
+ {
+  "name": "G48mc",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "133a2918c571661b546bed4c01a6bd7062ed6ecdd951601e8ad34677c309cdb9"
+ },
+ {
+  "name": "sensor_1000",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f0ee785a-349f-752a-a0e3-98551e0cd68a",
+  "cores": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "c4fc76c73eda4f8d5dc9658ce958f78b18f61b1ee2719aae803d9d32bb9d10d1"
+ },
+ {
+  "name": "1tc.2048",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-742402cb-b35e-37eb-a828-df4f8087c9b8",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b53e5e1627d124df4ef101505bbfc9afb38ae6069668d4dc60fcc6dce7defc03"
+ },
+ {
+  "name": "broyden25",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e0a67797023fa5b9c524e5fd003ca4f3da1d9b370b8ba2fd8ba052ccc22c445f"
+ },
+ {
+  "name": "taha1c",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5ce69d75142dfab068c01215425db625dd7a6f8db5fcf6add725759f38b22320"
+ },
+ {
+  "name": "1tc.2048",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b53e5e1627d124df4ef101505bbfc9afb38ae6069668d4dc60fcc6dce7defc03"
+ },
+ {
+  "name": "CH2_1A1_STO-6GN8r14g1T2",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-7259940e-ebbd-f877-6278-dbfc37aae133",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "41b0931272b4a69c52aaeab3900926b98380cbb33ea00d38539b8a53e48c4638"
+ },
+ {
+  "name": "sensor_1000",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-1e039201-74ef-3105-80a3-63dd17708ef4",
+  "cores": [
+   "0",
+   "1",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "c4fc76c73eda4f8d5dc9658ce958f78b18f61b1ee2719aae803d9d32bb9d10d1"
+ },
+ {
+  "name": "theta102",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "90fff0e9a4c1bb195b2cbd57a207f5af4f06238363e7776f8fa3ec9fef337bb5"
+ },
+ {
+  "name": "G59mc",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "42216981a63ebd85c9a74675890ea3ce4609973d26623fb33b700e7e8445da2a"
+ },
+ {
+  "name": "1et.2048",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e6a80757fe01db21044e91753832e873f33f10c27d95689c38077870703d381d"
+ },
+ {
+  "name": "1et.2048",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e6a80757fe01db21044e91753832e873f33f10c27d95689c38077870703d381d"
+ },
+ {
+  "name": "1et.2048",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e6a80757fe01db21044e91753832e873f33f10c27d95689c38077870703d381d"
+ },
+ {
+  "name": "BH2_2A1_STO-6GN7r14g1T2",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b4e608144fcb85f63cf4a19490d55190ee575ea553c3b033ff12f4e935d71435"
+ },
+ {
+  "name": "vibra5",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "9097be55292271510f0933e3abbae53c43563f2a04f21b0fa4962927715bb819"
+ },
+ {
+  "name": "tiger_texture",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "627f45387cefc36ebc175efb0b1c6ff2bf26f735f4bc2450ab3f990828d06109"
+ },
+ {
+  "name": "foot",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "248e96c7f1e21c4e9dcf390b1b4481918bd200f1996633ce8d0eb73cdc5d481e"
+ },
+ {
+  "name": "G59mc",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "42216981a63ebd85c9a74675890ea3ce4609973d26623fb33b700e7e8445da2a"
+ },
+ {
+  "name": "foot",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "248e96c7f1e21c4e9dcf390b1b4481918bd200f1996633ce8d0eb73cdc5d481e"
+ },
+ {
+  "name": "NH3_1-A1_STO-6GN10r16g1T2_5",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ca2c4217d57e1f4cb89fbd61db18f15c8df6bef92d37866cd19d8914e22f8d0d"
+ },
+ {
+  "name": "G59mc",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "42216981a63ebd85c9a74675890ea3ce4609973d26623fb33b700e7e8445da2a"
+ },
+ {
+  "name": "H3O+_1-A1_STO-6GN10r16g1T2_5",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ac77d20a8f79fe0164f43d547aed32ac9f95bf99c589fa685e3c359665ed685f"
+ },
+ {
+  "name": "swissroll",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "e6ff3bccd3f7ab5954d557f6cafb23f50cb4fa26c114be48ac2cc4a7edeb3e21"
+ },
+ {
+  "name": "G55mc",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "c3c8dc462fbf05f6a606f2d40bc3a56fef8d85e0f34809bc67629fc36df65ed0"
+ },
+ {
+  "name": "reimer5",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d9190128-9d60-82ab-8e94-636ceabf3a17",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "fe35d38c856354de6ea526829f9964d58a9a86997634f926bcdd3eaaf54f53b4"
+ },
+ {
+  "name": "trto5",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-d83e38ce-6702-f927-073c-31e453b9f1b0",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2e9121db50d279bf047b15f022a2a412c7ea646e567ffc90eb32eac3f8cc9ae2"
+ },
+ {
+  "name": "vibra4",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d67f32ab4d48c2c86a6e0174032c0249542127d77ea2229d33588f3133acd468"
+ },
+ {
+  "name": "CH2_1A1_STO-6GN8r14g1T2",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "41b0931272b4a69c52aaeab3900926b98380cbb33ea00d38539b8a53e48c4638"
+ },
+ {
+  "name": "NH2-.1A1.STO6G.r14",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "8f449d5299918ac3a7883078f8015dd7755b925e783ff8588983c7802d01e77c"
+ },
+ {
+  "name": "neosfbr25",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d7ecbc53deefc240d7417a225b47c20d9a5366447c812f45cbcfc0ffdc0ddd1e"
+ },
+ {
+  "name": "reimer5",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "fe35d38c856354de6ea526829f9964d58a9a86997634f926bcdd3eaaf54f53b4"
+ },
+ {
+  "name": "neosfbr25",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-490cd131-8968-0918-51c6-f0939542d723",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d7ecbc53deefc240d7417a225b47c20d9a5366447c812f45cbcfc0ffdc0ddd1e"
+ },
+ {
+  "name": "G55mc",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-1ca94916-9250-f7ff-ad1f-f209282e4f25",
+  "cores": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "c3c8dc462fbf05f6a606f2d40bc3a56fef8d85e0f34809bc67629fc36df65ed0"
+ },
+ {
+  "name": "reimer5",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "fe35d38c856354de6ea526829f9964d58a9a86997634f926bcdd3eaaf54f53b4"
+ },
+ {
+  "name": "G40_mb",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-afbad8fe-f301-0e7f-1bac-c80b97bda4b1",
+  "cores": [
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "51377cd22498a63de78192f5a3464a49b8686e3accb2970dff111034642aa63c"
+ },
+ {
+  "name": "checker_1.5",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7c684e87d0fe1a4b4b5aff4510d1890176da062c16e71e865d6fcec9a9326117"
+ },
+ {
+  "name": "G48mc",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d650ab2e-719d-995b-ed12-6498cd19f27b",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "133a2918c571661b546bed4c01a6bd7062ed6ecdd951601e8ad34677c309cdb9"
+ },
+ {
+  "name": "G40_mb",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ab4699c7-54c4-b24e-4dac-5bd17e26d244",
+  "cores": [
+   "32",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "51377cd22498a63de78192f5a3464a49b8686e3accb2970dff111034642aa63c"
+ },
+ {
+  "name": "shmup4",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-06b46e98-0625-60f7-48ca-fb8386792ec1",
+  "cores": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b97dd573542952fc40080eec7150f8d54d2cc5066d729e71c9ad83d839bedcd4"
+ },
+ {
+  "name": "tiger_texture",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ec2cfac3-6968-910f-7ce4-2c5f4de73963",
+  "cores": [
+   "4",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "627f45387cefc36ebc175efb0b1c6ff2bf26f735f4bc2450ab3f990828d06109"
+ },
+ {
+  "name": "rendl1_2000_1e-6",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2e5358d2060b59c83e86b3f7ae6b868866c9dc64f82fab8fa023b4255a77363e"
+ },
+ {
+  "name": "checker_1.5",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-f0ee785a-349f-752a-a0e3-98551e0cd68a",
+  "cores": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7c684e87d0fe1a4b4b5aff4510d1890176da062c16e71e865d6fcec9a9326117"
+ },
+ {
+  "name": "neosfbr25",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-742402cb-b35e-37eb-a828-df4f8087c9b8",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d7ecbc53deefc240d7417a225b47c20d9a5366447c812f45cbcfc0ffdc0ddd1e"
+ },
+ {
+  "name": "fap09",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ed5a9da3c6272b116685e4659608f570633ae7d6af8144cf8ed8fcf70f2785f3"
+ },
+ {
+  "name": "shmup4",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b97dd573542952fc40080eec7150f8d54d2cc5066d729e71c9ad83d839bedcd4"
+ },
+ {
+  "name": "G55mc",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "c3c8dc462fbf05f6a606f2d40bc3a56fef8d85e0f34809bc67629fc36df65ed0"
+ },
+ {
+  "name": "neu2c",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-7259940e-ebbd-f877-6278-dbfc37aae133",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "954e3851daf64ec6d82e548b35d5afb8a212191d497db31ac3d398bf3ae6f4af"
+ },
+ {
+  "name": "G40_mb",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-1e039201-74ef-3105-80a3-63dd17708ef4",
+  "cores": [
+   "0",
+   "1",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "51377cd22498a63de78192f5a3464a49b8686e3accb2970dff111034642aa63c"
+ },
+ {
+  "name": "theta12",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "0053f902173813d597e38e5f266fb66b1053a8a2debad19df8ff541ef3dc9394"
+ },
+ {
+  "name": "1zc.1024",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b8f1e9e9704b207fd06ee78fd083c62ab4a4e8bfadcfcf3c134982fd2719f7c4"
+ },
+ {
+  "name": "trto5",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2e9121db50d279bf047b15f022a2a412c7ea646e567ffc90eb32eac3f8cc9ae2"
+ },
+ {
+  "name": "1zc.1024",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b8f1e9e9704b207fd06ee78fd083c62ab4a4e8bfadcfcf3c134982fd2719f7c4"
+ },
+ {
+  "name": "rendl1_2000_1e-6",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2e5358d2060b59c83e86b3f7ae6b868866c9dc64f82fab8fa023b4255a77363e"
+ },
+ {
+  "name": "fap09",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ed5a9da3c6272b116685e4659608f570633ae7d6af8144cf8ed8fcf70f2785f3"
+ },
+ {
+  "name": "BH2_2A1_STO-6GN7r14g1T2",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b4e608144fcb85f63cf4a19490d55190ee575ea553c3b033ff12f4e935d71435"
+ },
+ {
+  "name": "rendl1_2000_1e-6",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2e5358d2060b59c83e86b3f7ae6b868866c9dc64f82fab8fa023b4255a77363e"
+ },
+ {
+  "name": "theta12",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "0053f902173813d597e38e5f266fb66b1053a8a2debad19df8ff541ef3dc9394"
+ },
+ {
+  "name": "CH2_1A1_STO-6GN8r14g1T2",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "41b0931272b4a69c52aaeab3900926b98380cbb33ea00d38539b8a53e48c4638"
+ },
+ {
+  "name": "1zc.1024",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "b8f1e9e9704b207fd06ee78fd083c62ab4a4e8bfadcfcf3c134982fd2719f7c4"
+ },
+ {
+  "name": "fap09",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ed5a9da3c6272b116685e4659608f570633ae7d6af8144cf8ed8fcf70f2785f3"
+ },
+ {
+  "name": "torusg3-15",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ffbfe5a1c770fc402970c046ef303d64304c732f345769f733d47c0557a54b81"
+ },
+ {
+  "name": "neu2c",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "954e3851daf64ec6d82e548b35d5afb8a212191d497db31ac3d398bf3ae6f4af"
+ },
+ {
+  "name": "1dc.1024",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7c20ea2b27200660aa6909cd05e9e9d5b35158e65cac83a823dfe4e581b32646"
+ },
+ {
+  "name": "torusg3-15",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ffbfe5a1c770fc402970c046ef303d64304c732f345769f733d47c0557a54b81"
+ },
+ {
+  "name": "theta12",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d9190128-9d60-82ab-8e94-636ceabf3a17",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "0053f902173813d597e38e5f266fb66b1053a8a2debad19df8ff541ef3dc9394"
+ },
+ {
+  "name": "NH2-.1A1.STO6G.r14",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d83e38ce-6702-f927-073c-31e453b9f1b0",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "8f449d5299918ac3a7883078f8015dd7755b925e783ff8588983c7802d01e77c"
+ },
+ {
+  "name": "1dc.1024",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7c20ea2b27200660aa6909cd05e9e9d5b35158e65cac83a823dfe4e581b32646"
+ },
+ {
+  "name": "1dc.1024",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7c20ea2b27200660aa6909cd05e9e9d5b35158e65cac83a823dfe4e581b32646"
+ },
+ {
+  "name": "cancer_100",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7f0827b2100694284fde92d74c34b8b1f1b0c0de42559c2dbe1f99ef18d55750"
+ },
+ {
+  "name": "taha1a",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "9643b03d17bea5236d0993b52ac444c383c44717c0c6273ac9cc378179ccc726"
+ },
+ {
+  "name": "cancer_100",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7f0827b2100694284fde92d74c34b8b1f1b0c0de42559c2dbe1f99ef18d55750"
+ },
+ {
+  "name": "torusg3-15",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-490cd131-8968-0918-51c6-f0939542d723",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ffbfe5a1c770fc402970c046ef303d64304c732f345769f733d47c0557a54b81"
+ },
+ {
+  "name": "cancer_100",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-1ca94916-9250-f7ff-ad1f-f209282e4f25",
+  "cores": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7f0827b2100694284fde92d74c34b8b1f1b0c0de42559c2dbe1f99ef18d55750"
+ },
+ {
+  "name": "mater-6",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4c8496bbaff42a602f2cdd17201731b1bfd38dd3ccb5796a45937d532c1c3886"
+ },
+ {
+  "name": "yalsdp",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-afbad8fe-f301-0e7f-1bac-c80b97bda4b1",
+  "cores": [
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "96cafc0599a1ecba35637d275113e79d951f4bca4e66d7be47fb50944d8573b1"
+ },
+ {
+  "name": "hand",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "20fc5f9c0469c5b6e0bbb2ce602e6ed6b506572079d152c9a47b874c75fea0ae"
+ },
+ {
+  "name": "neu2c",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d650ab2e-719d-995b-ed12-6498cd19f27b",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "954e3851daf64ec6d82e548b35d5afb8a212191d497db31ac3d398bf3ae6f4af"
+ },
+ {
+  "name": "yalsdp",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ab4699c7-54c4-b24e-4dac-5bd17e26d244",
+  "cores": [
+   "32",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "96cafc0599a1ecba35637d275113e79d951f4bca4e66d7be47fb50944d8573b1"
+ },
+ {
+  "name": "hand",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-06b46e98-0625-60f7-48ca-fb8386792ec1",
+  "cores": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "20fc5f9c0469c5b6e0bbb2ce602e6ed6b506572079d152c9a47b874c75fea0ae"
+ },
+ {
+  "name": "yalsdp",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ec2cfac3-6968-910f-7ce4-2c5f4de73963",
+  "cores": [
+   "4",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "96cafc0599a1ecba35637d275113e79d951f4bca4e66d7be47fb50944d8573b1"
+ },
+ {
+  "name": "mater-6",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4c8496bbaff42a602f2cdd17201731b1bfd38dd3ccb5796a45937d532c1c3886"
+ },
+ {
+  "name": "taha1a",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-f0ee785a-349f-752a-a0e3-98551e0cd68a",
+  "cores": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "9643b03d17bea5236d0993b52ac444c383c44717c0c6273ac9cc378179ccc726"
+ },
+ {
+  "name": "taha1a",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-742402cb-b35e-37eb-a828-df4f8087c9b8",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "9643b03d17bea5236d0993b52ac444c383c44717c0c6273ac9cc378179ccc726"
+ },
+ {
+  "name": "rabmo",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "594bdfb960f3b493161dfbeda63432259d541d19be9904e2a6577f2fb3e470db"
+ },
+ {
+  "name": "hand",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "20fc5f9c0469c5b6e0bbb2ce602e6ed6b506572079d152c9a47b874c75fea0ae"
+ },
+ {
+  "name": "Bst_jcbpaf2",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "479d7ba3a144c6f39371e20ec0d0b63c5578c902ff3f236ba998e136bc356e28"
+ },
+ {
+  "name": "mater-6",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-7259940e-ebbd-f877-6278-dbfc37aae133",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4c8496bbaff42a602f2cdd17201731b1bfd38dd3ccb5796a45937d532c1c3886"
+ },
+ {
+  "name": "rabmo",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-1e039201-74ef-3105-80a3-63dd17708ef4",
+  "cores": [
+   "0",
+   "1",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "594bdfb960f3b493161dfbeda63432259d541d19be9904e2a6577f2fb3e470db"
+ },
+ {
+  "name": "chs_5000",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7680d0950130c3f8d1de3155cbbaa2f9b539818bb3fa52c868a77c34e1c3543d"
+ },
+ {
+  "name": "Bex2_1_5",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a4b4c436a4e1f2a4680852b35c9cc757edf84136c54f277a56e9896bc66fae5b"
+ },
+ {
+  "name": "rabmo",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "594bdfb960f3b493161dfbeda63432259d541d19be9904e2a6577f2fb3e470db"
+ },
+ {
+  "name": "chs_5000",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7680d0950130c3f8d1de3155cbbaa2f9b539818bb3fa52c868a77c34e1c3543d"
+ },
+ {
+  "name": "Bex2_1_5",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a4b4c436a4e1f2a4680852b35c9cc757edf84136c54f277a56e9896bc66fae5b"
+ },
+ {
+  "name": "chs_5000",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7680d0950130c3f8d1de3155cbbaa2f9b539818bb3fa52c868a77c34e1c3543d"
+ },
+ {
+  "name": "Bst_jcbpaf2",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "479d7ba3a144c6f39371e20ec0d0b63c5578c902ff3f236ba998e136bc356e28"
+ },
+ {
+  "name": "Bst_jcbpaf2",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "479d7ba3a144c6f39371e20ec0d0b63c5578c902ff3f236ba998e136bc356e28"
+ },
+ {
+  "name": "Bex2_1_5",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a4b4c436a4e1f2a4680852b35c9cc757edf84136c54f277a56e9896bc66fae5b"
+ },
+ {
+  "name": "vibra4",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d67f32ab4d48c2c86a6e0174032c0249542127d77ea2229d33588f3133acd468"
+ },
+ {
+  "name": "trto4",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2d8090d765b4751b1117419b0b4af253ba0e05c3e1670bc8c97678cb0995ea36"
+ },
+ {
+  "name": "vibra4",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d67f32ab4d48c2c86a6e0174032c0249542127d77ea2229d33588f3133acd468"
+ },
+ {
+  "name": "rose15",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "125b4b1b79be081f4fc77f00ab9bd725221524bce34cdfe18fb51b737137392d"
+ },
+ {
+  "name": "hamming_9_5_6",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1bb3913d11035bec6340d8e5c26e7402727f2c3a6c049135217a7f036cc82b58"
+ },
+ {
+  "name": "hamming_9_5_6",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1bb3913d11035bec6340d8e5c26e7402727f2c3a6c049135217a7f036cc82b58"
+ },
+ {
+  "name": "hamming_9_5_6",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1bb3913d11035bec6340d8e5c26e7402727f2c3a6c049135217a7f036cc82b58"
+ },
+ {
+  "name": "e_moment_quadknap_17_100_0.5_2_2",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d9190128-9d60-82ab-8e94-636ceabf3a17",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7ca9e3dd2fadbb0bece43d6ec12118d4c1e718fb1b17265c8c9aeed88386bc89"
+ },
+ {
+  "name": "e_moment_quadknap_17_100_0.5_2_2",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-d83e38ce-6702-f927-073c-31e453b9f1b0",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7ca9e3dd2fadbb0bece43d6ec12118d4c1e718fb1b17265c8c9aeed88386bc89"
+ },
+ {
+  "name": "trto4",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2d8090d765b4751b1117419b0b4af253ba0e05c3e1670bc8c97678cb0995ea36"
+ },
+ {
+  "name": "rose15",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "125b4b1b79be081f4fc77f00ab9bd725221524bce34cdfe18fb51b737137392d"
+ },
+ {
+  "name": "e_moment_quadknap_17_100_0.5_2_2",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "7ca9e3dd2fadbb0bece43d6ec12118d4c1e718fb1b17265c8c9aeed88386bc89"
+ },
+ {
+  "name": "taha1b",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "671b3baa4bb8547036640ace9271a83aa15a1de39214a52160894cd8b517169d"
+ },
+ {
+  "name": "rose15",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "125b4b1b79be081f4fc77f00ab9bd725221524bce34cdfe18fb51b737137392d"
+ },
+ {
+  "name": "taha1b",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-490cd131-8968-0918-51c6-f0939542d723",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "671b3baa4bb8547036640ace9271a83aa15a1de39214a52160894cd8b517169d"
+ },
+ {
+  "name": "taha1b",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-1ca94916-9250-f7ff-ad1f-f209282e4f25",
+  "cores": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "671b3baa4bb8547036640ace9271a83aa15a1de39214a52160894cd8b517169d"
+ },
+ {
+  "name": "e_moment_stable_17_0.5_2_2",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4bb43ebbc7e684fb3d72e7a9cbcc06bcc70de8d22c0b1d5d6652e5a55925566c"
+ },
+ {
+  "name": "spar060-020-1_LS",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-afbad8fe-f301-0e7f-1bac-c80b97bda4b1",
+  "cores": [
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a3c34307f9c980e2decae1d670e7beff6c9b3fd87d3f54873666978cf4149963"
+ },
+ {
+  "name": "e_moment_stable_17_0.5_2_2",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4bb43ebbc7e684fb3d72e7a9cbcc06bcc70de8d22c0b1d5d6652e5a55925566c"
+ },
+ {
+  "name": "biggs",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d650ab2e-719d-995b-ed12-6498cd19f27b",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1260dec0f608a830db48a1ff55b01e6b9c8a093761ea03ab70f2edad61a4bfbf"
+ },
+ {
+  "name": "trto4",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ab4699c7-54c4-b24e-4dac-5bd17e26d244",
+  "cores": [
+   "32",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "2d8090d765b4751b1117419b0b4af253ba0e05c3e1670bc8c97678cb0995ea36"
+ },
+ {
+  "name": "biggs",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-06b46e98-0625-60f7-48ca-fb8386792ec1",
+  "cores": [
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1260dec0f608a830db48a1ff55b01e6b9c8a093761ea03ab70f2edad61a4bfbf"
+ },
+ {
+  "name": "hamming_8_3_4",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ec2cfac3-6968-910f-7ce4-2c5f4de73963",
+  "cores": [
+   "4",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ecf39b3df37fd0484202c1543a29e64ee8b81a11e4934d8be96cef96b3ea6816"
+ },
+ {
+  "name": "biggs",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1260dec0f608a830db48a1ff55b01e6b9c8a093761ea03ab70f2edad61a4bfbf"
+ },
+ {
+  "name": "e_moment_stable_17_0.5_2_2",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-f0ee785a-349f-752a-a0e3-98551e0cd68a",
+  "cores": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4bb43ebbc7e684fb3d72e7a9cbcc06bcc70de8d22c0b1d5d6652e5a55925566c"
+ },
+ {
+  "name": "hamming_8_3_4",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-742402cb-b35e-37eb-a828-df4f8087c9b8",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ecf39b3df37fd0484202c1543a29e64ee8b81a11e4934d8be96cef96b3ea6816"
+ },
+ {
+  "name": "hamming_8_3_4",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "ecf39b3df37fd0484202c1543a29e64ee8b81a11e4934d8be96cef96b3ea6816"
+ },
+ {
+  "name": "ros_2000",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5a9541c71e796435fa51e4e5cf72954718ca85eed78f0f2c7ea6ebb5457b6ac3"
+ },
+ {
+  "name": "spar060-020-1_LS",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a3c34307f9c980e2decae1d670e7beff6c9b3fd87d3f54873666978cf4149963"
+ },
+ {
+  "name": "ros_2000",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-7259940e-ebbd-f877-6278-dbfc37aae133",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5a9541c71e796435fa51e4e5cf72954718ca85eed78f0f2c7ea6ebb5457b6ac3"
+ },
+ {
+  "name": "spar060-020-1_LS",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-1e039201-74ef-3105-80a3-63dd17708ef4",
+  "cores": [
+   "0",
+   "1",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "a3c34307f9c980e2decae1d670e7beff6c9b3fd87d3f54873666978cf4149963"
+ },
+ {
+  "name": "ros_2000",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "5a9541c71e796435fa51e4e5cf72954718ca85eed78f0f2c7ea6ebb5457b6ac3"
+ },
+ {
+  "name": "neu2g",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4173057e8435e7a3dd2553b9b5db4ed16c398336b7f14f1149625275019af658"
+ },
+ {
+  "name": "neu1",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "eb13324223f196d9347d766bfc54ee97c15a8f814d52d4fee1ea3afe3e7458f4"
+ },
+ {
+  "name": "neu2",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "988017053668d1d411a1fcaeb06044774f69371f8cc479aaaf4d31e16beafff1"
+ },
+ {
+  "name": "neu1",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "eb13324223f196d9347d766bfc54ee97c15a8f814d52d4fee1ea3afe3e7458f4"
+ },
+ {
+  "name": "neu1g",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1e396df2751097ae58aa2b014a5ef2aecdcad7830c6789bb6be160753885a2bd"
+ },
+ {
+  "name": "neu1g",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1e396df2751097ae58aa2b014a5ef2aecdcad7830c6789bb6be160753885a2bd"
+ },
+ {
+  "name": "neu2g",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4173057e8435e7a3dd2553b9b5db4ed16c398336b7f14f1149625275019af658"
+ },
+ {
+  "name": "neu2",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "988017053668d1d411a1fcaeb06044774f69371f8cc479aaaf4d31e16beafff1"
+ },
+ {
+  "name": "neu3g",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-37fe1f95-b7f9-80e9-3f01-5ea239b76258",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d9d198f07c62143406593334fbaae0edf680da941e6fca25b59ea850dd2ec0cc"
+ },
+ {
+  "name": "neu2",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-63b282c4-b4b7-1ff5-f504-a5da433b963f",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "988017053668d1d411a1fcaeb06044774f69371f8cc479aaaf4d31e16beafff1"
+ },
+ {
+  "name": "neu1",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-ac51369d-4fab-badf-3683-2d4aa06138f7",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "eb13324223f196d9347d766bfc54ee97c15a8f814d52d4fee1ea3afe3e7458f4"
+ },
+ {
+  "name": "cphil12",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-c479d3c1-2979-a58b-5239-f01da4c5db43",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "aa2d3eed78dae46d9e22a77106848aee784887201ed35aa9423d2c4e72d02e6e"
+ },
+ {
+  "name": "neu2g",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-3415c9f1-378d-390e-6c82-1094f2867d83",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "4173057e8435e7a3dd2553b9b5db4ed16c398336b7f14f1149625275019af658"
+ },
+ {
+  "name": "neu1g",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-22dac87f-0aff-81e9-e953-af1faae7a5a7",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "1e396df2751097ae58aa2b014a5ef2aecdcad7830c6789bb6be160753885a2bd"
+ },
+ {
+  "name": "neu3g",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-91a70b2d-f456-98bf-cc24-e6344048e802",
+  "cores": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d9d198f07c62143406593334fbaae0edf680da941e6fca25b59ea850dd2ec0cc"
+ },
+ {
+  "name": "cnhil10",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-d9190128-9d60-82ab-8e94-636ceabf3a17",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "645e64f5536ba164b8dadc1a5f16bc474c2807cf5f59412c8b867ce371c0ce44"
+ },
+ {
+  "name": "neu3g",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d83e38ce-6702-f927-073c-31e453b9f1b0",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "d9d198f07c62143406593334fbaae0edf680da941e6fca25b59ea850dd2ec0cc"
+ },
+ {
+  "name": "cphil12",
+  "tolerance": "S6",
+  "order": [
+   "A_S6",
+   "B_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-ea71e8b0-d2c5-2fbd-7301-87c24a560e0a",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "aa2d3eed78dae46d9e22a77106848aee784887201ed35aa9423d2c4e72d02e6e"
+ },
+ {
+  "name": "neu3",
+  "tolerance": "S6",
+  "order": [
+   "B_S6",
+   "A_S6"
+  ],
+  "gpu": "NVIDIA H200, GPU-9ee33a6b-deea-e27d-c181-849e702e81d6",
+  "cores": [
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "755469f5cea135c5e27e3a199cc04599e40594c6a9cd7fb8419bb95c2a61e325"
+ },
+ {
+  "name": "neu3",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-d33acb80-2926-82c0-90a8-4753574cb9a1",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "755469f5cea135c5e27e3a199cc04599e40594c6a9cd7fb8419bb95c2a61e325"
+ },
+ {
+  "name": "neu3",
+  "tolerance": "S8",
+  "order": [
+   "B_S8",
+   "A_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-f3438c3d-3ee5-6871-1842-9b0e6441068e",
+  "cores": [
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "755469f5cea135c5e27e3a199cc04599e40594c6a9cd7fb8419bb95c2a61e325"
+ },
+ {
+  "name": "cnhil10",
+  "tolerance": "S8",
+  "order": [
+   "A_S8",
+   "B_S8"
+  ],
+  "gpu": "NVIDIA H200, GPU-4dfb1729-581d-855d-530d-6a8d4defca10",
+  "cores": [
+   "48",
+   "49",
+   "50",
+   "51",
+   "52",
+   "53",
+   "54",
+   "55",
+   "56",
+   "57",
+   "58",
+   "59"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "645e64f5536ba164b8dadc1a5f16bc474c2807cf5f59412c8b867ce371c0ce44"
+ },
+ {
+  "name": "cphil12",
+  "tolerance": "S4",
+  "order": [
+   "B_S4",
+   "A_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-490cd131-8968-0918-51c6-f0939542d723",
+  "cores": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "aa2d3eed78dae46d9e22a77106848aee784887201ed35aa9423d2c4e72d02e6e"
+ },
+ {
+  "name": "cnhil10",
+  "tolerance": "S4",
+  "order": [
+   "A_S4",
+   "B_S4"
+  ],
+  "gpu": "NVIDIA H200, GPU-1ca94916-9250-f7ff-ad1f-f209282e4f25",
+  "cores": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51"
+  ],
+  "binary": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952",
+  "input": "645e64f5536ba164b8dadc1a5f16bc474c2807cf5f59412c8b867ce371c0ce44"
+ }
+]

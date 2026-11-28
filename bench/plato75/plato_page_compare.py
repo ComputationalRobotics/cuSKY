@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Are our cuLoRADS runs representative of PLATO's? Per instance, our L5 runs' (cuLoRADS defaults, H200) solver-reported
 time and flag against the cuLoRADS column of PLATO's page (cuLoRADS 1.1.0 defaults on a B200; the same "Problem
-Solved (t s)" time). Also BRISK's column against our cuSKY S8 reported time, for context only (CPU vs GPU).
+Solved (t s)" time). Also BRISK's column against our cuSKY default reported time, for context only (CPU vs GPU).
 Inputs: the archived page text (results/plato75/source/sparse_sdp_<date>.txt), the manifest (page names),
 <dir>/analysis/plato75_per_instance.csv. Writes <dir>/analysis/plato_page_compare.{md,csv}.
 usage: plato_page_compare.py"""
@@ -43,7 +43,7 @@ for m in man:
     rows.append(dict(instance=n, page_name=pn, plato_culorads=page[pn]["cuLoRADS"], plato_culorads_time=pt, plato_culorads_flag=pf,
                      our_L5_reported=ours, our_L5_flag_official=r.get("A_culorads_flag"), our_L5_flag_sum=r.get("A_sum_culorads_flag"),
                      ratio_ours_over_plato=(ours / pt) if ours and pt else None,
-                     plato_brisk=page[pn]["BRISK"], our_S8_reported=float(r["A_cusky_reported_time"]) if r.get("A_cusky_reported_time") else None))
+                     plato_brisk=page[pn]["BRISK"], our_cusky_default_reported=float(r["A_cusky_reported_time"]) if r.get("A_cusky_reported_time") else None))
 with open(os.path.join(R, "analysis", "plato_page_compare.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) + ["note"]); w.writeheader(); w.writerows(rows)
 both = [x for x in rows if x.get("ratio_ours_over_plato") and x["plato_culorads_time"] >= 1]

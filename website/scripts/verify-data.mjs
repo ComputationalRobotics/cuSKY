@@ -4,13 +4,14 @@
 // data/*.json, and it recomputes the dashboard's summary for every selection with the same rules.
 // Run from website/: `npm run verify:data`. Exit 1 on any mismatch.
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(WEB, "..");
-// (the analysis of results/plato75_paired: the fixed cuSKY build's runs and cuLoRADS 1.1.0's, checked with the exact-sum checker; see export-data.mjs)
-const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_paired/analysis/plato75_analysis.json"), "utf8"));
+// (the analysis of results/plato75_refresh: the fixed cuSKY build's runs and cuLoRADS 1.1.0's, checked with the exact-sum checker; see export-data.mjs)
+const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_refresh/analysis/plato75_analysis.json"), "utf8"));
 const W = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const H = JSON.parse(fs.readFileSync(path.join(WEB, "data/brisk75.json"), "utf8"));
 let n = 0, bad = 0;
@@ -49,6 +50,11 @@ for (const v of Object.keys(W.views)) for (const k of ["cusky", "culorads"]) {
   const okFlag = v === "A" ? (c) => c.flag === "" : (c) => c.flag === "ok";
   if (v !== "A") eq(`dashboard ${v} ${k} solved from cells`, cells.filter(okFlag).length, W.views[v].solved[k]);
 }
+eq("primary cuSKY configuration uses the default tolerance", W.views.A.configs.cusky, "S4");
+for (const i of W.instances) {
+  for (const key of ["raw", "reportedRaw", "err", "runs", "mem"])
+    eq(i.instance + " default = explicit 1e-4 " + key, i.cells.A.cusky[key], i.cells.B.cusky[key]);
+}
 // 3. head-to-head counts in view A (both measures)
 const both = W.instances.filter((i) => ["", "a"].includes(i.cells.A.cusky.flag) && ["", "a"].includes(i.cells.A.culorads.flag));
 eq("view A both solved", both.length, A.views.A_sum.speedup_instances);
@@ -63,8 +69,8 @@ for (const [f, st] of Object.entries(A.views.A_sum.families)) {
 }
 // 5. Select the middle measured run independently, then check the paired BRISK tables.
 const pairs = JSON.parse(fs.readFileSync(path.join(ROOT, H.source.runs.file), "utf8"));
-eq("BRISK pair count", pairs.length, 150);
-for (const tol of ["1e-8", "1e-6"]) {
+eq("BRISK pair count", pairs.length, 225);
+for (const tol of ["1e-4", "1e-6", "1e-8"]) {
   const { rows, summary } = H.settings[tol];
   const sourceRows = pairs.filter((p) => p.tolerance === tol);
   eq(`BRISK ${tol} coverage`, [...new Set(sourceRows.map((p) => p.instance))].sort().join(), W.instances.map((i) => i.instance).sort().join());
@@ -105,5 +111,21 @@ for (const [tol, st] of Object.entries(H.settings)) {
 // 6. the downloads are the exported data
 const pubJson = JSON.parse(fs.readFileSync(path.join(WEB, "public/data/plato75.json"), "utf8"));
 eq("download plato75.json = site data", JSON.stringify(pubJson), JSON.stringify(W));
+const structured = JSON.parse(fs.readFileSync(path.join(WEB, "data/structured75.json"), "utf8"));
+const protocol = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_refresh/protocol.json"), "utf8"));
+eq("Structured A/B uses current benchmark binary", structured.build.sha256, protocol.binary_sha256);
+eq("BRISK pairing uses current benchmark binary", H.audit.binarySha256.cusky, protocol.binary_sha256);
+eq("Structured inputs", structured.instances.length, 75);
+for (const tol of ["S4", "S6", "S8"]) for (const arm of ["A", "B"]) {
+  const cells = structured.instances.map(i => i.cells[tol][arm]);
+  const row = structured.summary.find(r => r.arm === arm && r.tol === tol);
+  eq(tol + arm + " completed", cells.filter(c => c.attempted).length, 75);
+  eq(tol + arm + " qualified", cells.filter(c => c.qualified).length, row.qualified);
+}
+for (const line of fs.readFileSync(path.join(WEB, "public/data/SHA256SUMS"), "utf8").trim().split("\n")) {
+  const [checksum, name] = line.split("  ");
+  eq(name + " SHA-256", crypto.createHash("sha256").update(fs.readFileSync(path.join(WEB, "public/data", name))).digest("hex"), checksum);
+}
+eq("ordinary default time on GitHub", readme.includes("**" + W.ordinary["1e-4"].fixed.raw_sgm.toFixed(2) + " s**"), true);
 console.log(`verify-data: ${n} checks, ${bad} mismatches`);
 process.exit(bad ? 1 : 0);

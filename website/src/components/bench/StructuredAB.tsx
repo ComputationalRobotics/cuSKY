@@ -12,7 +12,7 @@ import { ratio, secs } from "@/lib/format";
 const tick = { fill: C.ink3, fontSize: 11.5, fontFamily: "var(--font-mono, ui-monospace)" };
 
 export default function StructuredAB() {
-  const [tol, setTol] = useState<Tol>("S8");
+  const [tol, setTol] = useState<Tol>("S4");
   const pts = useMemo(() => ST75.instances.flatMap((i) => {
     const a = i.cells[tol]?.A, b = i.cells[tol]?.B;
     if (!a || !b || !a.qualified || !b.qualified || a.time == null || b.time == null) return [];

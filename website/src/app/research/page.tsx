@@ -54,12 +54,12 @@ export default function Research() {
           <SectionTitle id="results" eyebrow="Results" title="Numerical performance" />
           <div className="doc max-w-none">
             <p>
-              On all {P75.instances.length} instances of PLATO&apos;s sparse-SDP benchmark, on one H200 each, cuSKY&apos;s shifted geometric mean at the default tolerances was {secs(A.sgm.cusky)} end to end,
+              On all {P75.instances.length} instances of PLATO&apos;s sparse-SDP benchmark, on one H200 per run, the cuSKY benchmark preset&apos;s shifted geometric mean at its default tolerance was {secs(A.sgm.cusky)} end to end,
               against {secs(A.sgm.culorads)} for cuLoRADS 1.1.0 ({ratio(A.sgmRatio)}). Solved to a DIMACS error of 1e-8:
               {" "}{P75.views.D.solved.cusky} instances against {P75.views.D.solved.culorads}. Against BRISK 1.6.5 on the CPU, in the paired 75-instance comparison, cuSKY cut the total time
-              {" "}{ratio(HEAD.h8.sum.brisk / HEAD.h8.sum.cusky)} and the SGM₁₀ {ratio(HEAD.h8.sgm.brisk / HEAD.h8.sgm.cusky)} at 1e-8.
+              {" "}{ratio(HEAD.h4.sum.brisk / HEAD.h4.sum.cusky)} and the SGM₁₀ {ratio(HEAD.h4.sgm.brisk / HEAD.h4.sgm.cusky)} at the cuSKY default of 1e-4.
             </p>
-            <p>The methodology, every view and the per-instance data are on the <Link href="/benchmarks/">benchmark page</Link>; the results and their sources are in <a href={blob("results/plato75_paired/README.md")}>results/plato75_paired</a>.</p>
+            <p>The methodology, every view and the per-instance data are on the <Link href="/benchmarks/">benchmark page</Link>; the results and their sources are in <a href={blob("results/plato75_refresh/README.md")}>results/plato75_refresh</a>.</p>
           </div>
         </section>
 

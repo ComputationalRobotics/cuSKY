@@ -28,14 +28,14 @@ export default function Reproducibility() {
         <tbody>
           <tr><td>Inputs</td><td><code>bench/plato75/make_manifest.py</code>: download, verify and describe the instances</td></tr>
           <tr><td>cuLoRADS</td><td><code>bench/plato75/culorads/*.sbatch</code>: the release, its container (pulled by digest) and smoke tests</td></tr>
-          <tr><td>The runs</td><td><code>bench/plato75_current/paired.sbatch</code> runs one instance and tolerance pair per H200 allocation, pinning both solvers to the same CPU cores</td></tr>
+          <tr><td>The runs</td><td><code>bench/plato75_current/paired.sbatch</code> recorded the cuLoRADS reference. The current cuSKY measurements use the same hardware models and are imported by <code>import_refresh.py</code></td></tr>
           <tr><td>Checks</td><td><code>bench/plato75_current/check_pair.sbatch</code>: <code>tools/dimacs_check.py</code> on every saved solution</td></tr>
           <tr><td>Analysis</td><td><code>bench/plato75_current/analyze_pairs.sh</code>: both solvers&apos; runs and checks, then <code>bench/plato75/analyze.py</code> and <code>plato_page_compare.py</code>; the scoring rules are in <code>scoring.py</code>, tested by <code>test_scoring.py</code></td></tr>
-          <tr><td>CPU BRISK comparison</td><td><code>bench/plato75_current/brisk_pair.sbatch</code> times and checks each pair. <code>collect_brisk.py</code> verifies all 150 pairs and writes the summary.</td></tr>
+          <tr><td>CPU BRISK comparison</td><td><code>bench/plato75_current/brisk_pair.sbatch</code> times and checks each pair. <code>collect_brisk.py</code> verifies all 225 pairs and writes the summary.</td></tr>
           <tr><td>This website&apos;s data</td><td><code>website/scripts/export-data.mjs</code> (<code>npm run data</code>), checked against the analysis</td></tr>
         </tbody>
       </table>
-      <CodeBlock caption="recompute the analysis from the runs and checks" code={`bash bench/plato75_current/analyze_pairs.sh     # results/plato75_paired/{analysis,err6_in_cone}
+      <CodeBlock caption="recompute the analysis from the runs and checks" code={`bash bench/plato75_current/analyze_pairs.sh     # results/plato75_refresh/{analysis,err6_in_cone}
 cd website && npm run data && npm run verify:data`} />
       <p>The step-by-step procedure, with the cluster paths to change, is in <a href={blob("bench/README.md")}>bench/README.md</a> and <a href={blob("results/plato75/README.md")}>results/plato75/README.md</a>.</p>
 
@@ -69,13 +69,13 @@ cd website && npm run data && npm run verify:data`} />
       <p>
         The structured Direct-IPM comparison (A: the path off; B: <code>CUSKY_STRUCT=1</code>; the same build, GPU and settings otherwise) is reproduced by
         {" "}<code>bench/structured_direct_ipm</code>: the queues, the runner that runs both arms of a cell back to back on one GPU, the checks and the analysis;
-        see <a href={tree("results/structured_direct_ipm")}>results/structured_direct_ipm</a> (its README gives every step and the build&apos;s checksum).
+        see <a href={tree("results/plato75_refresh/structured")}>results/plato75_refresh/structured</a> (measured pairs, checker outputs and binary checksum).
       </p>
 
       <H2 slug={S} id="limitations" />
       <Callout kind="warn" title="Known limitations">
         <ul className="mt-1 list-disc space-y-1 pl-5">
-          <li>One GPU model and host CPU model in the paired campaign; PLATO ran cuLoRADS on a B200.</li>
+          <li>One GPU model and host CPU model in the GPU comparison; PLATO ran cuLoRADS on a B200.</li>
           <li>cuLoRADS is a binary-only release and ran in a container; the container&apos;s start is excluded from its times.</li>
           <li>Runs of 60 s or more ran once; cuLoRADS is not deterministic.</li>
           <li>The 10,800 s penalty dominates the SGMs of the accuracy-qualified views; their solved counts are more informative.</li>
@@ -83,7 +83,7 @@ cd website && npm run data && npm run verify:data`} />
           <li>The comparison solvers were cuLoRADS 1.1.0 and CPU BRISK 1.6.5.</li>
         </ul>
       </Callout>
-      <p>Run records and solution checks are available for the <a href={tree("results/plato75_paired")}>cuLoRADS comparison</a> and the <a href={tree("results/brisk75_paired")}>BRISK comparison</a>.</p>
+      <p>Run records and solution checks are available for the <a href={tree("results/plato75_refresh")}>cuLoRADS comparison</a> and the <a href={tree("results/brisk75_paired")}>BRISK comparison</a>.</p>
     </>
   );
 }

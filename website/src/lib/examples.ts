@@ -1,4 +1,4 @@
-// Real logs of cuSKY runs (website/content/examples/, job 61194008 on an H200 node, bin/cusky-b33), read when the
+// Real logs of cuSKY runs (website/content/examples/, H200, benchmark build), read when the
 // site is built.
 import fs from "node:fs";
 import path from "node:path";
@@ -14,4 +14,4 @@ export function excerpt(log: string, from: RegExp, to: RegExp): string {
   const b = L.findIndex((l, i) => i >= a && to.test(l));
   return L.slice(Math.max(a, 0), b >= 0 ? b + 1 : undefined).join("\n");
 }
-export const EXAMPLE_JOB = { job: "61194008", node: "an NVIDIA H200 node", binary: "bin/cusky-b33 (the campaigns' build)", date: "2026-11-16" };
+export const EXAMPLE_JOB = { job: "64497424", node: "an NVIDIA H200 node with an AMD EPYC 9374F CPU", binary: "cuSKY 4dbce0a1", date: "2026-11-28" };

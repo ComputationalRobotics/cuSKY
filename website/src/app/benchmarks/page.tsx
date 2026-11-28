@@ -17,9 +17,19 @@ const DOWNLOADS = [
   { file: "structured75.json", what: "the same with the summaries and source checksums" },
   { file: "plato75_instances.csv", what: "75 instances × 4 views, both solvers: counted and raw times, flags, DIMACS errors, GPU memory, statuses" },
   { file: "plato75.json", what: "the same with the view summaries, configurations, the oracle table, audits and source checksums" },
-  { file: "brisk75_instances.csv", what: "75 instances × 2 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
+  { file: "brisk75_instances.csv", what: "75 instances × 3 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
   { file: "brisk75.json", what: "the same with the campaign's summaries" },
-  { file: "SHA256SUMS", what: "checksums of the six files" },
+  { file: "PLATO-H200-default-runs.csv", what: "900 ordinary-settings runs, including all six checked residuals, elapsed time and input hashes" },
+  { file: "PLATO-H200-by-instance.csv", what: "225 instance/tolerance comparisons across builds and presets" },
+  { file: "plato75_runs.csv", what: "Every timed cuSKY and cuLoRADS run used in the GPU comparison" },
+  { file: "brisk75_runs.json", what: "All matched BRISK and cuSKY measurements, hardware records and checked residuals" },
+  { file: "structured75_runs.csv", what: "Individual runs with the structured path off and on" },
+  { file: "structured75_checks.csv", what: "Independent verification outputs for the 450 structured experiment cells" },
+  { file: "structured75_pairs.json", what: "Input and build hashes, physical allocation and order for each structured pair" },
+  { file: "audit_summary.json", what: "Ordinary settings, compiler controls, deadline checks and timing variability" },
+  { file: "audit-measurements.zip", what: "Raw numerical measurements and checker outputs for the H200 tolerance audit" },
+  { file: "cuSKY-H200-comparison.pdf", what: "Chinese report on the solver fixes and H200 measurements" },
+  { file: "SHA256SUMS", what: "SHA-256 checksums of the downloads" },
 ];
 
 export default function Benchmarks() {
@@ -34,23 +44,31 @@ export default function Benchmarks() {
     <>
       <PageHeader eyebrow="Benchmarks" title="Interactive benchmark dashboard"
         lead={<>cuSKY was compared with {CULORADS.name} {CULORADS.version} and with BRISK 1.6.5 on all 75 instances of{" "}
-          <a className="link" href={PLATO.url}>PLATO&apos;s sparse-SDP benchmark</a>. Each pair used the same 12 AMD EPYC 9374F CPU cores.
-          cuSKY and cuLoRADS used an NVIDIA H200 GPU. BRISK ran on the CPU.</>} />
+          <a className="link" href={PLATO.url}>PLATO&apos;s sparse-SDP benchmark</a>. Each run used 12 pinned AMD EPYC 9374F CPU cores.
+          cuSKY and cuLoRADS used an NVIDIA H200 GPU. BRISK ran on the same cores as its paired cuSKY run. The cuLoRADS reference came from an earlier campaign on the same hardware models.</>} />
 
       <div className="container-page py-12">
         <Dashboard />
       </div>
 
       <div className="container-page space-y-8 py-12">
+        <section aria-labelledby="ordinary" className="space-y-6">
+          <SectionTitle id="ordinary" eyebrow="Default solver settings" title="Time to solve at the default tolerance"
+            lead="End-to-end wall time on all 75 inputs with 12 threads and solution output. Each cell uses the mean of two repetitions (the two-sample median). SGM₁₀ includes all measured times. The performance dashboard above uses the direct-IPM GPU preset." />
+          <div className="card overflow-x-auto p-6"><table className="w-full text-left text-sm">
+            <thead><tr><th>Tolerance</th><th>Before fixes · SGM₁₀</th><th>Current · SGM₁₀</th><th>Current total</th><th>At target · before / current</th></tr></thead>
+            <tbody>{Object.entries(P75.ordinary).map(([tol, row]) => <tr key={tol} className="border-t border-line"><td className="py-2">{tol}{tol === "1e-4" ? " (default)" : ""}</td><td>{secs(row.baseline.raw_sgm)}</td><td>{secs(row.fixed.raw_sgm)}</td><td>{secs(row.fixed.total)}</td><td>{row.baseline.ok} / {row.fixed.ok}</td></tr>)}</tbody>
+          </table></div>
+        </section>
         <section aria-labelledby="structured" className="space-y-8">
           <SectionTitle id="structured" eyebrow="Structured Direct IPM" title="The structured Newton path on the 75 instances"
-            lead={<>Every instance was solved at 1e-4, 1e-6 and 1e-8 twice on the same H200: with the structured path off (A, the general Direct IPM)
+            lead={<>On the current build, every instance was run at 1e-4, 1e-6 and 1e-8 twice on the same H200: with the structured path off (A, the general Direct IPM)
               and on (B, <code className="font-mono text-[0.9em]">CUSKY_STRUCT=1</code>){ST75.build ? <>, cuSKY build {ST75.build.tag}</> : null}. Both arms ran in direct-only mode, and
               everything else was identical. Accuracy is judged as on the dashboard: by the DIMACS error, recomputed independently with Z = C − A*(y).</>} />
           <StructuredAB />
           <Callout title="What the structured path does on these instances">
             The path changes a run only where BRISK factors a sparse Schur complement and the detector finds a chain whose order costs fewer flops, or the
-            factor is large enough for the GPU. Elsewhere B runs the general Direct IPM, and differences are timing noise.
+            factor is large enough for the GPU. Elsewhere both arms use the general Direct IPM, so the reported differences include run-to-run variation.
             How the path works: <Link className="link" href="/features/#structured">features</Link>; the data:
             {" "}<a className="link" href="/data/structured75_instances.csv">structured75_instances.csv</a>.
           </Callout>
@@ -60,7 +78,7 @@ export default function Benchmarks() {
       <div className="container-page space-y-20 py-12">
         <section aria-labelledby="methodology" className="space-y-10">
           <SectionTitle id="methodology" eyebrow="Methodology" title="How the numbers are made"
-            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the results with their sources are in <a className="link" href={blob("results/plato75_paired/README.md")}>results/plato75_paired</a>.</>} />
+            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the results with their sources are in <a className="link" href={blob("results/plato75_refresh/README.md")}>results/plato75_refresh</a>.</>} />
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Shifted geometric mean</h3>
@@ -71,8 +89,8 @@ export default function Benchmarks() {
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Failures, flags and time-outs</h3>
               <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-2 marker:text-ink-3">
-                <li><strong className="text-ink">PLATO-style view.</strong> cuSKY at 1e-8 and cuLoRADS at 1e-5. A result is flagged <em>a</em> when its DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
-                <li><strong className="text-ink">Accuracy-qualified views.</strong> Each solver set to 1e-4, 1e-6 or 1e-8. A result counts as solved only if the run ended within the limit and its independently recomputed DIMACS error is at most the threshold; otherwise it counts {int(P75.rules.penalty)} s. Solver status messages are not used.</li>
+                <li><strong className="text-ink">PLATO-style view.</strong> cuSKY at 1e-4 and cuLoRADS at 1e-5. A result is flagged <em>a</em> when its DIMACS error exceeds 1e-4 (its time counts) and <em>f</em> when it exceeds 1e-2 or the run failed ({int(P75.rules.penalty)} s, PLATO&apos;s penalty).</li>
+                <li><strong className="text-ink">Accuracy-qualified views.</strong> Each solver set to 1e-4, 1e-6 or 1e-8. A result counts as solved only if the run ended within the limit and its independently recomputed DIMACS error is at most the threshold; otherwise it counts {int(P75.rules.penalty)} s. A successful termination still requires an independent accuracy check.</li>
                 <li><strong className="text-ink">Time-outs.</strong> Each solver&apos;s own limit was {int(P75.rules.solverTimeLimit)} s, PLATO&apos;s GPU limit; a time-out counts {int(P75.rules.penalty)} s. Counted at 3,600 s instead, cuLoRADS&apos;s view-A SGM₁₀ is {secs(A.sgmTimeout3600?.culorads)} instead of {secs(A.sgm.culorads)}.</li>
                 <li><strong className="text-ink">Repeats.</strong> {P75.rules.cell}.</li>
               </ul>
@@ -137,7 +155,7 @@ export default function Benchmarks() {
             </div>
           </div>
           <div className="space-y-5">
-            <SectionTitle eyebrow="More results" title="Where cuSKY's time goes" lead={`cuSKY's own timers on its default runs (${P75.breakdown.note.split(";")[0]}).`} />
+            <SectionTitle eyebrow="More results" title="Where cuSKY's time goes" lead={`Direct-IPM benchmark timers at the default tolerance (${P75.breakdown.note.split(";")[0]}).`} />
             <div className="card p-5">
               <ul className="space-y-2.5">
                 {comps.map(([k, c]) => (
@@ -166,7 +184,7 @@ export default function Benchmarks() {
           </ul>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <MoreLink href={tree("bench/plato75")}>The benchmark scripts (GitHub)</MoreLink>
-            <MoreLink href={tree("results/plato75_paired")}>The raw results (GitHub)</MoreLink>
+            <MoreLink href={tree("results/plato75_refresh")}>The raw results (GitHub)</MoreLink>
             <MoreLink href="/docs/reproducibility/">How to reproduce</MoreLink>
           </div>
           <p className="text-xs text-ink-3">GitHub links need access to the private repository.</p>

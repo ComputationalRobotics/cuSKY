@@ -1,5 +1,8 @@
 # cuSKY vs cuLoRADS on the 75 PLATO sparse-SDP instances: protocol
 
+The current H200 measurements for the SDP default of `1e-4` and the two stricter tolerances are in the [current results](../results/plato75_refresh/README.md) and [paired BRISK comparison](../results/brisk75_paired/README.md). The experiments documented below give the historical measurements for their respective builds.
+
+
 This is the protocol of the 75-instance comparison. The campaign ran on 2026-11-15/16, and its results are in [RESULTS_PLATO75.md](RESULTS_PLATO75.md).
 
 It is separate from the historical 73-instance BRISK vs cuSKY campaign (2026-11-13/14) in [RESULTS.md](RESULTS.md), which keeps its numbers. Where this work found a problem in that campaign's inputs, it is recorded under [Corrections to the historical campaign](#corrections-to-the-historical-campaign).

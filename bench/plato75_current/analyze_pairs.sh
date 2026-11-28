@@ -1,7 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-export PLATO75_DIR=results/plato75_paired
+export PLATO75_DIR=${PLATO75_DIR:-results/plato75_refresh}
+if [[ $PLATO75_DIR == results/plato75_refresh ]]; then
+    export PLATO75_REF_DIR=results/plato75_paired PLATO75_CUSKY_DEFAULT=S4
+fi
 export PLATO75_CHECKS=$PLATO75_DIR/checks PLATO75_CUSKY_D=S8D
 for report in analysis err6_in_cone; do
     mkdir -p "$PLATO75_DIR/$report"
