@@ -3,7 +3,7 @@ import CodeBlock from "@/components/CodeBlock";
 import { H2 } from "@/components/DocsShell";
 import { Callout } from "@/components/ui";
 import { BRISK75, P75 } from "@/lib/data";
-import { PLATO, blob, tree } from "@/lib/site";
+import { PLATO, assetPath, blob, tree } from "@/lib/site";
 
 const S = "reproducibility";
 
@@ -83,7 +83,7 @@ cd website && npm run data && npm run verify:data`} />
           <li>The comparison solvers were cuLoRADS 1.1.0 and CPU BRISK 1.6.5.</li>
         </ul>
       </Callout>
-      <p>The <a href={tree("results/plato75_release")}>cuSKY measurements</a> and <a href={blob("results/brisk75_paired/runs.json")}>CPU BRISK runs</a> supply the <a href="/data/brisk75_runs.json" download>per-instance comparison download</a>.</p>
+      <p>The <a href={tree("results/plato75_release")}>cuSKY measurements</a> and <a href={blob("results/brisk75_paired/runs.json")}>CPU BRISK runs</a> supply the <a href={assetPath("/data/brisk75_runs.json")} download>per-instance comparison download</a>.</p>
     </>
   );
 }

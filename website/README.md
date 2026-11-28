@@ -1,12 +1,12 @@
-# The cuSKY website (local preview)
+# The cuSKY website
 
 The research website of cuSKY. It is a static Next.js site, built from the repository's validated benchmark results.
 
-The static export is written to `out/`. The local preview server binds to 127.0.0.1.
+[Visit the cuSKY website](https://computationalrobotics.seas.harvard.edu/cuSKY/).
 
 ## Opening the preview from your computer
 
-Run these commands in Terminal on your Mac. They copy the review branch’s built site from the cluster and serve that copy on port 3018.
+Run these commands in Terminal on your Mac. They copy the built site from the cluster and serve that copy on port 3018.
 
 ```sh
 site="$HOME/cusky-site-91a617ea"
@@ -104,6 +104,10 @@ npm run dev             # or the development server, also on 127.0.0.1:3000
 ```
 
 Run builds on a compute node, not on a login node, for example `srun -p test -c 8 --mem=16G -t 00:30:00 npm run build`.
+
+## GitHub Pages
+
+Run `npm run build:pages` in `website/` for the production export. Publish the contents of `out/`, including `.nojekyll`, from the root of the `gh-pages` branch. The project inherits the lab’s custom domain. For a root-level local preview, use `npm run build`.
 
 ## Tests
 

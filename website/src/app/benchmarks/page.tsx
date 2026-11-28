@@ -8,7 +8,7 @@ import { Callout, MoreLink, PageHeader, SectionTitle } from "@/components/ui";
 import { DownloadIcon } from "@/components/Icons";
 import { BREAKDOWN_LABEL, BRISK75, P75 } from "@/lib/data";
 import { hours, int, ratio, secs } from "@/lib/format";
-import { CULORADS, PLATO, blob, tree } from "@/lib/site";
+import { CULORADS, PLATO, assetPath, blob, tree } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Benchmarks" };
 
@@ -66,7 +66,7 @@ export default function Benchmarks() {
             The path changes a run only where BRISK factors a sparse Schur complement and the detector finds a chain whose order costs fewer flops, or the
             factor is large enough for the GPU. Elsewhere both arms use the general Direct IPM, so the reported differences include run-to-run variation.
             How the path works: <Link className="link" href="/features/#structured">features</Link>; the data:
-            {" "}<a className="link" href="/data/structured75_instances.csv">structured75_instances.csv</a>.
+            {" "}<a className="link" href={assetPath("/data/structured75_instances.csv")}>structured75_instances.csv</a>.
           </Callout>
         </section>
       </div>
@@ -174,7 +174,7 @@ export default function Benchmarks() {
             {DOWNLOADS.map((d) => (
               <li key={d.file} className="card flex items-start justify-between gap-4 p-4">
                 <div><p className="font-mono text-sm text-ink">{d.file}</p><p className="mt-1 text-xs leading-relaxed text-ink-3">{d.what}</p></div>
-                <a className="btn-ghost shrink-0 py-2" href={`/data/${d.file}`} download data-testid="download-link"><DownloadIcon size={15} /> Download</a>
+                <a className="btn-ghost shrink-0 py-2" href={assetPath(`/data/${d.file}`)} download data-testid="download-link"><DownloadIcon size={15} /> Download</a>
               </li>
             ))}
           </ul>

@@ -25,7 +25,7 @@ export default function FAQ() {
     { q: "How do I run it?", a: <>cuSKY is a command-line program, <code>bin/cusky</code>: it reads SDPA sparse and SeDuMi MAT files and writes the solution with <code>-x</code> and <code>-y</code>. See <Link className="link" href="/docs/usage/">Usage</Link>.</> },
     { q: "What is the license?", a: <>Apache License 2.0, like BRISK; BRISK&apos;s bundled AMD ordering is BSD 3-clause.</> },
     { q: "How do I cite cuSKY?", a: <>There is no paper yet; cite the software and BRISK. See <Link className="link" href="/research/#cite">Citation</Link>.</> },
-    { q: "Is this website published?", a: <>No. It is a local preview for review and has not been deployed.</> },
+    { q: "Where can I find the cuSKY website?", a: <>The lab hosts the <a className="link" href="https://computationalrobotics.seas.harvard.edu/cuSKY/">cuSKY project website</a> on its Harvard domain.</> },
   ];
   return (
     <>

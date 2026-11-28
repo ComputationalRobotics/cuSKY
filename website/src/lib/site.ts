@@ -4,7 +4,8 @@
 // The repository was created as yukuan-wei/cuSKY and transferred to ComputationalRobotics/cuSKY (GitHub's notice on the
 // push of 2026-11-16: "This repository moved. Please use the new location"); the old URL redirects.
 const repository = "https://github.com/ComputationalRobotics/cuSKY";
-const branch = "release/direct-ipm-20261128";
+const branch = "main";
+export const assetPath = (path: string) => (process.env.NEXT_PUBLIC_BASE_PATH || "") + path;
 export const REPO = {
   url: repository,
   source: `${repository}/tree/${branch}`,
@@ -22,7 +23,7 @@ export const GROUP = {
   url: "https://computationalrobotics.seas.harvard.edu/",
   seas: "https://seas.harvard.edu/",
   address: "150 Western Ave, Allston, MA 02134", // the group website's footer
-  logo: { src: "/brand/computational-robotics-logo.jpg", width: 2286, height: 299, alt: "Computational Robotics logo" },
+  logo: { src: assetPath("/brand/computational-robotics-logo.jpg"), width: 2286, height: 299, alt: "Computational Robotics logo" },
 };
 
 export type Author = { name: string; position?: string; link?: { href: string; label: string } };

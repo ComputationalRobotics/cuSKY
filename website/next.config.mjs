@@ -1,6 +1,7 @@
-/** cuSKY website: a static site (next build writes out/). Local preview only; nothing here deploys it. */
+/** Static export for the lab website or a local preview. */
 const nextConfig = {
   output: "export",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,

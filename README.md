@@ -2,6 +2,8 @@
 
 **A GPU-accelerated semidefinite programming solver**
 
+[cuSKY website and benchmarks](https://computationalrobotics.seas.harvard.edu/cuSKY/)
+
 Harvard Computational Robotics Group ([computationalrobotics.seas.harvard.edu](https://computationalrobotics.seas.harvard.edu)), Harvard John A. Paulson School of Engineering and Applied Sciences
 
 **Authors:** Yukuan Wei, Shucheng Kang, Haoran Sun, Heng Yang
@@ -101,7 +103,7 @@ CPU BRISK and cuSKY each used 12 pinned AMD EPYC 9374F cores per run. cuSKY also
 Run this on a compute node with the GPU's toolkit, not on a login node:
 
 ```sh
-git clone -b release/direct-ipm-20261128 https://github.com/ComputationalRobotics/cuSKY.git
+git clone -b main https://github.com/ComputationalRobotics/cuSKY.git
 cd cuSKY
 bash tools/prepare_sources.sh            # brisk/ = the pristine BRISK 1.6.5 + cuSKY's hooks
 BUILD_TAG=v1 bash build.sh all           # bin/cusky-v1, bin/test_backend

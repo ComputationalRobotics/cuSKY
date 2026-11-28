@@ -8,6 +8,7 @@
     "verify:data": "node scripts/verify-data.mjs",
     "dev": "next dev -H 127.0.0.1 -p 3000",
     "build": "next build",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/cuSKY next build",
     "serve": "node scripts/serve-static.mjs",
     "typecheck": "tsc --noEmit",
     "test:e2e": "node scripts/e2e.mjs"

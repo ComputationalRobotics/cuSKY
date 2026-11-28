@@ -12,11 +12,12 @@ import { chromium } from "playwright";
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTDIR = path.join(WEB, "test-results"); const SHOTS = path.join(OUTDIR, "screens");
 fs.mkdirSync(SHOTS, { recursive: true });
-const PORT = 3100, BASE = `http://localhost:${PORT}`;
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const PORT = 3100, ORIGIN = `http://localhost:${PORT}`, BASE = ORIGIN + basePath;
 const P75 = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const BRISK75 = JSON.parse(fs.readFileSync(path.join(WEB, "data/brisk75.json"), "utf8"));
 const REPO = "https://github.com/ComputationalRobotics/cuSKY";
-const SOURCE = REPO + "/tree/release/direct-ipm-20261128";
+const SOURCE = REPO + "/tree/main";
 const PAGES = ["/", "/features/", "/benchmarks/", "/docs/", "/docs/introduction/", "/docs/installation/", "/docs/usage/", "/docs/configuration/",
   "/docs/accuracy/", "/docs/reproducibility/", "/download/", "/research/", "/about/", "/faq/", "/changelog/"];
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, tablet: { width: 834, height: 1112 }, mobile: { width: 390, height: 844 } };
@@ -35,7 +36,7 @@ async function newPage(theme, vp, ctxOpts = {}) {
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
-  page.on("response", (r) => { if (r.url().startsWith(BASE) && r.status() >= 400 && !r.url().endsWith("/does-not-exist/")) errors.push(`HTTP ${r.status()} ${r.url()}`); });
+  page.on("response", (r) => { if (r.url().startsWith(ORIGIN + "/") && r.status() >= 400 && !r.url().endsWith("/does-not-exist/")) errors.push(`HTTP ${r.status()} ${r.url()}`); });
   return { ctx, page, errors };
 }
 const slug = (p) => (p === "/" ? "home" : p.replace(/^\/|\/$/g, "").replace(/\//g, "_"));
@@ -55,7 +56,12 @@ try {
       if (theme === "light" || vp !== "tablet") await page.screenshot({ path: path.join(SHOTS, `${slug(p)}_${theme}_${vp}.png`), fullPage: true });
       if (theme === "light" && vp === "desktop") {
         const links = await page.$$eval("a[href]", (as) => as.map((a) => a.getAttribute("href")));
-        links.forEach((h) => (/^https?:/.test(h) ? external.add(h) : internal.add(h.startsWith("#") ? p + h : h)));
+        for (const h of links) {
+          if (/^https?:/.test(h)) external.add(h);
+          else if (h.startsWith("#")) internal.add(p + h);
+          else if (h.startsWith(basePath + "/")) internal.add(h.slice(basePath.length));
+          else errors.push("Link outside the site base path: " + h);
+        }
         anchors.set(p, await page.$$eval("[id]", (els) => els.map((e) => e.id)));
         // (2026-11-23) the scope rules of the structured Direct-IPM update, on the rendered page (text, titles, alt and aria
         // labels, meta tags): no trajectory benchmark, no group-name text; Harvard and the logo kept
