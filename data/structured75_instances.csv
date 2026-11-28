@@ -1,0 +1,451 @@
+instance,family,tolerance,arm,time_s,solver_time_s,runs,ended_normally,status,max_dimacs,qualified,chain_found,structured_order,gpu_factorizations,peak_rss_gb,gpu_mem_mib,iterations
+1dc.1024,stable set / theta,S4,A,3.63,3.25,3,true,OPTIMAL,2.6942779827687663e-9,true,false,false,0,1.061,1169,9
+1dc.1024,stable set / theta,S4,B,3.383,2.74,3,true,OPTIMAL,2.6942779827687663e-9,true,false,false,0,1.066,1169,9
+1dc.1024,stable set / theta,S6,A,3.838,3.33,3,true,OPTIMAL,1.010632073548706e-11,true,false,false,0,1.07,1169,11
+1dc.1024,stable set / theta,S6,B,3.865,3.76,3,true,OPTIMAL,1.010632073548706e-11,true,false,false,0,1.067,1169,11
+1dc.1024,stable set / theta,S8,A,4.266,3.49,3,true,OPTIMAL,2.5848720810898704e-13,true,false,false,0,1.051,1169,13
+1dc.1024,stable set / theta,S8,B,3.91,3.6,3,true,OPTIMAL,2.5848720810898704e-13,true,false,false,0,1.055,1169,13
+1et.2048,stable set / theta,S4,A,5.75,5.27,3,true,OPTIMAL,5.564564129671148e-10,true,false,false,0,0.5689,0,10
+1et.2048,stable set / theta,S4,B,6.116,5.29,3,true,OPTIMAL,5.564564129671148e-10,true,false,false,0,0.5685,0,10
+1et.2048,stable set / theta,S6,A,5.792,5.32,3,true,OPTIMAL,1.6284545963084895e-11,true,false,false,0,0.568,0,12
+1et.2048,stable set / theta,S6,B,5.765,5.41,3,true,OPTIMAL,1.6284545963084895e-11,true,false,false,0,0.5679,0,12
+1et.2048,stable set / theta,S8,A,5.665,5.27,3,true,OPTIMAL,2.41626478307588e-13,true,false,false,0,0.5659,0,12
+1et.2048,stable set / theta,S8,B,5.58,5.48,3,true,OPTIMAL,2.41626478307588e-13,true,false,false,0,0.5661,0,12
+1tc.2048,stable set / theta,S4,A,6.884,6.43,3,true,OPTIMAL,6.353273912170373e-10,true,false,false,0,0.9765,1065,9
+1tc.2048,stable set / theta,S4,B,6.849,6.29,3,true,OPTIMAL,6.353273912170373e-10,true,false,false,0,0.9603,1065,9
+1tc.2048,stable set / theta,S6,A,8.423,7.57,3,true,OPTIMAL,3.764824114318275e-12,true,false,false,0,0.9635,1065,11
+1tc.2048,stable set / theta,S6,B,8.319,7.58,3,true,OPTIMAL,3.764824114318275e-12,true,false,false,0,0.9883,1065,11
+1tc.2048,stable set / theta,S8,A,8.241,7.45,3,true,OPTIMAL,8.992985624886814e-14,true,false,false,0,0.9591,1065,13
+1tc.2048,stable set / theta,S8,B,7.423,8.14,3,true,OPTIMAL,8.992985624886814e-14,true,false,false,0,0.9688,1065,13
+1zc.1024,stable set / theta,S4,A,4.326,3.7,3,true,OPTIMAL,0.00009760943033831302,true,false,false,0,0.9665,921,10
+1zc.1024,stable set / theta,S4,B,4.363,3.56,3,true,OPTIMAL,0.00009760943033831302,true,false,false,0,0.9834,921,10
+1zc.1024,stable set / theta,S6,A,4.481,4.12,3,true,OPTIMAL,7.445361471663632e-8,true,false,false,0,0.9897,921,12
+1zc.1024,stable set / theta,S6,B,4.975,4.33,3,true,OPTIMAL,7.445361471663632e-8,true,false,false,0,1.006,921,12
+1zc.1024,stable set / theta,S8,A,5.282,4.81,3,true,OPTIMAL,2.7150126588343817e-9,true,false,false,0,1.001,921,13
+1zc.1024,stable set / theta,S8,B,5.186,4.01,3,true,OPTIMAL,2.7150126588343817e-9,true,false,false,0,0.9692,921,13
+AlH_1-Sigma+_STO-6GN14r20g1T2_5,quantum chemistry,S4,A,21.133,20.75,3,true,OPTIMAL,0.0000146698930427776,true,false,false,0,2.413,9961,13
+AlH_1-Sigma+_STO-6GN14r20g1T2_5,quantum chemistry,S4,B,20.591,19.89,3,true,OPTIMAL,0.0000146698930427776,true,false,false,0,2.416,9961,13
+AlH_1-Sigma+_STO-6GN14r20g1T2_5,quantum chemistry,S6,A,29.041,28.23,3,true,OPTIMAL,2.5305682061692424e-7,true,false,false,0,2.42,9961,18
+AlH_1-Sigma+_STO-6GN14r20g1T2_5,quantum chemistry,S6,B,28.446,28.36,3,true,OPTIMAL,2.5305682061692424e-7,true,false,false,0,2.416,9961,18
+AlH_1-Sigma+_STO-6GN14r20g1T2_5,quantum chemistry,S8,A,41.426,39.72,3,true,OPTIMAL,2.160664611200494e-9,true,false,false,0,2.42,9961,26
+AlH_1-Sigma+_STO-6GN14r20g1T2_5,quantum chemistry,S8,B,42.105,39.86,3,true,OPTIMAL,2.160664611200494e-9,true,false,false,0,2.421,9961,26
+Bex2_1_5,polynomial / SOS / moment,S4,A,2.846,1.82,3,true,OPTIMAL,0.000007432060128250428,true,false,false,0,0.5893,959,12
+Bex2_1_5,polynomial / SOS / moment,S4,B,2.717,2.13,3,true,OPTIMAL,0.000007432060128250428,true,false,false,0,0.5879,959,12
+Bex2_1_5,polynomial / SOS / moment,S6,A,2.647,2.16,3,true,OPTIMAL,2.5798472327620963e-7,true,false,false,0,0.5845,959,13
+Bex2_1_5,polynomial / SOS / moment,S6,B,2.272,1.93,3,true,OPTIMAL,2.5798472327620963e-7,true,false,false,0,0.5829,959,13
+Bex2_1_5,polynomial / SOS / moment,S8,A,2.712,3.35,3,true,OPTIMAL,9.846911182152935e-9,true,false,false,0,0.5859,959,14
+Bex2_1_5,polynomial / SOS / moment,S8,B,3.005,2.32,3,true,OPTIMAL,9.846911182152935e-9,true,false,false,0,0.5859,959,14
+BH2_2A1_STO-6GN7r14g1T2,quantum chemistry,S4,A,4.09,3.87,3,true,OPTIMAL,0.00002593474370453916,true,false,false,0,0.7399,0,11
+BH2_2A1_STO-6GN7r14g1T2,quantum chemistry,S4,B,4.08,3.86,3,true,OPTIMAL,0.00002593474370453916,true,false,false,0,0.7449,0,11
+BH2_2A1_STO-6GN7r14g1T2,quantum chemistry,S6,A,6.879,6.49,3,true,OPTIMAL,3.214731724437331e-7,true,false,false,0,0.7545,0,19
+BH2_2A1_STO-6GN7r14g1T2,quantum chemistry,S6,B,7.186,7.21,3,true,OPTIMAL,3.214731724437331e-7,true,false,false,0,0.7444,0,19
+BH2_2A1_STO-6GN7r14g1T2,quantum chemistry,S8,A,9.683,9.23,3,true,OPTIMAL,1.379898190116815e-9,true,false,false,0,0.7439,0,28
+BH2_2A1_STO-6GN7r14g1T2,quantum chemistry,S8,B,9.547,9.24,3,true,OPTIMAL,1.379898190116815e-9,true,false,false,0,0.7551,0,28
+biggs,polynomial / SOS / moment,S4,A,0.568,0.6,3,true,OPTIMAL,0.0000047477869110128674,true,false,false,0,0.3125,0,18
+biggs,polynomial / SOS / moment,S4,B,0.572,0.42,3,true,OPTIMAL,0.0000047477869110128674,true,false,false,0,0.3156,0,18
+biggs,polynomial / SOS / moment,S6,A,0.568,0.51,3,true,OPTIMAL,1.3341380249093355e-7,true,false,false,0,0.3193,0,19
+biggs,polynomial / SOS / moment,S6,B,0.587,0.43,3,true,OPTIMAL,1.3341380249093355e-7,true,false,false,0,0.3186,0,19
+biggs,polynomial / SOS / moment,S8,A,0.583,0.55,3,true,OPTIMAL,5.4245828232822325e-9,true,false,false,0,0.3183,0,20
+biggs,polynomial / SOS / moment,S8,B,0.633,0.49,3,true,OPTIMAL,5.4245828232822325e-9,true,false,false,0,0.32,0,20
+biomedP,max-cut / bisection,S4,A,35.788,34.3,3,true,OPTIMAL,0.000021061147791018024,true,false,false,0,10.1,2865,17
+biomedP,max-cut / bisection,S4,B,37.032,34.2,3,true,OPTIMAL,0.000021061147791018024,true,false,false,0,10.1,2865,17
+biomedP,max-cut / bisection,S6,A,39.385,40.45,3,true,OPTIMAL,9.565797334717458e-7,true,false,false,0,10.09,2865,18
+biomedP,max-cut / bisection,S6,B,37.659,34.46,3,true,OPTIMAL,9.565797334717458e-7,true,false,false,0,10.09,2865,18
+biomedP,max-cut / bisection,S8,A,69.471,59.5,1,true,OPTIMAL,1.5834589654096898e-9,true,false,false,0,19.45,3845,23
+biomedP,max-cut / bisection,S8,B,70.373,60.09,1,true,OPTIMAL,1.5834589654096898e-9,true,false,false,0,19.45,3845,23
+broyden25,polynomial / SOS / moment,S4,A,9.335,8.95,3,true,OPTIMAL,1.753217295698989e-7,true,false,false,0,0.8754,0,18
+broyden25,polynomial / SOS / moment,S4,B,10.346,10.04,3,true,OPTIMAL,1.753217295698989e-7,true,true,false,0,0.9594,0,18
+broyden25,polynomial / SOS / moment,S6,A,10.02,9.42,3,true,OPTIMAL,5.651866599149268e-7,true,false,false,0,0.872,0,20
+broyden25,polynomial / SOS / moment,S6,B,10.321,9.99,3,true,OPTIMAL,5.651866599149268e-7,true,true,false,0,0.9571,0,20
+broyden25,polynomial / SOS / moment,S8,A,11.004,10.17,3,true,OPTIMAL,1.515699497267226e-11,true,false,false,0,0.8746,0,21
+broyden25,polynomial / SOS / moment,S8,B,10.973,10.68,3,true,OPTIMAL,1.515699497267226e-11,true,true,false,0,0.9586,0,21
+Bst_jcbpaf2,polynomial / SOS / moment,S4,A,2.121,1.63,3,true,OPTIMAL,0.000030801708547485135,true,false,false,0,0.6014,959,11
+Bst_jcbpaf2,polynomial / SOS / moment,S4,B,2.173,1.85,3,true,OPTIMAL,0.000030801708547485135,true,false,false,0,0.5992,959,11
+Bst_jcbpaf2,polynomial / SOS / moment,S6,A,2.296,2.37,3,true,OPTIMAL,8.245321116055439e-7,true,false,false,0,0.6027,959,12
+Bst_jcbpaf2,polynomial / SOS / moment,S6,B,2.317,1.83,3,true,OPTIMAL,8.245321116055439e-7,true,false,false,0,0.5986,959,12
+Bst_jcbpaf2,polynomial / SOS / moment,S8,A,2.402,1.89,3,true,OPTIMAL,4.417114148470657e-9,true,false,false,0,0.595,959,15
+Bst_jcbpaf2,polynomial / SOS / moment,S8,B,2.365,1.89,3,true,OPTIMAL,4.417114148470657e-9,true,false,false,0,0.5972,959,15
+buck5,structural design,S4,A,8.982,8.72,3,true,OPTIMAL,0.00009051400207466538,true,false,false,0,1.516,913,44
+buck5,structural design,S4,B,9.086,8.87,3,true,OPTIMAL,0.00009051400207466538,true,false,false,0,1.5,913,44
+buck5,structural design,S6,A,16.145,15.54,3,true,SOLVED TO REDUCED ACCURACY,0.0000023812052685867734,false,false,false,0,1.807,913,58
+buck5,structural design,S6,B,16.949,15.99,3,true,SOLVED TO REDUCED ACCURACY,0.0000023812052685867734,false,false,false,0,1.816,913,58
+buck5,structural design,S8,A,23.097,22.74,3,true,OPTIMAL,1.1988603308579879e-9,true,false,false,0,1.302,913,
+buck5,structural design,S8,B,23.279,22.67,3,true,OPTIMAL,1.1988603308579879e-9,true,false,false,0,1.272,913,
+cancer_100,image partitioning,S4,A,2.777,2.57,3,true,OPTIMAL,0.00001841055714924877,true,false,false,0,0.3124,0,13
+cancer_100,image partitioning,S4,B,2.752,2.58,3,true,OPTIMAL,0.00001841055714924877,true,false,false,0,0.3138,0,13
+cancer_100,image partitioning,S6,A,2.79,2.74,3,true,OPTIMAL,6.78294497952813e-7,true,false,false,0,0.3167,0,14
+cancer_100,image partitioning,S6,B,2.93,2.64,3,true,OPTIMAL,6.78294497952813e-7,true,false,false,0,0.3163,0,14
+cancer_100,image partitioning,S8,A,2.892,2.7,3,true,OPTIMAL,4.1259032363212705e-9,true,false,false,0,0.3173,0,16
+cancer_100,image partitioning,S8,B,2.876,2.7,3,true,OPTIMAL,4.1259032363212705e-9,true,false,false,0,0.3177,0,16
+CH2_1A1_STO-6GN8r14g1T2,quantum chemistry,S4,A,4.163,3.83,3,true,OPTIMAL,0.000032217280036135556,true,false,false,0,0.75,0,11
+CH2_1A1_STO-6GN8r14g1T2,quantum chemistry,S4,B,4.131,3.82,3,true,OPTIMAL,0.000032217280036135556,true,false,false,0,0.7428,0,11
+CH2_1A1_STO-6GN8r14g1T2,quantum chemistry,S6,A,5.84,5.63,3,true,OPTIMAL,3.420691401639261e-7,true,false,false,0,0.7541,0,16
+CH2_1A1_STO-6GN8r14g1T2,quantum chemistry,S6,B,5.834,5.61,3,true,OPTIMAL,3.420691401639261e-7,true,false,false,0,0.7434,0,16
+CH2_1A1_STO-6GN8r14g1T2,quantum chemistry,S8,A,7.745,7.48,3,true,OPTIMAL,3.3492893086749246e-9,true,false,false,0,0.7515,0,23
+CH2_1A1_STO-6GN8r14g1T2,quantum chemistry,S8,B,7.787,7.51,3,true,OPTIMAL,3.3492893086749246e-9,true,false,false,0,0.7468,0,23
+checker_1.5,image partitioning,S4,A,5.386,5.01,3,true,OPTIMAL,0.000004165922076926194,true,false,false,0,2.74,1977,18
+checker_1.5,image partitioning,S4,B,5.429,5.03,3,true,OPTIMAL,0.000004165922076926194,true,false,false,0,2.739,1977,18
+checker_1.5,image partitioning,S6,A,4.965,4.59,3,true,OPTIMAL,1.9838130616345974e-7,true,false,false,0,2.74,1977,19
+checker_1.5,image partitioning,S6,B,4.961,4.65,3,true,OPTIMAL,1.9838130616345974e-7,true,false,false,0,2.738,1977,19
+checker_1.5,image partitioning,S8,A,11.66,10.67,3,true,OPTIMAL,2.412397977991984e-10,true,false,false,0,6.29,2343,24
+checker_1.5,image partitioning,S8,B,11.433,10.97,3,true,OPTIMAL,2.412397977991984e-10,true,false,false,0,6.291,2343,24
+chs_5000,polynomial / SOS / moment,S4,A,2.883,2.72,3,true,OPTIMAL,0.000021714275463097562,true,false,false,0,0.7642,0,9
+chs_5000,polynomial / SOS / moment,S4,B,2.93,2.84,3,true,OPTIMAL,0.000021714275463097562,true,true,false,0,0.7647,0,9
+chs_5000,polynomial / SOS / moment,S6,A,2.732,2.45,3,true,OPTIMAL,2.496564805614552e-7,true,false,false,0,0.7638,0,11
+chs_5000,polynomial / SOS / moment,S6,B,2.99,2.68,3,true,OPTIMAL,2.496564805614552e-7,true,true,false,0,0.7661,0,11
+chs_5000,polynomial / SOS / moment,S8,A,2.904,2.52,3,true,OPTIMAL,8.849491187678726e-10,true,false,false,0,0.7604,0,13
+chs_5000,polynomial / SOS / moment,S8,B,3.063,2.7,3,true,OPTIMAL,8.849491187678726e-10,true,true,false,0,0.7582,0,13
+cnhil10,polynomial / SOS / moment,S4,A,0.265,0.21,3,true,OPTIMAL,0.000028624660905048983,true,false,false,0,0.2943,0,7
+cnhil10,polynomial / SOS / moment,S4,B,0.184,0.02,3,true,OPTIMAL,0.000028624660905048983,true,true,false,0,0.294,0,7
+cnhil10,polynomial / SOS / moment,S6,A,0.219,0.02,3,true,OPTIMAL,2.139539220595742e-7,true,false,false,0,0.2983,0,9
+cnhil10,polynomial / SOS / moment,S6,B,0.258,0.03,3,true,OPTIMAL,2.139539220595742e-7,true,true,false,0,0.2978,0,9
+cnhil10,polynomial / SOS / moment,S8,A,0.293,0.19,3,true,OPTIMAL,2.238436962362551e-9,true,false,false,0,0.2989,0,13
+cnhil10,polynomial / SOS / moment,S8,B,0.222,0.04,3,true,OPTIMAL,2.238436962362551e-9,true,true,false,0,0.3012,0,13
+cphil12,polynomial / SOS / moment,S4,A,0.255,0.03,3,true,OPTIMAL,0.0000011013358746735331,true,false,false,0,0.3079,0,4
+cphil12,polynomial / SOS / moment,S4,B,0.176,0.04,3,true,OPTIMAL,0.0000011013358746735331,true,true,false,0,0.3077,0,4
+cphil12,polynomial / SOS / moment,S6,A,0.238,0.03,3,true,OPTIMAL,1.1007309730783985e-8,true,false,false,0,0.3055,0,5
+cphil12,polynomial / SOS / moment,S6,B,0.232,0.04,3,true,OPTIMAL,1.1007309730783985e-8,true,true,false,0,0.3081,0,5
+cphil12,polynomial / SOS / moment,S8,A,0.172,0.04,3,true,OPTIMAL,1.1007289734149088e-10,true,false,false,0,0.3024,0,6
+cphil12,polynomial / SOS / moment,S8,B,0.216,0.04,3,true,OPTIMAL,1.1007289734149088e-10,true,true,false,0,0.3014,0,6
+diamond_patch,image partitioning,S4,A,46.227,44.3,3,true,OPTIMAL,0.000009777831793688064,true,false,false,0,11.1,5457,
+diamond_patch,image partitioning,S4,B,47.362,44.88,3,true,OPTIMAL,0.000009777831793688064,true,false,false,0,11.1,5457,
+diamond_patch,image partitioning,S6,A,49.428,50.73,3,true,OPTIMAL,1.3710064943291067e-8,true,false,false,0,8.222,4763,
+diamond_patch,image partitioning,S6,B,49.951,50.61,3,true,OPTIMAL,1.3710064943291067e-8,true,false,false,0,8.24,4763,
+diamond_patch,image partitioning,S8,A,51.556,48.58,3,true,SOLVED TO REDUCED ACCURACY,1.3499585965168106e-8,false,false,false,0,8.516,5457,
+diamond_patch,image partitioning,S8,B,52.168,50.38,3,true,SOLVED TO REDUCED ACCURACY,1.3499585965168106e-8,false,false,false,0,8.526,5457,
+e_moment_quadknap_17_100_0.5_2_2,polynomial / SOS / moment,S4,A,1.048,0.87,3,true,OPTIMAL,0.000006408182806403788,true,false,false,0,0.5926,969,8
+e_moment_quadknap_17_100_0.5_2_2,polynomial / SOS / moment,S4,B,1.091,0.74,3,true,OPTIMAL,0.000006408182806403788,true,false,false,0,0.5887,969,8
+e_moment_quadknap_17_100_0.5_2_2,polynomial / SOS / moment,S6,A,1.455,1.11,3,true,OPTIMAL,5.0173092074482815e-8,true,false,false,0,0.5902,969,11
+e_moment_quadknap_17_100_0.5_2_2,polynomial / SOS / moment,S6,B,1.486,1.33,3,true,OPTIMAL,5.0173092074482815e-8,true,false,false,0,0.5898,969,11
+e_moment_quadknap_17_100_0.5_2_2,polynomial / SOS / moment,S8,A,1.947,1.56,3,true,OPTIMAL,4.729764179376738e-12,true,false,false,0,0.5901,969,15
+e_moment_quadknap_17_100_0.5_2_2,polynomial / SOS / moment,S8,B,2.383,2,3,true,OPTIMAL,4.729764179376738e-12,true,false,false,0,0.59,969,15
+e_moment_stable_17_0.5_2_2,polynomial / SOS / moment,S4,A,0.621,0.45,3,true,OPTIMAL,4.474135758107019e-7,true,false,false,0,0.31,0,8
+e_moment_stable_17_0.5_2_2,polynomial / SOS / moment,S4,B,0.711,0.56,3,true,OPTIMAL,4.474135758107019e-7,true,true,false,0,0.3109,0,8
+e_moment_stable_17_0.5_2_2,polynomial / SOS / moment,S6,A,0.521,0.45,3,true,OPTIMAL,3.9625149053127095e-9,true,false,false,0,0.3085,0,10
+e_moment_stable_17_0.5_2_2,polynomial / SOS / moment,S6,B,0.776,0.57,3,true,OPTIMAL,3.9625149053127095e-9,true,true,false,0,0.3096,0,10
+e_moment_stable_17_0.5_2_2,polynomial / SOS / moment,S8,A,0.564,0.4,3,true,OPTIMAL,9.52736253499849e-11,true,false,false,0,0.3045,0,11
+e_moment_stable_17_0.5_2_2,polynomial / SOS / moment,S8,B,0.712,0.56,3,true,OPTIMAL,9.52736253499849e-11,true,true,false,0,0.3061,0,11
+fap09,frequency assignment,S4,A,3.995,3.62,3,true,OPTIMAL,0.000017246418979737596,true,false,false,0,2.251,2395,13
+fap09,frequency assignment,S4,B,4.103,3.75,3,true,OPTIMAL,0.000017246418979737596,true,false,false,0,2.249,2395,13
+fap09,frequency assignment,S6,A,4.689,4.14,3,true,OPTIMAL,2.8860366789044237e-7,true,false,false,0,2.201,2395,15
+fap09,frequency assignment,S6,B,4.681,4.25,3,true,OPTIMAL,2.8860366789044237e-7,true,false,false,0,2.202,2395,15
+fap09,frequency assignment,S8,A,4.718,4.06,3,true,OPTIMAL,8.751097018150618e-10,true,false,false,0,2.245,2395,17
+fap09,frequency assignment,S8,B,4.868,4.41,3,true,OPTIMAL,8.751097018150618e-10,true,false,false,0,2.253,2395,17
+foot,image partitioning,S4,A,5.691,4.56,3,true,OPTIMAL,0.000028001230669096293,true,false,false,0,1.844,1041,13
+foot,image partitioning,S4,B,5.466,4.51,3,true,OPTIMAL,0.000028001230669096293,true,false,false,0,1.839,1041,13
+foot,image partitioning,S6,A,5.707,4.73,3,true,OPTIMAL,7.032837126735542e-7,true,false,false,0,1.84,1041,14
+foot,image partitioning,S6,B,5.873,4.92,3,true,OPTIMAL,7.032837126735542e-7,true,false,false,0,1.844,1041,14
+foot,image partitioning,S8,A,7.728,5.9,3,true,OPTIMAL,8.496805333659338e-9,true,false,false,0,1.848,1041,16
+foot,image partitioning,S8,B,8.302,6.32,3,true,OPTIMAL,8.496805333659338e-9,true,false,false,0,1.846,1041,16
+G40_mb,max-cut / bisection,S4,A,4.666,3.51,3,true,OPTIMAL,0.00001571311225542805,true,false,false,0,1.713,1017,13
+G40_mb,max-cut / bisection,S4,B,4.498,3.77,3,true,OPTIMAL,0.00001571311225542805,true,false,false,0,1.746,1017,13
+G40_mb,max-cut / bisection,S6,A,4.952,4.15,3,true,OPTIMAL,1.2255722567556156e-7,true,false,false,0,1.72,1017,15
+G40_mb,max-cut / bisection,S6,B,5.125,3.83,3,true,OPTIMAL,1.2255722567556156e-7,true,false,false,0,1.739,1017,15
+G40_mb,max-cut / bisection,S8,A,6.028,4.49,3,true,OPTIMAL,2.2589001385576174e-9,true,false,false,0,1.741,1017,17
+G40_mb,max-cut / bisection,S8,B,6.07,4.6,3,true,OPTIMAL,2.2589001385576174e-9,true,false,false,0,1.74,1017,17
+G48_mb,max-cut / bisection,S4,A,7.526,6.67,3,true,OPTIMAL,5.6427691165374515e-11,true,false,false,0,1.919,0,9
+G48_mb,max-cut / bisection,S4,B,7.493,6.55,3,true,OPTIMAL,5.6427691165374515e-11,true,false,false,0,1.922,0,9
+G48_mb,max-cut / bisection,S6,A,7.538,6.56,3,true,OPTIMAL,4.1378715071903274e-10,true,false,false,0,1.919,0,9
+G48_mb,max-cut / bisection,S6,B,7.548,6.61,3,true,OPTIMAL,4.1378715071903274e-10,true,false,false,0,1.921,0,9
+G48_mb,max-cut / bisection,S8,A,7.956,6.56,3,true,OPTIMAL,1.2989047954817435e-13,true,false,false,0,1.921,0,10
+G48_mb,max-cut / bisection,S8,B,7.644,6.95,3,true,OPTIMAL,1.2989047954817435e-13,true,false,false,0,1.919,0,10
+G48mc,max-cut / bisection,S4,A,7.904,7.49,3,true,OPTIMAL,6.373729240601064e-10,true,false,false,0,0.8903,957,10
+G48mc,max-cut / bisection,S4,B,8.017,8.29,3,true,OPTIMAL,6.373729240601064e-10,true,false,false,0,0.884,957,10
+G48mc,max-cut / bisection,S6,A,7.868,7.22,3,true,OPTIMAL,2.2284033510847015e-10,true,false,false,0,0.8919,957,10
+G48mc,max-cut / bisection,S6,B,7.558,7.37,3,true,OPTIMAL,2.2284033510847015e-10,true,false,false,0,0.8878,957,10
+G48mc,max-cut / bisection,S8,A,4.613,4.46,3,true,OPTIMAL,1.6421427659358729e-12,true,false,false,0,0.6553,0,11
+G48mc,max-cut / bisection,S8,B,4.629,4.47,3,true,OPTIMAL,1.6421427659358729e-12,true,false,false,0,0.6561,0,11
+G55mc,max-cut / bisection,S4,A,4.503,4.15,3,true,OPTIMAL,0.00003462951240331468,true,false,false,0,3.821,2397,10
+G55mc,max-cut / bisection,S4,B,4.574,4.18,3,true,OPTIMAL,0.00003462951240331468,true,false,false,0,3.822,2397,10
+G55mc,max-cut / bisection,S6,A,5.415,5.63,3,true,OPTIMAL,6.195220209128721e-7,true,false,false,0,3.822,2397,12
+G55mc,max-cut / bisection,S6,B,5.141,5.24,3,true,OPTIMAL,6.195220209128721e-7,true,false,false,0,3.823,2397,12
+G55mc,max-cut / bisection,S8,A,7.878,6.75,3,true,OPTIMAL,1.9487228092579637e-9,true,false,false,0,3.797,2397,15
+G55mc,max-cut / bisection,S8,B,8.165,7.46,3,true,OPTIMAL,1.9487228092579637e-9,true,false,false,0,3.798,2397,15
+G59mc,max-cut / bisection,S4,A,6.729,6.15,3,true,OPTIMAL,0.000006728396137328303,true,false,false,0,3.845,2399,14
+G59mc,max-cut / bisection,S4,B,7.415,6.29,3,true,OPTIMAL,0.000006728396137328303,true,false,false,0,3.85,2399,14
+G59mc,max-cut / bisection,S6,A,7.673,6.5,3,true,OPTIMAL,5.701683722514699e-7,true,false,false,0,3.847,2399,15
+G59mc,max-cut / bisection,S6,B,7.352,6.46,3,true,OPTIMAL,5.701683722514699e-7,true,false,false,0,3.849,2399,15
+G59mc,max-cut / bisection,S8,A,7.836,7.14,3,true,OPTIMAL,4.390532671885648e-9,true,false,false,0,3.849,2399,17
+G59mc,max-cut / bisection,S8,B,7.992,7.48,3,true,OPTIMAL,4.390532671885648e-9,true,false,false,0,3.848,2399,17
+G60_mb,max-cut / bisection,S4,A,31.194,26.59,3,true,OPTIMAL,0.000009275945364142481,true,false,false,0,10.4,3115,13
+G60_mb,max-cut / bisection,S4,B,30.934,26.5,3,true,OPTIMAL,0.000009275945364142481,true,false,false,0,10.4,3115,13
+G60_mb,max-cut / bisection,S6,A,32.75,26.84,3,true,OPTIMAL,3.6182240326868555e-7,true,false,false,0,10.4,3115,14
+G60_mb,max-cut / bisection,S6,B,31.968,27.07,3,true,OPTIMAL,3.6182240326868555e-7,true,false,false,0,10.4,3115,14
+G60_mb,max-cut / bisection,S8,A,61.382,47.51,1,true,OPTIMAL,2.4081808874981772e-9,true,false,false,0,10.4,3115,16
+G60_mb,max-cut / bisection,S8,B,62.822,47.23,1,true,OPTIMAL,2.4081808874981772e-9,true,false,false,0,10.4,3115,16
+G60mc,max-cut / bisection,S4,A,30.345,26.07,3,true,OPTIMAL,0.000009275945364142481,true,false,false,0,10.39,3115,13
+G60mc,max-cut / bisection,S4,B,36.605,26.6,3,true,OPTIMAL,0.000009275945364142481,true,false,false,0,10.39,3115,13
+G60mc,max-cut / bisection,S6,A,32.468,27.53,3,true,OPTIMAL,3.6182240326868555e-7,true,false,false,0,10.39,3115,14
+G60mc,max-cut / bisection,S6,B,32.854,27.38,3,true,OPTIMAL,3.6182240326868555e-7,true,false,false,0,10.4,3115,14
+G60mc,max-cut / bisection,S8,A,35.8,30.55,3,true,OPTIMAL,2.4081808874981772e-9,true,false,false,0,10.4,3115,16
+G60mc,max-cut / bisection,S8,B,36.068,31.62,3,true,OPTIMAL,2.4081808874981772e-9,true,false,false,0,10.4,3115,16
+H3O+_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S4,A,6.323,5.77,3,true,OPTIMAL,0.000020522445739302647,true,false,false,0,0.9525,2589,9
+H3O+_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S4,B,6.365,5.99,3,true,OPTIMAL,0.000020522445739302647,true,false,false,0,0.9489,2589,9
+H3O+_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S6,A,9.184,9.19,3,true,OPTIMAL,8.16740010738034e-8,true,false,false,0,0.9461,2589,14
+H3O+_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S6,B,9.209,9.17,3,true,OPTIMAL,8.16740010738034e-8,true,false,false,0,0.9474,2589,14
+H3O+_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S8,A,10.383,10.23,3,true,OPTIMAL,1.8380633617229174e-9,true,false,false,0,0.9486,2589,15
+H3O+_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S8,B,10.342,9.63,3,true,OPTIMAL,1.8380633617229174e-9,true,false,false,0,0.949,2589,15
+hamming_8_3_4,stable set / theta,S4,A,0.554,0.33,3,true,OPTIMAL,0.00001763647207209118,true,false,false,0,0.2999,0,5
+hamming_8_3_4,stable set / theta,S4,B,0.518,0.33,3,true,OPTIMAL,0.00001763647207209118,true,false,false,0,0.3025,0,5
+hamming_8_3_4,stable set / theta,S6,A,0.528,0.34,3,true,OPTIMAL,1.7636068772031166e-7,true,false,false,0,0.3036,0,6
+hamming_8_3_4,stable set / theta,S6,B,0.616,0.36,3,true,OPTIMAL,1.7636068772031166e-7,true,false,false,0,0.3029,0,6
+hamming_8_3_4,stable set / theta,S8,A,0.472,0.32,3,true,OPTIMAL,1.7636084814753872e-9,true,false,false,0,0.3001,0,7
+hamming_8_3_4,stable set / theta,S8,B,0.488,0.33,3,true,OPTIMAL,1.7636084814753872e-9,true,false,false,0,0.2999,0,7
+hamming_9_5_6,stable set / theta,S4,A,1.561,1.35,3,true,OPTIMAL,0.000003821432307038464,true,false,false,0,0.3221,0,5
+hamming_9_5_6,stable set / theta,S4,B,1.587,1.36,3,true,OPTIMAL,0.000003821432307038464,true,false,false,0,0.3208,0,5
+hamming_9_5_6,stable set / theta,S6,A,1.593,1.32,3,true,OPTIMAL,3.8106285682459884e-8,true,false,false,0,0.3152,0,6
+hamming_9_5_6,stable set / theta,S6,B,1.556,1.32,3,true,OPTIMAL,3.8106285682459884e-8,true,false,false,0,0.3138,0,6
+hamming_9_5_6,stable set / theta,S8,A,1.48,1.33,3,true,OPTIMAL,3.8105707478309734e-10,true,false,false,0,0.3116,0,7
+hamming_9_5_6,stable set / theta,S8,B,1.502,1.31,3,true,OPTIMAL,3.8105707478309734e-10,true,false,false,0,0.3109,0,7
+hand,image partitioning,S4,A,2.923,2.17,3,true,OPTIMAL,0.000024463660295829087,true,false,false,0,1.172,945,12
+hand,image partitioning,S4,B,2.758,2.44,3,true,OPTIMAL,0.000024463660295829087,true,false,false,0,1.169,945,12
+hand,image partitioning,S6,A,2.639,2.19,3,true,OPTIMAL,1.2975618714735038e-7,true,false,false,0,1.165,945,14
+hand,image partitioning,S6,B,2.634,2.14,3,true,OPTIMAL,1.2975618714735038e-7,true,false,false,0,1.167,945,14
+hand,image partitioning,S8,A,3.69,2.71,3,true,OPTIMAL,5.390179895609864e-9,true,false,false,0,1.166,945,15
+hand,image partitioning,S8,B,3.245,2.35,3,true,OPTIMAL,5.390179895609864e-9,true,false,false,0,1.167,945,15
+ice_2.0,image partitioning,S4,A,18.381,17.81,3,true,OPTIMAL,0.00009091447745009335,true,false,false,0,9.478,4271,21
+ice_2.0,image partitioning,S4,B,18.418,17.67,3,true,OPTIMAL,0.00009091447745009335,true,false,false,0,9.481,4271,21
+ice_2.0,image partitioning,S6,A,20.215,18.56,3,true,OPTIMAL,5.383142184311126e-7,true,false,false,0,9.482,4271,24
+ice_2.0,image partitioning,S6,B,18.902,18.41,3,true,OPTIMAL,5.383142184311126e-7,true,false,false,0,9.48,4271,24
+ice_2.0,image partitioning,S8,A,45.218,44.03,3,true,OPTIMAL,5.516133291857565e-10,true,false,false,0,23.95,5787,31
+ice_2.0,image partitioning,S8,B,45.144,43.64,3,true,OPTIMAL,5.516133291857565e-10,true,false,false,0,23.95,5787,31
+inc_1200,embedding / localization / other,S4,A,14.109,13.19,3,true,OPTIMAL,0.00002252655338070142,true,false,false,0,1.584,1499,22
+inc_1200,embedding / localization / other,S4,B,14.032,13.78,3,true,OPTIMAL,0.00002252655338070142,true,false,false,0,1.587,1499,22
+inc_1200,embedding / localization / other,S6,A,15.213,14.18,3,true,OPTIMAL,3.3721241019286733e-7,true,false,false,0,1.621,1499,25
+inc_1200,embedding / localization / other,S6,B,14.839,14.05,3,true,OPTIMAL,3.3721241019286733e-7,true,false,false,0,1.586,1499,25
+inc_1200,embedding / localization / other,S8,A,36.17,35.32,3,true,NUMERICAL DIFFICULTIES,0.00000201808962928552,false,false,false,0,1.82,1535,
+inc_1200,embedding / localization / other,S8,B,35.797,34.99,3,true,NUMERICAL DIFFICULTIES,0.00000201808962928552,false,false,false,0,1.795,1535,
+mater-6,structural design,S4,A,3.219,2.84,3,true,OPTIMAL,1.8563398453216033e-8,true,false,false,0,0.8447,0,16
+mater-6,structural design,S4,B,3.318,2.83,3,true,OPTIMAL,1.8563398453216033e-8,true,true,false,0,0.8426,0,16
+mater-6,structural design,S6,A,3.329,2.89,3,true,OPTIMAL,8.082221324346957e-10,true,false,false,0,0.8342,0,18
+mater-6,structural design,S6,B,3.469,3.07,3,true,OPTIMAL,8.082221324346957e-10,true,true,false,0,0.8327,0,18
+mater-6,structural design,S8,A,4.091,3.7,3,true,OPTIMAL,1.1474957713325173e-11,true,false,false,0,0.8357,0,21
+mater-6,structural design,S8,B,4.202,4.02,3,true,OPTIMAL,1.1474957713325173e-11,true,true,false,0,0.8365,0,21
+neosfbr25,QAP relaxation,S4,A,4.038,3.21,3,true,OPTIMAL,0.0000042446713746715835,true,false,false,0,1.549,1395,7
+neosfbr25,QAP relaxation,S4,B,3.781,3.27,3,true,OPTIMAL,0.0000042446713746715835,true,false,false,0,1.545,1395,7
+neosfbr25,QAP relaxation,S6,A,4.185,3.63,3,true,OPTIMAL,5.1122884088262405e-8,true,false,false,0,1.54,1395,9
+neosfbr25,QAP relaxation,S6,B,4.031,3.56,3,true,OPTIMAL,5.1122884088262405e-8,true,false,false,0,1.533,1395,9
+neosfbr25,QAP relaxation,S8,A,4.923,4.66,3,true,OPTIMAL,8.754765370782637e-10,true,false,false,0,1.552,1395,12
+neosfbr25,QAP relaxation,S8,B,5.148,4.55,3,true,OPTIMAL,8.754765370782637e-10,true,false,false,0,1.549,1395,12
+neosfbr30e8,QAP relaxation,S4,A,11.529,11.2,3,true,OPTIMAL,0.00008928282333966897,true,false,false,0,6.058,7855,8
+neosfbr30e8,QAP relaxation,S4,B,11.635,10.95,3,true,OPTIMAL,0.00008928282333966897,true,false,false,0,6.056,7855,8
+neosfbr30e8,QAP relaxation,S6,A,14.806,14.66,3,true,OPTIMAL,4.3464279692338917e-7,true,false,false,0,6.075,7855,10
+neosfbr30e8,QAP relaxation,S6,B,14.701,13.94,3,true,OPTIMAL,4.3464279692338917e-7,true,false,false,0,6.058,7855,10
+neosfbr30e8,QAP relaxation,S8,A,16.251,15.61,3,true,OPTIMAL,5.27041354984466e-10,true,false,false,0,6.063,7855,11
+neosfbr30e8,QAP relaxation,S8,B,16.391,15.61,3,true,OPTIMAL,5.27041354984466e-10,true,false,false,0,6.065,7855,11
+neu1,polynomial / SOS / moment,S4,A,0.269,0.12,3,true,OPTIMAL,0.000022839892394761202,true,false,false,0,0.3075,0,11
+neu1,polynomial / SOS / moment,S4,B,0.238,0.12,3,true,OPTIMAL,0.000022839892394761202,true,false,false,0,0.3077,0,11
+neu1,polynomial / SOS / moment,S6,A,0.286,0.12,3,true,OPTIMAL,1.0695127443135454e-7,true,false,false,0,0.3063,0,15
+neu1,polynomial / SOS / moment,S6,B,0.276,0.12,3,true,OPTIMAL,1.0695127443135454e-7,true,false,false,0,0.3075,0,15
+neu1,polynomial / SOS / moment,S8,A,0.414,0.13,3,true,OPTIMAL,7.130906451468364e-9,true,false,false,0,0.3015,0,19
+neu1,polynomial / SOS / moment,S8,B,0.349,0.13,3,true,OPTIMAL,7.130906451468364e-9,true,false,false,0,0.3015,0,19
+neu1g,polynomial / SOS / moment,S4,A,0.22,0.1,3,true,OPTIMAL,0.000004693266153073834,true,false,false,0,0.2973,0,9
+neu1g,polynomial / SOS / moment,S4,B,0.265,0.1,3,true,OPTIMAL,0.000004693266153073834,true,false,false,0,0.2954,0,9
+neu1g,polynomial / SOS / moment,S6,A,0.34,0.1,3,true,OPTIMAL,2.9649602217183297e-8,true,false,false,0,0.2981,0,11
+neu1g,polynomial / SOS / moment,S6,B,0.311,0.1,3,true,OPTIMAL,2.9649602217183297e-8,true,false,false,0,0.305,0,11
+neu1g,polynomial / SOS / moment,S8,A,0.583,0.32,3,true,OPTIMAL,2.463137206222645e-10,true,false,false,0,0.307,0,13
+neu1g,polynomial / SOS / moment,S8,B,0.564,0.77,3,true,OPTIMAL,2.463137206222645e-10,true,false,false,0,0.3071,0,13
+neu2,polynomial / SOS / moment,S4,A,0.261,0.23,3,true,OPTIMAL,0.00007898649761750298,true,false,false,0,0.3015,0,12
+neu2,polynomial / SOS / moment,S4,B,0.268,0.12,3,true,OPTIMAL,0.00007898649761750298,true,false,false,0,0.3005,0,12
+neu2,polynomial / SOS / moment,S6,A,0.318,0.12,3,true,OPTIMAL,4.865114091623889e-8,true,false,false,0,0.3008,0,13
+neu2,polynomial / SOS / moment,S6,B,0.295,0.13,3,true,OPTIMAL,4.865114091623889e-8,true,false,false,0,0.3009,0,13
+neu2,polynomial / SOS / moment,S8,A,0.31,0.12,3,true,OPTIMAL,4.917011588557711e-9,true,false,false,0,0.3068,0,15
+neu2,polynomial / SOS / moment,S8,B,0.304,0.12,3,true,OPTIMAL,4.917011588557711e-9,true,false,false,0,0.3061,0,15
+neu2c,polynomial / SOS / moment,S4,A,3.285,3.22,3,true,OPTIMAL,0.00008816095959987177,true,false,false,0,0.6735,959,16
+neu2c,polynomial / SOS / moment,S4,B,3.302,2.93,3,true,OPTIMAL,0.00008816095959987177,true,false,false,0,0.6713,959,16
+neu2c,polynomial / SOS / moment,S6,A,3.59,3.25,3,true,OPTIMAL,6.056183346738405e-7,true,false,false,0,0.6742,959,20
+neu2c,polynomial / SOS / moment,S6,B,3.598,3.48,3,true,OPTIMAL,6.056183346738405e-7,true,false,false,0,0.6732,959,20
+neu2c,polynomial / SOS / moment,S8,A,4.106,3.97,3,true,OPTIMAL,6.477460005097915e-10,true,false,false,0,0.6688,959,22
+neu2c,polynomial / SOS / moment,S8,B,4.207,3.72,3,true,OPTIMAL,6.477460005097915e-10,true,false,false,0,0.6715,959,22
+neu2g,polynomial / SOS / moment,S4,A,0.277,0.11,3,true,OPTIMAL,0.000055567092931623414,true,false,false,0,0.3007,0,11
+neu2g,polynomial / SOS / moment,S4,B,0.302,0.11,3,true,OPTIMAL,0.000055567092931623414,true,false,false,0,0.3071,0,11
+neu2g,polynomial / SOS / moment,S6,A,0.265,0.11,3,true,OPTIMAL,3.4683310481225555e-7,true,false,false,0,0.3018,0,16
+neu2g,polynomial / SOS / moment,S6,B,0.279,0.21,3,true,OPTIMAL,3.4683310481225555e-7,true,false,false,0,0.3036,0,16
+neu2g,polynomial / SOS / moment,S8,A,0.309,0.11,3,true,OPTIMAL,4.229385651550467e-9,true,false,false,0,0.3038,0,19
+neu2g,polynomial / SOS / moment,S8,B,0.248,0.11,3,true,OPTIMAL,4.229385651550467e-9,true,false,false,0,0.3005,0,19
+neu3,polynomial / SOS / moment,S4,A,0.18,0.03,3,true,OPTIMAL,0.00001772531942034059,true,false,false,0,0.303,0,7
+neu3,polynomial / SOS / moment,S4,B,0.172,0.03,3,true,OPTIMAL,0.00001772531942034059,true,false,false,0,0.3034,0,7
+neu3,polynomial / SOS / moment,S6,A,0.188,0.03,3,true,OPTIMAL,7.42767382653735e-7,true,false,false,0,0.302,0,9
+neu3,polynomial / SOS / moment,S6,B,0.198,0.03,3,true,OPTIMAL,7.42767382653735e-7,true,false,false,0,0.3023,0,9
+neu3,polynomial / SOS / moment,S8,A,0.184,0.03,3,true,OPTIMAL,5.7903358393595055e-9,true,false,false,0,0.303,0,12
+neu3,polynomial / SOS / moment,S8,B,0.231,0.03,3,true,OPTIMAL,5.7903358393595055e-9,true,false,false,0,0.3037,0,12
+neu3g,polynomial / SOS / moment,S4,A,0.237,0.05,3,true,OPTIMAL,0.00002351797551636701,true,false,false,0,0.3,0,7
+neu3g,polynomial / SOS / moment,S4,B,0.202,0.05,3,true,OPTIMAL,0.00002351797551636701,true,false,false,0,0.301,0,7
+neu3g,polynomial / SOS / moment,S6,A,0.313,0.14,3,true,OPTIMAL,2.317735208975987e-7,true,false,false,0,0.3105,0,10
+neu3g,polynomial / SOS / moment,S6,B,0.568,0.35,3,true,OPTIMAL,2.317735208975987e-7,true,false,false,0,0.3096,0,10
+neu3g,polynomial / SOS / moment,S8,A,0.237,0.04,3,true,OPTIMAL,8.173759276847605e-9,true,false,false,0,0.3027,0,12
+neu3g,polynomial / SOS / moment,S8,B,0.215,0.04,3,true,OPTIMAL,8.173759276847605e-9,true,false,false,0,0.3017,0,12
+NH2-.1A1.STO6G.r14,quantum chemistry,S4,A,3.522,3.29,3,true,OPTIMAL,0.000029563008150937534,true,false,false,0,0.7558,0,9
+NH2-.1A1.STO6G.r14,quantum chemistry,S4,B,3.464,3.41,3,true,OPTIMAL,0.000029563008150937534,true,false,false,0,0.7497,0,9
+NH2-.1A1.STO6G.r14,quantum chemistry,S6,A,5.359,5.07,3,true,OPTIMAL,2.1232960706232643e-7,true,false,false,0,0.7574,0,14
+NH2-.1A1.STO6G.r14,quantum chemistry,S6,B,5.382,5.05,3,true,OPTIMAL,2.1232960706232643e-7,true,false,false,0,0.764,0,14
+NH2-.1A1.STO6G.r14,quantum chemistry,S8,A,9.858,10.38,3,true,SOLVED TO REDUCED ACCURACY,1.150524625680841e-7,false,false,false,0,0.7539,0,24
+NH2-.1A1.STO6G.r14,quantum chemistry,S8,B,9.84,10.14,3,true,SOLVED TO REDUCED ACCURACY,1.150524625680841e-7,false,false,false,0,0.7606,0,24
+NH3_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S4,A,6.788,6.03,3,true,OPTIMAL,0.000016895103036048338,true,false,false,0,0.9635,2589,9
+NH3_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S4,B,6.501,5.95,3,true,OPTIMAL,0.000016895103036048338,true,false,false,0,0.9598,2589,9
+NH3_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S6,A,9.253,8.34,3,true,OPTIMAL,1.9263319782198626e-7,true,false,false,0,0.9454,2589,14
+NH3_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S6,B,9.213,8.47,3,true,OPTIMAL,1.9263319782198626e-7,true,false,false,0,0.9458,2589,14
+NH3_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S8,A,11.082,10.05,3,true,OPTIMAL,4.3733193537385923e-10,true,false,false,0,0.9605,2589,17
+NH3_1-A1_STO-6GN10r16g1T2_5,quantum chemistry,S8,B,10.845,10.03,3,true,OPTIMAL,4.3733193537385923e-10,true,false,false,0,0.9641,2589,17
+NH4+.1A1.STO6GN.r18,quantum chemistry,S4,A,12.077,11.15,3,true,OPTIMAL,0.00001524051385325581,true,false,false,0,1.756,5241,10
+NH4+.1A1.STO6GN.r18,quantum chemistry,S4,B,11.921,11.49,3,true,OPTIMAL,0.00001524051385325581,true,false,false,0,1.755,5241,10
+NH4+.1A1.STO6GN.r18,quantum chemistry,S6,A,18.303,18.49,3,true,OPTIMAL,2.020130618692467e-7,true,false,false,0,1.759,5241,17
+NH4+.1A1.STO6GN.r18,quantum chemistry,S6,B,19.154,17.67,3,true,OPTIMAL,2.020130618692467e-7,true,false,false,0,1.752,5241,17
+NH4+.1A1.STO6GN.r18,quantum chemistry,S8,A,31.376,30.13,3,true,SOLVED TO REDUCED ACCURACY,3.2106427279774814e-8,false,false,false,0,2.063,5269,25
+NH4+.1A1.STO6GN.r18,quantum chemistry,S8,B,30.752,30.18,3,true,SOLVED TO REDUCED ACCURACY,3.2106427279774814e-8,false,false,false,0,2.067,5269,25
+p_auss2_3.0,image partitioning,S4,A,15.109,14.24,3,true,OPTIMAL,0.0000332125192305764,true,false,false,0,11.73,5051,20
+p_auss2_3.0,image partitioning,S4,B,14.998,14.45,3,true,OPTIMAL,0.0000332125192305764,true,false,false,0,11.73,5051,20
+p_auss2_3.0,image partitioning,S6,A,15.343,15.41,3,true,OPTIMAL,6.042061808470157e-7,true,false,false,0,11.73,5051,21
+p_auss2_3.0,image partitioning,S6,B,15.349,15.1,3,true,OPTIMAL,6.042061808470157e-7,true,false,false,0,11.73,5051,21
+p_auss2_3.0,image partitioning,S8,A,18.32,17.09,3,true,OPTIMAL,9.69682233407423e-9,true,false,false,0,11.73,5051,24
+p_auss2_3.0,image partitioning,S8,B,18.673,17.14,3,true,OPTIMAL,9.69682233407423e-9,true,false,false,0,11.73,5051,24
+prob_2_4_0,hard SDP generator,S4,A,9.537,5.29,3,true,OPTIMAL,3.337821130183585e-8,true,false,false,0,2.417,1379,4
+prob_2_4_0,hard SDP generator,S4,B,9.574,5.42,3,true,OPTIMAL,3.337821130183585e-8,true,false,false,0,2.417,1379,4
+prob_2_4_0,hard SDP generator,S6,A,9.909,5.91,3,true,OPTIMAL,7.437317251132936e-8,true,false,false,0,2.417,1379,5
+prob_2_4_0,hard SDP generator,S6,B,9.936,6.68,3,true,OPTIMAL,7.437317251132936e-8,true,false,false,0,2.418,1379,5
+prob_2_4_0,hard SDP generator,S8,A,10.869,6.38,3,true,OPTIMAL,4.0023457965552896e-10,true,false,false,0,2.415,1379,7
+prob_2_4_0,hard SDP generator,S8,B,10.434,6.49,3,true,OPTIMAL,4.0023457965552896e-10,true,false,false,0,2.416,1379,7
+prob_2_4_1,hard SDP generator,S4,A,7.964,4.24,3,true,OPTIMAL,0.00002140584277832717,true,false,false,0,2.416,0,3
+prob_2_4_1,hard SDP generator,S4,B,8.048,4.11,3,true,OPTIMAL,0.00002140584277832717,true,false,false,0,2.417,0,3
+prob_2_4_1,hard SDP generator,S6,A,9.21,5,3,true,OPTIMAL,5.265904315022716e-8,true,false,false,0,2.412,1379,4
+prob_2_4_1,hard SDP generator,S6,B,9.439,5.12,3,true,OPTIMAL,5.265904315022716e-8,true,false,false,0,2.414,1379,4
+prob_2_4_1,hard SDP generator,S8,A,10.099,6.3,3,true,OPTIMAL,6.207545196158083e-10,true,false,false,0,2.417,1379,6
+prob_2_4_1,hard SDP generator,S8,B,9.955,6.12,3,true,OPTIMAL,6.207545196158083e-10,true,false,false,0,2.416,1379,6
+rabmo,polynomial / SOS / moment,S4,A,2.588,2.18,3,true,OPTIMAL,2.1268070270452535e-7,true,false,false,0,0.748,1081,12
+rabmo,polynomial / SOS / moment,S4,B,2.214,1.82,3,true,OPTIMAL,2.1268070270452535e-7,true,false,false,0,0.7433,1081,12
+rabmo,polynomial / SOS / moment,S6,A,2.523,2.07,3,true,OPTIMAL,1.5400732128570748e-8,true,false,false,0,0.7519,1081,13
+rabmo,polynomial / SOS / moment,S6,B,2.857,2.32,3,true,OPTIMAL,1.5400732128570748e-8,true,false,false,0,0.7408,1081,13
+rabmo,polynomial / SOS / moment,S8,A,2.526,2.24,3,true,OPTIMAL,9.868340132427095e-11,true,false,false,0,0.7512,1081,15
+rabmo,polynomial / SOS / moment,S8,B,2.776,2.36,3,true,OPTIMAL,9.868340132427095e-11,true,false,false,0,0.745,1081,15
+reimer5,polynomial / SOS / moment,S4,A,5.955,5.3,3,true,OPTIMAL,4.4851984752334134e-7,true,false,false,0,0.9668,2321,11
+reimer5,polynomial / SOS / moment,S4,B,5.741,5.29,3,true,OPTIMAL,4.4851984752334134e-7,true,false,false,0,0.9608,2321,11
+reimer5,polynomial / SOS / moment,S6,A,6.726,6.24,3,true,OPTIMAL,6.957978204195587e-9,true,false,false,0,0.9687,2321,12
+reimer5,polynomial / SOS / moment,S6,B,6.027,5.38,3,true,OPTIMAL,6.957978204195587e-9,true,false,false,0,0.9611,2321,12
+reimer5,polynomial / SOS / moment,S8,A,6.216,5.28,3,true,OPTIMAL,1.8048103539979803e-11,true,false,false,0,0.959,2321,14
+reimer5,polynomial / SOS / moment,S8,B,6.45,5.64,3,true,OPTIMAL,1.8048103539979803e-11,true,false,false,0,0.9596,2321,14
+rendl1_2000_1e-6,max-cut / bisection,S4,A,4.179,3.37,3,true,OPTIMAL,0.00006387829361584212,true,false,false,0,1.714,1017,11
+rendl1_2000_1e-6,max-cut / bisection,S4,B,4.062,3.75,3,true,OPTIMAL,0.00006387829361584212,true,false,false,0,1.712,1017,11
+rendl1_2000_1e-6,max-cut / bisection,S6,A,5.519,3.76,3,true,OPTIMAL,8.719407907870072e-7,true,false,false,0,1.667,1017,13
+rendl1_2000_1e-6,max-cut / bisection,S6,B,5.575,3.67,3,true,OPTIMAL,8.719407907870072e-7,true,false,false,0,1.667,1017,13
+rendl1_2000_1e-6,max-cut / bisection,S8,A,4.381,3.55,3,true,OPTIMAL,1.147773631323474e-9,true,false,false,0,1.709,1017,16
+rendl1_2000_1e-6,max-cut / bisection,S8,B,4.55,4.06,3,true,OPTIMAL,1.147773631323474e-9,true,false,false,0,1.712,1017,16
+ros_2000,polynomial / SOS / moment,S4,A,0.446,0.3,3,true,OPTIMAL,0.000054105006923743715,true,false,false,0,0.358,0,13
+ros_2000,polynomial / SOS / moment,S4,B,0.459,0.31,3,true,OPTIMAL,0.000054105006923743715,true,true,false,0,0.3577,0,13
+ros_2000,polynomial / SOS / moment,S6,A,0.697,0.37,3,true,OPTIMAL,6.36733757837833e-7,true,false,false,0,0.3695,0,15
+ros_2000,polynomial / SOS / moment,S6,B,0.593,0.34,3,true,OPTIMAL,6.36733757837833e-7,true,true,false,0,0.3709,0,15
+ros_2000,polynomial / SOS / moment,S8,A,0.545,0.35,3,true,OPTIMAL,3.793069983904666e-9,true,false,false,0,0.3693,0,16
+ros_2000,polynomial / SOS / moment,S8,B,0.531,0.37,3,true,OPTIMAL,3.793069983904666e-9,true,true,false,0,0.3682,0,16
+rose15,polynomial / SOS / moment,S4,A,2.303,1.55,3,true,OPTIMAL,0.00005963532230091685,true,false,false,0,0.5487,1003,17
+rose15,polynomial / SOS / moment,S4,B,1.934,1.45,3,true,OPTIMAL,0.00005963532230091685,true,false,false,0,0.5484,1003,17
+rose15,polynomial / SOS / moment,S6,A,1.736,1.39,3,true,OPTIMAL,6.070880786710404e-7,true,false,false,0,0.5532,1003,20
+rose15,polynomial / SOS / moment,S6,B,1.672,1.31,3,true,OPTIMAL,6.070880786710404e-7,true,false,false,0,0.5539,1003,20
+rose15,polynomial / SOS / moment,S8,A,1.712,1.39,3,true,OPTIMAL,1.723253961711298e-9,true,false,false,0,0.5528,1003,30
+rose15,polynomial / SOS / moment,S8,B,1.698,1.37,3,true,OPTIMAL,1.723253961711298e-9,true,false,false,0,0.5521,1003,30
+sensor_1000,embedding / localization / other,S4,A,6.908,6.32,3,true,OPTIMAL,0.00008428162425874626,true,false,false,0,1.529,1125,16
+sensor_1000,embedding / localization / other,S4,B,6.719,6.31,3,true,OPTIMAL,0.00008428162425874626,true,false,false,0,1.547,1125,16
+sensor_1000,embedding / localization / other,S6,A,7.866,7.09,3,true,OPTIMAL,9.87224369624838e-7,true,false,false,0,1.513,1125,18
+sensor_1000,embedding / localization / other,S6,B,7.74,7.15,3,true,OPTIMAL,9.87224369624838e-7,true,false,false,0,1.513,1125,18
+sensor_1000,embedding / localization / other,S8,A,7.991,7.42,3,true,OPTIMAL,4.298712206461782e-9,true,false,false,0,1.555,1125,20
+sensor_1000,embedding / localization / other,S8,B,7.971,7.54,3,true,OPTIMAL,4.298712206461782e-9,true,false,false,0,1.512,1125,20
+shmup4,structural design,S4,A,4.129,3.92,3,true,OPTIMAL,0.00008151909971268527,true,false,false,0,1.071,0,29
+shmup4,structural design,S4,B,4.233,3.88,3,true,OPTIMAL,0.00008151909971268527,true,false,false,0,1.129,0,29
+shmup4,structural design,S6,A,4.835,4.59,3,true,OPTIMAL,5.713434336912671e-7,true,false,false,0,1.036,0,36
+shmup4,structural design,S6,B,4.888,4.68,3,true,OPTIMAL,5.713434336912671e-7,true,false,false,0,1.075,0,36
+shmup4,structural design,S8,A,7.727,7.99,3,true,SOLVED TO REDUCED ACCURACY,2.1822185196343536e-7,false,false,false,0,1.076,0,
+shmup4,structural design,S8,B,7.735,7.49,3,true,SOLVED TO REDUCED ACCURACY,2.1822185196343536e-7,false,false,false,0,1.1,0,
+shmup5,structural design,S4,A,20.463,20.15,3,true,OPTIMAL,0.00006403408946514123,true,false,false,0,3.353,1113,39
+shmup5,structural design,S4,B,19.961,19.9,3,true,OPTIMAL,0.00006403408946514123,true,false,false,0,3.317,1113,39
+shmup5,structural design,S6,A,23.651,23.3,3,true,OPTIMAL,9.629337930824836e-7,true,false,false,0,3.334,1113,52
+shmup5,structural design,S6,B,23.927,23.32,3,true,OPTIMAL,9.629337930824836e-7,true,false,false,0,3.438,1113,52
+shmup5,structural design,S8,A,68.998,62.9,1,true,OPTIMAL,5.578874019439562e-9,true,false,false,0,3.848,1113,
+shmup5,structural design,S8,B,68.368,62.25,1,true,OPTIMAL,5.578874019439562e-9,true,false,false,0,3.837,1113,
+spar060-020-1_LS,polynomial / SOS / moment,S4,A,0.631,0.48,3,true,OPTIMAL,0.00002076658485136444,true,false,false,0,0.3232,0,14
+spar060-020-1_LS,polynomial / SOS / moment,S4,B,0.64,0.38,3,true,OPTIMAL,0.00002076658485136444,true,false,false,0,0.3248,0,14
+spar060-020-1_LS,polynomial / SOS / moment,S6,A,0.585,0.36,3,true,OPTIMAL,7.159479474324025e-7,true,false,false,0,0.3236,0,15
+spar060-020-1_LS,polynomial / SOS / moment,S6,B,0.609,0.4,3,true,OPTIMAL,7.159479474324025e-7,true,false,false,0,0.3169,0,15
+spar060-020-1_LS,polynomial / SOS / moment,S8,A,0.533,0.36,3,true,OPTIMAL,1.4387110662583152e-9,true,false,false,0,0.3194,0,17
+spar060-020-1_LS,polynomial / SOS / moment,S8,B,0.551,0.43,3,true,OPTIMAL,1.4387110662583152e-9,true,false,false,0,0.3198,0,17
+swissroll,embedding / localization / other,S4,A,6.087,5.47,3,true,OPTIMAL,0.0000250814140390167,true,false,false,0,1.2,977,13
+swissroll,embedding / localization / other,S4,B,6.547,5.8,3,true,OPTIMAL,0.0000250814140390167,true,false,false,0,1.195,977,13
+swissroll,embedding / localization / other,S6,A,16.508,16.21,3,true,SOLVED TO REDUCED ACCURACY,0.000005133998316404492,false,false,false,0,1.308,977,48
+swissroll,embedding / localization / other,S6,B,16.854,15.96,3,true,SOLVED TO REDUCED ACCURACY,0.000005133998316404492,false,false,false,0,1.309,977,48
+swissroll,embedding / localization / other,S8,A,16.894,16.43,3,true,NUMERICAL DIFFICULTIES,0.000005133998316404492,false,false,false,0,1.312,977,48
+swissroll,embedding / localization / other,S8,B,17.042,16.61,3,true,NUMERICAL DIFFICULTIES,0.000005133998316404492,false,false,false,0,1.303,977,48
+taha1a,polynomial / SOS / moment,S4,A,2.664,2.22,3,true,OPTIMAL,0.000006585384959980804,true,false,false,0,0.6876,959,8
+taha1a,polynomial / SOS / moment,S4,B,2.6,2.24,3,true,OPTIMAL,0.000006585384959980804,true,false,false,0,0.6878,959,8
+taha1a,polynomial / SOS / moment,S6,A,2.542,2.13,3,true,OPTIMAL,5.986388909167655e-8,true,false,false,0,0.6841,959,9
+taha1a,polynomial / SOS / moment,S6,B,2.646,2.23,3,true,OPTIMAL,5.986388909167655e-8,true,false,false,0,0.6866,959,9
+taha1a,polynomial / SOS / moment,S8,A,3.514,2.86,3,true,OPTIMAL,5.933595226677198e-10,true,false,false,0,0.6863,959,11
+taha1a,polynomial / SOS / moment,S8,B,3.374,2.92,3,true,OPTIMAL,5.933595226677198e-10,true,false,false,0,0.6886,959,11
+taha1b,polynomial / SOS / moment,S4,A,0.737,0.58,3,true,OPTIMAL,0.00001554830273938582,true,false,false,0,0.3297,0,11
+taha1b,polynomial / SOS / moment,S4,B,0.828,0.61,3,true,OPTIMAL,0.00001554830273938582,true,true,false,0,0.3275,0,11
+taha1b,polynomial / SOS / moment,S6,A,0.915,0.7,3,true,OPTIMAL,1.4687119535057538e-7,true,false,false,0,0.3337,0,14
+taha1b,polynomial / SOS / moment,S6,B,0.945,0.72,3,true,OPTIMAL,1.4687119535057538e-7,true,true,false,0,0.3327,0,14
+taha1b,polynomial / SOS / moment,S8,A,1.025,0.99,3,true,SOLVED TO REDUCED ACCURACY,3.461368101275595e-10,true,false,false,0,0.3298,0,18
+taha1b,polynomial / SOS / moment,S8,B,1.021,1.15,3,true,SOLVED TO REDUCED ACCURACY,3.461368101275595e-10,true,true,false,0,0.3301,0,18
+taha1c,polynomial / SOS / moment,S4,A,6.975,6.48,3,true,OPTIMAL,0.000004760757766338719,true,false,false,0,1.533,1183,8
+taha1c,polynomial / SOS / moment,S4,B,7.024,6.98,3,true,OPTIMAL,0.000004760757766338719,true,false,false,0,1.528,1183,8
+taha1c,polynomial / SOS / moment,S6,A,8.222,7.5,3,true,OPTIMAL,4.9875422792100806e-8,true,false,false,0,1.551,1183,10
+taha1c,polynomial / SOS / moment,S6,B,8.214,7.51,3,true,OPTIMAL,4.9875422792100806e-8,true,false,false,0,1.545,1183,10
+taha1c,polynomial / SOS / moment,S8,A,9.831,9.01,3,true,OPTIMAL,8.186489101659514e-10,true,false,false,0,1.55,1183,12
+taha1c,polynomial / SOS / moment,S8,B,9.955,9.32,3,true,OPTIMAL,8.186489101659514e-10,true,false,false,0,1.536,1183,12
+theta102,stable set / theta,S4,A,9.127,8.63,3,true,OPTIMAL,3.518121513646971e-10,true,false,false,0,11.72,11635,6
+theta102,stable set / theta,S4,B,8.865,8.79,3,true,OPTIMAL,3.518121513646971e-10,true,false,false,0,11.73,11635,6
+theta102,stable set / theta,S6,A,9.976,9.66,3,true,OPTIMAL,7.280334369243473e-11,true,false,false,0,11.77,11635,7
+theta102,stable set / theta,S6,B,9.675,9.26,3,true,OPTIMAL,7.280334369243473e-11,true,false,false,0,11.76,11635,7
+theta102,stable set / theta,S8,A,11.384,10.85,3,true,OPTIMAL,3.204798730589317e-13,true,false,false,0,11.78,11635,8
+theta102,stable set / theta,S8,B,11.351,10.8,3,true,OPTIMAL,3.204798730589317e-13,true,false,false,0,11.78,11635,8
+theta12,stable set / theta,S4,A,4.243,3.68,3,true,OPTIMAL,1.7363348794046975e-10,true,false,false,0,3.21,3365,7
+theta12,stable set / theta,S4,B,4.427,3.95,3,true,OPTIMAL,1.7363348794046975e-10,true,false,false,0,3.222,3365,7
+theta12,stable set / theta,S6,A,4.807,4.29,3,true,OPTIMAL,1.990095708721792e-12,true,false,false,0,3.251,3365,8
+theta12,stable set / theta,S6,B,4.738,4.16,3,true,OPTIMAL,1.990095708721792e-12,true,false,false,0,3.228,3365,8
+theta12,stable set / theta,S8,A,4.379,4.05,3,true,OPTIMAL,5.482595976963619e-13,true,false,false,0,3.244,3365,8
+theta12,stable set / theta,S8,B,4.443,3.83,3,true,OPTIMAL,5.482595976963619e-13,true,false,false,0,3.243,3365,8
+theta123,stable set / theta,S4,A,37.548,37.24,3,true,OPTIMAL,3.504381566715965e-9,true,false,false,0,64,63689,5
+theta123,stable set / theta,S4,B,37.627,38.43,3,true,OPTIMAL,3.504381566715965e-9,true,false,false,0,63.98,63689,5
+theta123,stable set / theta,S6,A,45.707,45.18,3,true,OPTIMAL,2.7233450927971724e-11,true,false,false,0,63.97,63689,6
+theta123,stable set / theta,S6,B,46.454,44.66,3,true,OPTIMAL,2.7233450927971724e-11,true,false,false,0,63.97,63689,6
+theta123,stable set / theta,S8,A,51.816,52.29,3,true,OPTIMAL,3.3814418784608573e-13,true,false,false,0,63.97,63689,7
+theta123,stable set / theta,S8,B,51.949,51,3,true,OPTIMAL,3.3814418784608573e-13,true,false,false,0,64.01,63689,7
+tiger_texture,image partitioning,S4,A,17.158,16.21,3,true,OPTIMAL,0.00008861703314750214,true,false,false,0,1.397,963,21
+tiger_texture,image partitioning,S4,B,17.738,17.21,3,true,OPTIMAL,0.00008861703314750214,true,false,false,0,1.376,963,21
+tiger_texture,image partitioning,S6,A,7.87,6.79,3,true,OPTIMAL,4.892048837707054e-7,true,false,false,0,1.39,963,25
+tiger_texture,image partitioning,S6,B,8.055,6.99,3,true,OPTIMAL,4.892048837707054e-7,true,false,false,0,1.391,963,25
+tiger_texture,image partitioning,S8,A,9.244,8.52,3,true,OPTIMAL,1.6441065922663751e-9,true,false,false,0,1.52,999,31
+tiger_texture,image partitioning,S8,B,8.614,8.63,3,true,OPTIMAL,1.6441065922663751e-9,true,false,false,0,1.513,999,31
+torusg3-15,max-cut / bisection,S4,A,3.494,2.85,3,true,OPTIMAL,0.00008249883000776218,true,false,false,0,2.377,1773,10
+torusg3-15,max-cut / bisection,S4,B,3.431,2.84,3,true,OPTIMAL,0.00008249883000776218,true,false,false,0,2.379,1773,10
+torusg3-15,max-cut / bisection,S6,A,4.663,4.11,3,true,OPTIMAL,1.7348389020963368e-7,true,false,false,0,2.351,1773,13
+torusg3-15,max-cut / bisection,S6,B,4.489,4.18,3,true,OPTIMAL,1.7348389020963368e-7,true,false,false,0,2.352,1773,13
+torusg3-15,max-cut / bisection,S8,A,4.453,3.63,3,true,OPTIMAL,9.325895694592414e-9,true,false,false,0,2.378,1773,14
+torusg3-15,max-cut / bisection,S8,B,4.39,3.69,3,true,OPTIMAL,9.325895694592414e-9,true,false,false,0,2.378,1773,14
+trto4,structural design,S4,A,1.091,0.82,3,true,OPTIMAL,0.00003360260552863429,true,false,false,0,0.4217,0,36
+trto4,structural design,S4,B,0.77,0.84,3,true,OPTIMAL,0.00003360260552863429,true,false,false,0,0.4277,0,36
+trto4,structural design,S6,A,1.779,1.57,3,true,OPTIMAL,2.2038552877344308e-8,true,false,false,0,0.3683,0,
+trto4,structural design,S6,B,1.759,1.56,3,true,OPTIMAL,2.2038552877344308e-8,true,false,false,0,0.3684,0,
+trto4,structural design,S8,A,1.872,1.55,3,true,SOLVED TO REDUCED ACCURACY,2.2038552877344308e-8,false,false,false,0,0.3618,0,
+trto4,structural design,S8,B,1.794,1.55,3,true,SOLVED TO REDUCED ACCURACY,2.2038552877344308e-8,false,false,false,0,0.3637,0,
+trto5,structural design,S4,A,5.273,4.2,3,true,OPTIMAL,0.000053540288966152234,true,false,false,0,2.696,1449,45
+trto5,structural design,S4,B,4.867,4.04,3,true,OPTIMAL,0.000053540288966152234,true,false,false,0,2.693,1449,45
+trto5,structural design,S6,A,6.642,5.58,3,true,OPTIMAL,3.7480554439620357e-7,true,false,false,0,3.098,1525,51
+trto5,structural design,S6,B,6.512,5.34,3,true,OPTIMAL,3.7480554439620357e-7,true,false,false,0,3.085,1525,51
+trto5,structural design,S8,A,12.573,11.99,3,true,OPTIMAL,8.248204914584691e-9,true,false,false,0,1.598,1525,
+trto5,structural design,S8,B,12.255,11.46,3,true,OPTIMAL,8.248204914584691e-9,true,false,false,0,1.604,1525,
+vibra4,structural design,S4,A,1.756,1.59,3,true,OPTIMAL,0.0000976514467646894,true,false,false,0,0.6829,0,37
+vibra4,structural design,S4,B,1.873,1.69,3,true,OPTIMAL,0.0000976514467646894,true,false,false,0,0.6808,0,37
+vibra4,structural design,S6,A,2.126,2.15,3,true,OPTIMAL,8.369645256944366e-7,true,false,false,0,0.6809,0,42
+vibra4,structural design,S6,B,2.032,1.83,3,true,OPTIMAL,8.369645256944366e-7,true,false,false,0,0.6803,0,42
+vibra4,structural design,S8,A,5.482,5.05,3,true,OPTIMAL,1.0594450983579925e-10,true,false,false,0,0.6827,0,
+vibra4,structural design,S8,B,5.334,4.96,3,true,OPTIMAL,1.0594450983579925e-10,true,false,false,0,0.6818,0,
+vibra5,structural design,S4,A,7.895,7.47,3,true,OPTIMAL,0.00007825120168160251,true,false,false,0,2.941,1473,48
+vibra5,structural design,S4,B,7.905,7.64,3,true,OPTIMAL,0.00007825120168160251,true,false,false,0,2.967,1473,48
+vibra5,structural design,S6,A,21.157,21.49,3,true,OPTIMAL,7.893065913594463e-9,true,false,false,0,2.983,1473,
+vibra5,structural design,S6,B,23.061,21.75,3,true,OPTIMAL,7.893065913594463e-9,true,false,false,0,2.959,1473,
+vibra5,structural design,S8,A,24.378,23.37,3,true,OPTIMAL,2.3400172398586308e-9,true,false,false,0,2.98,1549,
+vibra5,structural design,S8,B,24.395,23.44,3,true,OPTIMAL,2.3400172398586308e-9,true,false,false,0,2.981,1549,
+yalsdp,embedding / localization / other,S4,A,4.258,3.62,3,true,OPTIMAL,3.89487146969467e-8,true,false,false,0,0.8234,1085,8
+yalsdp,embedding / localization / other,S4,B,4.423,3.89,3,true,OPTIMAL,3.89487146969467e-8,true,false,false,0,0.8205,1085,8
+yalsdp,embedding / localization / other,S6,A,3.905,3.6,3,true,OPTIMAL,2.087452137716334e-11,true,false,false,0,0.8241,1085,9
+yalsdp,embedding / localization / other,S6,B,3.733,3.04,3,true,OPTIMAL,2.087452137716334e-11,true,false,false,0,0.8191,1085,9
+yalsdp,embedding / localization / other,S8,A,4.101,3.7,3,true,OPTIMAL,2.087452137716334e-11,true,false,false,0,0.8192,1085,9
+yalsdp,embedding / localization / other,S8,B,4.118,3.43,3,true,OPTIMAL,2.087452137716334e-11,true,false,false,0,0.8173,1085,9

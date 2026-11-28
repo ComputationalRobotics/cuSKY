@@ -1,0 +1,2725 @@
+{
+ "generatedBy": "website/scripts/export-data.mjs",
+ "experiment": "historical73",
+ "title": "cuSKY vs BRISK 1.6.5 on 73 PLATO instances (historical)",
+ "dates": "2026-11-13 20:23 to 2026-11-14 02:22",
+ "hardware": {
+  "gpu": "one NVIDIA H200 (141 GB)",
+  "host": "12 cores of an Intel Xeon Platinum 8480CL on the GPU's NUMA node; both solvers on the same node and cores"
+ },
+ "solvers": {
+  "brisk": {
+   "name": "BRISK 1.6.5",
+   "build": "bin/brisk-ref-b6, its default flags (CPU)"
+  },
+  "cusky": {
+   "name": "cuSKY",
+   "build": "bin/cusky-b33 with -mixed 0",
+   "environment": "CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000"
+  }
+ },
+ "rules": {
+  "shift": 10,
+  "time": "the median of 2 or 3 runs; sums and SGMs over all 73 instances (no penalties)",
+  "errors": "the DIMACS error as the solvers print it (1 + sum|b_i|, 1 + sum|C_ij|)",
+  "missing": "prob_2_4_0 and prob_2_4_1 (then only MATLAB generators)"
+ },
+ "settings": {
+  "1e-8": {
+   "label": "1e-8 (BRISK's default)",
+   "option": "(default)",
+   "rows": [
+    {
+     "instance": "theta123",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 1486.6350000000002,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 7,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 68.46100000000001,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 7,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "biomedP",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 585.4625000000001,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1.1e-8,
+      "iters": 26,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 95.3155,
+      "status": "OPTIMAL",
+      "err": 1.5e-9,
+      "iters": 27,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "AlH_1-Sigma+_STO-6GN14r20g1T2_5",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 323.7745,
+      "status": "OPTIMAL",
+      "err": 4.1e-10,
+      "iters": 26,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 42.3705,
+      "status": "OPTIMAL",
+      "err": 1.5e-9,
+      "iters": 25,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "diamond_patch",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 260.099,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.0000013,
+      "iters": 70,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 73.95750000000001,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1.3e-8,
+      "iters": 80,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "G60_mb",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 199.248,
+      "status": "OPTIMAL",
+      "err": 2.3e-9,
+      "iters": 16,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 53.329,
+      "status": "OPTIMAL",
+      "err": 2.5e-9,
+      "iters": 16,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "G60mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 198.9085,
+      "status": "OPTIMAL",
+      "err": 2.3e-9,
+      "iters": 16,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 53.158500000000004,
+      "status": "OPTIMAL",
+      "err": 2.5e-9,
+      "iters": 16,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "theta102",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 165.916,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 8,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 35.7605,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 8,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "neosfbr30e8",
+     "family": "QAP relaxation",
+     "brisk": {
+      "time": 157.22199999999998,
+      "status": "OPTIMAL",
+      "err": 5.3e-10,
+      "iters": 11,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 62.2575,
+      "status": "OPTIMAL",
+      "err": 5.3e-10,
+      "iters": 11,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "NH4+.1A1.STO6GN.r18",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 100.981,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 2.1e-7,
+      "iters": 23,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 35.9125,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 4.4e-8,
+      "iters": 24,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "shmup5",
+     "family": "structural design",
+     "brisk": {
+      "time": 97.8055,
+      "status": "OPTIMAL",
+      "err": 5.6e-9,
+      "iters": 120,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 70.79650000000001,
+      "status": "OPTIMAL",
+      "err": 5.5e-9,
+      "iters": 125,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "inc_1200",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 55.633,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 6.7e-8,
+      "iters": 32,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 25.66,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.000001,
+      "iters": 34,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "vibra5",
+     "family": "structural design",
+     "brisk": {
+      "time": 47.137,
+      "status": "OPTIMAL",
+      "err": 1e-8,
+      "iters": 106,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 26.912,
+      "status": "OPTIMAL",
+      "err": 1e-8,
+      "iters": 105,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "buck5",
+     "family": "structural design",
+     "brisk": {
+      "time": 32.07,
+      "status": "OPTIMAL",
+      "err": 1e-9,
+      "iters": 113,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 32.056,
+      "status": "OPTIMAL",
+      "err": 1e-8,
+      "iters": 111,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "theta12",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 27.283,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 8,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 13.047,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 8,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "NH3_1-A1_STO-6GN10r16g1T2_5",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 26.444,
+      "status": "OPTIMAL",
+      "err": 1.4e-10,
+      "iters": 17,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 14.077,
+      "status": "OPTIMAL",
+      "err": 1.4e-10,
+      "iters": 17,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "swissroll",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 25.082,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.0000039,
+      "iters": 50,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 25.895,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.0000025,
+      "iters": 61,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "H3O+_1-A1_STO-6GN10r16g1T2_5",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 24.092,
+      "status": "OPTIMAL",
+      "err": 1.9e-9,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 13.419,
+      "status": "OPTIMAL",
+      "err": 1.9e-9,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "fap09",
+     "family": "frequency assignment",
+     "brisk": {
+      "time": 23.802,
+      "status": "OPTIMAL",
+      "err": 8e-10,
+      "iters": 17,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.513,
+      "status": "OPTIMAL",
+      "err": 8.8e-10,
+      "iters": 17,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "trto5",
+     "family": "structural design",
+     "brisk": {
+      "time": 22.416,
+      "status": "OPTIMAL",
+      "err": 1.8e-9,
+      "iters": 98,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 12.762,
+      "status": "OPTIMAL",
+      "err": 1e-8,
+      "iters": 97,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "foot",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 19.318,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1.7e-8,
+      "iters": 16,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 12.682,
+      "status": "OPTIMAL",
+      "err": 7.4e-9,
+      "iters": 16,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G40_mb",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 15.784,
+      "status": "OPTIMAL",
+      "err": 2.2e-9,
+      "iters": 17,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.755,
+      "status": "OPTIMAL",
+      "err": 2.2e-9,
+      "iters": 17,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "tiger_texture",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 15.536,
+      "status": "OPTIMAL",
+      "err": 2.2e-9,
+      "iters": 30,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 10.441,
+      "status": "OPTIMAL",
+      "err": 1.8e-9,
+      "iters": 32,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "taha1c",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 13.751,
+      "status": "OPTIMAL",
+      "err": 5.4e-10,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 13.544,
+      "status": "OPTIMAL",
+      "err": 4.1e-10,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "NH2-.1A1.STO6G.r14",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 12.398,
+      "status": "OPTIMAL",
+      "err": 3.5e-9,
+      "iters": 25,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 12.377,
+      "status": "OPTIMAL",
+      "err": 3.5e-9,
+      "iters": 25,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G48_mb",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 12.168,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 10,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 9.612,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 10,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "BH2_2A1_STO-6GN7r14g1T2",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 12.084,
+      "status": "OPTIMAL",
+      "err": 1.4e-9,
+      "iters": 28,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 12.126,
+      "status": "OPTIMAL",
+      "err": 1.4e-9,
+      "iters": 28,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "broyden25",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 11.625,
+      "status": "OPTIMAL",
+      "err": 1.5e-11,
+      "iters": 21,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 11.556,
+      "status": "OPTIMAL",
+      "err": 1.5e-11,
+      "iters": 21,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "sensor_1000",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 11.504,
+      "status": "OPTIMAL",
+      "err": 4.1e-9,
+      "iters": 20,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 10.294,
+      "status": "OPTIMAL",
+      "err": 3.9e-9,
+      "iters": 20,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "shmup4",
+     "family": "structural design",
+     "brisk": {
+      "time": 11.183,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 5.7e-7,
+      "iters": 47,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 10.728,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 5.7e-7,
+      "iters": 47,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1tc.2048",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 10.276,
+      "status": "OPTIMAL",
+      "err": 1.1e-12,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 9.894,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neosfbr25",
+     "family": "QAP relaxation",
+     "brisk": {
+      "time": 9.989,
+      "status": "OPTIMAL",
+      "err": 8.8e-10,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 6.417,
+      "status": "OPTIMAL",
+      "err": 8.7e-10,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "rendl1_2000_1e-6",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 9.96,
+      "status": "OPTIMAL",
+      "err": 2.3e-9,
+      "iters": 19,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.218,
+      "status": "OPTIMAL",
+      "err": 2.5e-9,
+      "iters": 18,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "reimer5",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 9.946,
+      "status": "OPTIMAL",
+      "err": 1.2e-11,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 6.81,
+      "status": "OPTIMAL",
+      "err": 6.5e-12,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "CH2_1A1_STO-6GN8r14g1T2",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 9.757,
+      "status": "OPTIMAL",
+      "err": 3.3e-9,
+      "iters": 23,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 9.825,
+      "status": "OPTIMAL",
+      "err": 3.3e-9,
+      "iters": 23,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1et.2048",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 7.705,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 7.679,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "hand",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 7.243,
+      "status": "OPTIMAL",
+      "err": 5.4e-9,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.287,
+      "status": "OPTIMAL",
+      "err": 5.4e-9,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "vibra4",
+     "family": "structural design",
+     "brisk": {
+      "time": 6.758,
+      "status": "OPTIMAL",
+      "err": 1e-9,
+      "iters": 96,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 6.842,
+      "status": "OPTIMAL",
+      "err": 1e-9,
+      "iters": 96,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1dc.1024",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 5.858,
+      "status": "OPTIMAL",
+      "err": 1e-12,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 4.672,
+      "status": "OPTIMAL",
+      "err": 4.4e-11,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu2c",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 5.401,
+      "status": "OPTIMAL",
+      "err": 7e-10,
+      "iters": 22,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.414,
+      "status": "OPTIMAL",
+      "err": 5.6e-10,
+      "iters": 22,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "cancer_100",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 5.34,
+      "status": "OPTIMAL",
+      "err": 4.3e-9,
+      "iters": 16,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 4.419,
+      "status": "OPTIMAL",
+      "err": 4.3e-9,
+      "iters": 16,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1zc.1024",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 5.254,
+      "status": "OPTIMAL",
+      "err": 2.7e-9,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.269,
+      "status": "OPTIMAL",
+      "err": 2.7e-9,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "yalsdp",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 3.891,
+      "status": "OPTIMAL",
+      "err": 2.1e-11,
+      "iters": 9,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.489,
+      "status": "OPTIMAL",
+      "err": 2.1e-11,
+      "iters": 9,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "mater-6",
+     "family": "structural design",
+     "brisk": {
+      "time": 3.674,
+      "status": "OPTIMAL",
+      "err": 1e-11,
+      "iters": 21,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.582,
+      "status": "OPTIMAL",
+      "err": 1e-11,
+      "iters": 21,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "taha1a",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 3.614,
+      "status": "OPTIMAL",
+      "err": 6e-10,
+      "iters": 11,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 4.111,
+      "status": "OPTIMAL",
+      "err": 6.5e-10,
+      "iters": 11,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "rose15",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 3.557,
+      "status": "OPTIMAL",
+      "err": 9.2e-9,
+      "iters": 24,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.154,
+      "status": "OPTIMAL",
+      "err": 1.7e-9,
+      "iters": 30,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "rabmo",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 3.467,
+      "status": "OPTIMAL",
+      "err": 1e-10,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.973,
+      "status": "OPTIMAL",
+      "err": 9.3e-11,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "p_auss2_3.0",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 3.45,
+      "status": "OPTIMAL",
+      "err": 6.4e-14,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.4,
+      "status": "OPTIMAL",
+      "err": 6.4e-14,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "chs_5000",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 2.916,
+      "status": "OPTIMAL",
+      "err": 8.8e-10,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.945,
+      "status": "OPTIMAL",
+      "err": 8.8e-10,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "trto4",
+     "family": "structural design",
+     "brisk": {
+      "time": 2.295,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1e-7,
+      "iters": 75,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.243,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1e-7,
+      "iters": 75,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "Bst_jcbpaf2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 2.178,
+      "status": "OPTIMAL",
+      "err": 1.6e-9,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.885,
+      "status": "OPTIMAL",
+      "err": 4.4e-9,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "hamming_9_5_6",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 2.038,
+      "status": "OPTIMAL",
+      "err": 3.8e-10,
+      "iters": 7,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.048,
+      "status": "OPTIMAL",
+      "err": 3.8e-10,
+      "iters": 7,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "Bex2_1_5",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 2.03,
+      "status": "OPTIMAL",
+      "err": 9.9e-9,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.671,
+      "status": "OPTIMAL",
+      "err": 9.8e-9,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "e_moment_quadknap_17_100_0.5_2_2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 1.792,
+      "status": "OPTIMAL",
+      "err": 7.3e-12,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.824,
+      "status": "OPTIMAL",
+      "err": 4.7e-12,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "ice_2.0",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 1.56,
+      "status": "OPTIMAL",
+      "err": 4.3e-14,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.62,
+      "status": "OPTIMAL",
+      "err": 4.3e-14,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G59mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 1.41,
+      "status": "OPTIMAL",
+      "err": 9.2e-13,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.37,
+      "status": "OPTIMAL",
+      "err": 9.2e-13,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "taha1b",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 1.209,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 2.1e-8,
+      "iters": 18,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.211,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 2.1e-8,
+      "iters": 18,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "torusg3-15",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 1.03,
+      "status": "OPTIMAL",
+      "err": 1.1e-12,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.04,
+      "status": "OPTIMAL",
+      "err": 1.1e-12,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "hamming_8_3_4",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 0.754,
+      "status": "OPTIMAL",
+      "err": 1.8e-10,
+      "iters": 6,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.75,
+      "status": "OPTIMAL",
+      "err": 1.8e-10,
+      "iters": 6,
+      "runs": 3
+     },
+     "note": "solved from an incorrectly converted input (a sign error): not PLATO's hamming_8_3_4"
+    },
+    {
+     "instance": "G55mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 0.64,
+      "status": "OPTIMAL",
+      "err": 7e-14,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.64,
+      "status": "OPTIMAL",
+      "err": 7e-14,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "e_moment_stable_17_0.5_2_2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.624,
+      "status": "OPTIMAL",
+      "err": 9.5e-11,
+      "iters": 11,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.644,
+      "status": "OPTIMAL",
+      "err": 9.5e-11,
+      "iters": 11,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "biggs",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.62,
+      "status": "OPTIMAL",
+      "err": 5.4e-9,
+      "iters": 20,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.619,
+      "status": "OPTIMAL",
+      "err": 5.4e-9,
+      "iters": 20,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "spar060-020-1_LS",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.484,
+      "status": "OPTIMAL",
+      "err": 1.4e-9,
+      "iters": 17,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.486,
+      "status": "OPTIMAL",
+      "err": 1.4e-9,
+      "iters": 17,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "ros_2000",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.439,
+      "status": "OPTIMAL",
+      "err": 3.8e-9,
+      "iters": 16,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.448,
+      "status": "OPTIMAL",
+      "err": 3.8e-9,
+      "iters": 16,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "checker_1.5",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 0.31,
+      "status": "OPTIMAL",
+      "err": 2.9e-14,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.32,
+      "status": "OPTIMAL",
+      "err": 2.9e-14,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu1",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.181,
+      "status": "OPTIMAL",
+      "err": 7.1e-9,
+      "iters": 19,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.184,
+      "status": "OPTIMAL",
+      "err": 7.1e-9,
+      "iters": 19,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.163,
+      "status": "OPTIMAL",
+      "err": 4.9e-9,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.166,
+      "status": "OPTIMAL",
+      "err": 4.9e-9,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu2g",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.156,
+      "status": "OPTIMAL",
+      "err": 4.2e-9,
+      "iters": 19,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.157,
+      "status": "OPTIMAL",
+      "err": 4.2e-9,
+      "iters": 19,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu1g",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.144,
+      "status": "OPTIMAL",
+      "err": 2.5e-10,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.146,
+      "status": "OPTIMAL",
+      "err": 2.5e-10,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G48mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 0.13,
+      "status": "OPTIMAL",
+      "err": 5.6e-13,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.13,
+      "status": "OPTIMAL",
+      "err": 5.6e-13,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu3g",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.061,
+      "status": "OPTIMAL",
+      "err": 8.2e-9,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.064,
+      "status": "OPTIMAL",
+      "err": 8.2e-9,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "cphil12",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.056,
+      "status": "OPTIMAL",
+      "err": 1.1e-10,
+      "iters": 6,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.058,
+      "status": "OPTIMAL",
+      "err": 1.1e-10,
+      "iters": 6,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu3",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.042,
+      "status": "OPTIMAL",
+      "err": 5.8e-9,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.044,
+      "status": "OPTIMAL",
+      "err": 5.8e-9,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "cnhil10",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.037,
+      "status": "OPTIMAL",
+      "err": 2.2e-9,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.039,
+      "status": "OPTIMAL",
+      "err": 2.2e-9,
+      "iters": 13,
+      "runs": 3
+     }
+    }
+   ],
+   "summary": {
+    "sum": {
+     "brisk": 4133.8009999999995,
+     "cusky": 989.982
+    },
+    "sgm": {
+     "brisk": 14.143254452430092,
+     "cusky": 8.573767626305976
+    },
+    "status": {
+     "brisk": {
+      "OPTIMAL": 64,
+      "SOLVED TO REDUCED ACCURACY": 7,
+      "NUMERICAL DIFFICULTIES": 2
+     },
+     "cusky": {
+      "OPTIMAL": 66,
+      "SOLVED TO REDUCED ACCURACY": 5,
+      "NUMERICAL DIFFICULTIES": 2
+     }
+    },
+    "sameStatus": 69
+   }
+  },
+  "1e-6": {
+   "label": "1e-6 (-acc low)",
+   "option": "-acc low",
+   "rows": [
+    {
+     "instance": "theta123",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 1131.038,
+      "status": "OPTIMAL",
+      "err": 2.7e-11,
+      "iters": 6,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 85.55,
+      "status": "OPTIMAL",
+      "err": 2.7e-11,
+      "iters": 6,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "AlH_1-Sigma+_STO-6GN14r20g1T2_5",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 217.6865,
+      "status": "OPTIMAL",
+      "err": 2.8e-7,
+      "iters": 18,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 30.552999999999997,
+      "status": "OPTIMAL",
+      "err": 2.8e-7,
+      "iters": 17,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "biomedP",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 198.77050000000003,
+      "status": "OPTIMAL",
+      "err": 2.8e-7,
+      "iters": 19,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 52.98650000000001,
+      "status": "OPTIMAL",
+      "err": 9.5e-7,
+      "iters": 19,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "diamond_patch",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 194.64350000000002,
+      "status": "OPTIMAL",
+      "err": 3.2e-7,
+      "iters": 70,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 72.33,
+      "status": "OPTIMAL",
+      "err": 2e-8,
+      "iters": 80,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "G60mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 180.41500000000002,
+      "status": "OPTIMAL",
+      "err": 3.6e-7,
+      "iters": 14,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 43.956500000000005,
+      "status": "OPTIMAL",
+      "err": 3.6e-7,
+      "iters": 14,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "G60_mb",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 179.554,
+      "status": "OPTIMAL",
+      "err": 3.6e-7,
+      "iters": 14,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 44.0775,
+      "status": "OPTIMAL",
+      "err": 3.6e-7,
+      "iters": 14,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "neosfbr30e8",
+     "family": "QAP relaxation",
+     "brisk": {
+      "time": 143.6495,
+      "status": "OPTIMAL",
+      "err": 4.4e-7,
+      "iters": 10,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 59.6975,
+      "status": "OPTIMAL",
+      "err": 4.3e-7,
+      "iters": 10,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "theta102",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 129.8195,
+      "status": "OPTIMAL",
+      "err": 7.3e-11,
+      "iters": 7,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 28.628999999999998,
+      "status": "OPTIMAL",
+      "err": 7.3e-11,
+      "iters": 7,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "NH4+.1A1.STO6GN.r18",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 71.11850000000001,
+      "status": "OPTIMAL",
+      "err": 2.1e-7,
+      "iters": 18,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 21.646,
+      "status": "OPTIMAL",
+      "err": 1.8e-7,
+      "iters": 17,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "inc_1200",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 41.527,
+      "status": "OPTIMAL",
+      "err": 6.7e-8,
+      "iters": 25,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 17.897,
+      "status": "OPTIMAL",
+      "err": 2e-8,
+      "iters": 25,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "vibra5",
+     "family": "structural design",
+     "brisk": {
+      "time": 34.566,
+      "status": "OPTIMAL",
+      "err": 1e-8,
+      "iters": 101,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 24.249,
+      "status": "OPTIMAL",
+      "err": 1e-8,
+      "iters": 101,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "shmup5",
+     "family": "structural design",
+     "brisk": {
+      "time": 33.591,
+      "status": "OPTIMAL",
+      "err": 4.9e-7,
+      "iters": 47,
+      "runs": 2
+     },
+     "cusky": {
+      "time": 28.5205,
+      "status": "OPTIMAL",
+      "err": 9.7e-7,
+      "iters": 52,
+      "runs": 2
+     }
+    },
+    {
+     "instance": "theta12",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 32.622,
+      "status": "OPTIMAL",
+      "err": 2.6e-12,
+      "iters": 8,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 18.642,
+      "status": "OPTIMAL",
+      "err": 2.6e-12,
+      "iters": 8,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "swissroll",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 25.29,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000039,
+      "iters": 50,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 25.802,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000025,
+      "iters": 61,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "H3O+_1-A1_STO-6GN10r16g1T2_5",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 22.111,
+      "status": "OPTIMAL",
+      "err": 8.2e-8,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 12.002,
+      "status": "OPTIMAL",
+      "err": 8.2e-8,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "buck5",
+     "family": "structural design",
+     "brisk": {
+      "time": 22.078,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000014,
+      "iters": 61,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 21.578,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000024,
+      "iters": 60,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "NH3_1-A1_STO-6GN10r16g1T2_5",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 21.366,
+      "status": "OPTIMAL",
+      "err": 1.9e-7,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 11.471,
+      "status": "OPTIMAL",
+      "err": 1.9e-7,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "fap09",
+     "family": "frequency assignment",
+     "brisk": {
+      "time": 19.412,
+      "status": "OPTIMAL",
+      "err": 2.9e-7,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.071,
+      "status": "OPTIMAL",
+      "err": 2.9e-7,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G40_mb",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 14.395,
+      "status": "OPTIMAL",
+      "err": 1.2e-7,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.43,
+      "status": "OPTIMAL",
+      "err": 1.2e-7,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "foot",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 13.766,
+      "status": "OPTIMAL",
+      "err": 7e-7,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 7.203,
+      "status": "OPTIMAL",
+      "err": 7e-7,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G48_mb",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 12.132,
+      "status": "OPTIMAL",
+      "err": 4.1e-10,
+      "iters": 9,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 9.675,
+      "status": "OPTIMAL",
+      "err": 4.1e-10,
+      "iters": 9,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "taha1c",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 11.048,
+      "status": "OPTIMAL",
+      "err": 6.7e-8,
+      "iters": 10,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 11.531,
+      "status": "OPTIMAL",
+      "err": 4.9e-8,
+      "iters": 10,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "broyden25",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 11.021,
+      "status": "OPTIMAL",
+      "err": 5.7e-7,
+      "iters": 20,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 10.996,
+      "status": "OPTIMAL",
+      "err": 5.7e-7,
+      "iters": 20,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "sensor_1000",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 10.649,
+      "status": "OPTIMAL",
+      "err": 9.9e-7,
+      "iters": 18,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 9.637,
+      "status": "OPTIMAL",
+      "err": 9.9e-7,
+      "iters": 18,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1tc.2048",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 9.892,
+      "status": "OPTIMAL",
+      "err": 3.2e-10,
+      "iters": 11,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 9.888,
+      "status": "OPTIMAL",
+      "err": 3.8e-12,
+      "iters": 11,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "tiger_texture",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 9.719,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000018,
+      "iters": 25,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 8.254,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000014,
+      "iters": 25,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "reimer5",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 9.294,
+      "status": "OPTIMAL",
+      "err": 9e-11,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 6.536,
+      "status": "OPTIMAL",
+      "err": 6.8e-9,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "BH2_2A1_STO-6GN7r14g1T2",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 8.474,
+      "status": "OPTIMAL",
+      "err": 3.2e-7,
+      "iters": 19,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 8.468,
+      "status": "OPTIMAL",
+      "err": 3.2e-7,
+      "iters": 19,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1et.2048",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 8.22,
+      "status": "OPTIMAL",
+      "err": 1.6e-11,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 8.294,
+      "status": "OPTIMAL",
+      "err": 1.6e-11,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neosfbr25",
+     "family": "QAP relaxation",
+     "brisk": {
+      "time": 7.919,
+      "status": "OPTIMAL",
+      "err": 5e-8,
+      "iters": 9,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.621,
+      "status": "OPTIMAL",
+      "err": 5.1e-8,
+      "iters": 9,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "CH2_1A1_STO-6GN8r14g1T2",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 7.024,
+      "status": "OPTIMAL",
+      "err": 3.4e-7,
+      "iters": 16,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 7.01,
+      "status": "OPTIMAL",
+      "err": 3.4e-7,
+      "iters": 16,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "shmup4",
+     "family": "structural design",
+     "brisk": {
+      "time": 6.96,
+      "status": "OPTIMAL",
+      "err": 5.7e-7,
+      "iters": 36,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 6.494,
+      "status": "OPTIMAL",
+      "err": 5.7e-7,
+      "iters": 36,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "NH2-.1A1.STO6G.r14",
+     "family": "quantum chemistry",
+     "brisk": {
+      "time": 6.94,
+      "status": "OPTIMAL",
+      "err": 2.1e-7,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 6.804,
+      "status": "OPTIMAL",
+      "err": 2.1e-7,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "rendl1_2000_1e-6",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 6.919,
+      "status": "OPTIMAL",
+      "err": 8.7e-7,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 4.167,
+      "status": "OPTIMAL",
+      "err": 8.7e-7,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "trto5",
+     "family": "structural design",
+     "brisk": {
+      "time": 6.879,
+      "status": "OPTIMAL",
+      "err": 9.5e-7,
+      "iters": 46,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 6.67,
+      "status": "OPTIMAL",
+      "err": 3.7e-7,
+      "iters": 51,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "hand",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 6.852,
+      "status": "OPTIMAL",
+      "err": 1.3e-7,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.257,
+      "status": "OPTIMAL",
+      "err": 1.3e-7,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "cancer_100",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 5.27,
+      "status": "OPTIMAL",
+      "err": 6.8e-7,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 4.351,
+      "status": "OPTIMAL",
+      "err": 6.8e-7,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1dc.1024",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 5.251,
+      "status": "OPTIMAL",
+      "err": 1e-11,
+      "iters": 11,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 4.457,
+      "status": "OPTIMAL",
+      "err": 1e-11,
+      "iters": 11,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "1zc.1024",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 4.9,
+      "status": "OPTIMAL",
+      "err": 7.4e-8,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 5.022,
+      "status": "OPTIMAL",
+      "err": 7.4e-8,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu2c",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 4.495,
+      "status": "OPTIMAL",
+      "err": 5.4e-7,
+      "iters": 20,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 4.752,
+      "status": "OPTIMAL",
+      "err": 5.8e-7,
+      "iters": 20,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "yalsdp",
+     "family": "embedding / localization / other",
+     "brisk": {
+      "time": 3.819,
+      "status": "OPTIMAL",
+      "err": 2.1e-11,
+      "iters": 9,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.476,
+      "status": "OPTIMAL",
+      "err": 2.1e-11,
+      "iters": 9,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "p_auss2_3.0",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 3.42,
+      "status": "OPTIMAL",
+      "err": 1.8e-18,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.34,
+      "status": "OPTIMAL",
+      "err": 1.8e-18,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "mater-6",
+     "family": "structural design",
+     "brisk": {
+      "time": 3.21,
+      "status": "OPTIMAL",
+      "err": 8.1e-10,
+      "iters": 18,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.243,
+      "status": "OPTIMAL",
+      "err": 8.1e-10,
+      "iters": 18,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "rabmo",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 2.947,
+      "status": "OPTIMAL",
+      "err": 1.6e-8,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.751,
+      "status": "OPTIMAL",
+      "err": 1.5e-8,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "taha1a",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 2.923,
+      "status": "OPTIMAL",
+      "err": 6e-8,
+      "iters": 9,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 3.494,
+      "status": "OPTIMAL",
+      "err": 6e-8,
+      "iters": 9,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "chs_5000",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 2.749,
+      "status": "OPTIMAL",
+      "err": 2.5e-7,
+      "iters": 11,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.714,
+      "status": "OPTIMAL",
+      "err": 2.5e-7,
+      "iters": 11,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "vibra4",
+     "family": "structural design",
+     "brisk": {
+      "time": 2.377,
+      "status": "OPTIMAL",
+      "err": 8.4e-7,
+      "iters": 42,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.493,
+      "status": "OPTIMAL",
+      "err": 8.3e-7,
+      "iters": 42,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "hamming_9_5_6",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 2.041,
+      "status": "OPTIMAL",
+      "err": 3.8e-8,
+      "iters": 6,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.049,
+      "status": "OPTIMAL",
+      "err": 3.8e-8,
+      "iters": 6,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "Bst_jcbpaf2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 1.971,
+      "status": "OPTIMAL",
+      "err": 8.2e-7,
+      "iters": 12,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.519,
+      "status": "OPTIMAL",
+      "err": 8.2e-7,
+      "iters": 12,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "Bex2_1_5",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 1.894,
+      "status": "OPTIMAL",
+      "err": 2.6e-7,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 2.56,
+      "status": "OPTIMAL",
+      "err": 2.6e-7,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "rose15",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 1.623,
+      "status": "OPTIMAL",
+      "err": 5.8e-7,
+      "iters": 20,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.551,
+      "status": "OPTIMAL",
+      "err": 6.1e-7,
+      "iters": 20,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "trto4",
+     "family": "structural design",
+     "brisk": {
+      "time": 1.545,
+      "status": "OPTIMAL",
+      "err": 8.9e-7,
+      "iters": 39,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.516,
+      "status": "OPTIMAL",
+      "err": 8.9e-7,
+      "iters": 39,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "e_moment_quadknap_17_100_0.5_2_2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 1.437,
+      "status": "OPTIMAL",
+      "err": 5e-8,
+      "iters": 11,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.609,
+      "status": "OPTIMAL",
+      "err": 5e-8,
+      "iters": 11,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G59mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 1.13,
+      "status": "OPTIMAL",
+      "err": 1.1e-11,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 1.13,
+      "status": "OPTIMAL",
+      "err": 1.1e-11,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "taha1b",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.977,
+      "status": "OPTIMAL",
+      "err": 1.5e-7,
+      "iters": 14,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.987,
+      "status": "OPTIMAL",
+      "err": 1.5e-7,
+      "iters": 14,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "torusg3-15",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 0.79,
+      "status": "OPTIMAL",
+      "err": 3.7e-11,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.8,
+      "status": "OPTIMAL",
+      "err": 3.7e-11,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "ice_2.0",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 0.75,
+      "status": "OPTIMAL",
+      "err": 1.6e-12,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.78,
+      "status": "OPTIMAL",
+      "err": 1.6e-12,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "hamming_8_3_4",
+     "family": "stable set / theta",
+     "brisk": {
+      "time": 0.747,
+      "status": "OPTIMAL",
+      "err": 6.5e-9,
+      "iters": 5,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.747,
+      "status": "OPTIMAL",
+      "err": 6.5e-9,
+      "iters": 5,
+      "runs": 3
+     },
+     "note": "solved from an incorrectly converted input (a sign error): not PLATO's hamming_8_3_4"
+    },
+    {
+     "instance": "e_moment_stable_17_0.5_2_2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.596,
+      "status": "OPTIMAL",
+      "err": 4e-9,
+      "iters": 10,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.593,
+      "status": "OPTIMAL",
+      "err": 4e-9,
+      "iters": 10,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "biggs",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.582,
+      "status": "OPTIMAL",
+      "err": 1.3e-7,
+      "iters": 19,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.592,
+      "status": "OPTIMAL",
+      "err": 1.3e-7,
+      "iters": 19,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G55mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 0.44,
+      "status": "OPTIMAL",
+      "err": 2.6e-10,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.44,
+      "status": "OPTIMAL",
+      "err": 2.6e-10,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "spar060-020-1_LS",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.439,
+      "status": "OPTIMAL",
+      "err": 7.2e-7,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.442,
+      "status": "OPTIMAL",
+      "err": 7.2e-7,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "ros_2000",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.399,
+      "status": "OPTIMAL",
+      "err": 6.4e-7,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.409,
+      "status": "OPTIMAL",
+      "err": 6.4e-7,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "checker_1.5",
+     "family": "image partitioning",
+     "brisk": {
+      "time": 0.24,
+      "status": "OPTIMAL",
+      "err": 2.5e-12,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.25,
+      "status": "OPTIMAL",
+      "err": 2.5e-12,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu1",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.164,
+      "status": "OPTIMAL",
+      "err": 1.1e-7,
+      "iters": 15,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.166,
+      "status": "OPTIMAL",
+      "err": 1.1e-7,
+      "iters": 15,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu2",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.163,
+      "status": "OPTIMAL",
+      "err": 4.9e-8,
+      "iters": 13,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.166,
+      "status": "OPTIMAL",
+      "err": 4.9e-8,
+      "iters": 13,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu2g",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.151,
+      "status": "OPTIMAL",
+      "err": 3.5e-7,
+      "iters": 16,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.153,
+      "status": "OPTIMAL",
+      "err": 3.5e-7,
+      "iters": 16,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu1g",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.139,
+      "status": "OPTIMAL",
+      "err": 3e-8,
+      "iters": 11,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.141,
+      "status": "OPTIMAL",
+      "err": 3e-8,
+      "iters": 11,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "G48mc",
+     "family": "max-cut / bisection",
+     "brisk": {
+      "time": 0.11,
+      "status": "OPTIMAL",
+      "err": 7.6e-11,
+      "iters": null,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.1,
+      "status": "OPTIMAL",
+      "err": 7.6e-11,
+      "iters": null,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu3g",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.06,
+      "status": "OPTIMAL",
+      "err": 2.3e-7,
+      "iters": 10,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.062,
+      "status": "OPTIMAL",
+      "err": 2.3e-7,
+      "iters": 10,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "cphil12",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.053,
+      "status": "OPTIMAL",
+      "err": 1.1e-8,
+      "iters": 5,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.055,
+      "status": "OPTIMAL",
+      "err": 1.1e-8,
+      "iters": 5,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "neu3",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.042,
+      "status": "OPTIMAL",
+      "err": 7.4e-7,
+      "iters": 9,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.044,
+      "status": "OPTIMAL",
+      "err": 7.4e-7,
+      "iters": 9,
+      "runs": 3
+     }
+    },
+    {
+     "instance": "cnhil10",
+     "family": "polynomial / SOS / moment",
+     "brisk": {
+      "time": 0.029,
+      "status": "OPTIMAL",
+      "err": 2.1e-7,
+      "iters": 9,
+      "runs": 3
+     },
+     "cusky": {
+      "time": 0.031,
+      "status": "OPTIMAL",
+      "err": 2.1e-7,
+      "iters": 9,
+      "runs": 3
+     }
+    }
+   ],
+   "summary": {
+    "sum": {
+     "brisk": 2927.2339999999976,
+     "cusky": 800.5784999999996
+    },
+    "sgm": {
+     "brisk": 11.568298131127221,
+     "cusky": 7.228101762192466
+    },
+    "status": {
+     "brisk": {
+      "OPTIMAL": 70,
+      "SOLVED TO REDUCED ACCURACY": 3,
+      "NUMERICAL DIFFICULTIES": 0
+     },
+     "cusky": {
+      "OPTIMAL": 70,
+      "SOLVED TO REDUCED ACCURACY": 3,
+      "NUMERICAL DIFFICULTIES": 0
+     }
+    },
+    "sameStatus": 73
+   }
+  }
+ },
+ "unavailable": [
+  "1e-4 (not run in this campaign)",
+  "GPU memory (not recorded in this campaign)"
+ ],
+ "source": {
+  "file": "results/plato_h200_final/summary_final.csv",
+  "sha256": "9aeaf04a9e15afedf392e6827e34005ce1e29dee4bab622f71bb696e5822a3f5"
+ }
+}

@@ -1,0 +1,8254 @@
+{
+ "generatedBy": "website/scripts/export-data.mjs",
+ "title": "The structured Direct-IPM path on PLATO75: baseline (A, the path off) against improved (B, CUSKY_STRUCT=1)",
+ "build": {
+  "tag": "4dbce0a1",
+  "sha256": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952"
+ },
+ "hardware": {
+  "gpu": "one NVIDIA H200 (141 GB)",
+  "host": "12 cores on the GPU's NUMA node; both arms of a cell on the same GPU, one after the other"
+ },
+ "rules": {
+  "shift": 10,
+  "penalty": 10800,
+  "solverTimeLimit": 3600,
+  "wallLimit": 4500,
+  "cell": "the median wall time of 1 run, or of 3 when the first took less than 60 s; qualified at t when the run ended normally and its DIMACS error <= t",
+  "dimacsError": "max_j |err_j| of the six DIMACS errors, err1 and err2 divided by 1 + sum_i |b_i|, err3 and err4 by 1 + sum_ij |C_ij| (the full symmetric matrices), with Z = C - A*(y), recomputed from the original problem data (tools/dimacs_check.py)"
+ },
+ "summary": [
+  {
+   "tol": "S4",
+   "arm": "A",
+   "planned": 75,
+   "attempted": 75,
+   "missing": 0,
+   "ended_normally": 75,
+   "direct_only_failures": 0,
+   "timeouts": 0,
+   "median_time_s": 4.243,
+   "qualified": 75,
+   "sgm10": 5.794330660513033,
+   "common_feasible": 75,
+   "common_feasible_sgm10": 5.794330660513033,
+   "chain_found": 0,
+   "order_taken": 0,
+   "gpu_factorized": 0,
+   "median_peak_rss_gb": 0.966836,
+   "max_gpumem_peak_mib": 63689
+  },
+  {
+   "tol": "S4",
+   "arm": "B",
+   "planned": 75,
+   "attempted": 75,
+   "missing": 0,
+   "ended_normally": 75,
+   "direct_only_failures": 0,
+   "timeouts": 0,
+   "median_time_s": 4.363,
+   "qualified": 75,
+   "sgm10": 5.820615424121312,
+   "common_feasible": 75,
+   "common_feasible_sgm10": 5.820615424121312,
+   "chain_found": 8,
+   "order_taken": 0,
+   "gpu_factorized": 0,
+   "median_peak_rss_gb": 0.960768,
+   "max_gpumem_peak_mib": 63689
+  },
+  {
+   "tol": "S6",
+   "arm": "A",
+   "planned": 75,
+   "attempted": 75,
+   "missing": 0,
+   "ended_normally": 75,
+   "direct_only_failures": 0,
+   "timeouts": 0,
+   "median_time_s": 4.965,
+   "qualified": 73,
+   "sgm10": 9.542101892637135,
+   "common_feasible": 73,
+   "common_feasible_sgm10": 6.437076518913315,
+   "chain_found": 0,
+   "order_taken": 0,
+   "gpu_factorized": 0,
+   "median_peak_rss_gb": 0.968748,
+   "max_gpumem_peak_mib": 63689
+  },
+  {
+   "tol": "S6",
+   "arm": "B",
+   "planned": 75,
+   "attempted": 75,
+   "missing": 0,
+   "ended_normally": 75,
+   "direct_only_failures": 0,
+   "timeouts": 0,
+   "median_time_s": 5.125,
+   "qualified": 73,
+   "sgm10": 9.549392195660733,
+   "common_feasible": 73,
+   "common_feasible_sgm10": 6.44337650377982,
+   "chain_found": 8,
+   "order_taken": 0,
+   "gpu_factorized": 0,
+   "median_peak_rss_gb": 0.988288,
+   "max_gpumem_peak_mib": 63689
+  },
+  {
+   "tol": "S8",
+   "arm": "A",
+   "planned": 75,
+   "attempted": 75,
+   "missing": 0,
+   "ended_normally": 75,
+   "direct_only_failures": 0,
+   "timeouts": 0,
+   "median_time_s": 5.665,
+   "qualified": 68,
+   "sgm10": 21.901633095389077,
+   "common_feasible": 68,
+   "common_feasible_sgm10": 7.513398268641364,
+   "chain_found": 0,
+   "order_taken": 0,
+   "gpu_factorized": 0,
+   "median_peak_rss_gb": 0.960504,
+   "max_gpumem_peak_mib": 63689
+  },
+  {
+   "tol": "S8",
+   "arm": "B",
+   "planned": 75,
+   "attempted": 75,
+   "missing": 0,
+   "ended_normally": 75,
+   "direct_only_failures": 0,
+   "timeouts": 0,
+   "median_time_s": 5.58,
+   "qualified": 68,
+   "sgm10": 21.91495411071334,
+   "common_feasible": 68,
+   "common_feasible_sgm10": 7.521464237101224,
+   "chain_found": 8,
+   "order_taken": 0,
+   "gpu_factorized": 0,
+   "median_peak_rss_gb": 0.968812,
+   "max_gpumem_peak_mib": 63689
+  }
+ ],
+ "instances": [
+  {
+   "instance": "1dc.1024",
+   "family": "stable set / theta",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 4.266,
+      "solver": 3.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.5848720810898704e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.051,
+      "gpuMiB": 1169,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.91,
+      "solver": 3.6,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.5848720810898704e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.055,
+      "gpuMiB": 1169,
+      "iters": 13
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 3.63,
+      "solver": 3.25,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.6942779827687663e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.061,
+      "gpuMiB": 1169,
+      "iters": 9
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.383,
+      "solver": 2.74,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.6942779827687663e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.066,
+      "gpuMiB": 1169,
+      "iters": 9
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 3.865,
+      "solver": 3.76,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.010632073548706e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.067,
+      "gpuMiB": 1169,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 3.838,
+      "solver": 3.33,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.010632073548706e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.07,
+      "gpuMiB": 1169,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "1et.2048",
+   "family": "stable set / theta",
+   "cells": {
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 5.75,
+      "solver": 5.27,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.564564129671148e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5689,
+      "gpuMiB": 0,
+      "iters": 10
+     },
+     "B": {
+      "attempted": true,
+      "time": 6.116,
+      "solver": 5.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.564564129671148e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5685,
+      "gpuMiB": 0,
+      "iters": 10
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 5.765,
+      "solver": 5.41,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.6284545963084895e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5679,
+      "gpuMiB": 0,
+      "iters": 12
+     },
+     "A": {
+      "attempted": true,
+      "time": 5.792,
+      "solver": 5.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.6284545963084895e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.568,
+      "gpuMiB": 0,
+      "iters": 12
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 5.665,
+      "solver": 5.27,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.41626478307588e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5659,
+      "gpuMiB": 0,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.58,
+      "solver": 5.48,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.41626478307588e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5661,
+      "gpuMiB": 0,
+      "iters": 12
+     }
+    }
+   }
+  },
+  {
+   "instance": "1tc.2048",
+   "family": "stable set / theta",
+   "cells": {
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 8.319,
+      "solver": 7.58,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.764824114318275e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9883,
+      "gpuMiB": 1065,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 8.423,
+      "solver": 7.57,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.764824114318275e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9635,
+      "gpuMiB": 1065,
+      "iters": 11
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 8.241,
+      "solver": 7.45,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.992985624886814e-14,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9591,
+      "gpuMiB": 1065,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 7.423,
+      "solver": 8.14,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.992985624886814e-14,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9688,
+      "gpuMiB": 1065,
+      "iters": 13
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 6.849,
+      "solver": 6.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.353273912170373e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9603,
+      "gpuMiB": 1065,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 6.884,
+      "solver": 6.43,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.353273912170373e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9765,
+      "gpuMiB": 1065,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "1zc.1024",
+   "family": "stable set / theta",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 5.186,
+      "solver": 4.01,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.7150126588343817e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9692,
+      "gpuMiB": 921,
+      "iters": 13
+     },
+     "A": {
+      "attempted": true,
+      "time": 5.282,
+      "solver": 4.81,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.7150126588343817e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.001,
+      "gpuMiB": 921,
+      "iters": 13
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 4.975,
+      "solver": 4.33,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.445361471663632e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.006,
+      "gpuMiB": 921,
+      "iters": 12
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.481,
+      "solver": 4.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.445361471663632e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9897,
+      "gpuMiB": 921,
+      "iters": 12
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 4.326,
+      "solver": 3.7,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00009760943033831302,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9665,
+      "gpuMiB": 921,
+      "iters": 10
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.363,
+      "solver": 3.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00009760943033831302,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9834,
+      "gpuMiB": 921,
+      "iters": 10
+     }
+    }
+   }
+  },
+  {
+   "instance": "AlH_1-Sigma+_STO-6GN14r20g1T2_5",
+   "family": "quantum chemistry",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 41.426,
+      "solver": 39.72,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.160664611200494e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.42,
+      "gpuMiB": 9961,
+      "iters": 26
+     },
+     "B": {
+      "attempted": true,
+      "time": 42.105,
+      "solver": 39.86,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.160664611200494e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.421,
+      "gpuMiB": 9961,
+      "iters": 26
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 29.041,
+      "solver": 28.23,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.5305682061692424e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.42,
+      "gpuMiB": 9961,
+      "iters": 18
+     },
+     "B": {
+      "attempted": true,
+      "time": 28.446,
+      "solver": 28.36,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.5305682061692424e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.416,
+      "gpuMiB": 9961,
+      "iters": 18
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 21.133,
+      "solver": 20.75,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000146698930427776,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.413,
+      "gpuMiB": 9961,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 20.591,
+      "solver": 19.89,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000146698930427776,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.416,
+      "gpuMiB": 9961,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "Bex2_1_5",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 3.005,
+      "solver": 2.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.846911182152935e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5859,
+      "gpuMiB": 959,
+      "iters": 14
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.712,
+      "solver": 3.35,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.846911182152935e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5859,
+      "gpuMiB": 959,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 2.846,
+      "solver": 1.82,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000007432060128250428,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5893,
+      "gpuMiB": 959,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.717,
+      "solver": 2.13,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000007432060128250428,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5879,
+      "gpuMiB": 959,
+      "iters": 12
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 2.647,
+      "solver": 2.16,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.5798472327620963e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5845,
+      "gpuMiB": 959,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.272,
+      "solver": 1.93,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.5798472327620963e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5829,
+      "gpuMiB": 959,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "BH2_2A1_STO-6GN7r14g1T2",
+   "family": "quantum chemistry",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 9.547,
+      "solver": 9.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.379898190116815e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7551,
+      "gpuMiB": 0,
+      "iters": 28
+     },
+     "A": {
+      "attempted": true,
+      "time": 9.683,
+      "solver": 9.23,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.379898190116815e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7439,
+      "gpuMiB": 0,
+      "iters": 28
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 7.186,
+      "solver": 7.21,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.214731724437331e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7444,
+      "gpuMiB": 0,
+      "iters": 19
+     },
+     "A": {
+      "attempted": true,
+      "time": 6.879,
+      "solver": 6.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.214731724437331e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7545,
+      "gpuMiB": 0,
+      "iters": 19
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 4.09,
+      "solver": 3.87,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002593474370453916,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7399,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.08,
+      "solver": 3.86,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002593474370453916,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7449,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "biggs",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 0.583,
+      "solver": 0.55,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.4245828232822325e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3183,
+      "gpuMiB": 0,
+      "iters": 20
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.633,
+      "solver": 0.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.4245828232822325e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.32,
+      "gpuMiB": 0,
+      "iters": 20
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 0.568,
+      "solver": 0.51,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.3341380249093355e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3193,
+      "gpuMiB": 0,
+      "iters": 19
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.587,
+      "solver": 0.43,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.3341380249093355e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3186,
+      "gpuMiB": 0,
+      "iters": 19
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.568,
+      "solver": 0.6,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000047477869110128674,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3125,
+      "gpuMiB": 0,
+      "iters": 18
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.572,
+      "solver": 0.42,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000047477869110128674,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3156,
+      "gpuMiB": 0,
+      "iters": 18
+     }
+    }
+   }
+  },
+  {
+   "instance": "biomedP",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 69.471,
+      "solver": 59.5,
+      "runs": 1,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.5834589654096898e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 19.45,
+      "gpuMiB": 3845,
+      "iters": 23
+     },
+     "B": {
+      "attempted": true,
+      "time": 70.373,
+      "solver": 60.09,
+      "runs": 1,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.5834589654096898e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 19.45,
+      "gpuMiB": 3845,
+      "iters": 23
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 39.385,
+      "solver": 40.45,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.565797334717458e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.09,
+      "gpuMiB": 2865,
+      "iters": 18
+     },
+     "B": {
+      "attempted": true,
+      "time": 37.659,
+      "solver": 34.46,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.565797334717458e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.09,
+      "gpuMiB": 2865,
+      "iters": 18
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 37.032,
+      "solver": 34.2,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000021061147791018024,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.1,
+      "gpuMiB": 2865,
+      "iters": 17
+     },
+     "A": {
+      "attempted": true,
+      "time": 35.788,
+      "solver": 34.3,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000021061147791018024,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.1,
+      "gpuMiB": 2865,
+      "iters": 17
+     }
+    }
+   }
+  },
+  {
+   "instance": "broyden25",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 11.004,
+      "solver": 10.17,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.515699497267226e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8746,
+      "gpuMiB": 0,
+      "iters": 21
+     },
+     "B": {
+      "attempted": true,
+      "time": 10.973,
+      "solver": 10.68,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.515699497267226e-11,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9586,
+      "gpuMiB": 0,
+      "iters": 21
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 10.02,
+      "solver": 9.42,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.651866599149268e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.872,
+      "gpuMiB": 0,
+      "iters": 20
+     },
+     "B": {
+      "attempted": true,
+      "time": 10.321,
+      "solver": 9.99,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.651866599149268e-7,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9571,
+      "gpuMiB": 0,
+      "iters": 20
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 10.346,
+      "solver": 10.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.753217295698989e-7,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9594,
+      "gpuMiB": 0,
+      "iters": 18
+     },
+     "A": {
+      "attempted": true,
+      "time": 9.335,
+      "solver": 8.95,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.753217295698989e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8754,
+      "gpuMiB": 0,
+      "iters": 18
+     }
+    }
+   }
+  },
+  {
+   "instance": "Bst_jcbpaf2",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 2.365,
+      "solver": 1.89,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.417114148470657e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5972,
+      "gpuMiB": 959,
+      "iters": 15
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.402,
+      "solver": 1.89,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.417114148470657e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.595,
+      "gpuMiB": 959,
+      "iters": 15
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 2.296,
+      "solver": 2.37,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.245321116055439e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6027,
+      "gpuMiB": 959,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.317,
+      "solver": 1.83,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.245321116055439e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5986,
+      "gpuMiB": 959,
+      "iters": 12
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 2.173,
+      "solver": 1.85,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000030801708547485135,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5992,
+      "gpuMiB": 959,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.121,
+      "solver": 1.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000030801708547485135,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6014,
+      "gpuMiB": 959,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "buck5",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 23.279,
+      "solver": 22.67,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1988603308579879e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.272,
+      "gpuMiB": 913,
+      "iters": null
+     },
+     "A": {
+      "attempted": true,
+      "time": 23.097,
+      "solver": 22.74,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1988603308579879e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.302,
+      "gpuMiB": 913,
+      "iters": null
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 16.145,
+      "solver": 15.54,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000023812052685867734,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.807,
+      "gpuMiB": 913,
+      "iters": 58
+     },
+     "B": {
+      "attempted": true,
+      "time": 16.949,
+      "solver": 15.99,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.0000023812052685867734,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.816,
+      "gpuMiB": 913,
+      "iters": 58
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 9.086,
+      "solver": 8.87,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00009051400207466538,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.5,
+      "gpuMiB": 913,
+      "iters": 44
+     },
+     "A": {
+      "attempted": true,
+      "time": 8.982,
+      "solver": 8.72,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00009051400207466538,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.516,
+      "gpuMiB": 913,
+      "iters": 44
+     }
+    }
+   }
+  },
+  {
+   "instance": "cancer_100",
+   "family": "image partitioning",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 2.892,
+      "solver": 2.7,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.1259032363212705e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3173,
+      "gpuMiB": 0,
+      "iters": 16
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.876,
+      "solver": 2.7,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.1259032363212705e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3177,
+      "gpuMiB": 0,
+      "iters": 16
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 2.79,
+      "solver": 2.74,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.78294497952813e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3167,
+      "gpuMiB": 0,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.93,
+      "solver": 2.64,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.78294497952813e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3163,
+      "gpuMiB": 0,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 2.777,
+      "solver": 2.57,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001841055714924877,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3124,
+      "gpuMiB": 0,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.752,
+      "solver": 2.58,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001841055714924877,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3138,
+      "gpuMiB": 0,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "CH2_1A1_STO-6GN8r14g1T2",
+   "family": "quantum chemistry",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 7.745,
+      "solver": 7.48,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.3492893086749246e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7515,
+      "gpuMiB": 0,
+      "iters": 23
+     },
+     "B": {
+      "attempted": true,
+      "time": 7.787,
+      "solver": 7.51,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.3492893086749246e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7468,
+      "gpuMiB": 0,
+      "iters": 23
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 5.834,
+      "solver": 5.61,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.420691401639261e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7434,
+      "gpuMiB": 0,
+      "iters": 16
+     },
+     "A": {
+      "attempted": true,
+      "time": 5.84,
+      "solver": 5.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.420691401639261e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7541,
+      "gpuMiB": 0,
+      "iters": 16
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 4.131,
+      "solver": 3.82,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000032217280036135556,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7428,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.163,
+      "solver": 3.83,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000032217280036135556,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.75,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "checker_1.5",
+   "family": "image partitioning",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 11.66,
+      "solver": 10.67,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.412397977991984e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.29,
+      "gpuMiB": 2343,
+      "iters": 24
+     },
+     "B": {
+      "attempted": true,
+      "time": 11.433,
+      "solver": 10.97,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.412397977991984e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.291,
+      "gpuMiB": 2343,
+      "iters": 24
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 4.961,
+      "solver": 4.65,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.9838130616345974e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.738,
+      "gpuMiB": 1977,
+      "iters": 19
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.965,
+      "solver": 4.59,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.9838130616345974e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.74,
+      "gpuMiB": 1977,
+      "iters": 19
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 5.429,
+      "solver": 5.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000004165922076926194,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.739,
+      "gpuMiB": 1977,
+      "iters": 18
+     },
+     "A": {
+      "attempted": true,
+      "time": 5.386,
+      "solver": 5.01,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000004165922076926194,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.74,
+      "gpuMiB": 1977,
+      "iters": 18
+     }
+    }
+   }
+  },
+  {
+   "instance": "chs_5000",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 2.904,
+      "solver": 2.52,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.849491187678726e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7604,
+      "gpuMiB": 0,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.063,
+      "solver": 2.7,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.849491187678726e-10,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7582,
+      "gpuMiB": 0,
+      "iters": 13
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 2.99,
+      "solver": 2.68,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.496564805614552e-7,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7661,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.732,
+      "solver": 2.45,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.496564805614552e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7638,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 2.93,
+      "solver": 2.84,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000021714275463097562,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7647,
+      "gpuMiB": 0,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.883,
+      "solver": 2.72,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000021714275463097562,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7642,
+      "gpuMiB": 0,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "cnhil10",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 0.219,
+      "solver": 0.02,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.139539220595742e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2983,
+      "gpuMiB": 0,
+      "iters": 9
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.258,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.139539220595742e-7,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2978,
+      "gpuMiB": 0,
+      "iters": 9
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 0.293,
+      "solver": 0.19,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.238436962362551e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2989,
+      "gpuMiB": 0,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.222,
+      "solver": 0.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.238436962362551e-9,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3012,
+      "gpuMiB": 0,
+      "iters": 13
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.265,
+      "solver": 0.21,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000028624660905048983,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2943,
+      "gpuMiB": 0,
+      "iters": 7
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.184,
+      "solver": 0.02,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000028624660905048983,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.294,
+      "gpuMiB": 0,
+      "iters": 7
+     }
+    }
+   }
+  },
+  {
+   "instance": "cphil12",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 0.172,
+      "solver": 0.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1007289734149088e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3024,
+      "gpuMiB": 0,
+      "iters": 6
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.216,
+      "solver": 0.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1007289734149088e-10,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3014,
+      "gpuMiB": 0,
+      "iters": 6
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 0.238,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1007309730783985e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3055,
+      "gpuMiB": 0,
+      "iters": 5
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.232,
+      "solver": 0.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1007309730783985e-8,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3081,
+      "gpuMiB": 0,
+      "iters": 5
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 0.176,
+      "solver": 0.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000011013358746735331,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3077,
+      "gpuMiB": 0,
+      "iters": 4
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.255,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000011013358746735331,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3079,
+      "gpuMiB": 0,
+      "iters": 4
+     }
+    }
+   }
+  },
+  {
+   "instance": "diamond_patch",
+   "family": "image partitioning",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 52.168,
+      "solver": 50.38,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1.3499585965168106e-8,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 8.526,
+      "gpuMiB": 5457,
+      "iters": null
+     },
+     "A": {
+      "attempted": true,
+      "time": 51.556,
+      "solver": 48.58,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1.3499585965168106e-8,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 8.516,
+      "gpuMiB": 5457,
+      "iters": null
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 49.428,
+      "solver": 50.73,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.3710064943291067e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 8.222,
+      "gpuMiB": 4763,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 49.951,
+      "solver": 50.61,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.3710064943291067e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 8.24,
+      "gpuMiB": 4763,
+      "iters": null
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 46.227,
+      "solver": 44.3,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000009777831793688064,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.1,
+      "gpuMiB": 5457,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 47.362,
+      "solver": 44.88,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000009777831793688064,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.1,
+      "gpuMiB": 5457,
+      "iters": null
+     }
+    }
+   }
+  },
+  {
+   "instance": "e_moment_quadknap_17_100_0.5_2_2",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 1.947,
+      "solver": 1.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.729764179376738e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5901,
+      "gpuMiB": 969,
+      "iters": 15
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.383,
+      "solver": 2,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.729764179376738e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.59,
+      "gpuMiB": 969,
+      "iters": 15
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 1.486,
+      "solver": 1.33,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.0173092074482815e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5898,
+      "gpuMiB": 969,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 1.455,
+      "solver": 1.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.0173092074482815e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5902,
+      "gpuMiB": 969,
+      "iters": 11
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 1.048,
+      "solver": 0.87,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000006408182806403788,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5926,
+      "gpuMiB": 969,
+      "iters": 8
+     },
+     "B": {
+      "attempted": true,
+      "time": 1.091,
+      "solver": 0.74,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000006408182806403788,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5887,
+      "gpuMiB": 969,
+      "iters": 8
+     }
+    }
+   }
+  },
+  {
+   "instance": "e_moment_stable_17_0.5_2_2",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 0.712,
+      "solver": 0.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.52736253499849e-11,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3061,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.564,
+      "solver": 0.4,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.52736253499849e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3045,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 0.776,
+      "solver": 0.57,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.9625149053127095e-9,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3096,
+      "gpuMiB": 0,
+      "iters": 10
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.521,
+      "solver": 0.45,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.9625149053127095e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3085,
+      "gpuMiB": 0,
+      "iters": 10
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 0.711,
+      "solver": 0.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.474135758107019e-7,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3109,
+      "gpuMiB": 0,
+      "iters": 8
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.621,
+      "solver": 0.45,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.474135758107019e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.31,
+      "gpuMiB": 0,
+      "iters": 8
+     }
+    }
+   }
+  },
+  {
+   "instance": "fap09",
+   "family": "frequency assignment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 4.868,
+      "solver": 4.41,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.751097018150618e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.253,
+      "gpuMiB": 2395,
+      "iters": 17
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.718,
+      "solver": 4.06,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.751097018150618e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.245,
+      "gpuMiB": 2395,
+      "iters": 17
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 4.681,
+      "solver": 4.25,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.8860366789044237e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.202,
+      "gpuMiB": 2395,
+      "iters": 15
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.689,
+      "solver": 4.14,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.8860366789044237e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.201,
+      "gpuMiB": 2395,
+      "iters": 15
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 4.103,
+      "solver": 3.75,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000017246418979737596,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.249,
+      "gpuMiB": 2395,
+      "iters": 13
+     },
+     "A": {
+      "attempted": true,
+      "time": 3.995,
+      "solver": 3.62,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000017246418979737596,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.251,
+      "gpuMiB": 2395,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "foot",
+   "family": "image partitioning",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 7.728,
+      "solver": 5.9,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.496805333659338e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.848,
+      "gpuMiB": 1041,
+      "iters": 16
+     },
+     "B": {
+      "attempted": true,
+      "time": 8.302,
+      "solver": 6.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.496805333659338e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.846,
+      "gpuMiB": 1041,
+      "iters": 16
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 5.707,
+      "solver": 4.73,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.032837126735542e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.84,
+      "gpuMiB": 1041,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.873,
+      "solver": 4.92,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.032837126735542e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.844,
+      "gpuMiB": 1041,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 5.691,
+      "solver": 4.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000028001230669096293,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.844,
+      "gpuMiB": 1041,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.466,
+      "solver": 4.51,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000028001230669096293,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.839,
+      "gpuMiB": 1041,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "G40_mb",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 4.952,
+      "solver": 4.15,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.2255722567556156e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.72,
+      "gpuMiB": 1017,
+      "iters": 15
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.125,
+      "solver": 3.83,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.2255722567556156e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.739,
+      "gpuMiB": 1017,
+      "iters": 15
+     }
+    },
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 6.07,
+      "solver": 4.6,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.2589001385576174e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.74,
+      "gpuMiB": 1017,
+      "iters": 17
+     },
+     "A": {
+      "attempted": true,
+      "time": 6.028,
+      "solver": 4.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.2589001385576174e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.741,
+      "gpuMiB": 1017,
+      "iters": 17
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 4.498,
+      "solver": 3.77,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001571311225542805,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.746,
+      "gpuMiB": 1017,
+      "iters": 13
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.666,
+      "solver": 3.51,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001571311225542805,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.713,
+      "gpuMiB": 1017,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "G48_mb",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 7.644,
+      "solver": 6.95,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.2989047954817435e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.919,
+      "gpuMiB": 0,
+      "iters": 10
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.956,
+      "solver": 6.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.2989047954817435e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.921,
+      "gpuMiB": 0,
+      "iters": 10
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 7.548,
+      "solver": 6.61,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.1378715071903274e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.921,
+      "gpuMiB": 0,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.538,
+      "solver": 6.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.1378715071903274e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.919,
+      "gpuMiB": 0,
+      "iters": 9
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 7.493,
+      "solver": 6.55,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.6427691165374515e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.922,
+      "gpuMiB": 0,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.526,
+      "solver": 6.67,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.6427691165374515e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.919,
+      "gpuMiB": 0,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "G48mc",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 7.868,
+      "solver": 7.22,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.2284033510847015e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8919,
+      "gpuMiB": 957,
+      "iters": 10
+     },
+     "B": {
+      "attempted": true,
+      "time": 7.558,
+      "solver": 7.37,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.2284033510847015e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8878,
+      "gpuMiB": 957,
+      "iters": 10
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 7.904,
+      "solver": 7.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.373729240601064e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8903,
+      "gpuMiB": 957,
+      "iters": 10
+     },
+     "B": {
+      "attempted": true,
+      "time": 8.017,
+      "solver": 8.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.373729240601064e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.884,
+      "gpuMiB": 957,
+      "iters": 10
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 4.613,
+      "solver": 4.46,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.6421427659358729e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6553,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.629,
+      "solver": 4.47,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.6421427659358729e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6561,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "G55mc",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 8.165,
+      "solver": 7.46,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.9487228092579637e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.798,
+      "gpuMiB": 2397,
+      "iters": 15
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.878,
+      "solver": 6.75,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.9487228092579637e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.797,
+      "gpuMiB": 2397,
+      "iters": 15
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 5.415,
+      "solver": 5.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.195220209128721e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.822,
+      "gpuMiB": 2397,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.141,
+      "solver": 5.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.195220209128721e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.823,
+      "gpuMiB": 2397,
+      "iters": 12
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 4.574,
+      "solver": 4.18,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00003462951240331468,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.822,
+      "gpuMiB": 2397,
+      "iters": 10
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.503,
+      "solver": 4.15,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00003462951240331468,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.821,
+      "gpuMiB": 2397,
+      "iters": 10
+     }
+    }
+   }
+  },
+  {
+   "instance": "G59mc",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 7.992,
+      "solver": 7.48,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.390532671885648e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.848,
+      "gpuMiB": 2399,
+      "iters": 17
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.836,
+      "solver": 7.14,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.390532671885648e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.849,
+      "gpuMiB": 2399,
+      "iters": 17
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 7.352,
+      "solver": 6.46,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.701683722514699e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.849,
+      "gpuMiB": 2399,
+      "iters": 15
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.673,
+      "solver": 6.5,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.701683722514699e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.847,
+      "gpuMiB": 2399,
+      "iters": 15
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 6.729,
+      "solver": 6.15,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000006728396137328303,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.845,
+      "gpuMiB": 2399,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 7.415,
+      "solver": 6.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000006728396137328303,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.85,
+      "gpuMiB": 2399,
+      "iters": 14
+     }
+    }
+   }
+  },
+  {
+   "instance": "G60_mb",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 62.822,
+      "solver": 47.23,
+      "runs": 1,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.4081808874981772e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 16
+     },
+     "A": {
+      "attempted": true,
+      "time": 61.382,
+      "solver": 47.51,
+      "runs": 1,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.4081808874981772e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 16
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 31.968,
+      "solver": 27.07,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.6182240326868555e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 14
+     },
+     "A": {
+      "attempted": true,
+      "time": 32.75,
+      "solver": 26.84,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.6182240326868555e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 30.934,
+      "solver": 26.5,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000009275945364142481,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 13
+     },
+     "A": {
+      "attempted": true,
+      "time": 31.194,
+      "solver": 26.59,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000009275945364142481,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "G60mc",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 36.068,
+      "solver": 31.62,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.4081808874981772e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 16
+     },
+     "A": {
+      "attempted": true,
+      "time": 35.8,
+      "solver": 30.55,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.4081808874981772e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 16
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 32.468,
+      "solver": 27.53,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.6182240326868555e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.39,
+      "gpuMiB": 3115,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 32.854,
+      "solver": 27.38,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.6182240326868555e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.4,
+      "gpuMiB": 3115,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 30.345,
+      "solver": 26.07,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000009275945364142481,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.39,
+      "gpuMiB": 3115,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 36.605,
+      "solver": 26.6,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000009275945364142481,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 10.39,
+      "gpuMiB": 3115,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "H3O+_1-A1_STO-6GN10r16g1T2_5",
+   "family": "quantum chemistry",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 10.383,
+      "solver": 10.23,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.8380633617229174e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9486,
+      "gpuMiB": 2589,
+      "iters": 15
+     },
+     "B": {
+      "attempted": true,
+      "time": 10.342,
+      "solver": 9.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.8380633617229174e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.949,
+      "gpuMiB": 2589,
+      "iters": 15
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 9.184,
+      "solver": 9.19,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.16740010738034e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9461,
+      "gpuMiB": 2589,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 9.209,
+      "solver": 9.17,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.16740010738034e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9474,
+      "gpuMiB": 2589,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 6.365,
+      "solver": 5.99,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000020522445739302647,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9489,
+      "gpuMiB": 2589,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 6.323,
+      "solver": 5.77,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000020522445739302647,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9525,
+      "gpuMiB": 2589,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "hamming_8_3_4",
+   "family": "stable set / theta",
+   "cells": {
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 0.616,
+      "solver": 0.36,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7636068772031166e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3029,
+      "gpuMiB": 0,
+      "iters": 6
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.528,
+      "solver": 0.34,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7636068772031166e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3036,
+      "gpuMiB": 0,
+      "iters": 6
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 0.472,
+      "solver": 0.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7636084814753872e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3001,
+      "gpuMiB": 0,
+      "iters": 7
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.488,
+      "solver": 0.33,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7636084814753872e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2999,
+      "gpuMiB": 0,
+      "iters": 7
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 0.518,
+      "solver": 0.33,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001763647207209118,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3025,
+      "gpuMiB": 0,
+      "iters": 5
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.554,
+      "solver": 0.33,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001763647207209118,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2999,
+      "gpuMiB": 0,
+      "iters": 5
+     }
+    }
+   }
+  },
+  {
+   "instance": "hamming_9_5_6",
+   "family": "stable set / theta",
+   "cells": {
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 1.556,
+      "solver": 1.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.8106285682459884e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3138,
+      "gpuMiB": 0,
+      "iters": 6
+     },
+     "A": {
+      "attempted": true,
+      "time": 1.593,
+      "solver": 1.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.8106285682459884e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3152,
+      "gpuMiB": 0,
+      "iters": 6
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 1.48,
+      "solver": 1.33,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.8105707478309734e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3116,
+      "gpuMiB": 0,
+      "iters": 7
+     },
+     "B": {
+      "attempted": true,
+      "time": 1.502,
+      "solver": 1.31,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.8105707478309734e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3109,
+      "gpuMiB": 0,
+      "iters": 7
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 1.587,
+      "solver": 1.36,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000003821432307038464,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3208,
+      "gpuMiB": 0,
+      "iters": 5
+     },
+     "A": {
+      "attempted": true,
+      "time": 1.561,
+      "solver": 1.35,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000003821432307038464,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3221,
+      "gpuMiB": 0,
+      "iters": 5
+     }
+    }
+   }
+  },
+  {
+   "instance": "hand",
+   "family": "image partitioning",
+   "cells": {
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 2.634,
+      "solver": 2.14,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.2975618714735038e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.167,
+      "gpuMiB": 945,
+      "iters": 14
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.639,
+      "solver": 2.19,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.2975618714735038e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.165,
+      "gpuMiB": 945,
+      "iters": 14
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 3.69,
+      "solver": 2.71,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.390179895609864e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.166,
+      "gpuMiB": 945,
+      "iters": 15
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.245,
+      "solver": 2.35,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.390179895609864e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.167,
+      "gpuMiB": 945,
+      "iters": 15
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 2.923,
+      "solver": 2.17,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000024463660295829087,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.172,
+      "gpuMiB": 945,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.758,
+      "solver": 2.44,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000024463660295829087,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.169,
+      "gpuMiB": 945,
+      "iters": 12
+     }
+    }
+   }
+  },
+  {
+   "instance": "ice_2.0",
+   "family": "image partitioning",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 45.218,
+      "solver": 44.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.516133291857565e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 23.95,
+      "gpuMiB": 5787,
+      "iters": 31
+     },
+     "B": {
+      "attempted": true,
+      "time": 45.144,
+      "solver": 43.64,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.516133291857565e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 23.95,
+      "gpuMiB": 5787,
+      "iters": 31
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 18.902,
+      "solver": 18.41,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.383142184311126e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 9.48,
+      "gpuMiB": 4271,
+      "iters": 24
+     },
+     "A": {
+      "attempted": true,
+      "time": 20.215,
+      "solver": 18.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.383142184311126e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 9.482,
+      "gpuMiB": 4271,
+      "iters": 24
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 18.381,
+      "solver": 17.81,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00009091447745009335,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 9.478,
+      "gpuMiB": 4271,
+      "iters": 21
+     },
+     "B": {
+      "attempted": true,
+      "time": 18.418,
+      "solver": 17.67,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00009091447745009335,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 9.481,
+      "gpuMiB": 4271,
+      "iters": 21
+     }
+    }
+   }
+  },
+  {
+   "instance": "inc_1200",
+   "family": "embedding / localization / other",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 35.797,
+      "solver": 34.99,
+      "runs": 3,
+      "ended": true,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.00000201808962928552,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.795,
+      "gpuMiB": 1535,
+      "iters": null
+     },
+     "A": {
+      "attempted": true,
+      "time": 36.17,
+      "solver": 35.32,
+      "runs": 3,
+      "ended": true,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.00000201808962928552,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.82,
+      "gpuMiB": 1535,
+      "iters": null
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 15.213,
+      "solver": 14.18,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.3721241019286733e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.621,
+      "gpuMiB": 1499,
+      "iters": 25
+     },
+     "B": {
+      "attempted": true,
+      "time": 14.839,
+      "solver": 14.05,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.3721241019286733e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.586,
+      "gpuMiB": 1499,
+      "iters": 25
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 14.032,
+      "solver": 13.78,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002252655338070142,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.587,
+      "gpuMiB": 1499,
+      "iters": 22
+     },
+     "A": {
+      "attempted": true,
+      "time": 14.109,
+      "solver": 13.19,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002252655338070142,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.584,
+      "gpuMiB": 1499,
+      "iters": 22
+     }
+    }
+   }
+  },
+  {
+   "instance": "mater-6",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 4.202,
+      "solver": 4.02,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1474957713325173e-11,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8365,
+      "gpuMiB": 0,
+      "iters": 21
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.091,
+      "solver": 3.7,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.1474957713325173e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8357,
+      "gpuMiB": 0,
+      "iters": 21
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 3.329,
+      "solver": 2.89,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.082221324346957e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8342,
+      "gpuMiB": 0,
+      "iters": 18
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.469,
+      "solver": 3.07,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.082221324346957e-10,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8327,
+      "gpuMiB": 0,
+      "iters": 18
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 3.219,
+      "solver": 2.84,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.8563398453216033e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8447,
+      "gpuMiB": 0,
+      "iters": 16
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.318,
+      "solver": 2.83,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.8563398453216033e-8,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8426,
+      "gpuMiB": 0,
+      "iters": 16
+     }
+    }
+   }
+  },
+  {
+   "instance": "neosfbr25",
+   "family": "QAP relaxation",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 5.148,
+      "solver": 4.55,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.754765370782637e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.549,
+      "gpuMiB": 1395,
+      "iters": 12
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.923,
+      "solver": 4.66,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.754765370782637e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.552,
+      "gpuMiB": 1395,
+      "iters": 12
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 3.781,
+      "solver": 3.27,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000042446713746715835,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.545,
+      "gpuMiB": 1395,
+      "iters": 7
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.038,
+      "solver": 3.21,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000042446713746715835,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.549,
+      "gpuMiB": 1395,
+      "iters": 7
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 4.185,
+      "solver": 3.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.1122884088262405e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.54,
+      "gpuMiB": 1395,
+      "iters": 9
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.031,
+      "solver": 3.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.1122884088262405e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.533,
+      "gpuMiB": 1395,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "neosfbr30e8",
+   "family": "QAP relaxation",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 16.391,
+      "solver": 15.61,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.27041354984466e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.065,
+      "gpuMiB": 7855,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 16.251,
+      "solver": 15.61,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.27041354984466e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.063,
+      "gpuMiB": 7855,
+      "iters": 11
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 14.701,
+      "solver": 13.94,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.3464279692338917e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.058,
+      "gpuMiB": 7855,
+      "iters": 10
+     },
+     "A": {
+      "attempted": true,
+      "time": 14.806,
+      "solver": 14.66,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.3464279692338917e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.075,
+      "gpuMiB": 7855,
+      "iters": 10
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 11.529,
+      "solver": 11.2,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008928282333966897,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.058,
+      "gpuMiB": 7855,
+      "iters": 8
+     },
+     "B": {
+      "attempted": true,
+      "time": 11.635,
+      "solver": 10.95,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008928282333966897,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 6.056,
+      "gpuMiB": 7855,
+      "iters": 8
+     }
+    }
+   }
+  },
+  {
+   "instance": "neu1",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 0.286,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.0695127443135454e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3063,
+      "gpuMiB": 0,
+      "iters": 15
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.276,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.0695127443135454e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3075,
+      "gpuMiB": 0,
+      "iters": 15
+     }
+    },
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 0.414,
+      "solver": 0.13,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.130906451468364e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3015,
+      "gpuMiB": 0,
+      "iters": 19
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.349,
+      "solver": 0.13,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.130906451468364e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3015,
+      "gpuMiB": 0,
+      "iters": 19
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 0.238,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000022839892394761202,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3077,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.269,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000022839892394761202,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3075,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "neu1g",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 0.564,
+      "solver": 0.77,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.463137206222645e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3071,
+      "gpuMiB": 0,
+      "iters": 13
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.583,
+      "solver": 0.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.463137206222645e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.307,
+      "gpuMiB": 0,
+      "iters": 13
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 0.34,
+      "solver": 0.1,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.9649602217183297e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2981,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.311,
+      "solver": 0.1,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.9649602217183297e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.305,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.22,
+      "solver": 0.1,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000004693266153073834,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2973,
+      "gpuMiB": 0,
+      "iters": 9
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.265,
+      "solver": 0.1,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000004693266153073834,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.2954,
+      "gpuMiB": 0,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "neu2",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 0.304,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.917011588557711e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3061,
+      "gpuMiB": 0,
+      "iters": 15
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.31,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.917011588557711e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3068,
+      "gpuMiB": 0,
+      "iters": 15
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 0.318,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.865114091623889e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3008,
+      "gpuMiB": 0,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.295,
+      "solver": 0.13,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.865114091623889e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3009,
+      "gpuMiB": 0,
+      "iters": 13
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.261,
+      "solver": 0.23,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00007898649761750298,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3015,
+      "gpuMiB": 0,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.268,
+      "solver": 0.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00007898649761750298,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3005,
+      "gpuMiB": 0,
+      "iters": 12
+     }
+    }
+   }
+  },
+  {
+   "instance": "neu2c",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 4.106,
+      "solver": 3.97,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.477460005097915e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6688,
+      "gpuMiB": 959,
+      "iters": 22
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.207,
+      "solver": 3.72,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.477460005097915e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6715,
+      "gpuMiB": 959,
+      "iters": 22
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 3.598,
+      "solver": 3.48,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.056183346738405e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6732,
+      "gpuMiB": 959,
+      "iters": 20
+     },
+     "A": {
+      "attempted": true,
+      "time": 3.59,
+      "solver": 3.25,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.056183346738405e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6742,
+      "gpuMiB": 959,
+      "iters": 20
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 3.285,
+      "solver": 3.22,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008816095959987177,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6735,
+      "gpuMiB": 959,
+      "iters": 16
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.302,
+      "solver": 2.93,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008816095959987177,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6713,
+      "gpuMiB": 959,
+      "iters": 16
+     }
+    }
+   }
+  },
+  {
+   "instance": "neu2g",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 0.248,
+      "solver": 0.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.229385651550467e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3005,
+      "gpuMiB": 0,
+      "iters": 19
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.309,
+      "solver": 0.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.229385651550467e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3038,
+      "gpuMiB": 0,
+      "iters": 19
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 0.279,
+      "solver": 0.21,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.4683310481225555e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3036,
+      "gpuMiB": 0,
+      "iters": 16
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.265,
+      "solver": 0.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.4683310481225555e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3018,
+      "gpuMiB": 0,
+      "iters": 16
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 0.302,
+      "solver": 0.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000055567092931623414,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3071,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.277,
+      "solver": 0.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000055567092931623414,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3007,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "neu3",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 0.198,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.42767382653735e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3023,
+      "gpuMiB": 0,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.188,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.42767382653735e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.302,
+      "gpuMiB": 0,
+      "iters": 9
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.18,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001772531942034059,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.303,
+      "gpuMiB": 0,
+      "iters": 7
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.172,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001772531942034059,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3034,
+      "gpuMiB": 0,
+      "iters": 7
+     }
+    },
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 0.231,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.7903358393595055e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3037,
+      "gpuMiB": 0,
+      "iters": 12
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.184,
+      "solver": 0.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.7903358393595055e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.303,
+      "gpuMiB": 0,
+      "iters": 12
+     }
+    }
+   }
+  },
+  {
+   "instance": "neu3g",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 0.215,
+      "solver": 0.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.173759276847605e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3017,
+      "gpuMiB": 0,
+      "iters": 12
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.237,
+      "solver": 0.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.173759276847605e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3027,
+      "gpuMiB": 0,
+      "iters": 12
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 0.568,
+      "solver": 0.35,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.317735208975987e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3096,
+      "gpuMiB": 0,
+      "iters": 10
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.313,
+      "solver": 0.14,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.317735208975987e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3105,
+      "gpuMiB": 0,
+      "iters": 10
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 0.202,
+      "solver": 0.05,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002351797551636701,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.301,
+      "gpuMiB": 0,
+      "iters": 7
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.237,
+      "solver": 0.05,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002351797551636701,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3,
+      "gpuMiB": 0,
+      "iters": 7
+     }
+    }
+   }
+  },
+  {
+   "instance": "NH2-.1A1.STO6G.r14",
+   "family": "quantum chemistry",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 9.84,
+      "solver": 10.14,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1.150524625680841e-7,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7606,
+      "gpuMiB": 0,
+      "iters": 24
+     },
+     "A": {
+      "attempted": true,
+      "time": 9.858,
+      "solver": 10.38,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 1.150524625680841e-7,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7539,
+      "gpuMiB": 0,
+      "iters": 24
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 5.359,
+      "solver": 5.07,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.1232960706232643e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7574,
+      "gpuMiB": 0,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.382,
+      "solver": 5.05,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.1232960706232643e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.764,
+      "gpuMiB": 0,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 3.464,
+      "solver": 3.41,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000029563008150937534,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7497,
+      "gpuMiB": 0,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 3.522,
+      "solver": 3.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000029563008150937534,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7558,
+      "gpuMiB": 0,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "NH3_1-A1_STO-6GN10r16g1T2_5",
+   "family": "quantum chemistry",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 10.845,
+      "solver": 10.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.3733193537385923e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9641,
+      "gpuMiB": 2589,
+      "iters": 17
+     },
+     "A": {
+      "attempted": true,
+      "time": 11.082,
+      "solver": 10.05,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.3733193537385923e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9605,
+      "gpuMiB": 2589,
+      "iters": 17
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 9.253,
+      "solver": 8.34,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.9263319782198626e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9454,
+      "gpuMiB": 2589,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 9.213,
+      "solver": 8.47,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.9263319782198626e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9458,
+      "gpuMiB": 2589,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 6.501,
+      "solver": 5.95,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000016895103036048338,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9598,
+      "gpuMiB": 2589,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 6.788,
+      "solver": 6.03,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000016895103036048338,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9635,
+      "gpuMiB": 2589,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "NH4+.1A1.STO6GN.r18",
+   "family": "quantum chemistry",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 31.376,
+      "solver": 30.13,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 3.2106427279774814e-8,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.063,
+      "gpuMiB": 5269,
+      "iters": 25
+     },
+     "B": {
+      "attempted": true,
+      "time": 30.752,
+      "solver": 30.18,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 3.2106427279774814e-8,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.067,
+      "gpuMiB": 5269,
+      "iters": 25
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 19.154,
+      "solver": 17.67,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.020130618692467e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.752,
+      "gpuMiB": 5241,
+      "iters": 17
+     },
+     "A": {
+      "attempted": true,
+      "time": 18.303,
+      "solver": 18.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.020130618692467e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.759,
+      "gpuMiB": 5241,
+      "iters": 17
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 11.921,
+      "solver": 11.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001524051385325581,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.755,
+      "gpuMiB": 5241,
+      "iters": 10
+     },
+     "A": {
+      "attempted": true,
+      "time": 12.077,
+      "solver": 11.15,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001524051385325581,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.756,
+      "gpuMiB": 5241,
+      "iters": 10
+     }
+    }
+   }
+  },
+  {
+   "instance": "p_auss2_3.0",
+   "family": "image partitioning",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 18.32,
+      "solver": 17.09,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.69682233407423e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.73,
+      "gpuMiB": 5051,
+      "iters": 24
+     },
+     "B": {
+      "attempted": true,
+      "time": 18.673,
+      "solver": 17.14,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.69682233407423e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.73,
+      "gpuMiB": 5051,
+      "iters": 24
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 14.998,
+      "solver": 14.45,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000332125192305764,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.73,
+      "gpuMiB": 5051,
+      "iters": 20
+     },
+     "A": {
+      "attempted": true,
+      "time": 15.109,
+      "solver": 14.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000332125192305764,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.73,
+      "gpuMiB": 5051,
+      "iters": 20
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 15.343,
+      "solver": 15.41,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.042061808470157e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.73,
+      "gpuMiB": 5051,
+      "iters": 21
+     },
+     "B": {
+      "attempted": true,
+      "time": 15.349,
+      "solver": 15.1,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.042061808470157e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.73,
+      "gpuMiB": 5051,
+      "iters": 21
+     }
+    }
+   }
+  },
+  {
+   "instance": "prob_2_4_0",
+   "family": "hard SDP generator",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 10.434,
+      "solver": 6.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.0023457965552896e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.416,
+      "gpuMiB": 1379,
+      "iters": 7
+     },
+     "A": {
+      "attempted": true,
+      "time": 10.869,
+      "solver": 6.38,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.0023457965552896e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.415,
+      "gpuMiB": 1379,
+      "iters": 7
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 9.936,
+      "solver": 6.68,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.437317251132936e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.418,
+      "gpuMiB": 1379,
+      "iters": 5
+     },
+     "A": {
+      "attempted": true,
+      "time": 9.909,
+      "solver": 5.91,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.437317251132936e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.417,
+      "gpuMiB": 1379,
+      "iters": 5
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 9.574,
+      "solver": 5.42,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.337821130183585e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.417,
+      "gpuMiB": 1379,
+      "iters": 4
+     },
+     "A": {
+      "attempted": true,
+      "time": 9.537,
+      "solver": 5.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.337821130183585e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.417,
+      "gpuMiB": 1379,
+      "iters": 4
+     }
+    }
+   }
+  },
+  {
+   "instance": "prob_2_4_1",
+   "family": "hard SDP generator",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 10.099,
+      "solver": 6.3,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.207545196158083e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.417,
+      "gpuMiB": 1379,
+      "iters": 6
+     },
+     "B": {
+      "attempted": true,
+      "time": 9.955,
+      "solver": 6.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.207545196158083e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.416,
+      "gpuMiB": 1379,
+      "iters": 6
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 9.21,
+      "solver": 5,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.265904315022716e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.412,
+      "gpuMiB": 1379,
+      "iters": 4
+     },
+     "B": {
+      "attempted": true,
+      "time": 9.439,
+      "solver": 5.12,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.265904315022716e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.414,
+      "gpuMiB": 1379,
+      "iters": 4
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 8.048,
+      "solver": 4.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002140584277832717,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.417,
+      "gpuMiB": 0,
+      "iters": 3
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.964,
+      "solver": 4.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002140584277832717,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.416,
+      "gpuMiB": 0,
+      "iters": 3
+     }
+    }
+   }
+  },
+  {
+   "instance": "rabmo",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 2.776,
+      "solver": 2.36,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.868340132427095e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.745,
+      "gpuMiB": 1081,
+      "iters": 15
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.526,
+      "solver": 2.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.868340132427095e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7512,
+      "gpuMiB": 1081,
+      "iters": 15
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 2.857,
+      "solver": 2.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.5400732128570748e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7408,
+      "gpuMiB": 1081,
+      "iters": 13
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.523,
+      "solver": 2.07,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.5400732128570748e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7519,
+      "gpuMiB": 1081,
+      "iters": 13
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 2.588,
+      "solver": 2.18,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.1268070270452535e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.748,
+      "gpuMiB": 1081,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.214,
+      "solver": 1.82,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.1268070270452535e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.7433,
+      "gpuMiB": 1081,
+      "iters": 12
+     }
+    }
+   }
+  },
+  {
+   "instance": "reimer5",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 6.216,
+      "solver": 5.28,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.8048103539979803e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.959,
+      "gpuMiB": 2321,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 6.45,
+      "solver": 5.64,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.8048103539979803e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9596,
+      "gpuMiB": 2321,
+      "iters": 14
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 6.726,
+      "solver": 6.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.957978204195587e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9687,
+      "gpuMiB": 2321,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 6.027,
+      "solver": 5.38,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.957978204195587e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9611,
+      "gpuMiB": 2321,
+      "iters": 12
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 5.741,
+      "solver": 5.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.4851984752334134e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9608,
+      "gpuMiB": 2321,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 5.955,
+      "solver": 5.3,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.4851984752334134e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.9668,
+      "gpuMiB": 2321,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "rendl1_2000_1e-6",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 4.381,
+      "solver": 3.55,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.147773631323474e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.709,
+      "gpuMiB": 1017,
+      "iters": 16
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.55,
+      "solver": 4.06,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.147773631323474e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.712,
+      "gpuMiB": 1017,
+      "iters": 16
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 5.519,
+      "solver": 3.76,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.719407907870072e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.667,
+      "gpuMiB": 1017,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.575,
+      "solver": 3.67,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.719407907870072e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.667,
+      "gpuMiB": 1017,
+      "iters": 13
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 4.062,
+      "solver": 3.75,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00006387829361584212,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.712,
+      "gpuMiB": 1017,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.179,
+      "solver": 3.37,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00006387829361584212,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.714,
+      "gpuMiB": 1017,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "ros_2000",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 0.545,
+      "solver": 0.35,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.793069983904666e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3693,
+      "gpuMiB": 0,
+      "iters": 16
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.531,
+      "solver": 0.37,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.793069983904666e-9,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3682,
+      "gpuMiB": 0,
+      "iters": 16
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 0.697,
+      "solver": 0.37,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.36733757837833e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3695,
+      "gpuMiB": 0,
+      "iters": 15
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.593,
+      "solver": 0.34,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.36733757837833e-7,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3709,
+      "gpuMiB": 0,
+      "iters": 15
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.446,
+      "solver": 0.3,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000054105006923743715,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.358,
+      "gpuMiB": 0,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.459,
+      "solver": 0.31,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000054105006923743715,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3577,
+      "gpuMiB": 0,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "rose15",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 1.712,
+      "solver": 1.39,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.723253961711298e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5528,
+      "gpuMiB": 1003,
+      "iters": 30
+     },
+     "B": {
+      "attempted": true,
+      "time": 1.698,
+      "solver": 1.37,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.723253961711298e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5521,
+      "gpuMiB": 1003,
+      "iters": 30
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 1.672,
+      "solver": 1.31,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.070880786710404e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5539,
+      "gpuMiB": 1003,
+      "iters": 20
+     },
+     "A": {
+      "attempted": true,
+      "time": 1.736,
+      "solver": 1.39,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 6.070880786710404e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5532,
+      "gpuMiB": 1003,
+      "iters": 20
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 2.303,
+      "solver": 1.55,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00005963532230091685,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5487,
+      "gpuMiB": 1003,
+      "iters": 17
+     },
+     "B": {
+      "attempted": true,
+      "time": 1.934,
+      "solver": 1.45,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00005963532230091685,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.5484,
+      "gpuMiB": 1003,
+      "iters": 17
+     }
+    }
+   }
+  },
+  {
+   "instance": "sensor_1000",
+   "family": "embedding / localization / other",
+   "cells": {
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 6.719,
+      "solver": 6.31,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008428162425874626,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.547,
+      "gpuMiB": 1125,
+      "iters": 16
+     },
+     "A": {
+      "attempted": true,
+      "time": 6.908,
+      "solver": 6.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008428162425874626,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.529,
+      "gpuMiB": 1125,
+      "iters": 16
+     }
+    },
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 7.971,
+      "solver": 7.54,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.298712206461782e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.512,
+      "gpuMiB": 1125,
+      "iters": 20
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.991,
+      "solver": 7.42,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.298712206461782e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.555,
+      "gpuMiB": 1125,
+      "iters": 20
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 7.74,
+      "solver": 7.15,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.87224369624838e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.513,
+      "gpuMiB": 1125,
+      "iters": 18
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.866,
+      "solver": 7.09,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.87224369624838e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.513,
+      "gpuMiB": 1125,
+      "iters": 18
+     }
+    }
+   }
+  },
+  {
+   "instance": "shmup4",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 7.727,
+      "solver": 7.99,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 2.1822185196343536e-7,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.076,
+      "gpuMiB": 0,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 7.735,
+      "solver": 7.49,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 2.1822185196343536e-7,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.1,
+      "gpuMiB": 0,
+      "iters": null
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 4.835,
+      "solver": 4.59,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.713434336912671e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.036,
+      "gpuMiB": 0,
+      "iters": 36
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.888,
+      "solver": 4.68,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.713434336912671e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.075,
+      "gpuMiB": 0,
+      "iters": 36
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 4.129,
+      "solver": 3.92,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008151909971268527,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.071,
+      "gpuMiB": 0,
+      "iters": 29
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.233,
+      "solver": 3.88,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008151909971268527,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.129,
+      "gpuMiB": 0,
+      "iters": 29
+     }
+    }
+   }
+  },
+  {
+   "instance": "shmup5",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 68.368,
+      "solver": 62.25,
+      "runs": 1,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.578874019439562e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.837,
+      "gpuMiB": 1113,
+      "iters": null
+     },
+     "A": {
+      "attempted": true,
+      "time": 68.998,
+      "solver": 62.9,
+      "runs": 1,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.578874019439562e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.848,
+      "gpuMiB": 1113,
+      "iters": null
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 23.927,
+      "solver": 23.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.629337930824836e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.438,
+      "gpuMiB": 1113,
+      "iters": 52
+     },
+     "A": {
+      "attempted": true,
+      "time": 23.651,
+      "solver": 23.3,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.629337930824836e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.334,
+      "gpuMiB": 1113,
+      "iters": 52
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 19.961,
+      "solver": 19.9,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00006403408946514123,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.317,
+      "gpuMiB": 1113,
+      "iters": 39
+     },
+     "A": {
+      "attempted": true,
+      "time": 20.463,
+      "solver": 20.15,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00006403408946514123,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.353,
+      "gpuMiB": 1113,
+      "iters": 39
+     }
+    }
+   }
+  },
+  {
+   "instance": "spar060-020-1_LS",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.631,
+      "solver": 0.48,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002076658485136444,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3232,
+      "gpuMiB": 0,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.64,
+      "solver": 0.38,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00002076658485136444,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3248,
+      "gpuMiB": 0,
+      "iters": 14
+     }
+    },
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 0.551,
+      "solver": 0.43,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.4387110662583152e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3198,
+      "gpuMiB": 0,
+      "iters": 17
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.533,
+      "solver": 0.36,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.4387110662583152e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3194,
+      "gpuMiB": 0,
+      "iters": 17
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 0.609,
+      "solver": 0.4,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.159479474324025e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3169,
+      "gpuMiB": 0,
+      "iters": 15
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.585,
+      "solver": 0.36,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.159479474324025e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3236,
+      "gpuMiB": 0,
+      "iters": 15
+     }
+    }
+   }
+  },
+  {
+   "instance": "swissroll",
+   "family": "embedding / localization / other",
+   "cells": {
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 16.508,
+      "solver": 16.21,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.000005133998316404492,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.308,
+      "gpuMiB": 977,
+      "iters": 48
+     },
+     "B": {
+      "attempted": true,
+      "time": 16.854,
+      "solver": 15.96,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 0.000005133998316404492,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.309,
+      "gpuMiB": 977,
+      "iters": 48
+     }
+    },
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 17.042,
+      "solver": 16.61,
+      "runs": 3,
+      "ended": true,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.000005133998316404492,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.303,
+      "gpuMiB": 977,
+      "iters": 48
+     },
+     "A": {
+      "attempted": true,
+      "time": 16.894,
+      "solver": 16.43,
+      "runs": 3,
+      "ended": true,
+      "status": "NUMERICAL DIFFICULTIES",
+      "err": 0.000005133998316404492,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.312,
+      "gpuMiB": 977,
+      "iters": 48
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 6.087,
+      "solver": 5.47,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000250814140390167,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.2,
+      "gpuMiB": 977,
+      "iters": 13
+     },
+     "B": {
+      "attempted": true,
+      "time": 6.547,
+      "solver": 5.8,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000250814140390167,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.195,
+      "gpuMiB": 977,
+      "iters": 13
+     }
+    }
+   }
+  },
+  {
+   "instance": "taha1a",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 3.374,
+      "solver": 2.92,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.933595226677198e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6886,
+      "gpuMiB": 959,
+      "iters": 11
+     },
+     "A": {
+      "attempted": true,
+      "time": 3.514,
+      "solver": 2.86,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.933595226677198e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6863,
+      "gpuMiB": 959,
+      "iters": 11
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 2.6,
+      "solver": 2.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000006585384959980804,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6878,
+      "gpuMiB": 959,
+      "iters": 8
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.664,
+      "solver": 2.22,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000006585384959980804,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6876,
+      "gpuMiB": 959,
+      "iters": 8
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 2.542,
+      "solver": 2.13,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.986388909167655e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6841,
+      "gpuMiB": 959,
+      "iters": 9
+     },
+     "B": {
+      "attempted": true,
+      "time": 2.646,
+      "solver": 2.23,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.986388909167655e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6866,
+      "gpuMiB": 959,
+      "iters": 9
+     }
+    }
+   }
+  },
+  {
+   "instance": "taha1b",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 1.021,
+      "solver": 1.15,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 3.461368101275595e-10,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3301,
+      "gpuMiB": 0,
+      "iters": 18
+     },
+     "A": {
+      "attempted": true,
+      "time": 1.025,
+      "solver": 0.99,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 3.461368101275595e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3298,
+      "gpuMiB": 0,
+      "iters": 18
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 0.945,
+      "solver": 0.72,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.4687119535057538e-7,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3327,
+      "gpuMiB": 0,
+      "iters": 14
+     },
+     "A": {
+      "attempted": true,
+      "time": 0.915,
+      "solver": 0.7,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.4687119535057538e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3337,
+      "gpuMiB": 0,
+      "iters": 14
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 0.737,
+      "solver": 0.58,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001554830273938582,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3297,
+      "gpuMiB": 0,
+      "iters": 11
+     },
+     "B": {
+      "attempted": true,
+      "time": 0.828,
+      "solver": 0.61,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00001554830273938582,
+      "qualified": true,
+      "chain": true,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3275,
+      "gpuMiB": 0,
+      "iters": 11
+     }
+    }
+   }
+  },
+  {
+   "instance": "taha1c",
+   "family": "polynomial / SOS / moment",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 9.831,
+      "solver": 9.01,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.186489101659514e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.55,
+      "gpuMiB": 1183,
+      "iters": 12
+     },
+     "B": {
+      "attempted": true,
+      "time": 9.955,
+      "solver": 9.32,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.186489101659514e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.536,
+      "gpuMiB": 1183,
+      "iters": 12
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 8.222,
+      "solver": 7.5,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.9875422792100806e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.551,
+      "gpuMiB": 1183,
+      "iters": 10
+     },
+     "B": {
+      "attempted": true,
+      "time": 8.214,
+      "solver": 7.51,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.9875422792100806e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.545,
+      "gpuMiB": 1183,
+      "iters": 10
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 6.975,
+      "solver": 6.48,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000004760757766338719,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.533,
+      "gpuMiB": 1183,
+      "iters": 8
+     },
+     "B": {
+      "attempted": true,
+      "time": 7.024,
+      "solver": 6.98,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000004760757766338719,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.528,
+      "gpuMiB": 1183,
+      "iters": 8
+     }
+    }
+   }
+  },
+  {
+   "instance": "theta102",
+   "family": "stable set / theta",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 11.351,
+      "solver": 10.8,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.204798730589317e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.78,
+      "gpuMiB": 11635,
+      "iters": 8
+     },
+     "A": {
+      "attempted": true,
+      "time": 11.384,
+      "solver": 10.85,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.204798730589317e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.78,
+      "gpuMiB": 11635,
+      "iters": 8
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 9.976,
+      "solver": 9.66,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.280334369243473e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.77,
+      "gpuMiB": 11635,
+      "iters": 7
+     },
+     "B": {
+      "attempted": true,
+      "time": 9.675,
+      "solver": 9.26,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.280334369243473e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.76,
+      "gpuMiB": 11635,
+      "iters": 7
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 9.127,
+      "solver": 8.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.518121513646971e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.72,
+      "gpuMiB": 11635,
+      "iters": 6
+     },
+     "B": {
+      "attempted": true,
+      "time": 8.865,
+      "solver": 8.79,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.518121513646971e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 11.73,
+      "gpuMiB": 11635,
+      "iters": 6
+     }
+    }
+   }
+  },
+  {
+   "instance": "theta12",
+   "family": "stable set / theta",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 4.379,
+      "solver": 4.05,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.482595976963619e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.244,
+      "gpuMiB": 3365,
+      "iters": 8
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.443,
+      "solver": 3.83,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 5.482595976963619e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.243,
+      "gpuMiB": 3365,
+      "iters": 8
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 4.807,
+      "solver": 4.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.990095708721792e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.251,
+      "gpuMiB": 3365,
+      "iters": 8
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.738,
+      "solver": 4.16,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.990095708721792e-12,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.228,
+      "gpuMiB": 3365,
+      "iters": 8
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 4.243,
+      "solver": 3.68,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7363348794046975e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.21,
+      "gpuMiB": 3365,
+      "iters": 7
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.427,
+      "solver": 3.95,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7363348794046975e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.222,
+      "gpuMiB": 3365,
+      "iters": 7
+     }
+    }
+   }
+  },
+  {
+   "instance": "theta123",
+   "family": "stable set / theta",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 51.816,
+      "solver": 52.29,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.3814418784608573e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 63.97,
+      "gpuMiB": 63689,
+      "iters": 7
+     },
+     "B": {
+      "attempted": true,
+      "time": 51.949,
+      "solver": 51,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.3814418784608573e-13,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 64.01,
+      "gpuMiB": 63689,
+      "iters": 7
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 46.454,
+      "solver": 44.66,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.7233450927971724e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 63.97,
+      "gpuMiB": 63689,
+      "iters": 6
+     },
+     "A": {
+      "attempted": true,
+      "time": 45.707,
+      "solver": 45.18,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.7233450927971724e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 63.97,
+      "gpuMiB": 63689,
+      "iters": 6
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 37.627,
+      "solver": 38.43,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.504381566715965e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 63.98,
+      "gpuMiB": 63689,
+      "iters": 5
+     },
+     "A": {
+      "attempted": true,
+      "time": 37.548,
+      "solver": 37.24,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.504381566715965e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 64,
+      "gpuMiB": 63689,
+      "iters": 5
+     }
+    }
+   }
+  },
+  {
+   "instance": "tiger_texture",
+   "family": "image partitioning",
+   "cells": {
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 8.614,
+      "solver": 8.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.6441065922663751e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.513,
+      "gpuMiB": 999,
+      "iters": 31
+     },
+     "A": {
+      "attempted": true,
+      "time": 9.244,
+      "solver": 8.52,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.6441065922663751e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.52,
+      "gpuMiB": 999,
+      "iters": 31
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 8.055,
+      "solver": 6.99,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.892048837707054e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.391,
+      "gpuMiB": 963,
+      "iters": 25
+     },
+     "A": {
+      "attempted": true,
+      "time": 7.87,
+      "solver": 6.79,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 4.892048837707054e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.39,
+      "gpuMiB": 963,
+      "iters": 25
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 17.738,
+      "solver": 17.21,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008861703314750214,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.376,
+      "gpuMiB": 963,
+      "iters": 21
+     },
+     "A": {
+      "attempted": true,
+      "time": 17.158,
+      "solver": 16.21,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008861703314750214,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.397,
+      "gpuMiB": 963,
+      "iters": 21
+     }
+    }
+   }
+  },
+  {
+   "instance": "torusg3-15",
+   "family": "max-cut / bisection",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 4.453,
+      "solver": 3.63,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.325895694592414e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.378,
+      "gpuMiB": 1773,
+      "iters": 14
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.39,
+      "solver": 3.69,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 9.325895694592414e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.378,
+      "gpuMiB": 1773,
+      "iters": 14
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 4.489,
+      "solver": 4.18,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7348389020963368e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.352,
+      "gpuMiB": 1773,
+      "iters": 13
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.663,
+      "solver": 4.11,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.7348389020963368e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.351,
+      "gpuMiB": 1773,
+      "iters": 13
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 3.431,
+      "solver": 2.84,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008249883000776218,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.379,
+      "gpuMiB": 1773,
+      "iters": 10
+     },
+     "A": {
+      "attempted": true,
+      "time": 3.494,
+      "solver": 2.85,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00008249883000776218,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.377,
+      "gpuMiB": 1773,
+      "iters": 10
+     }
+    }
+   }
+  },
+  {
+   "instance": "trto4",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 1.872,
+      "solver": 1.55,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 2.2038552877344308e-8,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3618,
+      "gpuMiB": 0,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 1.794,
+      "solver": 1.55,
+      "runs": 3,
+      "ended": true,
+      "status": "SOLVED TO REDUCED ACCURACY",
+      "err": 2.2038552877344308e-8,
+      "qualified": false,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3637,
+      "gpuMiB": 0,
+      "iters": null
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 1.779,
+      "solver": 1.57,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.2038552877344308e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3683,
+      "gpuMiB": 0,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 1.759,
+      "solver": 1.56,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.2038552877344308e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.3684,
+      "gpuMiB": 0,
+      "iters": null
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 0.77,
+      "solver": 0.84,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00003360260552863429,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.4277,
+      "gpuMiB": 0,
+      "iters": 36
+     },
+     "A": {
+      "attempted": true,
+      "time": 1.091,
+      "solver": 0.82,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00003360260552863429,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.4217,
+      "gpuMiB": 0,
+      "iters": 36
+     }
+    }
+   }
+  },
+  {
+   "instance": "trto5",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 12.573,
+      "solver": 11.99,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.248204914584691e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.598,
+      "gpuMiB": 1525,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 12.255,
+      "solver": 11.46,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.248204914584691e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 1.604,
+      "gpuMiB": 1525,
+      "iters": null
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 6.512,
+      "solver": 5.34,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.7480554439620357e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.085,
+      "gpuMiB": 1525,
+      "iters": 51
+     },
+     "A": {
+      "attempted": true,
+      "time": 6.642,
+      "solver": 5.58,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.7480554439620357e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 3.098,
+      "gpuMiB": 1525,
+      "iters": 51
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 5.273,
+      "solver": 4.2,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000053540288966152234,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.696,
+      "gpuMiB": 1449,
+      "iters": 45
+     },
+     "B": {
+      "attempted": true,
+      "time": 4.867,
+      "solver": 4.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.000053540288966152234,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.693,
+      "gpuMiB": 1449,
+      "iters": 45
+     }
+    }
+   }
+  },
+  {
+   "instance": "vibra4",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 5.482,
+      "solver": 5.05,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.0594450983579925e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6827,
+      "gpuMiB": 0,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 5.334,
+      "solver": 4.96,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 1.0594450983579925e-10,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6818,
+      "gpuMiB": 0,
+      "iters": null
+     }
+    },
+    "S6": {
+     "B": {
+      "attempted": true,
+      "time": 2.032,
+      "solver": 1.83,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.369645256944366e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6803,
+      "gpuMiB": 0,
+      "iters": 42
+     },
+     "A": {
+      "attempted": true,
+      "time": 2.126,
+      "solver": 2.15,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 8.369645256944366e-7,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6809,
+      "gpuMiB": 0,
+      "iters": 42
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 1.873,
+      "solver": 1.69,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000976514467646894,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6808,
+      "gpuMiB": 0,
+      "iters": 37
+     },
+     "A": {
+      "attempted": true,
+      "time": 1.756,
+      "solver": 1.59,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.0000976514467646894,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.6829,
+      "gpuMiB": 0,
+      "iters": 37
+     }
+    }
+   }
+  },
+  {
+   "instance": "vibra5",
+   "family": "structural design",
+   "cells": {
+    "S8": {
+     "A": {
+      "attempted": true,
+      "time": 24.378,
+      "solver": 23.37,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.3400172398586308e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.98,
+      "gpuMiB": 1549,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 24.395,
+      "solver": 23.44,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.3400172398586308e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.981,
+      "gpuMiB": 1549,
+      "iters": null
+     }
+    },
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 21.157,
+      "solver": 21.49,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.893065913594463e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.983,
+      "gpuMiB": 1473,
+      "iters": null
+     },
+     "B": {
+      "attempted": true,
+      "time": 23.061,
+      "solver": 21.75,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 7.893065913594463e-9,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.959,
+      "gpuMiB": 1473,
+      "iters": null
+     }
+    },
+    "S4": {
+     "A": {
+      "attempted": true,
+      "time": 7.895,
+      "solver": 7.47,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00007825120168160251,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.941,
+      "gpuMiB": 1473,
+      "iters": 48
+     },
+     "B": {
+      "attempted": true,
+      "time": 7.905,
+      "solver": 7.64,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 0.00007825120168160251,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 2.967,
+      "gpuMiB": 1473,
+      "iters": 48
+     }
+    }
+   }
+  },
+  {
+   "instance": "yalsdp",
+   "family": "embedding / localization / other",
+   "cells": {
+    "S6": {
+     "A": {
+      "attempted": true,
+      "time": 3.905,
+      "solver": 3.6,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.087452137716334e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8241,
+      "gpuMiB": 1085,
+      "iters": 9
+     },
+     "B": {
+      "attempted": true,
+      "time": 3.733,
+      "solver": 3.04,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.087452137716334e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8191,
+      "gpuMiB": 1085,
+      "iters": 9
+     }
+    },
+    "S4": {
+     "B": {
+      "attempted": true,
+      "time": 4.423,
+      "solver": 3.89,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.89487146969467e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8205,
+      "gpuMiB": 1085,
+      "iters": 8
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.258,
+      "solver": 3.62,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 3.89487146969467e-8,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8234,
+      "gpuMiB": 1085,
+      "iters": 8
+     }
+    },
+    "S8": {
+     "B": {
+      "attempted": true,
+      "time": 4.118,
+      "solver": 3.43,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.087452137716334e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8173,
+      "gpuMiB": 1085,
+      "iters": 9
+     },
+     "A": {
+      "attempted": true,
+      "time": 4.101,
+      "solver": 3.7,
+      "runs": 3,
+      "ended": true,
+      "status": "OPTIMAL",
+      "err": 2.087452137716334e-11,
+      "qualified": true,
+      "chain": false,
+      "order": false,
+      "gpu": 0,
+      "rssGB": 0.8192,
+      "gpuMiB": 1085,
+      "iters": 9
+     }
+    }
+   }
+  }
+ ],
+ "source": {
+  "cells": {
+   "file": "results/plato75_refresh/structured/cells.csv",
+   "sha256": "244c94f82e1ab2600aa6ecebe35a80ee492dc4068ba9fdf748553982b8bd7f39"
+  },
+  "summary": {
+   "file": "results/plato75_refresh/structured/summary.json",
+   "sha256": "ebb82366295c3dd398270b32fc5f69718b40cad1708d009de2fea7cd146903ee"
+  }
+ }
+}
