@@ -4,7 +4,7 @@
 #   bash tools/prepare_sources.sh                                  (once: brisk/ = BRISK 1.6.5 + cuSKY's hooks)
 #   BUILD_TAG=<tag> srun -p test -c 16 --mem=16G -t 00:30:00 bash build.sh [cusky|test|all]
 # Outputs: bin/cusky, bin/test_backend; logs in build/logs/. Objects in build/<variant>-src
-# (copies of the sources: the pristine tree stays read-only). Rebuilds are incremental (make).
+# (copies of the sources: the pristine tree stays read-only). Each build recompiles the solver objects.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")" && pwd)
 WHAT=${1:-cusky}
@@ -24,6 +24,8 @@ OB=${OPENBLAS_LIB:-$HOME/cuadmm-env/lib}      # OpenBLAS 0.3.34 (pthreads), as i
 CF="-O3 -march=native -funroll-loops -ffp-contract=off -fopenmp -std=gnu11 -Wall -Wextra -Wno-unused-parameter"
 BLAS="-L$OB -Wl,-rpath,$OB -l:libopenblas.so.0 -ldl"
 mkdir -p $ROOT/bin $ROOT/build/logs
+exec 9>"$ROOT/build/$TAG.lock"
+flock -x 9
 LOG=$ROOT/build/logs
 { echo "=== $(date -Is) $(hostname) job ${SLURM_JOB_ID:-?} what=$WHAT"; gcc --version | head -1; nvcc --version | tail -2;
   lscpu | grep -E 'Model name'; } >> $LOG/build_env.txt
@@ -38,8 +40,16 @@ build_variant() {   # $1 name, $2 source dir, $3 extra compiler flags (through C
     cd $B
     # glibc 2.28: sparsechol.c needs _GNU_SOURCE for RTLD_DEFAULT (main.c and solver.c define it themselves)
     gcc $xcf $CF -DHAVE_AMD -DNDEBUG -D_GNU_SOURCE -c -o sparsechol.o sparsechol.c
-    make -j${SLURM_CPUS_ON_NODE:-8} CC="gcc $xcf" BLASLIB="$BLAS $xld" brisk > $LOG/make_$name.txt 2>&1 || { tail -30 $LOG/make_$name.txt; exit 5; }
-    cp -p brisk $ROOT/bin/$name-$TAG; cp -p brisk $ROOT/bin/$name     # (campaigns use the tagged copy)
+    # prepare_sources and archived checkouts preserve timestamps. Force a
+    # rebuild so a restored .c or .inc can never reuse an older object.
+    # sparsechol.o was compiled above with its required feature macros.
+    make -B --old-file=sparsechol.o -j${SLURM_CPUS_ON_NODE:-8} CC="gcc $xcf" BLASLIB="$BLAS $xld" brisk > $LOG/make_$name.txt 2>&1 || { tail -30 $LOG/make_$name.txt; exit 5; }
+    local destination temporary
+    for destination in "$ROOT/bin/$name-$TAG" "$ROOT/bin/$name"; do
+        temporary=$(mktemp "$destination.XXXXXX")
+        cp -p brisk "$temporary"
+        mv -f "$temporary" "$destination"
+    done
     echo "$name-$TAG: $(sha256sum $ROOT/bin/$name-$TAG | cut -d' ' -f1)  $(date -Is) (build dir $B)" >> $LOG/build_env.txt
 }
 
