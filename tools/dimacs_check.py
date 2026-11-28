@@ -81,7 +81,7 @@ EPS = np.finfo(float).eps
 LD = np.longdouble
 EPS_LD = float(np.finfo(LD).eps)
 _SPLIT = 134217729.0                                       # 2^27 + 1: Dekker's splitting constant for doubles
-REVISION = "2026-11-24 (default: the sum normalization; exact sums, extended-precision C - A*(y), free variables)"
+REVISION = "2026-11-28 (sum normalization; adaptive accurate dual reconstruction)"
 NORMALIZATION = "sum"
 
 
@@ -108,8 +108,17 @@ def _group_fsum(p, e, bounds, extra=None):
 
 def exact_dot(a, b):
     """The exactly rounded sum of a_i * b_i (TwoProduct + math.fsum)."""
-    p, e = two_prod(np.asarray(a, float).ravel(), np.asarray(b, float).ravel())
-    return math.fsum(np.concatenate((p, e)).tolist())
+    a, b = np.asarray(a, float).ravel(), np.asarray(b, float).ravel()
+    with np.errstate(over="ignore", invalid="ignore", under="ignore"):
+        p, e = two_prod(a, b)
+    try:
+        if np.all(np.isfinite(e)) and not np.any((a != 0) & (b != 0) & (np.abs(p) < 2.0**-968)):
+            return math.fsum(np.concatenate((p, e)).tolist())
+    except OverflowError:
+        pass
+    from fractions import Fraction
+    return float(sum((Fraction(float(x)) * Fraction(float(y)) for x, y in zip(a, b)), Fraction()))
+
 
 
 # ----------------------------------------------------------------------------------------------- problem readers
@@ -219,6 +228,25 @@ class Problem:
         a = np.abs(w * self.v)
         cnt = np.bincount(self.fidx, minlength=self.flat_size) + np.bincount(self.fidx_lo, minlength=self.flat_size)
         ab = np.bincount(self.fidx, weights=a, minlength=self.flat_size) + np.bincount(self.fidx_lo, weights=a[self.offd], minlength=self.flat_size)
+        # A small long-double result can have lost all meaningful digits.
+        # Group only ambiguous entries and recompute each from the original
+        # binary64 factors, independently of the solver's implementation.
+        bound = (cnt + 1) * EPS_LD * ab
+        uncertain = (cnt > 1) & (bound > EPS * np.abs(acc)) & (ab > 0)
+        selected = np.flatnonzero(uncertain[self.fidx])
+        if selected.size:
+            order = np.argsort(self.fidx[selected], kind="stable")
+            selected = selected[order]
+            positions = self.fidx[selected]
+            starts = np.r_[0, np.flatnonzero(np.diff(positions)) + 1, selected.size]
+            for start, end in zip(starts[:-1], starts[1:]):
+                ix = selected[start:end]
+                value = exact_dot(w[ix], self.v[ix])
+                q = ix[0]
+                acc[self.fidx[q]] = value
+                if self.offd[q]:
+                    # fidx_lo is compacted to off-diagonal entries.
+                    acc[self.off[self.blk[q]] + self.j[q] * self.ns[self.blk[q]] + self.i[q]] = value
         return acc, cnt, ab
 
     def dense(self, weights_of_con):
@@ -329,13 +357,17 @@ def _mat_load(path):
             if isinstance(o, h5py.Group):
                 return {k: get(name + "/" + k) for k in o.keys()}
             return np.array(o[()]).T
-        return {k: get(k) for k in ("A", "At", "b", "c", "K")}
+        out = {k: get(k) for k in ("A", "At", "b", "c", "K")}
+        if out["c"] is None: out["c"] = get("C")
+        f.close()
+        return out
     import scipy.io as sio
     d = sio.loadmat(path, squeeze_me=False, struct_as_record=True)
     out = {k: d.get(k) for k in ("A", "At", "b", "c")}
+    if out["c"] is None: out["c"] = d.get("C")
     K = d.get("K")
     if K is not None:
-        out["K"] = {name: np.asarray(K[name][0, 0]).ravel() for name in K.dtype.names}
+        out["K"] = {name: _sparse_vector(K[name][0, 0]) for name in K.dtype.names}
     return out
 
 
@@ -367,7 +399,7 @@ def _sparse_vector(v):
 def read_sedumi(path):
     import scipy.sparse as sp
     d = _mat_load(path)
-    K = d["K"] or {}
+    K = {name: _sparse_vector(value) for name, value in (d["K"] or {}).items()}
     for name in ("q", "r"):
         x = np.asarray(K.get(name, np.zeros(0))).ravel()
         if x.size and np.any(x != 0): raise ValueError(f"{path}: K.{name} is not supported")
@@ -866,7 +898,7 @@ def main():
     ap.add_argument("--dual-sign", type=float, default=1.0)
     ap.add_argument("--culorads-log", metavar="LOG", help="the run's log: the saved dual is divided by 10^j, the exact power of ten b'y_saved / (the log's dual objective), 0 <= j <= its "
                     "number of re-optimization rounds; b'y of the saved dual over the log's dual objective is recorded as a cross-check")
-    ap.add_argument("--native-z", metavar="ZFILE", help="with --brisk: the solver's own dual slack (cuSKY -znative, the -x format); the "
+    ap.add_argument("--native-z", metavar="ZFILE", help="with --brisk: the solver's own dual slack (CUSKY_ZNATIVE, the -x format); the "
                     "errors are then also computed with it (result key native_z). Fails closed: a missing, malformed or "
                     "unvouched file (see --native-z-meta) gives native_z.valid = false")
     ap.add_argument("--native-z-meta", metavar="META", help="its metadata (default ZFILE.meta.json): it must exist and state "

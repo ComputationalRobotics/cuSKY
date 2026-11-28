@@ -1,0 +1,1147 @@
+--- a/Makefile
++++ b/Makefile
+@@ -49,7 +49,7 @@
+ # an FMA follows the inlining, so an edit of one function moved the last bits of others (the ill-posed files of the
+ # regression sets moved with every switch of a change off); the time per iteration is the same within the noise
+ CFLAGS  ?= -O3 $(ARCHFLAG) -funroll-loops -ffp-contract=off $(OMPFLAG) -std=gnu11 -Wall -Wextra -Wno-unused-parameter
+-SRC      = problem.c weylpd.c presolve.c postsolve.c dictroute.c chordal.c freeelim.c dualize.c momaff.c blkscale.c fom.c mfipm.c lralm.c bm.c bmip.c symred.c symalg.c sparsechol.c dualscale.c ddend.c crossover.c solver.c bound.c boundcert.c main.c $(OMPSRC) hpmp.c hpsolve.c socp.c sedumi.c lpio.c lpsolve.c nd.c simplex.c simplex_lu.c simplex_pre.c qp.c qpio.c qpipm.c qpas.c qcqp.c qpdbl.c socpmodel.c
++SRC      = problem.c weylpd.c presolve.c postsolve.c dictroute.c chordal.c freeelim.c dualize.c momaff.c blkscale.c fom.c mfipm.c lralm.c bm.c bmip.c symred.c symalg.c sparsechol.c dualscale.c ddend.c crossover.c solver.c bound.c boundcert.c main.c $(OMPSRC) hpmp.c hpsolve.c socp.c sedumi.c lpio.c lpsolve.c nd.c qpio.c
+ BLAS    ?= system
+ 
+ ifeq ($(BLAS),scipy)
+--- a/brisk.h
++++ b/brisk.h
+@@ -856,6 +856,8 @@
+     double tbR;          /* 4.30: rhs of the trace-bound row (0 = none) */
+     double obj_off;      /* 4.30: objective constant of the problem this describes (see Problem) */
+ } PSOrig;
++extern __thread double cusky_original_cnorm;
++void cusky_zbuild(const PSOrig*,const int*,double**,const double*,int,double*,const int*,int);
+ double *chordal_complete(const PSChordal *r, double *const *Xcl);
+ void ps_moment_free(PSMoment *M);
+ typedef struct { int blk, ip, im; } FreePair;    /* 4.30: a split pair: LP block, + slot, - slot */
+--- a/main.c
++++ b/main.c
+@@ -95,430 +95,17 @@
+ }
+ 
+ static void usage(void) {
+-#ifdef BRISK_LIBRARY
+-    fprintf(stderr, "brisk: the options are listed by the command-line solver (./brisk with no arguments)\n");
+-    return;
+-#endif
+-    fprintf(stderr,
+-        "usage: brisk problem.dat-s [options]      (an SDPA sparse file)\n"
+-        "       brisk problem.mat [options]        (SeDuMi format: a MAT-file with A (or At), b, c, K;\n"
+-        "                                           K.f, K.l, K.q, K.r, K.s; MAT versions 5 to 7)\n"
+-        "       brisk problem.mps [options]        (a linear program: MPS, free or fixed format; problem.mps.gz is read through gzip)\n"
+-        "       brisk problem.cbf[.gz] [options]   (CBF, the format of CBLIB: linear and second-order cones;\n"
+-        "                                           integer variables are relaxed; -x <file> writes x in the\n"
+-        "                                           file's own variables, one value per line)\n"
+-        "       brisk problem.qps [options]        (a convex quadratic program: an MPS file with a QUADOBJ,\n"
+-        "                                           QMATRIX or QSECTION section; QCMATRIX: quadratic constraints)\n"
+-        "A convex QP read from a QPS file is solved by the QP solver: by the dual active-set method of Goldfarb\n"
+-        "and Idnani when it is small and its quadratic term positive definite, by the QP interior-point method\n"
+-        "otherwise (-qpas, -qpipm: that method). A convex QCQP is solved by the SOCP solver, each quadratic\n"
+-        "constraint a second-order cone, and its point polished to the QCQP's own optimality conditions. A QP\n"
+-        "that is not convex is refused. Their options: -qpas, -qpipm, -tol, -maxit, -timelimit, -threads,\n"
+-        "-x <file> (x, one value per line), -q, -v.\n"
+-        "A linear program read from an MPS file is presolved and solved by the LP interior-point method\n"
+-        "(bounds kept as bounds, normal equations); when that method stops near the optimum its point goes\n"
+-        "to the crossover, and the SOCP solver takes over when it gives up and the crossover cannot finish\n"
+-        "(infeasible or unbounded problems: it returns the certificates). Its options: -tol, -maxit,\n"
+-        "-timelimit, -q, -v, -x <file> (x of the problem as read, one value per line), and\n"
+-        "  -lppresolve <k>  0 none, 1 rows and columns (fixed, singleton, redundant, forcing, dual fixing;\n"
+-        "                   linearly dependent equality rows),\n"
+-        "                   2 also substitutions: free column singletons, opposite column pairs, implied free\n"
+-        "                   columns by their equality rows; 3 (default) with -lpmethod 1, first parallel rows\n"
+-        "                   and columns, doubleton equations and slack columns, then as 2\n"
+-        "  -lpmethod <k>    not given (default): the LP interior-point method and, with two threads or more, the\n"
+-        "                   dual simplex method beside it on one thread; the first to end with a result gives it, which\n"
+-        "                   can then differ from run to run (-threads 1: the interior-point method alone, the same result\n"
+-        "                   every run); a result at reduced accuracy waits for the dual simplex method at most twice the\n"
+-        "                   time taken; 1 the LP interior-point method alone, 0 the SOCP solver directly (also for an\n"
+-        "                   LP given in SeDuMi form, from CVXPY or JuMP, which goes to the LP interior-point method first),\n"
+-        "                   2 the dual simplex method, 3 the primal simplex method, 4 the interior-point method\n"
+-        "                   followed by a crossover, 5 chosen automatically between 2 and 4 (2-5: an optimal basic solution;\n"
+-        "                   with 5 and two threads or more, 2 and 4 run at the same time and the first to finish gives\n"
+-        "                   the result, which can then differ from run to run; -threads 1 gives the same result every run)\n"
+-        "  -lpcorr <k>      the interior-point method's centrality correctors per iteration (-lpmethod 1, 4\n"
+-        "                   and 5; default: 0-3 from the cost of a factorization against a solve)\n"
+-        "A problem in SeDuMi format without semidefinite blocks (a linear or second-order cone program)\n"
+-        "is solved by the second-order cone solver: its options are -tol, -acc, -maxit, -timelimit, -q,\n"
+-        "-v, and -x, -y, -z (x, y and z = c - A'y of the SeDuMi form, one value per line). With\n"
+-        "semidefinite blocks, or with -conesolver 0, -prec, -bound, -fom, -mfipm, -lralm, the problem\n"
+-        "goes to the semidefinite solver (second-order cones as arrow blocks, which its self-dual embedding\n"
+-        "solves as second-order cones again: -soc) with all the options below. A problem whose semidefinite\n"
+-        "blocks are all of order 1 or 2 or have arrow data (an SOCP written in semidefinite form) is again\n"
+-        "solved by the SOCP solver, a block of order 2 as a second-order cone of dimension 3 (-conesolver 0: not).\n"
+-        "output\n"
+-        "  -q | -v          quiet | the diagnosis: every step of the solver (the default log shows the problem, the\n"
+-        "                   presolve's changes, the method, one line per iteration and the Summary)\n"
+-        "                   (Ctrl-C: stop and return the current point; twice: abort)\n"
+-        "  -y <file>        write y (SDPA primal x = -y), one value per line, original numbering\n"
+-        "  -x <file>        write X of the original problem (SDPA sparse-like: block i j value, upper triangle)\n"
+-        "  -z <file>        write Z = C - A'y of the original problem, same format\n"
+-        "termination\n"
+-        "  -acc <level>     SDP accuracy: low (1e-6), default (%.0e) or high (1e-10). -tol and -retryacc\n"
+-        "                   override the preset. A looser SDP tolerance scales the re-solve\n"
+-        "                   and reduced-accuracy thresholds.\n"
+-        "                   For a second-order cone program, at 1e-6 or looser the solve also stops at the limit\n"
+-        "                   of double precision (reduced accuracy, the best point); at default and high it goes on,\n"
+-        "                   on the normal equations when every free variable was substituted away, otherwise in\n"
+-        "                   double-double arithmetic\n"
+-        "  -tol <t>         relative gap / infeasibility tolerance (SDP default %.0e); a looser one moves the re-solve and reduced-accuracy\n                   thresholds with it (10 t and 100 t)\n"
+-        "  -maxit <k>       iteration limit (100); below 100 it is the run's budget: no re-solve after it\n"
+-        "  -timelimit <s>   wall-clock limit in seconds (0 = none)\n"
+-        "  -bound p|d|pd    also return GUARANTEED bounds on the optimal value, on the sides asked for:\n"
+-        "                   p: a feasible X of (P) (A(X) = b to -boundtol, X > 0 with a margin), <C,X> an\n"
+-        "                   upper bound on the optimal value even when the solve does not converge; d: a\n"
+-        "                   feasible y (Z = C - A'y > 0 verified), b'y a lower bound; pd: both, in one\n"
+-        "                   solve. (P) is the SDPA dual (min <C,X>, C = -F0): SOS certificates from\n"
+-        "                   SeDuMi/GloptiPoly are -bound p; relaxations of minimisation problems take the\n"
+-        "                   lower bound from -bound d. Each certificate is checked rigorously on the\n"
+-        "                   problem as read; only a certified one is a bound. The returned point, its\n"
+-        "                   status and -x / -y stay the solve's own (-boundx / -boundy write the\n"
+-        "                   certificates). Only the sides asked for are evaluated. See README (bound mode).\n"
+-        "  -boundx <f>      with -bound p or pd: write the certificate X (the -x format)\n"
+-        "  -boundy <f>      with -bound d or pd: write the certificate y (the -y format)\n"
+-        "  -boundanchor <f> with -bound d: a y (the -y format, as read) whose Z = C - A'y is positive\n"
+-        "                   definite, e.g. from a solve of the problem with the largest margin; a\n"
+-        "                   candidate whose Z is not positive semidefinite is blended with it\n"
+-        "  -boundtol <t>    relative residual required of a -bound p certificate (1e-10)\n"
+-        "  -boundmargin <e> eigenvalue margin of the certificate, relative to 1 + max diagonal; at least\n"
+-        "                   8 n^2 u per block of order n, what a rigorous check needs (1e-13)\n"
+-        "  -boundtrack <t>  residual below which iterates are tracked as candidates (100 x -boundtol)\n"
+-        "  -boundprec <k>   the lambda_min checks of the bound mode beyond double, when only their rounding\n"
+-        "                   allowance fails them (about n^2 u on a unit diagonal): -1 automatic (192 bits,\n"
+-        "                   then 384), 0 double only, > 0 that many bits (mpx arithmetic, a-priori error bounds)\n"
+-        "  -boundprior <k>  when a certificate has no margin (the other side without an interior): a rigorous\n"
+-        "                   bound from a-priori bounds of the other side found from the problem (1, the\n"
+-        "                   default; 0 off): y bounded through Z(y) >= 0 (moment relaxations with a ball or\n"
+-        "                   box constraint), the diagonal of X through equations of positive diagonal entries;\n"
+-        "                   2: that bound first, on the returned point, and a certificate only when there is\n"
+-        "                   none (cheaper where the a-priori bounds exist; the bound is weaker by about\n"
+-        "                   |lambda_min| times the a-priori bound, the certificate is the returned point)\n"
+-        "  -certify         (implied by -bound) the rigorous check of a certificate on the problem as\n"
+-        "                   read: the file's decimals enclosed in intervals, directed rounding, a\n"
+-        "                   verified lambda_min; the rigorous bound is printed\n"
+-        "  -certify-x <f>   no solve: rigorously check the X in f (-x format: block i j value) as a\n"
+-        "  -certify-y <f>   ... p certificate, or the y in f (-y format) as a d certificate; exit code 0\n"
+-        "                   when certified, 20 when not (certificates of any solver in these formats)\n"
+-        "  -stallwin <k>    non-improving iterations tolerated once below 1e-6 (5)\n"
+-        "high precision\n"
+-        "  -prec <p>        solve in high precision: dd (double-double, about 32 digits), qd (quad-double,\n"
+-        "                   about 64 digits) or a number of decimal digits (variable precision; up to 31\n"
+-        "                   digits is dd, up to 63 qd; the tolerance is limited to 1e-290, the measured\n"
+-        "                   errors being double-precision numbers). The data are read exactly as written in the file.\n"
+-        "                   Blocks whose data are block diagonal after a permutation are split. The\n"
+-        "                   reductions of the double solver are applied to the data in the working\n"
+-        "                   precision: sign and permutation symmetry (the group verified entry by entry),\n"
+-        "                   the block diagonalisation of the data (-symalg), the chordal decomposition\n"
+-        "                   where the banded factorization can use it (not with -bound, -fom, -lralm). A\n"
+-        "                   presolve in the working precision plus guard digits removes split free\n"
+-        "                   variables and simple faces (rank-one, diagonal, LP certificates); the result\n"
+-        "                   and its errors are those of the problem as read. The solve starts from a\n"
+-        "                   double solve by the default method and goes up a ladder dd -> qd -> variable\n"
+-        "                   precision; the interior-point method ends quadratically (centring steps, then\n"
+-        "                   one long step per level). With -fom 1 the augmented Lagrangian / semismooth\n"
+-        "                   Newton method runs in high precision instead, with -lralm 1 the low-rank\n"
+-        "                   (X = R R') augmented Lagrangian method. -x/-y/-z write all the digits.\n"
+-        "                   Status PRECISION LIMIT: the accuracy the precision reaches on the problem\n"
+-        "                   With -bound p|d|pd the certificate of each side is built in high precision on\n"
+-        "                   the problem as read and checked rigorously (in the precision of -prec plus guard\n"
+-        "                   limbs, with a-priori error bounds of the arithmetic); the rigorous bound is\n"
+-        "                   printed with all digits, and -boundx / -boundy write the certificates with all\n"
+-        "                   the digits of their check (-x / -y: the solution, with the digits of -prec).\n"
+-        "                   -certify-x / -certify-y with -prec check a given certificate\n"
+-        "                   the same way (p needs an interior of (P), d one of (D))\n"
+-        "  -hpext <k>       interior-point method: when the precision is exhausted short of the tolerance\n"
+-        "                   (problems without an interior that the presolve does not reduce reach about\n"
+-        "                   half the digits), the solve continues in the next precision (dd -> qd -> more\n"
+-        "                   bits), at most k times and while that gains a digit (2; 0: off). The tolerance\n"
+-        "                   and the digits written stay those of -prec\n"
+-        "  -hptol <t>       tolerance of the high-precision solve. Default: the solve aims at 2^(-0.75 bits)\n"
+-        "                   (1e-24 for dd, 1e-48 for qd, 1e-77 for 100 digits) and a result within\n"
+-        "                   2^(-0.6 bits) (1e-19, 1e-38, 1e-62) counts as OPTIMAL; -fom / -lralm aim at the latter\n"
+-        "method\n"
+-        "  -conesolver 0    a problem in SeDuMi format without semidefinite blocks, or one whose semidefinite\n"
+-        "                   blocks are all of order 1 or 2 or have arrow data: by the semidefinite solver\n"
+-        "                   (second-order cones as arrow blocks) instead of the SOCP solver (default 1)\n"
+-        "  -dual            dual-scaling method (DSDP-style: potential reduction, correctors, verified\n"
+-        "                   certificates); falls back to the primal-dual method unless certified\n"
+-        "  -hsd | -nohsd    force | forbid the self-dual embedding (default: automatic - the embedding first\n                   on most problems, the infeasible start first on large dense blocks with a cheap\n                   Schur complement; each method is the other's fallback)\n  -hsdfirst <0|1>  automatic method: the embedding first when its extra dense work is small or the\n                   problem tiny (1; 0: the infeasible start first); many split free pairs and the chordal moment\n                   form use the embedding either way\n  -hsdfirstc <c>   ... i.e. when c * sum n^3 <= m^3/3 (12),\n  -hsdfirstasm <f> ... or <= f * (m^3/3 + the estimated work of the Schur assembly) (0.5; 0: off)\n  -stdslow <k>     infeasible-start method: stop for the retry when the best score has not halved in k iterations (10; 0 off)\n"
+-        "  -hsdx0 <f>       the self-dual embedding's primal start scaled by f (default: as computed). When the embedding\n"
+-        "                   ends above 1e-5 with its primal iterate at least 10 times its start's size (Frobenius norm), the\n"
+-        "                   second solve is the embedding again with its start at that size (the log names the factor)\n"
+-        "  -retryacc <a>    retry with the embedding only if the first result is worse than a (1e-7)\n"
+-        "  -warm <l>        re-solve from l x (first point) + (1 - l) x (standard start) (0 = off; measured slower)\n"
+-        "  -dir auto|hkm|nt search direction of the interior-point method, with either start (auto;\n                   -hsddir sets the self-dual embedding's alone)\n"
+-        "  -zsparse <n>     HKM direction: blocks of order >= n whose dual matrix Z keeps a sparse\n"
+-        "                   pattern (max-cut, structural designs) use a sparse Cholesky factor of Z for\n"
+-        "                   Z^{-1}, its products and the dual step length; X stays dense (200; 0 off)\n"
+-        "  -zsparsefill <f> ... when the factor has at most f n^2 nonzeros (0.1)\n"
+-        "  -ntfast <k>      NT: form dX on the pattern of dZ (1) or by dense transforms (0, default)\n"
+-        "  -nodd            no double-double endgame (nor the end phase on the augmented Newton system)\n"
+-        "  -ddfactor <f>    endgame work budget as a multiple of the solve's work (1.0); also the time of the end\n"
+-        "                   phase on the augmented Newton system, where the double-double endgame is too large\n"
+-        "  -ddminwork <w>   ... but at least this many flop-equivalents (1e11)\n"
+-        "  -ddmaxm <k>      size limit for the endgame (1200)\n  -ddmaxn2 <s>     ... and the largest sum of the squares of the block orders (0: from the memory limit)\n"
+-        "  -ddit <k>        endgame iteration limit (40)\n"
+-        "  -nopolish        no polishing: the last iterate is returned as it is (not the best one), without\n"
+-        "                   the corrections at the end and the polish probes of the embedding (-nopolishx:\n"
+-        "                   also the X-metric probe; -nodd: also the double-double endgame)\n  -crossover <k>   SDP crossover after the solve (Newton on the rank-revealed KKT system; kept only if\n                   the errors on the original data fall): 0 off (default), 1 on, -1 when cheap\n"
+-        "presolve\n"
+-        "  -nofr            no facial-reduction presolve\n  -frdepth <k>     facial reduction cut at depth k: the reductions resting on k earlier ones are not made\n                   (default: no limit; 0: none, as -nofr); a shallower reduction keeps more of the dual (the\n                   multipliers, e.g. the moments of a moment relaxation) recoverable\n  -fr              facial reduction whatever its depth (default: skipped when of depth >= 2 and saving < frgain)\n  -frgain <g>      per-iteration saving that justifies a facial reduction of depth >= 2 (4)\n"
+-        "  -soc <0|1>       semidefinite blocks whose data are arrow matrices (second-order cones written\n"
+-        "                   as matrix inequalities; the SeDuMi reader writes cones so next to semidefinite\n"
+-        "                   blocks) solved as second-order cones in the self-dual embedding (1)\n"
+-        "  -socmin <n>      ... blocks of at least this order (3)\n"
+-        "  -nofrretry       no re-solve when the removed duals are not recovered and the reduced solve misses the tolerance\n"
+-        "  -frdual <k>      1: when the facial reduction's duals cannot be rebuilt, a second solve finds them on the problem as\n                   read: the dual of least violation whose objective equals the optimal value of the first solve (X and the\n                   value are kept; about one solve of the problem as read; 0, the default: the log says that the dual is lost)\n"
+-        "  -frfallback <f>  removed duals not rebuilt though the reduced solve is good: with f > 0 the problem is solved again\n                   without facial reduction, within f times the solve's time (0, the default: no re-solve; the reduced\n                   solve is returned as SOLVED TO REDUCED ACCURACY, the log says that the recovery failed, what is\n                   correct, and how to solve again without the reduction for the dual)\n"
+-        "  -symfallback <f> a solve after an automorphism reduction that ends worse than reduced accuracy is repeated\n                   without the reduction, within this multiple of the solve's time (4; 0 = never)\n"
+-        "  -deprows <k>     remove the equality constraints that are linear combinations of others (their dual values\n"
+-        "                   are 0): 1 on (default), 0 off\n"
+-        "  -freeelim <k>    eliminate split free-variable pairs by pivoting: -1 auto (kernel-form SOS\n"
+-        "                   problems: few SDP blocks, pairs >= 1%% of the rows), 0 off, 1 on\n"
+-        "  -tracebound <R>  with the elimination: the row sum tr(X) + s = R that keeps the Gram side\n"
+-        "                   bounded (-1 auto: 1e7 (1 + max|b|), 0 off)\n"
+-        "  -dualize <k>     solve the dual form (Z + sum y_i A_i = C entrywise, y eliminated) when its\n"
+-        "                   Schur complement is at most half the size and the problem has an objective\n"
+-        "                   (not for a feasibility problem): -1 auto, 0 off, 1 force\n"
+-        "  -mfipm <k>       matrix-free interior-point method: NT Mehrotra steps, Newton systems\n"
+-        "                   by preconditioned CG, no Schur complement (1 on, 0 off); for problems with\n"
+-        "                   a low-rank optimal side (moment-SOS with few atoms). 2: the hybrid - the\n"
+-        "                   matrix-free iteration until its merit is below -mfhand (1e-3) or an\n"
+-        "                   iteration needs more than -mfhandcg (600) CG steps, then the standard\n"
+-        "                   method from that iterate (a few Schur factorizations instead of thirty;\n"
+-        "                   truss topology problems with m = 7,000-14,000: 2.5-3x faster). Its options:\n"
+-        "  -mftry <k>       the matrix-free method first, automatically (1; 0 off): on problems with one\n"
+-        "                   to four dense blocks of order >= 100 whose Schur factorization is\n"
+-        "                   estimated at 3.5 times a matrix-free solve or more (at least equal when\n"
+-        "                   every constraint has an entry in an LP block and each LP variable is in\n"
+-        "                   one constraint at most: a diagonal LP part), and that the presolve\n"
+-        "                   leaves unchanged; not on moment relaxations (see -hsddir). The attempt\n"
+-        "                   ends when a solve away from the\n"
+-        "                   optimum needs more CG steps than a sixth of a Schur factorization costs,\n"
+-        "                   or the steps of a solve grow geometrically (three times the last\n"
+-        "                   iteration's, or the next solve past that bound at the same growth),\n"
+-        "                   or the attempt more than a quarter of the solve with the factored Schur\n"
+-        "                   complement; unless it ends OPTIMAL, the interior-point method with the\n"
+-        "                   factored Schur complement follows (from the attempt's best iterate\n"
+-        "                   between merits 1e-3 and 1e-5, if it got below 1e-3); also when the Schur complement does\n"
+-        "                   not fit in memory (the first-order engine follows then)\n"
+-        "  -mfrho <r>, -mfrmax <k>, -mfdrop <d>, -mfkmax <k>   preconditioner: bulk spread (10), outlier\n"
+-        "                   eigenvectors per block (4), dropped pairs (0.5), largest capacitance (8000)\n"
+-        "  -mfproj <k>, -mfeta <e>   0 (default): no projection of the primal direction, CG until its\n"
+-        "                   residual is below e (0.1) times the primal infeasibility; 1: the direction\n"
+-        "                   projected onto A(dX) = Rp by a second CG (the earlier scheme)\n"
+-        "  -mfcgmax <k>, -mfcgtol <t>, -mfcgtolmax <t>   CG: steps per solve (3000), tolerance\n"
+-        "                   clamp(1e-2 mu/mu0, t, tmax) (1e-10, 1e-3)\n"
+-        "  -mfwarm <k>, -mfstall <k>, -mfdiag <k>   corrector CG started from the predictor (1);\n"
+-        "                   stop after k iterations without progress once CG hit its budget, best\n"
+-        "                   iterate returned (5); exact diag(M) as the base of the preconditioner (0)\n"
+-        "  -fom <k>         first-order engine (dual splitting + augmented Lagrangian / semismooth\n"
+-        "                   Newton-CG; no Schur complement): -1 auto (when the dense Schur complement\n"
+-        "                   does not fit in memory; a very sparse large block waits for the\n"
+-        "                   chordal conversion first), 0 off, 1 force (-1)\n"
+-        "  -bm <k>          the Burer-Monteiro solver (X = R R', nothing of size n^2 formed) for large sparse\n"
+-        "                   SDPs with low-rank solutions, one semidefinite block (and LP blocks):\n"
+-        "                   1 always, 0 never, -1 (default) automatically when the problem has one block of\n"
+-        "                   order n >= 500 and every constraint fixes a diagonal entry, once the linearly\n"
+-        "                   dependent constraints are removed (max-cut and its\n"
+-        "                   relatives; then coordinate steps on the spheres and a Riemannian trust region,\n"
+-        "                   stopped on a certified bound; the interior-point method follows if it misses),\n"
+-        "                   or when every constraint fixes one entry (matrix completion) and the dense\n"
+-        "                   Schur complement does not fit in memory (the first-order engine if it misses).\n"
+-        "                   Other constraints: an augmented Lagrangian with L-BFGS and an exact line search.\n"
+-        "  -lralm <k>       experimental: low-rank augmented Lagrangian (Burer-Monteiro, X = R R')\n"
+-        "                   for large sparse SDPs such as AC-OPF relaxations: Newton-CG on R with a sparse\n"
+-        "                   n x n preconditioner, inequality slacks in closed form, rank 1 first and\n"
+-        "                   escapes along negative eigenvectors of Z; no presolve; Z = C - A'y checked by\n"
+-        "                   a sparse Cholesky, so b'y with a positive semidefinite Z is a lower bound\n"
+-        "                   (1 on, 0 off, the default). Its options: -lrrank (1), -lrrmax (32), -lrsigma (10),\n"
+-        "                   -lrtol (1e-6), -lrouter (500), -lrnewton (Newton steps a subproblem, 60; 0: L-BFGS),\n"
+-        "                   -lrescape (1), -lrtrace R (with tr X <= R: report b'y - R lambda as a lower bound,\n"
+-        "                   Z >= -lambda I by a sparse Cholesky ladder); SDP blocks above n = 46 340 are\n"
+-        "                   accepted on this path\n"
+-        "  -fomrace <f>     at a tolerance of 1e-6 or looser (-acc low), on problems with few large dense\n"
+-        "                   and a sparse Gram matrix A A' (theta-type problems)\n"
+-        "                   that the presolve leaves as they are (no chordal conversion, no dual form)\n"
+-        "                   and whose interior-point solve is expected to take 20 s or more, the\n"
+-        "                   first-order engine runs first for the fraction f of that time (default 0: off;\n"
+-        "                   it lost wherever it ran on the sets, e.g. 0.2);\n"
+-        "                   the interior-point method follows if it has not reached the tolerance\n"
+-        "  -fombound <0|1>  constraints g X_ij + a s = b whose extra variable s >= 0 appears in no\n"
+-        "                   other constraint are bounds on single entries of X (doubly nonnegative\n"
+-        "                   programs: k-means and theta-plus relaxations). With 1 (the default) the\n"
+-        "                   first-order engine solves the problem without them, with the bounds as a\n"
+-        "                   cone of their own on X; when at least half the constraints are such bounds\n"
+-        "                   and there are 4,000 or more, it runs first, within an iteration cap of about\n"
+-        "                   twice the interior-point method's estimated time, and the interior-point method\n"
+-        "                   follows if it has not reached the tolerance (not with -acc high). 0: off\n"
+-        "  -fomstart-x <f>  start the first-order engine from the X in f (the -x format) ...\n"
+-        "  -fomstart-y <f>  ... and the y in f (the -y format): continuing a long run (needs -nosym\n"
+-        "                   when a symmetry was found, and a problem the presolve keeps as read)\n"
+-        "  -fomhalpern <k>  ... Halpern-restarted Peaceman-Rachford (1) or ADMM with step 1.618 (0)\n"
+-        "  -fommaxit <k>    ... iteration limit (100000)\n"
+-        "  -fomtol <t>      ... stopping tolerance on the residuals (max(tol, 1e-6))\n"
+-        "  -fomsigma <s>    ... fixed penalty parameter (0: adaptive)\n"
+-        "  -fomsigma0 <s>   ... starting penalty when adaptive (1); -fomaasafe <f>: an Anderson step\n"
+-        "                   is rejected when its residual exceeds f times the last (2); -fomaa <k>:\n"
+-        "                   Anderson memory (25, up to 32,\n"
+-        "                   capped by a 1.5 GB history budget); -fomaadr <k>: the acceleration on the\n"
+-        "                   Douglas-Rachford variable X/sigma + A*y - C, step 1 (1), or on (X, Z), step 1.618 (0)\n"
+-        "  -sym auto|none|<file>  exact symmetry reduction (default auto): sign symmetries and\n"
+-        "                   permutation automorphisms of the data are found, the constraints aggregated over\n"
+-        "                   the orbits and the blocks split by irreducible representation; the point is\n"
+-        "                   mapped back to the file. <file>: generators as index permutations (line 1: SDP\n"
+-        "                   block sizes; one per line, global 0-based SDP indices). -nosym = -sym none\n"
+-        "  -symtime <s>, -symnodes <k>   the automatic search's budget: at least s (20 s) and 1 %% of the\n"
+-        "                   expected solve up to 900 s, at most 15 %% of it; counted in operations, not on the\n"
+-        "                   clock; 500 nodes; an incomplete search only reduces less, never wrongly\n"
+-        "  -symbd <k>       ... symmetry-adapted basis: the blocks split into one block per irreducible\n"
+-        "                   representation (1 on, 0 off)\n"
+-        "  -symsign <k>     ... -sym auto: sign symmetries (D A D = ±A, D diagonal ±1) first: blocks split by\n"
+-        "                   sign pattern, odd constraints dropped (1 on, 0 off)\n"
+-        "  -symsigned <k>   ... -sym auto: signed permutations (x_i -> ±x_g(i)): a second search on the\n"
+-        "                   absolute values of the data, signs lifted over GF(2), exact (1 on, 0 off)\n"
+-        "  -symmin <f>      ... -sym auto applies the reduction only when the constraints, the block\n"
+-        "                   algebra or (at most 4 blocks, m <= 20000) the work m^3/3 + 30 sum n^3\n"
+-        "                   shrink by this factor (1.5; 1: always search and apply); a file's\n"
+-        "                   generators are always applied\n"
+-        "  -symalg <k>      ... then block structure shared by all data matrices of an SDP block: the\n"
+-        "                   *-algebra they generate is block-diagonalised numerically (blocks split into\n"
+-        "                   components, equal copies kept once). Finds a group that fixes every constraint\n"
+-        "                   matrix (any group, also in a rotated basis), commuting data, hidden direct sums;\n"
+-        "                   not a symmetry that maps the constraints onto each other (-sym does, for\n"
+-        "                   permutations). -1 auto (blocks up to -symalgmax; an O(nnz) test skips the blocks\n"
+-        "                   it proves irreducible), 0 off, 1 every block (any gain); -nosym turns it off too\n"
+-        "  -symalgmax <n>   ... -symalg -1: largest block tried (1000; the check costs about one\n"
+-        "                   eigendecomposition and two n x n products per block: 0.2 s at n = 1000,\n"
+-        "                   1.3 s at n = 1860)\n"
+-        "  -blkscale <k>    diagonal congruence scaling of the semidefinite blocks, X = D X' D with D from the\n"
+-        "                   data in powers of two: 2 by the size of the data at each index (D = 1 / the largest\n"
+-        "                   |coefficient| there, within 2^-20..2^20), 1 by Ruiz iterations; -2, -1 the same when\n"
+-        "                   a block's factors spread by 4 or more; 0 off (the default). When the scaled solve\n"
+-        "                   misses the tolerance the problem is solved as given and the better answer kept\n"        "  -chordal <k>     chordal decomposition: -1 auto, 0 off, 1 force\n"
+-        "  -chordalmin <n>  only blocks at least this large (100)\n"
+-        "  -returnx <k>     library calls (MATLAB, Python, Julia): X of a chordal-decomposed block is\n"
+-        "                   -1 returned as a dense matrix unless that needs more than 30%% of the memory\n"
+-        "                   (then the point is verified on the cliques and no X is returned), 0 never\n"
+-        "                   returned (fastest), 1 always returned. The command line returns X with -x\n"
+-        "  -cliquemax <c>   largest clique accepted (160)\n"
+-        "Schur complement and linear algebra\n"
+-        "  -sparse <k>      sparse (envelope/supernodal) Schur complement: -1 auto, 0 off, 1 force\n"
+-        "  -lowrank <k>     low-rank Schur route: -1 auto, 0 off, 1 force\n"
+-        "  -dict <k>        dictionary (shared-vector) Schur route: -1 auto, 0 off, 1 force\n"
+-        "  -cls <k>         entry-class Schur route (entries in the same constraints with the same\n"
+-        "                   values grouped: localizing matrices): -1 auto, 0 off, 1 force\n"
+-        "  -mixed <k>       single-precision Schur factor + PCG: -1 auto (m>=1000), 0 off, 1 on\n"
+-        "  -route <r>       force Schur route of sparse constraints: 0 sparse-sparse, 1 row-product, 3 row-product on the union pattern\n"
+-        "  -threads <k>     OpenMP threads for this solve: k >= 1 forces k (no automatic reduction);\n"
+-        "                   0 or absent: automatic (OMP_NUM_THREADS, else all cores within the container's\n"
+-        "                   CPU quota (cgroup cpu.max, Linux); problems too small\n"
+-        "                   for threads run on one; on Linux fewer while other processes occupy the\n"
+-        "                   cores, BRISK_NOBUSY=1 keeps the count). For this solve only: a later solve of\n"
+-        "                   the same process starts again from the automatic count. The log states it\n"
+-        "                   (\"Number of threads: k\", \"(forced by user)\", \"(problem too small for multithreading)\")\n"
+-        "  -parblocks <k>   threads over blocks: -1 auto (several blocks, all n <= 256), 0 off, 1 on\n"
+-        "  -cblas <c>       routing cost of a BLAS-3 flop relative to a sparse flop (0.05)\n"
+-        "  -densemem <MB>   memory for dense constraint copies and the low-rank routes' products (768)\n"
+-        "  -pivtol <p>      squared-pivot threshold of the Schur factor (1e-14)\n"
+-        "  -regill <r>      fixed lowest regularization when it is violated (0: automatic: from m times\n"
+-        "                   the unit roundoff, raised after short steps)\n"
+-        "iteration details\n"
+-        "  -gmax <g>        step-length factor cap (0.99)\n"
+-        "  -lanczos <k>     max Lanczos steps for step lengths (30)\n"
+-        "  -sigma <k>       centering rule: 0 SDPT3 adaptive, 1 Mehrotra cubic, 2 cubic+safeguard\n"
+-        "  -sigmamin <s>    floor for sigma (0)\n"
+-        "  -corr <k>        max centrality correctors per iteration (0)\n"
+-        "  -init <k>        start: 0 SDPT3-style, 1 least-squares+shift, 2 +balancing, 3 the centred start\n"
+-        "                   0.3 I, I, y = 0 (1; 3 automatically on moment relaxations, see -hsddir)\n"
+-        "  -balance <b>     raise sigma when infeasibility > b * complementarity (0 = off)\n"
+-        "  -feasgrow <f>    cap primal steps that grow the residual (0 = off)\n"
+-        "  -hsdsig <k>      self-dual embedding: sigma candidates (3)\n"
+-        "  -hsdpat <k>      self-dual embedding: products on the data pattern (1) or dense (0)\n"
+-        "  -hsdbeta <b>     self-dual embedding: neighbourhood floor (1e-3)\n"
+-        "  -hsdcorr <k>     self-dual embedding: centrality correctors per iteration (3)\n"
+-        "  -hsdhoc <k>      self-dual embedding: passes that re-evaluate the second-order term at the chosen\n"
+-        "                   direction, kept when they predict a larger reduction (4; 0 = off)\n"
+-        "  -hsdnb <b>       self-dual embedding: after kept passes the step may go to 0.9995 of the boundary\n"
+-        "                   while lambda_min(XZ) >= b mu (0.3; 0 = off)\n"
+-        "  -hsdcfrac <f>    ... their time budget as a fraction of Schur assembly+factorization (1)\n"
+-        "  -hsdcbmin <b>, -hsdcbmax <b>   ... target box for the scaled products (0.1, 10)\n"
+-        "  -hsdrefine <k>   self-dual embedding: passes enforcing the primal Newton equation (2)\n"
+-        "  -hsdfree <k>     self-dual embedding: free variables given as split LP pairs:\n"
+-        "                   -1 auto, 0 keep split, 1 augmented Lagrangian, 3 saddle factorization (-1)\n"
+-        "  -hsddir <k>      self-dual embedding direction: 0 HKM, 1 NT (auto: NT on the chordal moment form\n"
+-        "                   and, with the centred start -init 3, on moment relaxations as given (the\n"
+-        "                   largest block a moment matrix, a localizing block, no LP part, free\n"
+-        "                   variables or symmetry reduction); HKM otherwise)\n"
+-        "  -hsdpivtol <p>   self-dual embedding: squared-pivot threshold of the Schur factor (1e-20)\n"
+-        "  -hsdstall <k>    self-dual embedding: iterations without a better iterate before stopping (12)\n"
+-        "  -split / -nosplit, -ntls <k>, -ntlsgap <g>   experimental NT residual split\n"
+-        "dual method\n"
+-        "  -dualrho <r>     potential parameter rho (3)\n"
+-        "  -dualcert <k>    certificate search steps (12)\n"
+-        "  -dualmargin <f>  back-off factor from the certificate boundary (1.5)\n"
+-        "  -dualgiveup <k>  iterations without a certificate before falling back (40)\n"
+-        "  -dualold         the first dual-scaling code (for comparison)\n"
+-        "  -dualtau <t>     corrector target: Newton decrement (0.9)\n"
+-        "  -dualtaunb <t>   decrement that sets mu while no bound is certified (2)\n"
+-        "  -dualtauub <t>   with a bound, mu may go below gap/(rho n) down to this decrement (1; 0 off)\n"
+-        "  -dualcorr <k>    corrector steps per Schur factorization (12)\n"
+-        "  -dualmudrop <f>  mu drops at most by this factor per iteration once a bound exists (0.1)\n"
+-        "  -dualgstart <0|1> Gershgorin diagonal start when every diagonal is in the range of A' (1)\n"
+-        "  -dualcorrauto <0|1> limit correctors when Z^-1 is as costly as the Schur matrix (1)\n"
+-        "  -dualsparse <n>  sparse Cholesky of Z for sparse SDP blocks with n >= this (300; 0 off)\n"
+-        "  -dualverifyn <n> blocks this large verify certificates only now and then (500)\n"
+-        "  -dualls <0|1>    potential line search over several step lengths (1)\n"
+-        "  -dualmurule <k>  0 potential reduction (default), 1 adaptive long step\n"
+-        "  -dualtaulong <t> decrement of the long step (murule 1)\n"
+-        "  -dualmured <0|1> old heuristic mu reduction without a bound (0)\n"
+-        "  -dualgamma <g>   phase-1 objective eps b'y - r, eps = 1/g (0: off)\n"
+-        "expert and tuning options (listed for completeness; the defaults are the tested ones)\n"
+-        "  -vv | -vvv       per-iteration internals | everything\n"
+-        "  -knownfeas       a solution is known to exist: no infeasibility exits\n"
+-        "  -nopolishr       no restoration of the primal feasibility of a point that missed the tolerance\n"
+-        "                   (the log's \"square-root-metric polishing\"; the other corrections stay)\n"
+-        "                   (the correction in the square-root metric of X; the older polishes stay)\n"
+-        "  -nopolishx       no X-metric polish of the returned point and no X-metric probe during the\n"
+-        "                   iterations (the log's \"X-metric polishing\"; the Euclidean polish stays)\n"
+-        "  -mixedfrac <f>   float Schur factor for 1000 <= m < 4000 when the factorization is at least\n"
+-        "                   this fraction of an iteration's work (0.4)\n"
+-        "  -freefill <f>    free elimination: no pivot whose Markowitz count exceeds this (1e4)\n"
+-        "  -chordalform <k> 1 moment form (shared entries; default), 0 overlap equalities\n"
+-        "  -chordalsup <k>  constraint supports up to this size join the pattern as cliques (-1 auto: tried\n"
+-        "                   at 8, 4, 12, 0; 0 off)\n"
+-        "  -chordalmerge <f> merge a clique into its parent when the separator is at least this fraction (0.6)\n"
+-        "  -chordaldens <f> blocks denser than this are not tried (0.3)\n"
+-        "  -ddtime <s>      double-double endgame: time cap in seconds (0 = none, the default; the budget\n"
+-        "                   is the work of -ddfactor / -ddminwork); -ddbudget <n> is accepted and has no effect\n"
+-        "  -hsdrefine <k>, -hsdstall <k>, -hsdbatch <0|1>, -hsdreghint <0|1>, -hsdqscale <0|1|2>,\n"
+-        "  -hsdsoltol <t>, -hsdcacc <f>, -hsdcgain <f>, -hsdctarget <0|1>, -hsdctrace <0|1>,\n"
+-        "  -hsdcucap <f>, -hsdfomega <f>, -hsdpshrink <f>   embedding internals: refinement passes (2),\n"
+-        "                   stall window (12), batched solves (1), regularization hint (1), scaling of\n"
+-        "                   the kappa/tau rows (0), solve tolerance (0 auto), corrector acceptance (1.02)\n"
+-        "                   and gain (0), corrector target (0 trial mean, 1 sigma mu), trace-free shift (1),\n"
+-        "                   downward cap (0 auto), free-pair weight (1e2), free-pair shrink (0)\n"
+-        "  -fomsigint <k>, -fomsigrule <k>, -fomsigmax <f>   first-order penalty: checked every k (20),\n"
+-        "                   rule (2), largest change factor (2)\n"
+-        "  -fomsingle <r>   first-order projections in single precision above this residual (1e-4; 0 never)\n"
+-        "  -fomssn <0|1>    first-order phase II (ALM + semismooth Newton-CG) (1); -fomssnafter <k> (300),\n"
+-        "                   -fomssnres <r> (1e-3): when it starts (phase II begins as soon as the\n"
+-        "                   residual is below -fomssnres, whatever -fomssnafter says; to delay it,\n"
+-        "                   lower both); -fomssnrho (3), -fomssnsig0 (10),\n"
+-        "                   -fomssnprec (1 Gram), -fomssneta (0.1), -fomssnwarm (0), -fomssnouter (200),\n"
+-        "                   -fomssnnewton (30), -fomssncg (200), -fomssnstall (6)\n"
+-        "  -fombm <0|1>     first-order kernel B (Burer-Monteiro ALM after the splitting; experimental, 0);\n"
+-        "                   -fombmrank0 (10), -fombmouter (100), -fombminner (300), -fombmrho (1),\n"
+-        "                   -fombmgtol (1e-7), -fombmnegtol (1e-6)\n"
+-        "  -mfcgtime <s>, -mfrecycle <k>   matrix-free IPM: time cap of one CG solve (0 none), recycled\n"
+-        "                   Ritz vectors (0)\n"
+-        "  -lrinner <k>, -lrprec <0|1>   low-rank ALM with -lrnewton 0 (L-BFGS): steps per subproblem\n"
+-        "                   (2000), diagonal preconditioner (1)\n"
+-        "exit code: 0 optimal, 10 reduced accuracy, 11 primal infeasible, 12 dual infeasible,\n"
+-        "           13 iteration limit, 14 numerical difficulties, 15 time limit, 16 solved but a file of the\n"
+-        "           solution (-x, -y, -z) not written completely (a full disk: said in the Summary), 1 usage,\n"
+-        "           2 input error\n", SDP_DEFAULT_TOL, SDP_DEFAULT_TOL);
+-}
+-
++    puts("cuSKY  -  direct primal-dual interior-point SDP solver\n"
++         "Usage: cusky MODEL.dat-s|MODEL.mat [options]\n"
++         "  -tol T         original-problem DIMACS tolerance (default 1e-4)\n"
++         "  -threads N     number of CPU threads\n"
++         "  -maxit N       iteration budget\n"
++         "  -timelimit S   time budget in seconds\n"
++         "  -x FILE        write original primal point\n"
++         "  -y FILE        write original dual multipliers\n"
++         "  -z FILE        write reconstructed dual slack\n"
++         "  -q | -v        quiet or verbose output");
++}
+ static int need(int i, int argc, const char *opt) {
+     if (i + 1 >= argc) { fprintf(stderr, "brisk: option %s needs a value\n", opt); exit(1); }
+     return i + 1;
+@@ -609,6 +196,7 @@
+     double fr_cost;      /* per-iteration cost of the problem as read over that of the reduced problem (the model of the fr_gain rule) */
+     CuskyZnCap zn;          /* cuSKY native Z of the returned point (tools/apply_znative_hooks.py) */
+     CuskyZnCap zn_alt;      /* v6: of the solve's second point (alt_judge) */
++    int m0_uncertain;
+ } Run;
+ 
+ /* 23 October 2026: whether the trace bound changed the answer. The bound row adds R y_R to the value; of that,
+@@ -657,54 +245,7 @@
+ /* 4.25: no constraints (m = 0, as read or after presolve): min <C,X> over X >= 0 has the
+  * optimum X = 0 when C >= 0; otherwise it is unbounded along v v' for an eigenvector v of C
+  * with a negative eigenvalue (the interior-point code needs m >= 1: LAPACK rejects lda = 0) */
+-static void solve_m0(Problem *P, Result *R, double **X) {
+-    memset(R, 0, sizeof(*R));
+-    int kb = -1, jb = -1;
+-    double lb = 0, cn = 0;
+-    double **V = calloc(P->nblk + 1, sizeof(double *));
+-    for (int k = 0; k < P->nblk; k++) {
+-        const Block *B = &P->blk[k];
+-        const int n = B->n;
+-        const SpSym *C = &B->C;
+-        if (B->type == BLK_LP) {
+-            for (int q = 0; q < C->nnz; q++) {
+-                cn = fmax(cn, fabs(C->val[q]));
+-                if (C->val[q] < lb) { lb = C->val[q]; kb = k; jb = C->row[q]; }
+-            }
+-            continue;
+-        }
+-        double *A = calloc((size_t)n * n + 1, sizeof(double)), *ev = malloc(sizeof(double) * (n + 1));
+-        for (int q = 0; q < C->nnz; q++) {
+-            A[C->row[q] + (size_t)C->col[q] * n] = C->val[q];
+-            A[C->col[q] + (size_t)C->row[q] * n] = C->val[q];
+-            cn = fmax(cn, fabs(C->val[q]));
+-        }
+-        int lw = -1, info = 0; double wq = 0;
+-        BL(dsyev_)("V", "L", &n, A, &n, ev, &wq, &lw, &info);
+-        lw = (int)wq + 1;
+-        double *wk = malloc(sizeof(double) * lw);
+-        BL(dsyev_)("V", "L", &n, A, &n, ev, wk, &lw, &info);
+-        free(wk);
+-        if (info == 0 && ev[0] < lb) { lb = ev[0]; kb = k; jb = 0; }
+-        V[k] = A;
+-        free(ev);
+-    }
+-    if (kb >= 0 && lb < -1e-12 * fmax(cn, 1.0)) {
+-        /* the ray, scaled to <C,X> = -1 */
+-        const Block *B = &P->blk[kb];
+-        const int n = B->n;
+-        if (B->type == BLK_LP) X[kb][jb] = 1.0 / -lb;
+-        else {
+-            const double *v = V[kb];
+-            for (int j = 0; j < n; j++)
+-                for (int i = 0; i < n; i++) X[kb][i + (size_t)j * n] = v[i] * v[j] / -lb;
+-        }
+-        R->status = ST_DINFEAS;
+-        R->pobj = -1;
+-    } else R->status = ST_OPTIMAL;
+-    for (int k = 0; k < P->nblk; k++) free(V[k]);
+-    free(V);
+-}
++#include "cusky_m0.inc"
+ 
+ /* 4.30: (Xo, yo) back to the problem as read: the trace-bound row and slack dropped, the
+  * eliminated free values and pivot-row duals restored (free_elim_post), the dual form mapped
+@@ -1196,7 +737,7 @@
+     else if (!c->Zo || c->nZo != O->nblk) snprintf(why, sizeof why, "the native Z could not be mapped to the problem as read (%d blocks against %d)", c->nZo, O->nblk);
+     long lines = 0;
+     if (!why[0]) {
+-        FILE *f = fopen(zf, "w");
++        FILE *f = brisk_out_open(zf);
+         if (!f) snprintf(why, sizeof why, "the file %s could not be opened", zf);
+         else {
+             for (int k = 0; k < O->nblk; k++) {
+@@ -1204,7 +745,7 @@
+                 if (O->bs[k] < 0) { for (int i = 0; i < n; i++) if (M[i] != 0) { fprintf(f, "%d %d %d %.17g\n", k + 1, i + 1, i + 1, M[i]); lines++; } }
+                 else for (int j = 0; j < n; j++) for (int i = 0; i <= j; i++) { const double v = M[i + (size_t)j * n]; if (v != 0) { fprintf(f, "%d %d %d %.17g\n", k + 1, i + 1, j + 1, v); lines++; } }
+             }
+-            const int bad = ferror(f); if (fclose(f) != 0 || bad) snprintf(why, sizeof why, "writing %s failed (disk full?)", zf);
++            if (brisk_out_close(f,zf)) snprintf(why, sizeof why, "writing %s failed (disk full?)", zf);
+         }
+     }
+     /* v4: the native Z on the solved problem and the captured point's X there (Z_native_reduced, X_captured_reduced) */
+@@ -1213,7 +754,7 @@
+     if (c->have && c->Zred && c->Xcap && c->redn) rok = zn_write_red(rz, c, c->Zred, &rzl) && zn_write_red(rx, c, c->Xcap, &rxl);
+     const int lifted = strstr(c->maps, "PSD-preserving lift") != NULL;
+     char mf[4096]; snprintf(mf, sizeof mf, "%s.meta.json", zf);
+-    FILE *m = fopen(mf, "w");
++    FILE *m = brisk_out_open(mf);
+     if (!m) { fprintf(stderr, "cuSKY native Z: cannot write %s\n", mf); return; }
+     fprintf(m, "{\n \"format\": \"cusky-native-z/3\",\n \"native_z_available\": %s,\n", why[0] ? "false" : "true");
+     fprintf(m, " \"z_kind\": \"%s\",\n", why[0] ? "none" : lifted ? "psd_lifted (derived from the IPM's reduced Z; not uniquely determined off the face)" : "native (the IPM's Z, mapped by exact maps)");
+@@ -1247,7 +788,7 @@
+     fprintf(m, ",\n \"blocks\": [");
+     for (int k = 0; k < O->nblk; k++) fprintf(m, "%s{\"block\": %d, \"n\": %d, \"type\": \"%s\", \"native\": %s}", k ? ", " : "", k + 1, abs(O->bs[k]), O->bs[k] < 0 ? "lp" : "sdp", why[0] ? "false" : "true");
+     fprintf(m, "]\n}\n");
+-    if (fclose(m) != 0) fprintf(stderr, "cuSKY native Z: writing %s failed\n", mf);
++    if (brisk_out_close(m,mf)) fprintf(stderr, "cuSKY native Z: writing %s failed\n", mf);
+     printf("cuSKY native Z: %s%s%s\n", why[0] ? "unavailable: " : "written to ", why[0] ? why : zf, why[0] ? "" : (c->xpol ? " (X polished from that point)" : ""));
+ }
+ /* ---- cuSKY reduced problem (tools/apply_zreduced_hooks.py; CUSKY_ZREDUCED=<prefix>): the problem the interior-point
+@@ -1551,6 +1092,7 @@
+     u->Ofin = O;
+     if (infeas || !u->measured || !Xo) return;
+     PSResult pr;
++    if (cusky_original_cnorm >= 0) O->nC1 = cusky_original_cnorm;
+     ps_measure_xc(O, Xo, yo, &pr, u->xc_o);
+     if (setupt) printf("   [finish: errors on the problem as read %.3fs]\n", wtime() - tf0);
+     if (getenv("BRISK_FEDBG")) printf("   [finish: reduced pobj %.12e dobj %.12e gap %.2e | file pobj %.12e dobj %.12e gap %.2e]\n",
+@@ -1560,8 +1102,9 @@
+     const double acc = brisk_acc_err(pr.err);
+     int status = u->status;
+     if (status == ST_OPTIMAL || status == ST_REDUCED || status == ST_MAXIT || status == ST_NUMERIC || status == ST_TIME) {
+-        if (acc <= par->tol) status = ST_OPTIMAL;
+-        else if (acc <= par->red_acc) status = ST_REDUCED;
++        if (u->m0_uncertain) status=ST_NUMERIC;
++        else if (acc <= par->tol) status = ST_OPTIMAL;
++        else if (status != ST_TIME && acc <= par->red_acc) status = ST_REDUCED;
+         else if (status == ST_OPTIMAL || status == ST_REDUCED) status = ST_NUMERIC;
+     }
+     if (par->verbose > 0 && (u->fe || u->dual || u->alg || u->sym || u->sign || u->aff || u->maff))
+@@ -2595,7 +2138,7 @@
+      * hand-over below adds the time spent before it (the first-order engine's 65 s before the matrix-free method on
+      * pglib_opf_case4661_sdet, forming A A' before finding that it does not fit, were missing from the total) */
+     const double t_disp0 = wtime();
+-    if (P->m == 0) { solve_m0(P, R, u->X); st_ = 0; }
++    if (P->m == 0) { solve_m0(P, R, u->X); u->m0_uncertain=(R->status==ST_NUMERIC); st_ = 0; }
+     else if (par->mfipm == 2) {
+         /* 5.4: the hybrid: the matrix-free method until its CG struggles or the merit is below
+          * mf_hand, then the standard method from that iterate (a few factorizations of the
+@@ -2737,6 +2280,7 @@
+     free(u->xc_o); u->xc_o = u->xc_p ? malloc(sizeof(int) * (u->O->nblk + 1)) : NULL;
+     postsolve_set_time_left(ps_time_left(par)); postsolve_set_tol(par->tol);
+     { extern void brisk_memtrace(const char *); brisk_memtrace("postsolve start"); }
++    if (cusky_original_cnorm >= 0 && !u->Otb && !u->fe && !u->dual && !u->alg && !u->sym && !u->sign && !u->aff && !u->maff) u->O->nC1=cusky_original_cnorm;
+     postsolve(P, u->O, u->X, u->y, &u->Xo, u->yo, pr, par->verbose, u->xc_p, u->xc_o);
+     { extern void brisk_memtrace(const char *); brisk_memtrace("postsolve end"); }
+     if (u->xc_o) { int any = 0; for (int o = 0; o < u->O->nblk; o++) any |= u->xc_o[o] >= 0; if (!any) { free(u->xc_o); u->xc_o = NULL; } }
+@@ -2747,8 +2291,9 @@
+         acc = brisk_acc_err(pr->err);
+         /* the status reflects the returned point as measured on the original data */
+         if (status == ST_OPTIMAL || status == ST_REDUCED || status == ST_MAXIT || status == ST_NUMERIC || status == ST_TIME) {
+-            if (acc <= par->tol) status = ST_OPTIMAL;
+-            else if (acc <= par->red_acc) status = ST_REDUCED;
++            if (u->m0_uncertain) status=ST_NUMERIC;
++            else if (acc <= par->tol) status = ST_OPTIMAL;
++            else if (status != ST_TIME && acc <= par->red_acc) status = ST_REDUCED;
+             else if (status == ST_OPTIMAL || status == ST_REDUCED) status = ST_NUMERIC;
+         }
+     } else {
+@@ -3765,6 +3310,7 @@
+ #endif
+ #ifndef BRISK_NO_MAIN      /* (22 October 2026: the test drivers link main.c without its main, tests/misocp_bb) */
+ int main(int argc, char **argv) {
++    if (argc==2 && (!strcmp(argv[1],"--help") || !strcmp(argv[1],"-h"))) { usage(); return 0; }
+     /* 27 October 2026 (a user's report, ISSUES 708): MKL in its reproducible mode, read at its first call; without it
+      * MKL chooses kernels by the arrays' alignment and the results changed from run to run at more than one thread
+      * (sparsechol.c, mkl_single). Nothing for other BLAS libraries; a user's own setting is kept. */
+@@ -3849,7 +3395,7 @@
+     if (g_caller_depth > 1 || g_hp_inner || g_version_logged) return;
+     g_version_logged = 1;
+     for (int i = 1; i < argc; i++) if (argv[i] && (!strcmp(argv[i], "-q") || !strcmp(argv[i], "-silent"))) return;
+-    log_user("BRISK %s\n", BRISK_VERSION);
++    log_user("cuSKY Direct-IPM (BRISK %s)\n", BRISK_VERSION);
+ }
+ static int threads_arg(int argc, char **argv) {
+     int k = 0;
+@@ -5428,10 +4974,18 @@
+ }
+ void brisk_deadline_restore(double prev) { g_brisk_deadline = prev; }
+ int brisk_main(int argc, char **argv) {
++    /* Publish the validated GPU dispatch policy as the default. Explicit
++     * backend controls still permit CPU factorizations of the same system. */
++    setenv("CUSKY_GPUASM","1",0); setenv("CUSKY_GPUASM_MINFLOPS","5e10",0);
++    setenv("CUSKY_GPUASM_NOHOST","1",0); setenv("CUSKY_DENSE","1",0);
++    setenv("CUSKY_DENSE_MINN","1024",0); setenv("CUSKY_ZSP","1",0);
++    setenv("CUSKY_GPU_SOFTM","3000",0);
+     const int brief0 = g_log_brief, user0 = g_log_user;
+     const double dl0 = brisk_deadline();   /* (restored on return: the deadline is the call's) */
+     if (!g_hp_inner) { extern int g_dup_inexact; g_dup_inexact = 0; g_out_fail = 0; g_out_said = 0; }   /* (audit A20: per run, before the problem is read) */
++    int was_direct=g_cusky_direct_have; g_cusky_direct_have=0;
+     int rc = brisk_main_run(argc, argv);
++    g_cusky_direct_have=was_direct;
+     /* (5 November 2026, ISSUES 820) a file of the solution not written completely: said in the Summary where the
+      * Summary follows the writing, else here after it; exit code 16 in place of 0 or 10 (the other codes say more) */
+     if (!g_hp_inner && g_out_fail) {
+@@ -5665,7 +5219,7 @@
+         par.mf_try = 0; par.mfipm = 0; par.fom = 0; par.fom_race = 0.0; par.fom_bound = 0; par.bm = 0; par.lralm = 0;
+         par.dual = 0; par.crossover = 0; par.conesolver = 0;
+         if (par.verbose >= 0)
+-            printf("cuSKY direct-only mode (CUSKY_DIRECT_ONLY=1): the only optimization engine is the primal-dual interior-point method with a factored Schur complement; presolve unchanged; set: -mftry 0 -mfipm 0 -bm 0 -fom 0 -fomrace 0 -fombound 0 -lralm 0 -crossover 0 -conesolver 0, no dual scaling; another engine stops the run (exit 17)\n");
++            puts("cuSKY Direct-IPM: presolve and factored primal-dual interior-point method");
+     }
+     {   /* 4 November 2026 (ISSUES 758): a tolerance looser than the accuracy level's moves the thresholds derived from it in
+          * the levels' own proportions (re-solve above 10 tol, reduced accuracy and the embedding-first re-solve above 100 tol,
+@@ -6719,13 +6273,7 @@
+             Zo[k] = calloc(O->bs[k] < 0 ? n : n * n, sizeof(double));
+             if (!Zo[k]) { fprintf(stderr, "brisk: out of memory (Z of block %d)\n", k + 1); exit(1); }
+         }
+-        for (size_t q = 0; q < O->nnz; q++) {
+-            int k = O->blk[q], i = O->ii[q], j = O->jj[q], n = abs(O->bs[k]);
+-            if (!Zo[k]) continue;
+-            double c = O->con[q] < 0 ? O->v[q] : -yo[O->con[q]] * O->v[q];
+-            if (O->bs[k] < 0) Zo[k][i] += c;
+-            else { Zo[k][i + (size_t)j * n] += c; if (i != j) Zo[k][j + (size_t)i * n] += c; }
+-        }
++        cusky_zbuild(O,NULL,Zo,yo,-1,NULL,NULL,0);
+         if (zfile) write_matrix_file(zfile, O, Zo);
+         if (g_brisk_result) {
+             /* 4.30 library interface: the solution of the problem as read, in memory */
+--- a/postsolve.c
++++ b/postsolve.c
+@@ -1,3 +1,4 @@
++#include "cusky_sum.h"
+ /*
+  * Postsolve: map the solution of the presolved problem back to the problem as read,
+  * and measure it there.
+@@ -640,7 +641,7 @@
+     memcpy(work, M, sizeof(double) * (size_t)n * n);
+     for (int i = 0; i < n; i++) work[i + (size_t)i * n] += delta;
+     info = brisk_dpotrf(n, work, n);
+-    if (info == 0) return -delta;
++    if (info == 0) return n <= 128 ? lammin_eig(n,M,work) : -delta;
+     if (n <= 500) return lammin_eig(n, M, work);   /* 4.42: small blocks: the eigenvalue itself (cheap, exact) */
+     if (n > 4000) {
+         /* 4.42: large blocks. Until 4.41 the capped ladder below was followed by a 120-step
+@@ -2025,54 +2026,7 @@
+     else if (zc && zc[o] >= 0) { const int h = zc[o]; if (i == j) { if (i == h) Z[o][0] += coef; } else { const int u = i == h ? j : i; Z[o][u < h ? u + 1 : u] += coef; } }
+     else { Z[o][i + (size_t)j * no] += coef; if (i != j) Z[o][j + (size_t)i * no] += coef; }
+ }
+-/* Z = C - A'y on the problem as read, each entry summed in double-double arithmetic and rounded once (4 November 2026,
+- * ISSUES 757): with multipliers far larger than Z, the cancelling terms leave errors of about |A||y| eps in Z's entries
+- * when summed in double, and the verdicts on Z (the recovery's tests, the measure) read them. Each product is split
+- * exactly by fma, each sum by Knuth's two-sum; the errors are kept in a second array and added at the end. Z is the block
+- * storage of ps_zadd (zc: cone-vector blocks); the block skipo (-1: none) goes to zs[qe[q]] instead (the postsolve's
+- * split block). Z, and zs, are overwritten. */
+-static void ps_zbuild(const PSOrig *O, const int *zc, double **Z, const double *y, int skipo, double *zs, const int *qe, int ne) {
+-    const int nbo = O->nblk;
+-    double **L = pmalloc(sizeof(double *) * (nbo + 1));
+-    for (int o = 0; o < nbo; o++) {
+-        const size_t len = o == skipo ? 0 : ps_zlen(O, zc, o);
+-        if (o != skipo) memset(Z[o], 0, sizeof(double) * len);
+-        L[o] = pcalloc(len + 1, sizeof(double));
+-    }
+-    double *Ls = NULL;
+-    if (skipo >= 0 && zs) { memset(zs, 0, sizeof(double) * ne); Ls = pcalloc(ne + 1, sizeof(double)); }
+-    for (size_t q = 0; q < O->nnz; q++) {
+-        double p, e;
+-        if (O->con[q] < 0) { p = O->v[q]; e = 0; }
+-        else { const double yv = y[O->con[q]]; if (yv == 0) continue; p = -yv * O->v[q]; e = fma(-yv, O->v[q], -p); }
+-        if (p == 0) continue;
+-        const int o = O->blk[q];
+-        double *zz[2]; double *ll[2]; int nk = 0;
+-        if (o == skipo) { if (!zs) continue; zz[0] = &zs[qe[q]]; ll[0] = &Ls[qe[q]]; nk = 1; }
+-        else {
+-            const int i = O->ii[q], j = O->jj[q], no = abs(O->bs[o]);
+-            if (O->bs[o] < 0) { zz[0] = &Z[o][i]; ll[0] = &L[o][i]; nk = 1; }
+-            else if (zc && zc[o] >= 0) {
+-                const int h = zc[o]; size_t k;
+-                if (i == j) { if (i != h) continue; k = 0; } else { const int u = i == h ? j : i; k = u < h ? u + 1 : u; }
+-                zz[0] = &Z[o][k]; ll[0] = &L[o][k]; nk = 1;
+-            } else {
+-                zz[0] = &Z[o][i + (size_t)j * no]; ll[0] = &L[o][i + (size_t)j * no]; nk = 1;
+-                if (i != j) { zz[1] = &Z[o][j + (size_t)i * no]; ll[1] = &L[o][j + (size_t)i * no]; nk = 2; }
+-            }
+-        }
+-        for (int t = 0; t < nk; t++) {
+-            const double a = *zz[t], sm = a + p, bb = sm - a, er = (a - (sm - bb)) + (p - bb);
+-            *zz[t] = sm; *ll[t] += er + e;
+-        }
+-    }
+-    for (int o = 0; o < nbo; o++) {
+-        if (o != skipo) { const size_t len = ps_zlen(O, zc, o); for (size_t k = 0; k < len; k++) Z[o][k] += L[o][k]; }
+-        free(L[o]);
+-    }
+-    free(L);
+-    if (Ls) { for (int k = 0; k < ne; k++) zs[k] += Ls[k]; free(Ls); }
+-}
++#include "cusky_slack.inc"
+ static inline double ps_zlam(const PSOrig *O, const int *zc, double *const *Z, int o, double *work, double delta) {
+     const int no = abs(O->bs[o]);
+     if (O->bs[o] < 0) { double v = 0; for (int i = 0; i < no; i++) v = fmin(v, Z[o][i]); return v; }
+@@ -2393,7 +2347,7 @@
+     }
+     double **Zo = pmalloc(sizeof(double *) * (nbo + 1));
+     for (int o = 0; o < nbo; o++) Zo[o] = pcalloc(o == spx.o ? 2 : ps_zlen(O, zc, o) + 1, sizeof(double));
+-    ps_zbuild(O, zc, Zo, yo, spx.o, spx.zs, spx.qe, spx.ne);
++    cusky_zbuild(O, zc, Zo, yo, spx.o, spx.zs, spx.qe, spx.ne);
+     {   /* experiment (4 November 2026): the recovery run on Z + delta I (BRISK_PSDSHIFT=delta, absolute): the dual of the
+          * problem with C + delta I, whose value exceeds the true one by delta tr(X); taken off again after the passes */
+         const char *e = getenv("BRISK_PSDSHIFT");
+@@ -2549,7 +2503,7 @@
+                 double dn = 0;
+                 ps_fix_apply(&fix, ybr, y0, verbose, &dn);
+                 if (getenv("BRISK_PSTIME")) printf("   [postsolve %.3fs: dual correction round %d]\n", ps_now() - t0, round);
+-                ps_zbuild(O, zc, Z0, y0, -1, NULL, NULL, 0);
++                cusky_zbuild(O, zc, Z0, y0, -1, NULL, NULL, 0);
+                 double lb = 0;
+                 for (int o = 0; o < nbo; o++) lb = brisk_nmin(lb, ps_zlam(O, zc, Z0, o, wk, 1e-12 * (1.0 + O->nC1)));
+                 best0 = lb == lb ? -lb : INFINITY;
+@@ -2648,7 +2602,7 @@
+                         if (ps_late()) { res->late = 1; break; }
+                         const double sg = pow(10.0, -12.0 + k), dl = sg * (1.0 + 2.0 * fabs(pob)) / trx;
+                         for (int i = 0; i < mo; i++) yo[i] = ylift0[i] - dl * lw[i];
+-                        ps_zbuild(O, zc, Zo, yo, -1, NULL, NULL, 0);
++                        cusky_zbuild(O, zc, Zo, yo, -1, NULL, NULL, 0);
+                         int rc = 0, un = 0; double lz = 0;
+                         if (recover_pass(ps, O, &CI, yo, Zo, 1.0, &rc, &un, NULL)) lz = -INFINITY;
+                         if (lz == 0) for (int o = 0; o < nbo; o++) lz = brisk_nmin(lz, ps_zlam(O, zc, Zo, o, wk, 1e-12 * (1.0 + O->nC1)));
+@@ -2700,7 +2654,7 @@
+                             if (ps_late()) { res->late = 1; break; }
+                             const double s = pow(10.0, -k);
+                             for (int i = 0; i < mo; i++) yt[i] = ylift0[i] + s * (ybest[i] - ylift0[i]);
+-                            ps_zbuild(O, zc, Zo, yt, -1, NULL, NULL, 0);
++                            cusky_zbuild(O, zc, Zo, yt, -1, NULL, NULL, 0);
+                             double lz = 0;
+                             for (int o = 0; o < nbo; o++) lz = brisk_nmin(lz, ps_zlam(O, zc, Zo, o, wk, 1e-12 * (1.0 + O->nC1)));
+                             if (!(lz == lz)) lz = -INFINITY;
+@@ -2726,7 +2680,7 @@
+             if (bround >= 1 && (verbose >= 2 || getenv("BRISK_PSTIME"))) printf("postsolve: the corrected lift is kept (round %d): lambda_min(Z) %.2e\n", bround, -best);
+             memcpy(yo, ybest, sizeof(double) * mo);
+             /* rebuild Z from the kept y */
+-            ps_zbuild(O, zc, Zo, yo, -1, NULL, NULL, 0);
++            cusky_zbuild(O, zc, Zo, yo, -1, NULL, NULL, 0);
+             res->recovered = brec; res->unrecovered = bunrec;
+             for (int o = 0; o < nbo; o++) free(Z0[o]);
+             free(Z0); free(y0); free(ybest); free(wk);
+@@ -2764,8 +2718,8 @@
+         xc_complete(no, xc_o[o], Xo[o], D); free(Xo[o]); Xo[o] = D; xc_o[o] = -1;
+     }
+     double *rp = pcalloc(mo + 1, sizeof(double));
+-    double pobj = 0, dobj = 0, xz = 0, lamx = 0, lamz = 0;
+-    for (int i = 0; i < mo; i++) dobj += O->b[i] * yo[i];
++    CuskySum xzsum={0}; double pobj = 0, dobj = 0, xz = 0, lamx = 0, lamz = 0;
++    dobj = cusky_dot(mo,O->b,yo);
+     size_t maxn2 = 1;
+     for (int o = 0; o < nbo; o++) if (O->bs[o] > 0 && o != spx.o && bsize(O->bs[o]) > maxn2 && !(zc && zc[o] >= 0 && Xo && xc_o && xc_o[o] >= 0)) maxn2 = bsize(O->bs[o]);
+     for (int t = 0; t < spncl; t++) { const size_t c = (size_t)(spch->cptr[t + 1] - spch->cptr[t]); if (c * c > maxn2) maxn2 = c * c; }
+@@ -2803,24 +2757,31 @@
+     }
+     if (getenv("BRISK_PSTIME")) printf("   [postsolve %.3fs: lambda_min(Z) measured]\n", ps_now() - t0);
+     if (Xo) {
++        CuskySum *rows=pcalloc((size_t)mo+1,sizeof(*rows));
+         for (size_t q = 0; q < O->nnz; q++) {
+             const int o = O->blk[q], i = O->ii[q], j = O->jj[q], no = abs(O->bs[o]);
+-            double c;
++            double x; int twice=0;
+             if (xc_o && xc_o[o] >= 0) {
+                 /* a cone-vector block (its data are arrow matrices, main.c): <A, X> = a_0 x_0 + sum_t a_t x_t, the hub's
+                  * diagonal entry standing for the whole diagonal */
+                 const int h = xc_o[o];
+-                if (i == j) c = i == h ? O->v[q] * Xo[o][0] : 0.0;
+-                else { const int u = i == h ? j : i; c = O->v[q] * Xo[o][u < h ? u + 1 : u]; }
++                if (i == j) x = i == h ? Xo[o][0] : 0.0;
++                else { const int u = i == h ? j : i; x = Xo[o][u < h ? u + 1 : u]; }
+             } else {
+-                const double x = o == spx.o ? spx.xs[spx.qe[q]] : O->bs[o] < 0 ? Xo[o][i] : Xo[o][i + (size_t)j * no];
+-                c = (O->bs[o] > 0 && i != j) ? 2.0 * O->v[q] * x : O->v[q] * x;
+-            }
+-            if (O->con[q] < 0) pobj += c; else rp[O->con[q]] += c;
+-        }
++                x = o == spx.o ? spx.xs[spx.qe[q]] : O->bs[o] < 0 ? Xo[o][i] : Xo[o][i + (size_t)j * no];
++                twice = O->bs[o] > 0 && i != j;
++            }
++            cusky_sum_product(&rows[1+O->con[q]],O->v[q],x,twice);
++        }
++        pobj=(double)cusky_sum_take(&rows[0]);
++        for (int i=0;i<mo;++i) {
++            cusky_sum_add(&rows[i+1],-O->b[i]);
++            rp[i]=(double)cusky_sum_take(&rows[i+1]);
++        }
++        free(rows);
+         if (spx.o >= 0) {
+             const uint64_t n0 = (uint64_t)spx.n0;
+-            for (int e = 0; e < spx.ne; e++) xz += (spx.key[e] / n0 == spx.key[e] % n0 ? 1.0 : 2.0) * spx.xs[e] * spx.zs[e];
++            for (int e = 0; e < spx.ne; e++) cusky_sum_product(&xzsum, spx.xs[e],spx.zs[e],spx.key[e]/n0 != spx.key[e]%n0);
+             for (int t = 0; t < spncl; t++) {
+                 const int c = spch->cptr[t + 1] - spch->cptr[t];
+                 lamx = brisk_nmin(lamx, ps_lammin_tol(c, spXc[t], work, 1e-12 * (1.0 + O->nb1)));
+@@ -2831,7 +2792,7 @@
+             const int no = abs(O->bs[o]);
+             if (xc_o && xc_o[o] >= 0) {
+                 /* both cone vectors (above): <X, Z> = x'z */
+-                for (int t = 0; t < no; t++) xz += Xo[o][t] * Zo[o][t];
++                for (int t = 0; t < no; t++) cusky_sum_product(&xzsum, Xo[o][t],Zo[o][t],0);
+                 lamx = brisk_nmin(lamx, xc_lammin_x(no, Xo[o]));
+                 continue;
+             }
+@@ -2846,7 +2807,7 @@
+                 continue;
+             }
+             const size_t len = bsize(O->bs[o]);
+-            for (size_t q = 0; q < len; q++) xz += Xo[o][q] * Zo[o][q];
++            for (size_t q = 0; q < len; q++) cusky_sum_product(&xzsum, Xo[o][q],Zo[o][q],0);
+             if (O->bs[o] < 0) { for (int i = 0; i < no; i++) lamx = brisk_nmin(lamx, Xo[o][i]); }
+             else if (spx.o >= 0 && clam_o && clam_o[o] == clam_o[o]) {
+                 /* 4.42: X is not returned (the sparse measure is on): a decomposed block is
+@@ -2881,7 +2842,7 @@
+         if (getenv("BRISK_PSTIME")) printf("   [postsolve %.3fs: <C,X>, A(X), <X,Z> and lambda_min(X) measured]\n", ps_now() - t0);
+         double r2 = 0;
+         for (int i = 0; i < mo; i++) {
+-            double v = rp[i] - O->b[i];
++            double v = rp[i];
+             if (O->tbR != 0 && O->b[i] == O->tbR) v *= (1.0 + O->nb1) / O->tbR;   /* 4.30: the trace-bound row, relative to R */
+             r2 += v * v;
+         }
+@@ -2890,10 +2851,10 @@
+             double re = 0, rk = 0, yr = 0;
+             char *isel = pcalloc(mo + 1, 1);
+             for (int q = 0; q < M->ne; q++) if (M->orig0[M->e_i[q]] >= 0) isel[M->orig0[M->e_i[q]]] = 1;
+-            for (int i = 0; i < mo; i++) { double v = rp[i] - O->b[i]; if (isel[i]) re += v * v; else rk += v * v; yr += yo[i] * v; }
++            for (int i = 0; i < mo; i++) { double v = rp[i]; if (isel[i]) re += v * v; else rk += v * v; yr += yo[i] * v; }
+             printf("   [postsolve: |A(X)-b| eliminated rows %.2e, kept rows %.2e, y'(b - A(X)) %.2e]\n", sqrt(re), sqrt(rk), -yr);
+             int wq = -1; double wv = 0;
+-            for (int q = 0; q < M->ne; q++) { const int i = M->orig0[M->e_i[q]]; if (i < 0) continue; double v = fabs(rp[i] - O->b[i]); if (v > wv) { wv = v; wq = q; } }
++            for (int q = 0; q < M->ne; q++) { const int i = M->orig0[M->e_i[q]]; if (i < 0) continue; double v = fabs(rp[i]); if (v > wv) { wv = v; wq = q; } }
+             if (wq >= 0) {
+                 const int i = M->orig0[M->e_i[wq]];
+                 printf("   [worst eliminated: orig %d res %.2e b_file %.6e b_conv %.6e a %.3e nterms %d]\n", i, wv, O->b[i], M->e_b[wq], M->e_a[wq], M->e_ptr[wq + 1] - M->e_ptr[wq]);
+@@ -2904,6 +2865,7 @@
+         res->err[1] = sqrt(r2) / (1 + O->nb1);
+         res->err[2] = brisk_nmax(0.0, -lamx) / (1 + O->nb1);   /* (a NaN lambda_min, not measured, stays NaN: audit A11/A16) */
+         res->err[5] = (pobj - dobj) / den;
++        xz += (double)cusky_sum_take(&xzsum);
+         res->err[6] = xz / den;
+     }
+     res->err[3] = 0;
+@@ -3058,12 +3020,12 @@
+     memset(res, 0, sizeof(*res));
+     double **Zo = pmalloc(sizeof(double *) * (nbo + 1));
+     for (int o = 0; o < nbo; o++) Zo[o] = pcalloc(ps_zlen(O, xc, o) + 1, sizeof(double));
+-    ps_zbuild(O, xc, Zo, yo, -1, NULL, NULL, 0);
++    cusky_zbuild(O, xc, Zo, yo, -1, NULL, NULL, 0);
+     size_t maxn2 = 1;
+     for (int o = 0; o < nbo; o++) if (O->bs[o] > 0 && !(xc && xc[o] >= 0) && bsize(O->bs[o]) > maxn2) maxn2 = bsize(O->bs[o]);
+     double *work = pmalloc(sizeof(double) * maxn2);
+-    double pobj = 0, dobj = 0, xz = 0, lamx = 0, lamz = 0;
+-    for (int i = 0; i < mo; i++) dobj += O->b[i] * yo[i];
++    CuskySum xzsum={0}; double pobj = 0, dobj = 0, xz = 0, lamx = 0, lamz = 0;
++    dobj = cusky_dot(mo,O->b,yo);
+     /* (4 November 2026, ISSUES 757) lambda_min of a block is resolved only to about eps |Z_o| in double: a dual with
+      * multipliers of 1e14 (a facial reduction's recovery, a user's moment relaxation at -frdepth 1) has |Z_o| = 1.2e14 and
+      * an eigenvalue of -1.4e-3 that no double computation can see (the block passed the Cholesky test; "Z>=0 7.4e-14",
+@@ -3080,34 +3042,41 @@
+     }
+     if (Xo) {
+         double *rp = pcalloc(mo + 1, sizeof(double));
++        CuskySum *rows=pcalloc((size_t)mo+1,sizeof(*rows));
+         for (size_t q = 0; q < O->nnz; q++) {
+             const int o = O->blk[q], i = O->ii[q], j = O->jj[q], no = abs(O->bs[o]);
+-            double c;
++            double x; int twice=0;
+             if (xc && xc[o] >= 0) {   /* <A, X> = a_0 x_0 + sum_t a_t x_t (as in postsolve) */
+                 const int h = xc[o];
+-                if (i == j) c = i == h ? O->v[q] * Xo[o][0] : 0.0;
+-                else { const int u = i == h ? j : i; c = O->v[q] * Xo[o][u < h ? u + 1 : u]; }
++                if (i == j) x = i == h ? Xo[o][0] : 0.0;
++                else { const int u = i == h ? j : i; x = Xo[o][u < h ? u + 1 : u]; }
+             } else {
+-                const double x = O->bs[o] < 0 ? Xo[o][i] : Xo[o][i + (size_t)j * no];
+-                c = (O->bs[o] > 0 && i != j) ? 2.0 * O->v[q] * x : O->v[q] * x;
+-            }
+-            if (O->con[q] < 0) pobj += c; else rp[O->con[q]] += c;
+-        }
++                x = O->bs[o] < 0 ? Xo[o][i] : Xo[o][i + (size_t)j * no];
++                twice = O->bs[o] > 0 && i != j;
++            }
++            cusky_sum_product(&rows[1+O->con[q]],O->v[q],x,twice);
++        }
++        pobj=(double)cusky_sum_take(&rows[0]);
++        for (int i=0;i<mo;++i) {
++            cusky_sum_add(&rows[i+1],-O->b[i]);
++            rp[i]=(double)cusky_sum_take(&rows[i+1]);
++        }
++        free(rows);
+         for (int o = 0; o < nbo; o++) {
+             const int no = abs(O->bs[o]);
+             if (xc && xc[o] >= 0) {
+-                for (int t = 0; t < no; t++) xz += Xo[o][t] * Zo[o][t];
++                for (int t = 0; t < no; t++) cusky_sum_product(&xzsum, Xo[o][t],Zo[o][t],0);
+                 lamx = brisk_nmin(lamx, xc_lammin_x(no, Xo[o]));
+                 continue;
+             }
+             const size_t len = bsize(O->bs[o]);
+-            for (size_t q = 0; q < len; q++) xz += Xo[o][q] * Zo[o][q];
++            for (size_t q = 0; q < len; q++) cusky_sum_product(&xzsum, Xo[o][q],Zo[o][q],0);
+             if (O->bs[o] < 0) { for (int i = 0; i < no; i++) lamx = brisk_nmin(lamx, Xo[o][i]); }
+             else lamx = brisk_nmin(lamx, ps_lammin_tol(no, Xo[o], work, 1e-12 * (1.0 + O->nb1)));
+         }
+         double r2 = 0;
+         for (int i = 0; i < mo; i++) {
+-            double v = rp[i] - O->b[i];
++            double v = rp[i];
+             if (O->tbR != 0 && O->b[i] == O->tbR) v *= (1.0 + O->nb1) / O->tbR;
+             r2 += v * v;
+         }
+@@ -3115,6 +3084,7 @@
+         res->err[1] = sqrt(r2) / (1 + O->nb1);
+         res->err[2] = brisk_nmax(0.0, -lamx) / (1 + O->nb1);   /* (a NaN lambda_min, not measured, stays NaN: audit A11/A16) */
+         res->err[5] = (pobj - dobj) / den;
++        xz += (double)cusky_sum_take(&xzsum);
+         res->err[6] = xz / den;
+         res->have_x = 1;
+         free(rp);
+--- a/problem.c
++++ b/problem.c
+@@ -1,3 +1,4 @@
++#include "cusky_sum.h"
+ #include "brisk.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -210,7 +211,7 @@
+ }
+ 
+ int g_dup_inexact = 0;   /* (audit A20) entries given in parts whose exact sum is not a double: no rigorous certificate */
+-static void build_blocks(Problem *P, Trip *T, size_t nt, long lower_entries) {
++static int build_blocks(Problem *P, Trip *T, size_t nt, long lower_entries) {
+     const int nblk = P->nblk;
+     static int bbdbg = -1; if (bbdbg < 0) bbdbg = getenv("BRISK_FEDBG") != NULL;
+     const double tbb0 = bbdbg ? wtime() : 0;
+@@ -222,18 +223,24 @@
+      * certification refuses (g_dup_inexact). Summed in double one after the other, 1e16, 1, -1e16 gave 0, and a bound
+      * of the rounded problem was certified for the problem as given. */
+     size_t w = 0, ndup = 0;
+-    double ex[64]; int ne = 0;      /* the current entry's exact sum (nonoverlapping, increasing magnitude) */
+-    #define EX_ADD(b_) do { double q_ = (b_); int w_ = 0; for (int i_ = 0; i_ < ne; i_++) { const double x_ = q_ + ex[i_], bv_ = x_ - q_, av_ = x_ - bv_, h_ = (q_ - av_) + (ex[i_] - bv_); q_ = x_; if (h_ != 0) ex[w_++] = h_; } ne = w_; if (q_ != 0 && ne < 64) ex[ne++] = q_; } while (0)
+-    #define EX_FLUSH() do { if (ne > 1) g_dup_inexact++; double s_ = 0; for (int i_ = 0; i_ < ne; i_++) s_ += ex[i_]; T[w-1].v = s_; } while (0)
++    CuskySum ex={0};
++    #define EX_ADD(b_) cusky_sum_add(&ex,(b_))
++    #define EX_FLUSH() do { int rounded=ex.count>1; long double sum=cusky_sum_take(&ex); T[w-1].v=(double)sum; if (rounded || (long double)T[w-1].v!=sum || !isfinite(T[w-1].v)) g_dup_inexact++; } while(0)
+     int inrun = 0;                  /* (the current entry has parts summed in ex; its sum may be 0, ne = 0) */
+     for (size_t r = 0; r < nt; r++) {
+         if (w > 0 && T[w-1].blk == T[r].blk && T[w-1].con == T[r].con &&
+-            T[w-1].i == T[r].i && T[w-1].j == T[r].j) { if (!inrun) { ne = 0; EX_ADD(T[w-1].v); inrun = 1; } EX_ADD(T[r].v); ndup++; }
+-        else { if (inrun) { EX_FLUSH(); ne = 0; inrun = 0; } T[w++] = T[r]; }
+-    }
+-    if (inrun) { EX_FLUSH(); ne = 0; inrun = 0; }
++            T[w-1].i == T[r].i && T[w-1].j == T[r].j) { if (!inrun) { EX_ADD(T[w-1].v); inrun = 1; } EX_ADD(T[r].v); ndup++; }
++        else { if (inrun) { EX_FLUSH(); inrun = 0; } T[w++] = T[r]; }
++    }
++    if (inrun) { EX_FLUSH(); inrun = 0; }
+     #undef EX_ADD
+     #undef EX_FLUSH
++    for (size_t i=0; i<w; ++i) {
++        if (!isfinite(T[i].v)) {
++            fprintf(stderr,"cuSKY: coefficient outside the finite binary64 range after duplicate reduction\n");
++            return -1;
++        }
++    }
+     nt = w;
+     w = 0;
+     for (size_t r = 0; r < nt; r++) if (T[r].v != 0.0) T[w++] = T[r];
+@@ -289,6 +296,7 @@
+         if (bbdbg) { tfin += wtime() - tf0; if (r - s > 1000000) printf("   [build_blocks: block %d (%s %d, %d constraints, %zu entries) %.2fs, of which spsym_finish %.2fs]\n", k + 1, B->type == BLK_LP ? "LP" : "SDP", B->n, ncon, r - s, wtime() - tk0, wtime() - tf0); }
+     }
+     if (bbdbg && nt > 1000000) printf("   [build_blocks: blocks built %.2fs (spsym_finish %.2fs)]\n", wtime() - tbb0, tfin);
++    return 0;
+ }
+ 
+ /* A problem built in memory (used by the moment form of the chordal conversion). T is
+@@ -312,7 +320,7 @@
+         if (a > c2) { int t = a; a = c2; c2 = t; }
+         T[q].con = con[q]; T[q].blk = blk[q]; T[q].i = a; T[q].j = c2; T[q].v = v[q];
+     }
+-    build_blocks(P, T, nt, 0);
++    if (build_blocks(P, T, nt, 0)) { fprintf(stderr,"cuSKY: invalid internally generated coefficient\n"); exit(16); }
+     free(T);
+ }
+ 
+@@ -390,8 +398,9 @@
+         T[nt].v = (mat == 0) ? -v : v;      /* C = -F0 */
+         nt++;
+     }
+-    build_blocks(P, T, nt, lower_entries);
++    int invalid = build_blocks(P, T, nt, lower_entries);
+     free(T);
++    if (invalid) { problem_free(P); memset(P, 0, sizeof(*P)); return -1; }
+     if (big_blocks_ok(P)) { problem_free(P); memset(P, 0, sizeof(*P)); return -1; }
+     return 0;
+ bad:
+@@ -544,8 +553,9 @@
+         free(T); goto bad;
+     }
+     free(buf);
+-    build_blocks(P, T, nt, lower_entries);
++    int invalid = build_blocks(P, T, nt, lower_entries);
+     free(T);
++    if (invalid) { problem_free(P); memset(P, 0, sizeof(*P)); return -1; }
+     if (big_blocks_ok(P)) { problem_free(P); memset(P, 0, sizeof(*P)); return -1; }
+     return 0;
+ bad:
+--- a/sedumi.c
++++ b/sedumi.c
+@@ -1,3 +1,5 @@
++#include "cusky_sum.h"
++_Thread_local double cusky_original_cnorm=-1;
+ /* sedumi.c - problems in SeDuMi form (5.4):   min c'x  s.t.  A x = b,  x in K
+  *   K = R^f x R^l_+ x Q^{q_1} x ... x Qr^{r_1} x ... x S^{s_1}_+ x ...   (K.f, K.l, K.q, K.r, K.s)
+  *
+@@ -469,6 +471,11 @@
+             MatVar v;
+             if (vK.flen[fld] == 0 || mat_matrix(vK.fdata[fld], vK.flen[fld], &v)) continue;
+             const char *nm = vK.fname[fld];
++            if (v.sparse) {
++                long len=0; double *dense=mat_vector(&v,&len);
++                if (!dense) { matvar_free(&v); kbad=1; snprintf(msg,nmsg,"invalid sparse cone dimensions"); break; }
++                free(v.pr); v.pr=dense; v.npr=len; v.sparse=0;
++            }
+             if (v.pr && v.npr > 0 && !v.sparse && (!strcmp(nm, "f") || !strcmp(nm, "l") || !strcmp(nm, "q") || !strcmp(nm, "r") || !strcmp(nm, "s"))) {
+                 /* (31 October 2026, the owner's external benchmark, audit A3/A9: a size 5.9 was read as 5, a negative one
+                  * dropped) every cone size a nonnegative integer */
+@@ -615,7 +622,7 @@
+         for (int j = 0; !bad && j < n; j++) if (!isfinite(P->c[j])) bad = "c holds a NaN or an infinity";
+         if (bad) { fprintf(stderr, "brisk: invalid problem data: %s\n", bad); R->exit_code = 2; return 2; }   /* (2: invalid data, as the interfaces read it; the SOCP developer, 31 October) */
+     }
+-    const int orc = P->ns == 0 ? socp_options(argc, argv, &o, msg, sizeof msg) : 2;
++    const int orc = 2; /* Lift supported cones into the direct SDP formulation. */
+     if (orc == 1) { fprintf(stderr, "brisk: %s\n", msg); R->exit_code = 1; return 1; }
+     if (orc == 0) {
+         /* (31 October 2026, audit A6) the time limit of this call joins the one deadline, and the SOCP solver gets the time
+@@ -818,7 +825,15 @@
+      * first row here */
+     const int acc_prev = g_xcone_accept;
+     g_xcone_accept = 1; free(g_xcone_res); g_xcone_res = NULL;
++    double saved_norm=cusky_original_cnorm;
++    if (P->nf) {
++        CuskySum norm={0};
++        for(size_t q=0;q<nt;++q) if(!tm[q] && !(tb[q]==1 && ti[q]>P->nf && ti[q]<=2*P->nf))
++            cusky_sum_product(&norm,fabs(tv[q]),1,ti[q]!=tj[q]);
++        cusky_original_cnorm=(double)cusky_sum_take(&norm);
++    }
+     const int rc = run_sdp(&D, ac, av, &B);
++    cusky_original_cnorm=saved_norm;
+     g_xcone_accept = acc_prev;
+     int *xcr = g_xcone_res; g_xcone_res = NULL;
+     free(av);
+@@ -869,10 +884,12 @@
+         if (B.bnd[0].X) { const int *xcv = NULL; R->bnd[0].x = (double *)calloc((size_t)n + 1, sizeof(double)); SD_MAP_X(B.bnd[0].X, R->bnd[0].x); }
+         if (B.bnd[1].y) { R->bnd[1].y = (double *)malloc(sizeof(double) * ((size_t)m + 1)); memcpy(R->bnd[1].y, B.bnd[1].y, sizeof(double) * (size_t)m); }
+ #undef SD_MAP_X
+-        /* z = c - A'y */
+-        for (int j = 0; j < n; j++) { double s = 0; for (int p = P->Ap[j]; p < P->Ap[j + 1]; p++) s += P->Ax[p] * R->y[P->Ai[p]]; R->z[j] = P->c[j] - s; }
+-        R->pobj = 0; for (int j = 0; j < n; j++) R->pobj += P->c[j] * R->x[j];
+-        R->dobj = 0; for (int i = 0; i < m; i++) R->dobj += P->b[i] * R->y[i];
++        for (int j=0;j<n;++j) {
++            CuskySum dot={0}; cusky_sum_add(&dot,P->c[j]);
++            for(int p=P->Ap[j];p<P->Ap[j+1];++p) cusky_sum_product(&dot,-P->Ax[p],R->y[P->Ai[p]],0);
++            R->z[j]=(double)cusky_sum_take(&dot);
++        }
++        R->pobj=cusky_dot(n,P->c,R->x); R->dobj=cusky_dot(m,P->b,R->y);
+         if (!B.have_x) R->pobj = B.pobj;
+     }
+     brisk_result_free(&B);
+--- a/solver.c
++++ b/solver.c
+@@ -146,7 +146,7 @@
+     p->dense_mem = 768.0 * 1024 * 1024;
+     p->lanczos_k = 30;
+     p->init = 1;
+-    p->mixed = -1;
++    p->mixed = 0;
+     p->lowrank = -1;
+     p->dict = -1;
+     p->cls = -1;
+@@ -10293,7 +10293,7 @@
+             }
+         }
+         if (R->pinf < pinf_lo) pinf_lo = R->pinf;
+-        if (time_up(par, it, t_loop0)) { status = ST_TIME; break; }
++        if (time_up(par, it, t_loop0)) { if (par->verbose >= 0) puts("cuSKY: time limit reached"); status = ST_TIME; break; }
+         double nAX = 0;
+         for (int i = 0; i < m; i++) { double w = tau * P->b[i] - rp[i]; nAX += w * w; }
+         nAX = sqrt(nAX);
+@@ -14345,7 +14345,7 @@
+             if (par->verbose > 1) printf("   the best iterate (%d) meets the tolerance in the DIMACS measures (%.1e), stopping\n", it_best, dimacs_score(&best));
+             g_dstop = 1; status = 4; break;
+         }
+-        if (time_up(par, it, t_loop0)) { status = ST_TIME; break; }
++        if (time_up(par, it, t_loop0)) { if (par->verbose >= 0) puts("cuSKY: time limit reached"); status = ST_TIME; break; }
+         /* infeasibility certificates (scaled quantities) */
+         double nCR = sqrt(nCR2);   /* || C - Rd || = || A'y + Z || */
+         if (!par->known_feasible && dobj > 0 && nCR / dobj < 1e-8 && it > 5) { status = 1; break; }
