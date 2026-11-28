@@ -25,18 +25,22 @@ def main():
     # column of a row vector (including cancellation at a zero coefficient).
     b_split = csc_matrix(([1., 4., 2.], [0, 1, 0], [0, 3]), shape=(2, 1))
     c_split = csc_matrix(([3., -1., 5., -5., 1.], [0]*5, [0, 2, 4, 4, 5]), shape=(1, 4))
+    large = float(2**55)
+    hard_b = csc_matrix(([large, 4., 3., -large], [0, 1, 0, 0], [0, 4]), shape=(2, 1))
+    hard_c = csc_matrix(([large, 2., -large, 1.], [0, 0, 0, 3], [0, 4]), shape=(4, 1))
+    hard_a = csc_matrix(([large, 1., -large, 1.], [0, 0, 0, 1], [0, 3, 3, 3, 4]), shape=(2, 4))
     cases = [
-        ("dense", b, c), ("canonical", csc_matrix(b), csc_matrix(c)),
-        ("duplicate_b", b_split, c), ("duplicate_c", b, c_split),
-        ("both", b_split, c_split),
+        ("dense", a, b, c), ("canonical", a, csc_matrix(b), csc_matrix(c)),
+        ("duplicate_b", a, b_split, c), ("duplicate_c", a, b, c_split),
+        ("both", a, b_split, c_split), ("cancellation", hard_a, hard_b, hard_c),
     ]
     with tempfile.TemporaryDirectory() as work:
-        for name, rhs, objective in cases:
+        for name, matrix, rhs, objective in cases:
             prefix = Path(work) / name
             problem = prefix.with_suffix(".mat")
-            savemat(problem, {"A": a, "b": rhs, "c": objective, "K": {"s": [[2.]]}})
+            savemat(problem, {"A": matrix, "b": rhs, "c": objective, "K": {"s": [[2.]]}})
             actual = loadmat(problem)
-            for key, expected in (("b", rhs), ("c", objective)):
+            for key, expected in (("A", matrix), ("b", rhs), ("c", objective)):
                 if issparse(expected):
                     assert actual[key].nnz == expected.nnz, f"{name}: fixture coalesced {key}"
             result = subprocess.run([str(solver), str(problem), "-tol", "1e-8", "-threads", "1",

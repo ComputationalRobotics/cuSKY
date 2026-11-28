@@ -1,17 +1,136 @@
 --- a/sedumi.c
 +++ b/sedumi.c
-@@ -296,7 +296,13 @@ static double *mat_vector(const MatVar *v, long *n) {
-     if (tot > 2147483647L) { *n = -1; return NULL; }      /* (31 October 2026, audit A9) more entries than an int counts */
-     double *x = (double *)calloc((size_t)(tot + 1), sizeof(double));
-     if (!x) { *n = -1; return NULL; }
--    if (v->sparse) { for (int j = 0; j < v->dims[1]; j++) for (int p = v->jc[j]; p < v->jc[j + 1]; p++) x[(long)j * v->dims[0] + v->ir[p]] = v->pr[p]; }
-+    if (v->sparse) {
-+        for (int j = 0; j < v->dims[1]; j++) {
-+            const long base = (long)j * v->dims[0];
-+            for (int p = v->jc[j]; p < v->jc[j + 1]; p++)
-+                x[base + v->ir[p]] += v->pr[p];
+@@ -13,6 +13,7 @@
+ #include "socp.h"
+ #include "sedumi.h"
+ #include <string.h>
++#include <stdint.h>
+ #ifdef _OPENMP
+ #include <omp.h>
+ #endif
+@@ -205,6 +206,103 @@
+     return 0.0;
+ }
+ /* parses the body of a miMATRIX element */
++typedef struct { int row; double value; } MatEntry;
++
++static int mat_row_cmp(const void *a, const void *b) {
++    const int x = ((const MatEntry *)a)->row, y = ((const MatEntry *)b)->row;
++    return (x > y) - (x < y);
++}
++
++/* All binary64 values are integer multiples of 2^-1074. All addressable
++ * values fit in 68 base-2^32 limbs, including carries. Round once, even
++ * when the sum of a prefix exceeds DBL_MAX before cancellation. */
++static double mat_duplicate_sum(const void *first, size_t stride, size_t count) {
++    __int128 limb[68] = {0};
++    const uint64_t hidden = UINT64_C(1) << 52;
++    const unsigned char *values = first;
++    for (size_t k = 0; k < count; ++k) {
++        uint64_t bits;
++        memcpy(&bits, values + k * stride, sizeof(bits));
++        const int exponent = (int)((bits >> 52) & 2047);
++        if (exponent == 2047) return NAN;
++        const int shift = exponent ? exponent - 1 : 0;
++        const uint64_t mantissa = (bits & (hidden - 1)) + (exponent ? hidden : 0);
++        const __int128 term = (__int128)mantissa << (shift % 32);
++        limb[shift / 32] += bits >> 63 ? -term : term;
++    }
++    for (int i = 0; i < 67; ++i) {
++        limb[i + 1] += limb[i] >> 32;
++        limb[i] = (uint32_t)limb[i];
++    }
++    const int negative = limb[67] < 0;
++    if (negative) {
++        for (int i = 0; i < 68; ++i) limb[i] = -limb[i];
++        for (int i = 0; i < 67; ++i) {
++            limb[i + 1] += limb[i] >> 32;
++            limb[i] = (uint32_t)limb[i];
 +        }
 +    }
-     else for (long i = 0; i < tot && i < v->npr; i++) x[i] = v->pr[i];
-     *n = tot;
-     return x;
++    int top = 67;
++    while (top >= 0 && !limb[top]) --top;
++    if (top < 0) return 0.0;
++    const int high = 32 * top + 31 - __builtin_clz((uint32_t)limb[top]);
++    const int low = high > 52 ? high - 52 : 0;
++    uint64_t rounded = 0;
++    for (int bit = high; bit >= low; --bit)
++        rounded = (rounded << 1) | (((uint32_t)limb[bit / 32] >> (bit % 32)) & 1U);
++    if (low > 0) {
++        const int guard = low - 1, word = guard / 32;
++        const uint32_t mask = UINT32_C(1) << (guard % 32);
++        if ((uint32_t)limb[word] & mask) {
++            int sticky = ((uint32_t)limb[word] & (mask - 1)) != 0;
++            for (int i = 0; !sticky && i < word; ++i) sticky = limb[i] != 0;
++            if (sticky || (rounded & 1)) ++rounded;
++        }
++    }
++    const double magnitude = ldexp((double)rounded, low - 1074);
++    return negative ? -magnitude : magnitude;
++}
++
++/* Canonical CSC columns need no temporary storage. Preserve the original
++ * column endpoints until the entries in that column have been consumed. */
++static int mat_coalesce(MatVar *v) {
++    int write = 0, start = 0;
++    for (int col = 0; col < v->dims[1]; ++col) {
++        const int end = v->jc[col + 1], count = end - start;
++        v->jc[col] = write;
++        int ordered = 1;
++        for (int i = start; i < end - 1; ++i)
++            if (v->ir[i + 1] <= v->ir[i]) { ordered = 0; break; }
++        if (ordered) {
++            if (write != start && count) {
++                memmove(v->ir + write, v->ir + start, (size_t)count * sizeof(*v->ir));
++                memmove(v->pr + write, v->pr + start, (size_t)count * sizeof(*v->pr));
++            }
++            write += count;
++        } else {
++            MatEntry *entries = malloc((size_t)count * sizeof(*entries));
++            if (!entries) return 1;
++            for (int k = 0; k < count; ++k)
++                entries[k] = (MatEntry){v->ir[start + k], v->pr[start + k]};
++            qsort(entries, count, sizeof(*entries), mat_row_cmp);
++            for (int k = 0; k < count; ) {
++                int next = k + 1;
++                while (next < count && entries[next].row == entries[k].row) ++next;
++                const double sum = next == k + 1 ? entries[k].value : mat_duplicate_sum(&entries[k].value, sizeof(*entries), next - k);
++                if (!isfinite(sum)) { free(entries); return 1; }
++                v->ir[write] = entries[k].row;
++                v->pr[write++] = sum;
++                k = next;
++            }
++            free(entries);
++        }
++        start = end;
++    }
++    v->jc[v->dims[1]] = write;
++    v->npr = write;
++    return 0;
++}
++
+ static int mat_matrix(const unsigned char *p, size_t len, MatVar *v) {
+     memset(v, 0, sizeof(*v));
+     unsigned type; size_t l, used; const unsigned char *d;
+@@ -252,6 +350,7 @@
+             for (long i = 0; i < nnz; i++) v->pr[i] = mat_get(type, d, i);
+         } else if (nnz > 0) return 1;
+         for (long i = 0; i < nnz; i++) if (v->ir[i] < 0 || v->ir[i] >= v->dims[0]) return 1;
++        if (mat_coalesce(v)) return 1;
+     } else if (v->cls >= 6 && v->cls <= 15) {                                 /* numeric */
+         if (!(used = mat_tag(p, len, &type, &l, &d))) return 1;
+         const long cnt = mat_count(type, l);
+@@ -695,8 +794,11 @@
+     qsort(T, nt, sizeof(STrip), cmp_strip);
+     size_t w = 0;
+     for (size_t e = 0; e < nt; ) {
+-        size_t f = e; double v = 0;
+-        while (f < nt && cmp_strip(&T[e], &T[f]) == 0) v += T[f++].v;
++        size_t f = e + 1;
++        while (f < nt && cmp_strip(&T[e], &T[f]) == 0) ++f;
++        double v = T[e].v;
++        if (f - e == 2) v += T[e + 1].v;
++        else if (f - e > 2) v = mat_duplicate_sum(&T[e].v, sizeof(*T), f - e);
+         if (v != 0.0) { T[w] = T[e]; T[w].v = v; w++; }
+         e = f;
+     }

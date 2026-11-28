@@ -149,6 +149,11 @@ def main():
             mx = rt["max_abs_dimacs"]
             ok(mx == exact_e and (mx <= t) == (side == "below") and rt["max_abs_dimacs_brisk_norm"] == exact_e and rt["max_abs_dimacs_node3"] == exact_e,
                f"threshold {t:g}, {side}: max |DIMACS| {mx:.17g} -> qualifies {mx <= t}")
+    scale = 1e170
+    value = scale * (1 + 1e-6)
+    scaled = dc.check(lp_problem([[1.0]], [scale], [0.0]), [np.array([value])], np.array([0.0]))
+    ok(scaled["valid"] and scaled["max_abs_dimacs"] == abs(value - scale) / (1 + scale),
+       "scaled primal residual stays finite when squaring would overflow")
     print(f"test_dimacs_check_more: {len(fails)} failure(s)")
     return 1 if fails else 0
 

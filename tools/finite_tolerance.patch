@@ -1,0 +1,26 @@
+--- a/main.c
++++ b/main.c
+@@ -5642,4 +5642,8 @@
+ #undef OPT_I
+     }
++    if (!isfinite(par.tol) || par.tol <= 0) {
++        fprintf(stderr, "brisk: -tol must be finite and positive\n");
++        return 1;
++    }
+     if (g_opts_only) return 0;
+     if (cusky_direct_only()) {   /* cuSKY direct-only (tools/apply_direct_hooks.py): the factored interior-point method only */
+@@ -5696,5 +5700,4 @@
+     g_natt = 0; g_run_no = 0; g_pre_logged = 0; g_infeas_unconf = 0; { extern int g_dup_inexact; g_dup_inexact = 0; } { extern int g_log_nmethod; g_log_nmethod = 0; } g_fr_dual_lost = 0; { extern int g_fr_depth_used; g_fr_depth_used = 0; } g_dec_sym_t = 0; g_dec_fr_t = 0; g_t_all_note = 0; g_amp_warn[0] = 0; g_fe_band = 0; g_first_name = NULL; g_mf_hand_t = -1; g_mf_hand_kept = 0;
+     { extern int g_soc_used; g_soc_used = 0; }
+-    if (!(par.tol > 0)) { fprintf(stderr, "brisk: -tol must be positive\n"); return 1; }
+     if (par.fom > 0) {
+         /* 4.31: the first-order engine works on the problem as read (no free elimination,
+--- a/sedumi.c
++++ b/sedumi.c
+@@ -480,5 +480,5 @@
+         else if (a[0] == '-' && i + 1 < argc && argv[i + 1] && argv[i + 1][0] != '-') i++;      /* an option of the semidefinite solver with a value: no effect here */
+     }
+-    if (!(o->tol > 0)) { snprintf(msg, nmsg, "invalid tolerance"); return 1; }
++    if (!isfinite(o->tol) || o->tol <= 0) { snprintf(msg, nmsg, "invalid tolerance"); return 1; }
+     return 0;
+ }

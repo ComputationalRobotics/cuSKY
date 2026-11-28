@@ -1,4 +1,6 @@
 """Time and independently check CPU BRISK / GPU cuSKY pairs on matched host cores."""
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -23,25 +25,33 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+@contextmanager
+def campaign_lock(path, blocking=False):
+    # Keep the inode in place. The shared filesystem releases the advisory
+    # lock when the process dies, including SIGKILL and node failure.
+    with path.open("a+b") as stream:
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+        except BlockingIOError:
+            yield False
+        else:
+            try:
+                yield True
+            finally:
+                fcntl.flock(stream, fcntl.LOCK_UN)
+
+
 def reference_binary(scratch):
     binary = ROOT / "bin/brisk-ref-brisk75paired"
     marker = scratch / "brisk-build.sha256"
     if not marker.exists():
-        claim = scratch / "reference-build.claim"
-        try:
-            claim.mkdir()
-        except FileExistsError:
-            while not marker.exists():
-                time.sleep(2)
-        else:
-            try:
+        with campaign_lock(scratch / "reference-build.lock", blocking=True):
+            if not marker.exists():
                 env = {**os.environ, "BUILD_TAG": "brisk75paired"}
                 subprocess.run(["bash", "build.sh", "ref"], cwd=ROOT, env=env, check=True)
                 tmp = marker.with_suffix(".tmp")
                 tmp.write_text(sha(binary) + "\n")
                 tmp.replace(marker)
-            finally:
-                claim.rmdir()
     assert sha(binary) == marker.read_text().strip()
     return binary
 
@@ -85,8 +95,12 @@ def run_pair(case, tol, pair, index):
     assert "AMD EPYC 9374F" in cpu and "H200" in gpu and "\n" not in gpu, (cpu, gpu)
     assert sha(case["input"]) == case["input_sha256"]
     job = os.environ["SLURM_JOB_ID"]
-    data = pair / (job + "-" + os.environ.get("SLURM_RESTART_COUNT", "0"))
-    data.mkdir(parents=True)
+    attempt = int(os.environ.get("SLURM_RESTART_COUNT", "0"))
+    data = pair / f"{job}-{attempt}"
+    while data.exists():
+        attempt += 1
+        data = pair / f"{job}-{attempt}"
+    data.mkdir()
     bins = {"brisk": reference_binary(Path(os.environ["BRISK75_DIR"])), "cusky": ROOT / "bin/cusky-reader"}
     hashes = {k: sha(v) for k, v in bins.items()}
     assert hashes["cusky"] == "bdd3a94d5ff13f701a0cb6f089e8799c6e92958185f7781f57d122627dd24618"
@@ -163,33 +177,16 @@ def verify(case, pair, retests):
     complete = selected_complete(pair, retests)
     if complete is None or (complete.parent / "verified.json").exists():
         return
-    claim = complete.parent / "verification.claim"
-    try:
-        claim.mkdir()
-    except FileExistsError:
-        return
-    try:
-        if not (complete.parent / "verified.json").exists():
+    with campaign_lock(complete.parent / "verification.lock") as acquired:
+        if acquired and not (complete.parent / "verified.json").exists():
             check_pair(case, complete)
-    finally:
-        claim.rmdir()
 
 
 def measure(case, tol, directory, index):
     directory.mkdir(parents=True, exist_ok=True)
-    if any(directory.glob("*/complete.json")):
-        return
-    claim = directory / "measurement.claim"
-    try:
-        claim.mkdir()
-    except FileExistsError:
-        return
-    try:
-        run_pair(case, tol, directory, index)
-    except BaseException:
-        claim.rmdir()
-        raise
-    # A persistent claim prevents a second node with a stale directory listing from starting another run.
+    with campaign_lock(directory / "measurement.lock") as acquired:
+        if acquired and not any(directory.glob("*/complete.json")):
+            run_pair(case, tol, directory, index)
 
 
 if __name__ == "__main__":

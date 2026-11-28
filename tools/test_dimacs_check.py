@@ -165,8 +165,9 @@ def main():
        "CLI: native check with the default metadata path (err3 in both normalizations)")
     # a malformed X: the whole check is invalid (and the native one with it)
     write_blocks(pre + "bad.X", blocks, X, ["9 1 1 1.0"]); np.savetxt(pre + "bad.y", y)
-    subprocess.run([py, "-I", os.path.join(HERE, "dimacs_check.py"), prob, "--brisk", pre + "bad", "--native-z", zf, "--out", out, "--no-hash"],
-                   check=True, capture_output=True)
+    invalid = subprocess.run([py, "-I", os.path.join(HERE, "dimacs_check.py"), prob, "--brisk", pre + "bad", "--native-z", zf, "--out", out, "--no-hash"],
+                   capture_output=True)
+    ok(invalid.returncode != 0, "CLI: invalid solution fails the process")
     rc = json.load(open(out))
     ok(rc["valid"] is False and rc["native_z"]["valid"] is False, "CLI: malformed X -> invalid, native invalid")
 

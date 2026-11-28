@@ -17,7 +17,7 @@ enum { K_GEMM, K_SYMM, K_TRSM, K_TRMM, K_POTRF, K_POTRI, K_SYTRD, K_SYEVD, K_PRO
 static const char *k_name[K_N] = { "gemm", "symm", "trsm", "trmm", "potrf", "potri_full", "sytrd", "syevd", "prod3", "syev_values", "lanczos", "sparse-Z inverse upload", "sparse-Z products", "syrk" };
 static struct {
     int state;                       /* 0 not tried, 1 ready, -1 off */
-    int minn;
+    int minn, device;
     cudaStream_t st; cublasHandle_t cb; cusolverDnHandle_t cs;
     double *dA, *dB, *dC, *dW, *dv1, *dv2, *dv3; size_t capA, capB, capC, capW, capv;
     int *dinfo;
@@ -79,11 +79,14 @@ static void report(void) {
 static void off(const char *why) { (void)cudaGetLastError(); if (G.state != -1) { fprintf(stderr, "cuSKY dense offload: off (%s)\n", why); G.state = -1; } }
 static int dn_enabled(void) { if (!cusky_gpu_enabled()) return 0; const char *e = getenv("CUSKY_DENSE"); return e && atoi(e) != 0; }
 static int ready(void) {
-    if (G.state) return G.state > 0;
+    if (G.state) return G.state > 0 && cudaSetDevice(G.device) == cudaSuccess;
     if (!dn_enabled()) { G.state = -1; return 0; }
     G.minn = dn_minn();
     int nd = 0;
     if (cudaGetDeviceCount(&nd) != cudaSuccess || nd < 1) { off("no device"); return 0; }
+    const char *device = getenv("CUSKY_DEVICE");
+    G.device = device && *device ? atoi(device) : 0;
+    if (G.device < 0 || G.device >= nd || cudaSetDevice(G.device) != cudaSuccess) { off("device selection"); return 0; }
     if (cudaStreamCreateWithFlags(&G.st, cudaStreamNonBlocking) != cudaSuccess) { off("stream"); return 0; }
     if (cublasCreate(&G.cb) != CUBLAS_STATUS_SUCCESS || cusolverDnCreate(&G.cs) != CUSOLVER_STATUS_SUCCESS) { off("handles"); return 0; }
     cublasSetStream(G.cb, G.st); cublasSetMathMode(G.cb, CUBLAS_DEFAULT_MATH); cublasSetAtomicsMode(G.cb, CUBLAS_ATOMICS_NOT_ALLOWED);
@@ -181,14 +184,61 @@ static int d2h_rect(double *h, int ldh, const double *d, int ldd, int r0, int ro
 }
 static int h2d(double *d, int ldd, const double *h, int ldh, int rows, int cols) { return h2d_rect(d, ldd, h, ldh, 0, rows, 0, cols); }
 static int d2h(double *h, int ldh, const double *d, int ldd, int rows, int cols) { return d2h_rect(h, ldh, d, ldd, 0, rows, 0, cols); }
-/* the lower trapezoid of an n x n matrix (rows j..n-1 of column j), in column panels of 256 */
-static int h2d_lower(double *d, int ldd, const double *h, int ldh, int n) {
-    for (int j = 0; j < n; j += 256) { const int w = n - j < 256 ? n - j : 256; if (h2d_rect(d, ldd, h, ldh, j, n - j, j, w)) return 1; }
+/* The rectangular part below each diagonal tile can use the normal bulk DMA.
+ * Pack the diagonal tiles separately so a lower-only BLAS operation never
+ * depends on, or modifies, the other triangle in caller memory. */
+static double *g_diag_tiles;
+static size_t g_diag_capacity;
+static const int tile_width = 256;
+
+static int reserve_diag_tiles(int n) {
+    const size_t need = (size_t)n * (n < tile_width ? n : tile_width);
+    if (need <= g_diag_capacity) return 0;
+    double *tiles = (double *)calloc(need, sizeof(double));
+    if (!tiles) return 1;
+    free(g_diag_tiles);
+    g_diag_tiles = tiles;
+    g_diag_capacity = need;
     return 0;
 }
-static int d2h_lower(double *h, int ldh, const double *d, int ldd, int n) {
-    for (int j = 0; j < n; j += 256) { const int w = n - j < 256 ? n - j : 256; if (d2h_rect(h, ldh, d, ldd, j, n - j, j, w)) return 1; }
+
+template<bool upload, typename Host, typename Device>
+static int copy_lower(Host *h, int ldh, Device *d, int ldd, int n) {
+    if (reserve_diag_tiles(n)) return 1;
+    int bad = 0;
+    for (int j = 0; j < n && !bad; j += tile_width) {
+        const int w = n - j < tile_width ? n - j : tile_width;
+        double *tile = g_diag_tiles + (size_t)j * tile_width;
+        auto *diagonal = d + (size_t)j * ldd + j;
+        const int below = n - j - w;
+        if constexpr (upload) {
+            for (int c = 0; c < w; ++c)
+                memcpy(tile + (size_t)c * w + c, h + (size_t)(j + c) * ldh + j + c, (w - c) * sizeof(double));
+            bad = cudaMemcpy2DAsync(diagonal, ldd * sizeof(double), tile, w * sizeof(double),
+                                    w * sizeof(double), w, cudaMemcpyHostToDevice, G.st) != cudaSuccess;
+            if (!bad && below) bad = h2d_rect(d, ldd, h, ldh, j + w, below, j, w);
+        } else {
+            bad = cudaMemcpy2DAsync(tile, w * sizeof(double), diagonal, ldd * sizeof(double),
+                                    w * sizeof(double), w, cudaMemcpyDeviceToHost, G.st) != cudaSuccess;
+            if (!bad && below) bad = d2h_rect(h, ldh, d, ldd, j + w, below, j, w);
+        }
+    }
+    if (cudaStreamSynchronize(G.st) != cudaSuccess || bad) return 1;
+    if constexpr (!upload) {
+        for (int j = 0; j < n; j += tile_width) {
+            const int w = n - j < tile_width ? n - j : tile_width;
+            const double *tile = g_diag_tiles + (size_t)j * tile_width;
+            for (int c = 0; c < w; ++c)
+                memcpy(h + (size_t)(j + c) * ldh + j + c, tile + (size_t)c * w + c, (w - c) * sizeof(double));
+        }
+    }
     return 0;
+}
+static int h2d_lower(double *d, int ldd, const double *h, int ldh, int n) {
+    return copy_lower<true>(h, ldh, d, ldd, n);
+}
+static int d2h_lower(double *h, int ldh, const double *d, int ldd, int n) {
+    return copy_lower<false>(h, ldh, d, ldd, n);
 }
 static int sync_ok(void) { return cudaStreamSynchronize(G.st) == cudaSuccess; }
 static cublasOperation_t op(const char *t) { return (t[0] == 'N' || t[0] == 'n') ? CUBLAS_OP_N : CUBLAS_OP_T; }
@@ -434,7 +484,7 @@ extern "C" int cusky_dn_syrk(const char *uplo, const char *trans, int n, int k, 
     if (!enter(n >= dn_minn() && k >= 128, (double)n * n * (double)k)) return 0;
     const double t0 = now(); double tx = 0;
     const int ar = op(trans) == CUBLAS_OP_N ? n : k, ac = op(trans) == CUBLAS_OP_N ? k : n;
-    int bad = grow(&G.dA, &G.capA, (size_t)ar * ac) || grow(&G.dC, &G.capC, (size_t)n * n);
+    int bad = reserve_diag_tiles(n) || grow(&G.dA, &G.capA, (size_t)ar * ac) || grow(&G.dC, &G.capC, (size_t)n * n);
     if (!bad) bad = h2d(G.dA, ar, A, lda, ar, ac) || (beta != 0.0 && h2d_lower(G.dC, n, C, ldc, n)) || !sync_ok();
     if (bad) { off("syrk: device memory or copy"); leave(); return 0; }
     tx += now() - t0;

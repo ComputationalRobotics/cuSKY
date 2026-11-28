@@ -21,15 +21,21 @@ if "cusky_mftry_gpu" not in s:
 /* cuSKY stage 5 (CUSKY_MFTRY_GPU=1): 1 when the matrix-free first attempt is declined because the dense Schur complement
  * is factored on the device: BRISK's rule (ipm_s >= sm and mf_s rm <= ipm_s) with ipm_s's m^3/3 term at the device's
  * rate (CUSKY_MFTRY_RATE, default 1e13 flop/s) instead of BRISK's reference 6e9 */
+extern int cusky_schur_dispatch(const Problem *P, int m);
+static double cusky_direct_seconds(int m, double s3) {
+    const char *setting = getenv("CUSKY_MFTRY_RATE");
+    double rate = setting ? atof(setting) : 1e13;
+    if (!isfinite(rate) || rate <= 0) rate = 1e13;
+    return ((double)m * m * m / 3.0) / rate + 20.0 * s3 / 6e9;
+}
 static int cusky_mftry_gpu(int m, double s3, double mf_s, double rm, double sm, int verbose) {
     const char *e = getenv("CUSKY_MFTRY_GPU");
     if (!(e && atoi(e) != 0) || !cusky_gpu_fits(m)) return 0;
-    const char *r = getenv("CUSKY_MFTRY_RATE"); const double rate = r ? atof(r) : 1e13;
-    const double ipm_g = ((double)m * m * m / 3.0) / rate + 20.0 * s3 / 6e9;
+    const double ipm_g = cusky_direct_seconds(m, s3);
     const int no = !(ipm_g >= sm && mf_s * rm <= ipm_g);
     if (no && verbose >= 0)
-        printf("cuSKY: no matrix-free first attempt (CUSKY_MFTRY_GPU): the dense Schur complement (m = %d) is factored on the GPU; BRISK's rule with the factorization at %.0e flop/s: %.3g against the attempt's %.3g and the floor %.3g\n",
-               m, rate, ipm_g, mf_s * rm, sm);
+        printf("cuSKY: no matrix-free first attempt (CUSKY_MFTRY_GPU): the dense Schur complement (m = %d) is factored on the GPU; BRISK's rule with the factorization at the GPU rate: %.3g against the attempt's %.3g and the floor %.3g\n",
+               m, ipm_g, mf_s * rm, sm);
     return no;
 }
 #endif
@@ -41,6 +47,21 @@ static int cusky_mftry_gpu(int m, double s3, double mf_s, double rm, double sm, 
     old2 = "        mf_want = ipm_s >= mf_sm && mf_s * mf_rm <= ipm_s;\n"
     if s.count(old2) != 1: sys.exit("apply_policy_hooks: second rule anchor")
     s = s.replace(old2, old2 + "#ifdef CUSKY_GPU\n        if (mf_want && cusky_mftry_gpu(P->m, s3, mf_s, mf_rm, mf_sm, -1)) mf_want = 0;\n#endif\n")
+    old = "            const int short_left = par.timelimit > 0 && par.timelimit - (wtime() - par.t_start) < par.mf_try_budget;"
+    if s.count(old) != 1: sys.exit("apply_policy_hooks: retry budget anchor")
+    s = s.replace(old, r"""            const double remaining = par.timelimit - (wtime() - par.t_start);
+            int short_left = par.timelimit > 0 && remaining < par.mf_try_budget;
+#ifdef CUSKY_GPU
+            if (short_left && remaining > 0 && rc == 0 && u->measured && u->status == ST_REDUCED && pr.mf_try_fits &&
+                cusky_schur_dispatch(&u->P, u->P.m) && cusky_gpu_fits(u->P.m)) {
+                double s3 = 0;
+                for (int k = 0; k < u->P.nblk; ++k) {
+                    const Block *block = &u->P.blk[k];
+                    if (block->type == BLK_SDP) s3 += (double)block->n * block->n * block->n;
+                }
+                short_left = remaining < 4.0 * cusky_direct_seconds(u->P.m, s3);
+            }
+#endif""")
     p.write_text(s)
     print("apply_policy_hooks: main.c: the matrix-free attempt's rule priced with the device (CUSKY_MFTRY_GPU)")
 # 2. CUSKY_GPU_SOFTM=k (stage 5 dispatch; unset or 0: as before): the dense Schur complement goes to the device from order k,
@@ -54,7 +75,7 @@ if "cusky_schur_dispatch" not in s:
     anchor = "static int gpuasm_try(const Problem *P, BS *S, double **Zv, int ntflag, int m, double *Ma, Schur *Sc, const char *why, int need_host) {\n"
     if s.count(anchor) != 1: sys.exit("apply_policy_hooks: gpuasm_try anchor")
     helper = r'''/* cuSKY stage 5 (CUSKY_GPU_SOFTM): see tools/apply_policy_hooks.py */
-static int cusky_schur_dispatch(const Problem *P, int m) {
+int cusky_schur_dispatch(const Problem *P, int m) {
     if (!cusky_gpu_wanted(m)) return 0;
     const char *e = getenv("CUSKY_GPU_SOFTM"); const int soft = e ? atoi(e) : 0;
     if (soft <= 0 || m >= soft) return 1;

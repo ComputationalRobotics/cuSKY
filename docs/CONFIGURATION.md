@@ -14,8 +14,8 @@ bin/cusky problem.dat-s -mixed 0 -threads 12 -tol 1e-8 -v
 ```
 
 * **`-mixed 0` makes every factorization FP64.** By default BRISK picks FP32 factors from Schur order 1,000. The GPU paths were validated with FP64 factors.
-* **Tolerances.** The cuSKY SDP default is 1e-4. `-acc low` selects 1e-6, and `-tol 1e-8` selects the 1e-8 setting used in the benchmark above. All are tested in BRISK's normalization of the DIMACS errors, which divides by 1 + Σ|b_i| and 1 + Σ|C_ij|; see [BENCHMARK_PLATO75.md](BENCHMARK_PLATO75.md), section 5.
-* **Output.** `-x file` and `-y file` write X and y for an independent check (`tools/dimacs_check.py`). `-timelimit s` sets the time limit.
+* **Tolerances.** The cuSKY SDP default is 1e-4. An explicit `-tol` must be finite and positive. `-acc low` selects 1e-6, and `-tol 1e-8` selects the 1e-8 setting used in the benchmark above. All are tested in BRISK's normalization of the DIMACS errors, which divides by 1 + Σ|b_i| and 1 + Σ|C_ij|; see [BENCHMARK_PLATO75.md](BENCHMARK_PLATO75.md), section 5.
+* **Output.** `-x file` and `-y file` write X and y for an independent check (`tools/dimacs_check.py`). `-timelimit s` sets the time limit. After an automatic matrix-free attempt ends at reduced accuracy, the remaining-time check prices a direct retry at the configured GPU factorization rate when the Schur complement can run on that device. The block operations retain their CPU cost estimate.
 
 ## Environment variables
 

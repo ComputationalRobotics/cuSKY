@@ -113,6 +113,15 @@ def exact_dot(a, b):
 
 
 # ----------------------------------------------------------------------------------------------- problem readers
+def _sum_duplicates(terms):
+    try:
+        return math.fsum(terms)
+    except OverflowError:
+        # The exact final sum may be finite even when a prefix overflows.
+        from fractions import Fraction
+        return float(sum(Fraction.from_float(float(t)) for t in terms))
+
+
 class Problem:
     """min <C,X> s.t. A(X) = b, X in K. blocks: list of ('s', n) or ('l', n). Constraint and objective entries are
     upper-triangular (i <= j) coefficients of symmetric matrices: an off-diagonal entry v at (i,j) means v at (i,j)
@@ -133,7 +142,7 @@ class Problem:
                 ends = np.r_[starts[1:], v.size]
                 sums = v[starts].copy()
                 for group in np.flatnonzero(ends - starts > 1):
-                    sums[group] = math.fsum(v[starts[group]:ends[group]])
+                    sums[group] = _sum_duplicates(v[starts[group]:ends[group]])
                 v = sums
             con, blk, lo, hi = con[starts], blk[starts], lo[starts], hi[starts]
         else:
@@ -256,7 +265,7 @@ def _compact(sizes):
     return ",".join(out)
 
 
-_SEP = re.compile(rb"[,{}()\s]+")
+_SEP = re.compile(rb"[,{}()=\s]+")
 _NUM = re.compile(rb"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eEdD][-+]?\d+)?")
 
 
@@ -283,7 +292,7 @@ def read_sdpa(path):
             take = t[:nb - len(sizes)]; sizes += [int(float(x)) for x in take]; t = t[len(take):]
         if len(sizes) == nb and t: c += [float(x) for x in t]
     c = np.array(c[:m])
-    body = data[pos:]
+    body = data[pos:].translate(bytes.maketrans(b",{}()=", b"      "))
     letters = re.search(rb"[A-CF-Za-cf-z]", body)   # anything but digits, signs, '.', e/E, d/D and spaces
     if letters or b"D" in body or b"d" in body or b'*' in body or b'"' in body:
         keep = []
@@ -330,6 +339,31 @@ def _mat_load(path):
     return out
 
 
+def _sparse_vector(v):
+    """Read MATLAB column-major values without rounding repeated coordinates on conversion."""
+    import scipy.sparse as sp
+    if not sp.issparse(v):
+        return np.asarray(v, dtype=float).ravel(order="F")
+    if getattr(v, "has_canonical_format", False):
+        return np.asarray(v.toarray(), dtype=float).ravel(order="F")
+    if not v.dtype.isnative:
+        v = v.copy()
+        v.data = np.asarray(v.data, dtype=float)
+    coo = v.tocoo()
+    index = coo.row.astype(np.int64) + v.shape[0] * coo.col.astype(np.int64)
+    order = np.argsort(index, kind="stable")
+    index, data = index[order], coo.data[order]
+    out = np.zeros(v.shape[0] * v.shape[1])
+    if index.size:
+        starts = np.r_[0, np.flatnonzero(np.diff(index)) + 1]
+        out[index[starts]] = data[starts]
+        ends = np.r_[starts[1:], index.size]
+        for k in np.flatnonzero(ends - starts > 1):
+            terms = data[starts[k]:ends[k]]
+            out[index[starts[k]]] = _sum_duplicates(terms)
+    return out
+
+
 def read_sedumi(path):
     import scipy.sparse as sp
     d = _mat_load(path)
@@ -341,7 +375,7 @@ def read_sedumi(path):
     nf, nl = one("f"), one("l")
     ks = [int(s) for s in np.asarray(K.get("s", [])).ravel() if int(s) > 0]
     N = nf + nl + sum(n * n for n in ks)
-    b = np.asarray(d["b"].toarray() if sp.issparse(d["b"]) else d["b"], float).ravel()
+    b = _sparse_vector(d["b"])
     m = b.size
     A = d.get("At") if d.get("At") is not None else d.get("A")
     if A is None: raise ValueError(f"{path}: neither A nor At")
@@ -349,7 +383,7 @@ def read_sedumi(path):
     if A.shape == (N, m) and not (N == m and d.get("At") is None): pass                   # At: N x m
     elif A.shape == (m, N): A = A.T.tocsc()
     else: raise ValueError(f"{path}: A has shape {A.shape}, expected {N} x {m} or {m} x {N}")
-    c = d["c"]; c = np.asarray(c.toarray() if sp.issparse(c) else c, float).ravel()
+    c = _sparse_vector(d["c"])
     if c.size != N: raise ValueError(f"{path}: c has {c.size} entries, N = {N}")
     A = A.tocoo()                                          # rows: positions in x, cols: constraints
     con_l, blk_l, i_l, j_l, v_l = [], [], [], [], []
@@ -379,13 +413,15 @@ def read_problem(path):
 
 
 # ---------------------------------------------------------------------------------------------- solution readers
-def read_brisk_blocks(path, blocks):
+def read_brisk_blocks(path, blocks, *, require_nonempty=False):
     """The matrix files BRISK writes (-x, -z, and cuSKY's native Z): lines "block i j value" (1-based, upper triangle of
     each PSD block, i = j for LP blocks), or for a SeDuMi input one value per line. Fails closed (ValueError) on a file
     that is not such a file for these blocks: a wrong number of columns, a non-integer or out-of-range block or index,
     an off-diagonal LP entry, an entry given twice, a non-finite value (2026-11-18; a valid file reads as before)."""
     a = np.loadtxt(path, ndmin=2) if os.path.getsize(path) else np.zeros((0, 4))
     N = sum(n if kind in ('l', 'f') else n * n for kind, n in blocks)
+    if require_nonempty and N and not a.size:
+        raise ValueError(f"{path}: empty SeDuMi solution, expected {N} entries")
     if a.size and not np.all(np.isfinite(a)): raise ValueError(f"{path}: non-finite values")
     if a.size and a.shape[1] == 1:
         if a.shape[0] != N: raise ValueError(f"{path}: {a.shape[0]} values in one column, expected N = {N}")
@@ -394,7 +430,16 @@ def read_brisk_blocks(path, blocks):
         x, out, o = a[:, 0], [], 0
         for kind, n in blocks:
             if kind in ('l', 'f'): out.append(x[o:o + n].copy()); o += n
-            else: M = x[o:o + n * n].reshape(n, n, order="F"); out.append((M + M.T) / 2); o += n * n
+            else:
+                M = x[o:o + n * n].reshape(n, n, order="F")
+                if np.array_equal(M, M.T):
+                    out.append(M.copy())
+                else:
+                    tol = 32 * np.finfo(float).eps * float(np.max(np.abs(M)))
+                    if not np.allclose(M, M.T, rtol=0, atol=tol):
+                        raise ValueError(f"{path}: nonsymmetric PSD block in solution vector")
+                    out.append(0.5 * M + 0.5 * M.T)
+                o += n * n
         return out
     if a.size and a.shape[1] != 4: raise ValueError(f"{path}: {a.shape[1]} columns ({a.shape[0]} lines, N = {N})")
     if a.size:
@@ -420,7 +465,7 @@ def read_brisk_blocks(path, blocks):
 
 
 def read_brisk(prefix, P):
-    X = read_brisk_blocks(prefix + ".X", P.blocks)
+    X = read_brisk_blocks(prefix + ".X", P.blocks, require_nonempty=P.source.get("format") == "sedumi")
     y = np.loadtxt(prefix + ".y", ndmin=1)
     return X, y
 
@@ -509,6 +554,8 @@ def _lmin_of(d):
 def _errkeys(es, e3):
     """The result keys of one set of six errors: es in the sum normalization (the default: dimacs, max_abs_dimacs, and
     the same values under the earlier names dimacs_brisk_norm, max_abs_dimacs_brisk_norm), e3 in node3's max-abs one."""
+    if not all(math.isfinite(v) for v in (*es, *e3)):
+        raise ValueError("non-finite DIMACS residual")
     ms, m3 = max(abs(v) for v in es), max(abs(v) for v in e3)
     return dict(dimacs=list(es), max_abs_dimacs=ms, dimacs_node3=list(e3), max_abs_dimacs_node3=m3,
                 dimacs_brisk_norm=list(es), max_abs_dimacs_brisk_norm=ms)
@@ -521,6 +568,8 @@ def check(P, X, y, Zn=None, zmeta=None):
     finite = all(np.all(np.isfinite(B)) for B in X) and np.all(np.isfinite(y))
     if not finite: return dict(valid=False, reason="non-finite values in the solution")
     nr = P.norms()
+    if not all(math.isfinite(v) for v in nr.values()):
+        raise ValueError("non-finite normalization on the input data")
     xflat = P.flat(X)
     CX, rp, AXscale = P.residual(xflat)                     # exact (one rounding each)
     by = exact_dot(y, P.b)
@@ -543,7 +592,8 @@ def check(P, X, y, Zn=None, zmeta=None):
     if zf.size and (lminZ is None or -frmax < lminZ):
         lminZ, kz = -frmax, int(np.flatnonzero(P.kinds == 'f')[0]); rZ = 0.0
     den = 1.0 + abs(CX) + abs(by)
-    rpn = float(np.linalg.norm(rp))
+    from scipy.linalg.blas import dnrm2
+    rpn = float(dnrm2(rp)) if rp.size else 0.0
     nz0 = lambda v: v if v is not None else 0.0
     def errs(bn, cn, e3, lz_, xz_):
         return [rpn / (1 + bn), max(0.0, -nz0(lminX)) / (1 + bn), e3 / (1 + cn), max(0.0, -nz0(lz_)) / (1 + cn), (CX - by) / den, xz_ / den]
@@ -869,11 +919,20 @@ def main():
             res.update(check(P, X, y))
         except _Done:
             pass
-        except (OSError, ValueError, KeyError, IndexError) as ex:
+        except (OSError, ValueError, KeyError, IndexError, OverflowError) as ex:
             res.update(valid=False, reason=f"{type(ex).__name__}: {ex}")
             if a.native_z: res["native_z"] = dict(valid=False, reason=f"the solution itself is invalid ({type(ex).__name__}: {ex})", file=a.native_z)
     res["seconds_total"] = time.time() - t0
-    if a.out: json.dump(res, open(a.out, "w"), indent=1)
+    if a.out:
+        # Unrepresentable optional diagnostics are unavailable in JSON.
+        # Scored fields have already been checked for finiteness by _errkeys.
+        def json_value(value):
+            if isinstance(value, dict): return {k: json_value(v) for k, v in value.items()}
+            if isinstance(value, (tuple, list)): return [json_value(v) for v in value]
+            if isinstance(value, float) and not math.isfinite(value): return None
+            return value
+        with open(a.out, "w") as output:
+            json.dump(json_value(res), output, indent=1, allow_nan=False)
     if "native_z" in res:
         nz = res["native_z"]
         print("dimacs_check: native Z: " + (f"DIMACS error {nz['max_abs_dimacs']:.2e}: " + " ".join(f"{v:.2e}" for v in nz["dimacs"])
@@ -896,5 +955,8 @@ def main():
         print(f"dimacs_check: INVALID ({res.get('reason')})")
 
 
+    return 1 if res.get("valid") is False else 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -24,8 +24,12 @@ def parse_cusky(t):
              iterations=g(r"^status: [A-Z ]+?\s+iterations: (\d+)", t, int) or g(r"(\d+) iterations\s*$", t, int))
     ob = re.search(r"primal <C,X> = (" + NUM + r"), dual b'y = (" + NUM + r")", t) or re.search(r"primal objective (" + NUM + r")\s+dual objective (" + NUM + r")", t)
     if ob: r.update(pobj=float(ob.group(1)), dobj=float(ob.group(2)))
-    dm = re.search(r"^\s*DIMACS errors:\s+(.*)$", t, re.M)
-    if dm: r["reported_errors"] = [float(x) for x in re.findall(NUM + r"(?=,|$|\s)", dm.group(1).replace("X>=0", "").replace("Z>=0", ""))][-6:]
+    summaries = re.finditer(r"^[ \t]*DIMACS errors:[ \t]*([^\n]*(?:\n[ \t]*compl[ \t]+[^\n]*)?)", t, re.M)
+    for summary in summaries:
+        line = summary.group(1).replace("X>=0", "").replace("Z>=0", "")
+        values = re.findall(NUM + r"(?=,|$|\s)", line)
+        if len(values) == 6:
+            r["reported_errors"] = list(map(float, values))
     # BRISK 1.6.5's statuses (main.c:26): OPTIMAL, PRIMAL/DUAL INFEASIBLE, ITERATION LIMIT, NUMERICAL DIFFICULTIES,
     # SOLVED TO REDUCED ACCURACY, TIME LIMIT (exit code 15)
     r["time_limit_hit"] = r["status"] == "TIME LIMIT"

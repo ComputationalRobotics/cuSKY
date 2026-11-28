@@ -19,4 +19,5 @@ python3 -I $ROOT/tools/apply_znative_hooks.py $ROOT/brisk    # the Direct-IPM ex
 python3 -I $ROOT/tools/apply_zreduced_hooks.py $ROOT/brisk   # 2026-11-20 (build d9): CUSKY_ZREDUCED=<prefix>, the reduced problem and the point on it (off by default)
 python3 -I $ROOT/tools/apply_struct_hooks.py $ROOT/brisk     # 2026-11-23 (build d11): the structured Direct IPM, CUSKY_STRUCT=1 / CUSKY_SPGPU=1 (off by default)
 patch --batch --fuzz=0 -d "$ROOT/brisk" -p1 < "$ROOT/tools/sdp_default_tol.patch"
+patch --batch --fuzz=0 -d "$ROOT/brisk" -p1 < "$ROOT/tools/finite_tolerance.patch"
 echo "prepare_sources: brisk/ = BRISK 1.6.5 + cuSKY hooks"
