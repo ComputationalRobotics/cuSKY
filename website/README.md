@@ -79,7 +79,7 @@ Run builds on a compute node, not on a login node, for example `srun -p test -c 
 
 ## Opening the preview from your computer
 
-The server listens only on the compute node's loopback interface. `sbatch serve.sbatch` starts it for two days. Its output file, `preview-<job>.out`, names the node, here `<node>`. On your own computer, run:
+From the `website/` directory where you ran `npm run build`, submit `sbatch serve.sbatch`. It serves that checkout's `out/` on the compute node's loopback interface for two days. The file `preview-<job>.out` in the submission directory records the served directory and the node, shown below as `<node>`. On your own computer, run:
 
 ```sh
 ssh -t -L 3000:localhost:3000 yukuanwei@login.rc.fas.harvard.edu ssh -N -L 3000:localhost:3000 <node>
@@ -89,10 +89,10 @@ Then open http://localhost:3000.
 
 The first hop asks for your password and verification code; the second uses the cluster's own login to the node, which is allowed while your job runs there. Stop the server with `scancel <job>`.
 
-Alternatively, copy the built site and serve it on your computer:
+Alternatively, replace `<checkout>` with the absolute path of the cluster checkout you built, then copy and serve its static export on your computer:
 
 ```sh
-rsync -a yukuanwei@login.rc.fas.harvard.edu:cuSKY/website/out/ cusky-site/
+rsync -a "yukuanwei@login.rc.fas.harvard.edu:<checkout>/website/out/" cusky-site/
 cd cusky-site && python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
