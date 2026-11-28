@@ -102,12 +102,14 @@ Then open http://localhost:3000.
 
 The first hop asks for your password and verification code; the second uses the cluster's own login to the node, which is allowed while your job runs there. Stop the server with `scancel <job>`.
 
-Alternatively, replace `<checkout>` with the absolute path of the cluster checkout you built, then copy and serve its static export on your computer:
+To preview the current H200 results on your computer, copy the built site from the cluster and start a local server:
 
 ```sh
-rsync -a "yukuanwei@login.rc.fas.harvard.edu:<checkout>/website/out/" cusky-site/
-cd cusky-site && python3 -m http.server 3000 --bind 127.0.0.1
+rsync -ac yukuanwei@login.rc.fas.harvard.edu:/n/home00/yukuanwei/cuSKY-audit-fixes/website/out/ ./cusky-site-current/ &&
+  (cd ./cusky-site-current && python3 -m http.server 3001 --bind 127.0.0.1)
 ```
+
+Open <http://127.0.0.1:3001/> after the server starts. The homepage's “At a glance” panel shows the two times in [Current benchmark results](#current-benchmark-results).
 
 ## Tests
 
