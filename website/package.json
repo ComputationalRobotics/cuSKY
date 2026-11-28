@@ -2,7 +2,7 @@
   "name": "cusky-website",
   "version": "0.1.0",
   "private": true,
-  "description": "The cuSKY research website (local preview only; not deployed).",
+  "description": "The cuSKY solver and benchmark website.",
   "scripts": {
     "data": "node scripts/export-data.mjs",
     "verify:data": "node scripts/verify-data.mjs",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import { DOCS, docHref } from "@/lib/docs";
-import { REPO, blob } from "@/lib/site";
+import { blob } from "@/lib/site";
 import { ArrowRight, DocIcon, GitHubIcon } from "@/components/Icons";
 
 export const metadata: Metadata = { title: "Documentation" };
@@ -11,7 +11,7 @@ const REPO_DOCS = [
   ["README.md", "the project, requirements, building and running"],
   ["docs/CONFIGURATION.md", "every switch of the GPU layer"],
   ["docs/BENCHMARK_PLATO75.md", "the 75-instance benchmark's protocol"],
-  ["results/plato75_refresh/README.md", "cuLoRADS results and sources for all 75 instances"],
+  ["results/plato75_release/README.md", "cuLoRADS results and sources for all 75 instances"],
   ["results/brisk75_paired/README.md", "CPU BRISK results and sources for the same 75 instances"],
   ["docs/RESULTS.md", "the development stages and the historical campaign"],
   ["docs/THIRD_PARTY.md", "third-party software and licenses"],
@@ -41,7 +41,6 @@ export default function DocsIndex() {
         <aside className="space-y-4">
           <div className="card p-5">
             <p className="flex items-center gap-2 font-semibold text-ink"><GitHubIcon size={16} /> In the repository</p>
-            <p className="mt-1 text-xs text-ink-3">Private: links need access to {REPO.url.replace("https://", "")}.</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {REPO_DOCS.map(([f, d]) => (
                 <li key={f}><a href={blob(f)} className="inline-flex items-start gap-2 text-ink-2 hover:text-ink"><DocIcon size={15} className="mt-0.5 shrink-0 text-ink-3" /><span><span className="font-mono text-[0.8rem] text-ink">{f}</span><br /><span className="text-xs text-ink-3">{d}</span></span></a></li>

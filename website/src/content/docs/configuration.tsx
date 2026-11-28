@@ -1,6 +1,5 @@
 import CodeBlock from "@/components/CodeBlock";
 import { H2 } from "@/components/DocsShell";
-import { Callout } from "@/components/ui";
 import { blob } from "@/lib/site";
 
 const S = "configuration";
@@ -15,20 +14,18 @@ const T = ({ rows }: { rows: R[] }) => (
 export default function Configuration() {
   return (
     <>
-      <p>cuSKY takes BRISK&apos;s command-line options unchanged. Its GPU layer reads its own settings from the environment, documented here from the repository&apos;s <a href={blob("docs/CONFIGURATION.md")}>CONFIGURATION.md</a>. The defaults leave every opt-in path off: the binary then runs BRISK&apos;s algorithm with only the dense Schur complement on the GPU.</p>
+      <p>Run bin/cusky with no arguments to see the direct solver options. Its GPU layer reads its own settings from the environment, documented here from the repository&apos;s <a href={blob("docs/CONFIGURATION.md")}>CONFIGURATION.md</a>. The default solver uses GPU Schur assembly and factorization, dense block kernels and sparse-Z products when their size thresholds are met.</p>
 
       <H2 slug={S} id="benchmark" />
-      <p>The GPU comparison preset uses the following configuration. The ordinary-settings timing leaves these environment switches at their defaults.</p>
-      <CodeBlock caption="the benchmark configuration" code={`CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 \\
-CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 CUSKY_DIRECT_ONLY=1 \\
-OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 \\
-bin/cusky problem.dat-s -mixed 0 -threads 12 -v`} />
+      <p>The PLATO runs use 12 pinned CPU cores, one H200, and the built-in GPU dispatch thresholds.</p>
+      <CodeBlock caption="Direct-IPM benchmark command" code={`OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1 \\
+bin/cusky problem.dat-s -threads 12 -v`} />
 
       <H2 slug={S} id="stage2" />
       <T rows={[
-        ["CUSKY_GPU=0", "BRISK's CPU code everywhere; the log is then identical to BRISK's, apart from times"],
+        ["CUSKY_GPU=0", "Use CPU kernels for the same direct method"],
         ["CUSKY_GPU_MINM", "the smallest Schur order sent to the GPU (default 1,000)"],
-        ["CUSKY_GPU_SOFTM", "below this order the Schur complement stays on the CPU unless the GPU assembly takes it (the campaigns: 3,000)"],
+        ["CUSKY_GPU_SOFTM", "below this order the Schur complement stays on the CPU unless the GPU assembly takes it (default 3,000)"],
         ["CUSKY_DEVICE", "the CUDA device (default 0)"],
         ["CUSKY_MV=cpu", "products with M on the host"],
         ["CUSKY_PIN=0", "do not page-lock the host copy of M"],
@@ -37,7 +34,7 @@ bin/cusky problem.dat-s -mixed 0 -threads 12 -v`} />
 
       <H2 slug={S} id="stage3" />
       <T rows={[
-        ["CUSKY_GPUASM=1", "assemble M on the GPU when BRISK's estimate of an assembly's work reaches CUSKY_GPUASM_MINFLOPS (default 2e10; the campaigns: 5e10). Covers sparse SDP blocks, dense constraints, LP blocks and free-variable modes 2 and 3. =2 always assembles on the GPU"],
+        ["CUSKY_GPUASM=1", "assemble M on the GPU when BRISK's estimate of an assembly's work reaches CUSKY_GPUASM_MINFLOPS (default 5e10). Covers sparse SDP blocks, dense constraints, LP blocks and free-variable modes 2 and 3. =2 always assembles on the GPU"],
         ["CUSKY_GPUASM_LARGEN, CUSKY_GPUASM_LARGEDIV", "with a block of order at least LARGEN (4,096), the threshold is divided by LARGEDIV (5)"],
         ["CUSKY_GPUASM_NOHOST=1", "a device-assembled M stays on the device only (no host copy); not with free variables or CUSKY_MV=cpu"],
         ["CUSKY_ASM_LIGHTSM", "light-route staging (24 KB)"],
@@ -52,7 +49,7 @@ bin/cusky problem.dat-s -mixed 0 -threads 12 -v`} />
 
       <H2 slug={S} id="stage4" />
       <T rows={[
-        ["CUSKY_DENSE=1", "BRISK's large dense kernels on the GPU from block order CUSKY_DENSE_MINN (default 1,000; the campaigns: 1,024): products, triangular solves, Cholesky, inverse, tridiagonalization, eigensolver and the pattern product"],
+        ["CUSKY_DENSE=1", "BRISK's large dense kernels on the GPU from block order CUSKY_DENSE_MINN (default 1,024): products, triangular solves, Cholesky, inverse, tridiagonalization, eigensolver and the pattern product"],
         ["CUSKY_DENSE_LZ=0", "keep the Lanczos operator of the step-length computation on the CPU"],
         ["CUSKY_DN_COLDFLOPS", "until another part has started CUDA, dense calls stay on the CPU until their total work reaches this (default 6e10 flops), so small problems never start CUDA"],
         ["CUSKY_ZSP=1", "the sparse-Z products (Z⁻¹ F_p R) on the GPU from order CUSKY_ZSP_MINN (1,024); CUSKY_ZSP_LDPAD=1 pads the leading dimension"],
@@ -75,9 +72,8 @@ bin/cusky problem.dat-s -mixed 0 -threads 12 -v`} />
       <H2 slug={S} id="host" />
       <T rows={[
         ["CUSKY_SORT=0", "restore BRISK's qsort in presolve (cuSKY's counting sort is bit-identical and faster)"],
-        ["CUSKY_MFTRY_GPU=1", "a policy change, off by default and reported separately: BRISK's rule for trying the matrix-free method first prices the factored method's m³/3 at CUSKY_MFTRY_RATE (default 1e13 flop/s) when the Schur complement would be factored on the GPU"],
+
       ]} />
-      <Callout kind="warn" title="A policy option">CUSKY_MFTRY_GPU changes which method BRISK tries first. It was not part of either campaign&apos;s configuration; its measurements are reported separately in the repository.</Callout>
 
       <H2 slug={S} id="diagnostics" />
       <T rows={[

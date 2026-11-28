@@ -1,7 +1,6 @@
 import CodeBlock from "@/components/CodeBlock";
 import Tabs from "@/components/Tabs";
 import { H2 } from "@/components/DocsShell";
-import { Callout } from "@/components/ui";
 import { REPO, blob } from "@/lib/site";
 
 const S = "installation";
@@ -18,29 +17,27 @@ export default function Installation() {
           <tr><td>Host</td><td>Linux x86-64. The build uses <code>-march=native</code>, like BRISK&apos;s Makefile; tested on Intel Xeon Sapphire Rapids hosts.</td></tr>
           <tr><td>Compiler</td><td>GCC 12.2 (the build checks the version; <code>CUSKY_GCC_CHECK=0</code> accepts another).</td></tr>
           <tr><td>CUDA</td><td>CUDA 12.9: nvcc, cuBLAS, cuSOLVER and the runtime.</td></tr>
-          <tr><td>BLAS / LAPACK</td><td>OpenBLAS 0.3.34 with pthreads.</td></tr>
+          <tr><td>BLAS / LAPACK</td><td>OpenBLAS 0.3.34 with pthreads, plus GMP development headers and libgmp.</td></tr>
           <tr><td>Checker and analysis</td><td>Python 3.11 with NumPy and SciPy (the analysis also uses h5py and Matplotlib; versions in <code>bench/plato75/requirements-bench.txt</code>).</td></tr>
         </tbody>
       </table>
 
       <H2 slug={S} id="access" />
-      <Callout kind="private" title="The repository is private">
-        Cloning <code>ComputationalRobotics/cuSKY</code> needs an invitation from its owner. There is no binary release or package, so cuSKY is built from source.
-      </Callout>
+      <p>Build the direct-IPM solver from the GitHub source.</p>
       <Tabs label="Clone with" tabs={[
-        { id: "ssh", label: "SSH", content: <CodeBlock caption="SSH (a key registered with GitHub)" code={`git clone ${REPO.ssh}`} /> },
-        { id: "https", label: "HTTPS", content: <CodeBlock caption="HTTPS (a personal access token)" code={`git clone ${REPO.https}`} /> },
+        { id: "ssh", label: "SSH", content: <CodeBlock caption="SSH (a key registered with GitHub)" code={`git clone -b ${REPO.branch} ${REPO.ssh}`} /> },
+        { id: "https", label: "HTTPS", content: <CodeBlock caption="HTTPS" code={`git clone -b ${REPO.branch} ${REPO.https}`} /> },
       ]} />
 
       <H2 slug={S} id="build" />
       <p>Build on a machine with the GPU toolkit, not on a cluster&apos;s login node: <code>-march=native</code> should match the machine that will run cuSKY.</p>
       <CodeBlock caption="from the repository's root" code={`bash tools/prepare_sources.sh            # brisk/ = the pristine BRISK 1.6.5 + cuSKY's hooks
-BUILD_TAG=v1 bash build.sh all           # bin/cusky-v1, bin/brisk-ref-v1, bin/test_backend
+BUILD_TAG=v1 bash build.sh all           # bin/cusky-v1 and bin/test_backend
 bin/test_backend unit                    # GPU backend unit tests against LAPACK (needs a GPU)`} />
       <ul>
         <li><code>tools/prepare_sources.sh</code> copies the unmodified BRISK release from <code>third_party/brisk-1.6.5/</code> to <code>brisk/</code> and applies cuSKY&apos;s hook scripts, exact-text edits that stop if the upstream text differs.</li>
-        <li><code>build.sh</code> takes <code>ref</code>, <code>cusky</code>, <code>test</code> or <code>all</code>. It builds <code>bin/cusky</code> (BRISK with the GPU layer), <code>bin/brisk-ref</code> (BRISK unchanged, as a reference) and <code>bin/test_backend</code>; tagged copies keep the <code>BUILD_TAG</code>. Logs go to <code>build/logs/</code>.</li>
-        <li>A new <code>BUILD_TAG</code> gives a clean build directory; rebuilds with the same tag are incremental.</li>
+        <li><code>build.sh</code> takes <code>cusky</code>, <code>test</code> or <code>all</code>. It builds the direct solver <code>bin/cusky</code> and <code>bin/test_backend</code>; tagged copies keep the <code>BUILD_TAG</code>. Logs go to <code>build/logs/</code>.</li>
+        <li>Each build recompiles the solver objects. A distinct <code>BUILD_TAG</code> keeps a separate binary.</li>
       </ul>
       <p>On FASRC&apos;s Cannon cluster, wrap the build in a job, for example <code>srun -p test -c 16 --mem=16G -t 00:30:00 bash build.sh all</code>.</p>
 

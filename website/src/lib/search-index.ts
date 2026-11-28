@@ -15,7 +15,7 @@ const PAGES: SearchEntry[] = [
   { title: "Research and citation", href: "/research/", group: "Pages", text: "SDP formulation direct IPM motivation GPU publications BibTeX cite BRISK" },
   { title: "Cite cuSKY", href: "/research/#cite", group: "Research", text: "BibTeX citation software CITATION.cff" },
   { title: "About and team", href: "/about/", group: "Pages", text: "authors Yukuan Wei Shucheng Kang Haoran Sun Heng Yang Harvard SEAS Harvard University acknowledgments" },
-  { title: "FAQ", href: "/faq/", group: "Pages", text: "questions private repository release GPU memory deterministic DIMACS error" },
+  { title: "FAQ", href: "/faq/", group: "Pages", text: "questions source repository release GPU memory deterministic DIMACS error" },
   { title: "Changelog", href: "/changelog/", group: "Pages", text: "history stages campaigns repository" },
   { title: "Documentation", href: "/docs/", group: "Pages", text: "documentation index" },
 ];

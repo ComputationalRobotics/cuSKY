@@ -11,14 +11,14 @@ export const DOCS: DocPage[] = [
       { id: "sdp", title: "Semidefinite programming", keywords: "primal dual SDP formulation PSD cone LP block free variables" },
       { id: "uses", title: "Typical problems", keywords: "max-cut theta Lovasz relaxation moment SOS quantum chemistry structural design" },
       { id: "algorithm", title: "The algorithm in brief", keywords: "Schur complement HKM NT Mehrotra predictor corrector Newton" },
-      { id: "status", title: "Status", keywords: "research software release publication private repository" },
+      { id: "status", title: "Status", keywords: "research software release publication source repository" },
     ],
   },
   {
     slug: "installation", title: "Installation", summary: "Requirements, building from source, and troubleshooting.",
     sections: [
       { id: "requirements", title: "Requirements", keywords: "GPU A100 H200 compute capability CUDA 12.9 GCC 12.2 OpenBLAS Linux" },
-      { id: "access", title: "Getting the source", keywords: "git clone private repository access SSH" },
+      { id: "access", title: "Getting the source", keywords: "git clone repository clone SSH" },
       { id: "build", title: "Building", keywords: "prepare_sources build.sh BUILD_TAG nvcc make" },
       { id: "site", title: "Site settings", keywords: "CUSKY_MODULES OPENBLAS_LIB CUSKY_GCC_CHECK modules FASRC" },
       { id: "test", title: "Testing the build", keywords: "test_backend unit tests validate clone" },
@@ -29,7 +29,7 @@ export const DOCS: DocPage[] = [
     slug: "usage", title: "Usage", summary: "The command line, input formats, options, GPU settings, output and statuses.",
     sections: [
       { id: "cli", title: "Command line", keywords: "bin/cusky run example theta3" },
-      { id: "formats", title: "Input formats", keywords: "SDPA dat-s SeDuMi mat CBF MPS QPS" },
+      { id: "formats", title: "Input formats", keywords: "SDPA dat-s SeDuMi mat" },
       { id: "options", title: "Solver options", keywords: "tol acc low high maxit timelimit threads verbose quiet x y z output files" },
       { id: "precision", title: "Precision", keywords: "mixed 0 FP64 FP32 single double prec dd qd" },
       { id: "gpu", title: "GPU execution settings", keywords: "CUSKY_GPU CUSKY_GPUASM CUSKY_DENSE CUSKY_ZSP CUSKY_GPU_SOFTM CUSKY_DEVICE environment variables" },

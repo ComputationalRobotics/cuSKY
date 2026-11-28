@@ -32,9 +32,9 @@ export default function SiteFooter() {
           <h2 className="eyebrow mb-4">Links</h2>
           <ul className="space-y-2 text-sm">
             <li>
-              <a className="inline-flex items-start gap-1.5 text-ink-2 hover:text-ink" href={REPO.url} data-testid="footer-github">
+              <a className="inline-flex items-start gap-1.5 text-ink-2 hover:text-ink" href={REPO.source} data-testid="footer-github">
                 <GitHubIcon size={14} className="mt-[3px] shrink-0" />
-                <span>ComputationalRobotics/<wbr />cuSKY <span className="text-ink-3">(private)</span></span>
+                <span>ComputationalRobotics/<wbr />cuSKY</span>
               </a>
             </li>
             <li><a className="text-ink-2 hover:text-ink" href={GROUP.url}>{GROUP.linkLabel}</a></li>
@@ -48,7 +48,7 @@ export default function SiteFooter() {
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {AUTHOR_LINE}. cuSKY is built on BRISK {BRISK.version} by {BRISK.author} (Apache License 2.0).</p>
           <p className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-warn" aria-hidden /> Local preview: not published.
+            <span className="h-1.5 w-1.5 rounded-full bg-crimson" aria-hidden /> Direct-IPM source distribution
           </p>
         </div>
       </div>

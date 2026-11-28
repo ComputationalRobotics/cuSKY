@@ -14,10 +14,9 @@ export default function Usage() {
       <H2 slug={S} id="cli" />
       <p>cuSKY is called like BRISK: the problem file first, then options.</p>
       <CodeBlock caption="a bundled example" code={`export OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=1
-bin/cusky third_party/brisk-1.6.5/examples/theta3.dat-s -mixed 0 -threads 12 -v`} />
-      <p>The configuration of the benchmarks, writing the solution for an independent check:</p>
-      <CodeBlock caption="the benchmark configuration" code={`CUSKY_GPUASM=1 CUSKY_GPUASM_MINFLOPS=5e10 CUSKY_GPUASM_NOHOST=1 CUSKY_DENSE=1 CUSKY_DENSE_MINN=1024 \\
-CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v -x sol.X -y sol.y`} />
+bin/cusky third_party/brisk-1.6.5/examples/theta3.dat-s -threads 12 -v`} />
+      <p>Write the solution for an independent check using the benchmark thread count.</p>
+      <CodeBlock caption="Export a solution" code={`bin/cusky problem.dat-s -threads 12 -v -x sol.X -y sol.y`} />
 
       <H2 slug={S} id="formats" />
       <table>
@@ -25,11 +24,9 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
         <tbody>
           <tr><td>SDPA sparse</td><td><code>.dat-s</code></td><td>C = −F₀, Aᵢ = Fᵢ, b = the file&apos;s c vector; negative block sizes are LP blocks</td></tr>
           <tr><td>SeDuMi MAT-file</td><td><code>.mat</code></td><td>A (or Aᵗ), b, c and K: free variables, LP, second-order and semidefinite cones</td></tr>
-          <tr><td>Conic Benchmark Format</td><td><code>.cbf</code></td><td>read by BRISK</td></tr>
-          <tr><td>MPS, QPS</td><td><code>.mps</code>, <code>.qps</code></td><td>linear and quadratic programs, solved by BRISK&apos;s own code</td></tr>
         </tbody>
       </table>
-      <p>The GPU paths serve the semidefinite part; linear, quadratic and second-order cone programs without semidefinite blocks run BRISK&apos;s CPU code.</p>
+      <p>Presolve maps the input to a semidefinite problem for the direct Newton solver.</p>
 
       <H2 slug={S} id="options" />
       <p>All options are BRISK&apos;s; <a href={blob("third_party/brisk-1.6.5/OPTIONS.md")}>OPTIONS.md</a> documents every one. The ones most runs need:</p>
@@ -43,16 +40,14 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
           <tr><td><code>-threads k</code></td><td>OpenMP threads (a positive k forces k); otherwise <code>OMP_NUM_THREADS</code>, else all cores</td><td>automatic</td></tr>
           <tr><td><code>-v</code>, <code>-q</code></td><td>verbose, quiet</td><td></td></tr>
           <tr><td><code>-x f</code>, <code>-y f</code>, <code>-z f</code></td><td>write X (lines <code>block i j value</code>, upper triangle), y (one value per line) or Z = C − Aᵀy of the original problem</td><td></td></tr>
-          <tr><td><code>-mixed k</code></td><td>single-precision Schur factor with PCG: −1 automatic (m ≥ 1,000), 0 off, 1 on</td><td>−1</td></tr>
+          <tr><td><code>-mixed k</code></td><td>single-precision Schur factor with PCG: −1 automatic (m ≥ 1,000), 0 off, 1 on</td><td>0</td></tr>
         </tbody>
       </table>
       <p>An unknown option or a bad value is an error, never silently ignored.</p>
 
       <H2 slug={S} id="precision" />
       <p>
-        Use <code>-mixed 0</code>. It makes every factorization FP64, the setting the GPU paths were validated with; BRISK&apos;s automatic default would pick
-        FP32 factors from Schur order 1,000. BRISK&apos;s high-precision solver (<code>-prec dd</code>, <code>qd</code> or a number of digits) runs its own
-        arithmetic on the CPU and has not been tested with cuSKY.
+        The default direct solver factors the Newton system in FP64. The stopping tolerance can be set with <code>-tol</code>.
       </p>
 
       <H2 slug={S} id="gpu" />
@@ -88,11 +83,11 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
         The log shows the presolve, one line per iteration, the status and the six DIMACS errors measured on the problem as read, and a summary.
         This is theta3 (m = 1,106, one block of order 150) with the default environment, on {EXAMPLE_JOB.node} ({EXAMPLE_JOB.date}):
       </p>
-      <CodeBlock caption="bin/cusky theta3.dat-s -mixed 0 -threads 12 -v (excerpt)" lang="text"
+      <CodeBlock caption="bin/cusky theta3.dat-s -threads 12 -v (excerpt)" lang="text"
         code={excerpt(log, /^BRISK 1\.6\.5 interior-point SDP solver/, /^Solved to DIMACS error/)} />
       <p>With <code>CUSKY_VERBOSE=1</code>, cuSKY adds a device summary:</p>
       <CodeBlock caption="the device summary" lang="text" code={log.split("\n").filter((l) => l.startsWith("cuSKY summary")).join("\n")} />
-      <p>The complete logs, with the benchmark configuration too, are on the <Link href="/download/#example">Get started</Link> page.</p>
+      <p>The complete logs, including a run at 1e-8, are on the <Link href="/download/#example">Get started</Link> page.</p>
 
       <H2 slug={S} id="status" />
       <table>
@@ -105,6 +100,8 @@ CUSKY_ZSP=1 CUSKY_GPU_SOFTM=3000 bin/cusky problem.dat-s -mixed 0 -threads 12 -v
           <tr><td>14</td><td>numerical difficulties</td></tr>
           <tr><td>15</td><td>time limit</td></tr>
           <tr><td>1, 2</td><td>usage error, input error</td></tr>
+          <tr><td>16</td><td>solution output failed</td></tr>
+          <tr><td>17</td><td>an unsupported solution method or input dispatch was requested</td></tr>
         </tbody>
       </table>
       <Callout title="Which errors the status uses">

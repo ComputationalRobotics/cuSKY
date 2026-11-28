@@ -3,14 +3,14 @@
 
 // The repository was created as yukuan-wei/cuSKY and transferred to ComputationalRobotics/cuSKY (GitHub's notice on the
 // push of 2026-11-16: "This repository moved. Please use the new location"); the old URL redirects.
+const repository = "https://github.com/ComputationalRobotics/cuSKY";
+const branch = "release/direct-ipm-20261128";
 export const REPO = {
-  url: "https://github.com/ComputationalRobotics/cuSKY",
+  url: repository,
+  source: `${repository}/tree/${branch}`,
   ssh: "git@github.com:ComputationalRobotics/cuSKY.git",
   https: "https://github.com/ComputationalRobotics/cuSKY.git",
-  visibility: "private" as const,
-  // the commit verified on GitHub on 2026-11-16 (git ls-remote = local HEAD; a fresh clone matched its tree)
-  verifiedCommit: "d557558484f7328d0e597584f62f5d5466aa3159",
-  verifiedOn: "2026-11-16",
+  branch,
 };
 
 // (2026-11-23: the group's name is not shown on the site; the affiliation is the school and the university, and the
@@ -40,8 +40,8 @@ export const PROJECT = {
   name: "cuSKY",
   subtitle: "GPU-Accelerated Interior-Point Optimization for Semidefinite Programming",
   summary:
-    "cuSKY runs the primal–dual interior-point method of BRISK 1.6.5 with its heaviest linear algebra on an NVIDIA GPU: the Schur complement's assembly and Cholesky factorization, the large dense block operations and the step-length computation. BRISK's presolve, iterations, stopping rules and postsolve are unchanged, and every GPU path can hand its work back to the CPU.",
-  status: "Research software. No release and no publication yet.",
+    "cuSKY runs the primal–dual interior-point method of BRISK 1.6.5 with its heaviest linear algebra on an NVIDIA GPU: the Schur complement's assembly and Cholesky factorization, the large dense block operations and the step-length computation. cuSKY restores the original variables after presolve and checks the solution against the input problem.",
+  status: "Presolve and direct primal–dual IPM for semidefinite programming.",
   license: "Apache License 2.0",
 };
 
@@ -58,8 +58,8 @@ export const BRISK = {
 export const CULORADS = { name: "cuLoRADS", version: "1.1.0", repo: "https://github.com/COPT-Public/cuLoRADS" };
 export const PLATO = { name: "Mittelmann's sparse-SDP benchmark (PLATO)", url: "https://plato.asu.edu/ftp/sparse_sdp.html" };
 
-export const blob = (path: string) => `${REPO.url}/blob/main/${path}`;
-export const tree = (path: string) => `${REPO.url}/tree/main/${path}`;
+export const blob = (path: string) => `${REPO.url}/blob/${REPO.branch}/${path}`;
+export const tree = (path: string) => `${REPO.url}/tree/${REPO.branch}/${path}`;
 
 export const NAV = [
   { href: "/features/", label: "Features" },

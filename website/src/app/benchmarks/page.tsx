@@ -13,22 +13,18 @@ import { CULORADS, PLATO, blob, tree } from "@/lib/site";
 export const metadata: Metadata = { title: "Benchmarks" };
 
 const DOWNLOADS = [
+  { file: "release-comparison.csv", what: "Previous and release Direct-IPM results for every input and tolerance, including times, solver statuses and checked errors" },
   { file: "structured75_instances.csv", what: "75 instances × 3 accuracies × 2 arms of the structured Direct-IPM comparison: times, statuses, DIMACS errors, the path's use" },
   { file: "structured75.json", what: "the same with the summaries and source checksums" },
   { file: "plato75_instances.csv", what: "75 instances × 4 views, both solvers: counted and raw times, flags, DIMACS errors, GPU memory, statuses" },
   { file: "plato75.json", what: "the same with the view summaries, configurations, the oracle table, audits and source checksums" },
   { file: "brisk75_instances.csv", what: "75 instances × 3 tolerances: BRISK 1.6.5 and cuSKY times, statuses, errors" },
   { file: "brisk75.json", what: "the same with the campaign's summaries" },
-  { file: "PLATO-H200-default-runs.csv", what: "900 ordinary-settings runs, including all six checked residuals, elapsed time and input hashes" },
-  { file: "PLATO-H200-by-instance.csv", what: "225 instance/tolerance comparisons across builds and presets" },
   { file: "plato75_runs.csv", what: "Every timed cuSKY and cuLoRADS run used in the GPU comparison" },
   { file: "brisk75_runs.json", what: "All matched BRISK and cuSKY measurements, hardware records and checked residuals" },
   { file: "structured75_runs.csv", what: "Individual runs with the structured path off and on" },
   { file: "structured75_checks.csv", what: "Independent verification outputs for the 450 structured experiment cells" },
   { file: "structured75_pairs.json", what: "Input and build hashes, physical allocation and order for each structured pair" },
-  { file: "audit_summary.json", what: "Ordinary settings, compiler controls, deadline checks and timing variability" },
-  { file: "audit-measurements.zip", what: "Raw numerical measurements and checker outputs for the H200 tolerance audit" },
-  { file: "cuSKY-H200-comparison.pdf", what: "Chinese report on the solver fixes and H200 measurements" },
   { file: "SHA256SUMS", what: "SHA-256 checksums of the downloads" },
 ];
 
@@ -39,30 +35,30 @@ export default function Benchmarks() {
   const cuskyFirst = views.every((v) => P75.views[v].winner === "cuSKY");
   const cuskySameErr6 = views.every((v) => sens[v].sgm.cusky === P75.views[v].sgm.cusky && sens[v].solved.cusky === P75.views[v].solved.cusky);
   const qual = (v: "B" | "C" | "D", src: "main" | "sens") => (src === "main" ? P75.views[v].solved.culorads : sens[v].solved.culorads);
-  const comps = Object.entries(P75.breakdown.components).sort((a, b) => b[1].share - a[1].share);
+  const comps = Object.entries(P75.breakdown.components).filter(([, component]) => component.seconds > 0).sort((a, b) => b[1].share - a[1].share);
   return (
     <>
       <PageHeader eyebrow="Benchmarks" title="Interactive benchmark dashboard"
         lead={<>cuSKY was compared with {CULORADS.name} {CULORADS.version} and with BRISK 1.6.5 on all 75 instances of{" "}
           <a className="link" href={PLATO.url}>PLATO&apos;s sparse-SDP benchmark</a>. Each run used 12 pinned AMD EPYC 9374F CPU cores.
-          cuSKY and cuLoRADS used an NVIDIA H200 GPU. BRISK ran on the same cores as its paired cuSKY run. The cuLoRADS reference came from an earlier campaign on the same hardware models.</>} />
+          cuSKY and cuLoRADS used an NVIDIA H200 GPU. The BRISK comparison pairs each CPU run with the previous cuSKY build on the same cores.</>} />
 
       <div className="container-page py-12">
         <Dashboard />
       </div>
 
       <div className="container-page space-y-8 py-12">
-        <section aria-labelledby="ordinary" className="space-y-6">
-          <SectionTitle id="ordinary" eyebrow="Default solver settings" title="Time to solve at the default tolerance"
-            lead="End-to-end wall time on all 75 inputs with 12 threads and solution output. Each cell uses the mean of two repetitions (the two-sample median). SGM₁₀ includes all measured times. The performance dashboard above uses the direct-IPM GPU preset." />
+        <section aria-labelledby="release-comparison" className="space-y-6">
+          <SectionTitle id="release-comparison" eyebrow="Direct IPM" title="Release comparison at three tolerances"
+            lead="The previous and release builds use the same 75 inputs, 12 pinned EPYC 9374F cores, 128 GiB of host memory and one H200. Each instance contributes its median end-to-end time to the unpenalized SGM₁₀. Targets use the independent DIMACS checker." />
           <div className="card overflow-x-auto p-6"><table className="w-full text-left text-sm">
-            <thead><tr><th>Tolerance</th><th>Before fixes · SGM₁₀</th><th>Current · SGM₁₀</th><th>Current total</th><th>At target · before / current</th></tr></thead>
-            <tbody>{Object.entries(P75.ordinary).map(([tol, row]) => <tr key={tol} className="border-t border-line"><td className="py-2">{tol}{tol === "1e-4" ? " (default)" : ""}</td><td>{secs(row.baseline.raw_sgm)}</td><td>{secs(row.fixed.raw_sgm)}</td><td>{secs(row.fixed.total)}</td><td>{row.baseline.ok} / {row.fixed.ok}</td></tr>)}</tbody>
+            <thead><tr><th>Tolerance</th><th>Previous · SGM₁₀</th><th>Current · SGM₁₀</th><th>Current total</th><th>At target · before / current</th></tr></thead>
+            <tbody>{Object.entries(P75.releaseComparison).map(([tol, row]) => <tr key={tol} className="border-t border-line"><td className="py-2">{tol}{tol === "1e-4" ? " (default)" : ""}</td><td>{secs(row.baseline.raw_sgm)}</td><td>{secs(row.fixed.raw_sgm)}</td><td>{secs(row.fixed.total)}</td><td>{row.baseline.ok} / {row.fixed.ok}</td></tr>)}</tbody>
           </table></div>
         </section>
         <section aria-labelledby="structured" className="space-y-8">
-          <SectionTitle id="structured" eyebrow="Structured Direct IPM" title="The structured Newton path on the 75 instances"
-            lead={<>On the current build, every instance was run at 1e-4, 1e-6 and 1e-8 twice on the same H200: with the structured path off (A, the general Direct IPM)
+          <SectionTitle id="structured" eyebrow="Previous build · Structured Direct IPM" title="The structured Newton path on the 75 instances"
+            lead={<>In the structured comparison, every instance was run at 1e-4, 1e-6 and 1e-8 twice on the same H200: with the structured path off (A, the general Direct IPM)
               and on (B, <code className="font-mono text-[0.9em]">CUSKY_STRUCT=1</code>){ST75.build ? <>, cuSKY build {ST75.build.tag}</> : null}. Both arms ran in direct-only mode, and
               everything else was identical. Accuracy is judged as on the dashboard: by the DIMACS error, recomputed independently with Z = C − A*(y).</>} />
           <StructuredAB />
@@ -78,7 +74,7 @@ export default function Benchmarks() {
       <div className="container-page space-y-20 py-12">
         <section aria-labelledby="methodology" className="space-y-10">
           <SectionTitle id="methodology" eyebrow="Methodology" title="How the numbers are made"
-            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the results with their sources are in <a className="link" href={blob("results/plato75_refresh/README.md")}>results/plato75_refresh</a>.</>} />
+            lead={<>The full protocol is <a className="link" href={blob("docs/BENCHMARK_PLATO75.md")}>BENCHMARK_PLATO75.md</a>, and the results with their sources are in <a className="link" href={blob("results/plato75_release/README.md")}>results/plato75_release</a>.</>} />
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="card space-y-3 p-6">
               <h3 className="font-sans text-base font-semibold">Shifted geometric mean</h3>
@@ -187,7 +183,7 @@ export default function Benchmarks() {
             <MoreLink href={tree("results/plato75_refresh")}>The raw results (GitHub)</MoreLink>
             <MoreLink href="/docs/reproducibility/">How to reproduce</MoreLink>
           </div>
-          <p className="text-xs text-ink-3">GitHub links need access to the private repository.</p>
+
         </section>
       </div>
     </>

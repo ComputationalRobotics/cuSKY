@@ -1,0 +1,219 @@
+{
+ "timed_source_revision": "e2fb539e527f638c1655fb077444d3df2f3b2825",
+ "rebuilt_source_revision": "e2fb539e527f638c1655fb077444d3df2f3b2825",
+ "timed_binary_sha256": "2c2de1e1d6fab7e7d75fd11f8e7acadfebcebe4c71de4aa87d300b869f01ed46",
+ "rebuilt_binary_sha256": "657d73c24df7004b21eba768250a8e16125e9ae67188ca3813f095740fa07b0f",
+ "section_criterion": "All ELF SHF_ALLOC sections have identical addresses, lengths, flags, types and contents. SHT_NOBITS is compared by metadata.",
+ "identical_allocated_sections": {
+  ".interp": {
+   "address": "0000000000400270",
+   "size": 28,
+   "type": "PROGBITS",
+   "flags": "A",
+   "sha256": "9097c98ea70f6f3b01d50145eb72bf55ad1f4e9713bccf27bd6405d6254eed00"
+  },
+  ".note.ABI-tag": {
+   "address": "000000000040028c",
+   "size": 32,
+   "type": "NOTE",
+   "flags": "A",
+   "sha256": "6e48317ad93a8ac2dc04321465ede06d1274543fc8ab172e68171a9d684bb313"
+  },
+  ".hash": {
+   "address": "00000000004002b0",
+   "size": 2272,
+   "type": "HASH",
+   "flags": "A",
+   "sha256": "94a7d82882b53fa66c1141754cd536681094026887e2f09af6643484d15e308b"
+  },
+  ".gnu.hash": {
+   "address": "0000000000400b90",
+   "size": 72,
+   "type": "GNU_HASH",
+   "flags": "A",
+   "sha256": "9be04819c9bcfd8fabefcdb011e5b6c1e8016ed8912b28048726994f65a88e4b"
+  },
+  ".dynsym": {
+   "address": "0000000000400bd8",
+   "size": 7272,
+   "type": "DYNSYM",
+   "flags": "A",
+   "sha256": "2be1e6995776968bcced11134cce29e17c1be07aec8cc0c27caa28114ab0a47e"
+  },
+  ".dynstr": {
+   "address": "0000000000402840",
+   "size": 4755,
+   "type": "STRTAB",
+   "flags": "A",
+   "sha256": "07f838a59a45917fa336b87e64dcb10f87c40adc2829cb240ee201b2dac9e3c0"
+  },
+  ".gnu.version": {
+   "address": "0000000000403ad4",
+   "size": 606,
+   "type": "VERSYM",
+   "flags": "A",
+   "sha256": "6e0770c736b497eb0fccc4f29d9fb5d923330779f6d1469c3a2356dfa1163b77"
+  },
+  ".gnu.version_r": {
+   "address": "0000000000403d38",
+   "size": 640,
+   "type": "VERNEED",
+   "flags": "A",
+   "sha256": "d1cd6f840fac4e8864887d5382339dd1f8fb8bed752145c51b52aff9cae650ce"
+  },
+  ".rela.dyn": {
+   "address": "0000000000403fb8",
+   "size": 408,
+   "type": "RELA",
+   "flags": "A",
+   "sha256": "53f235f4250c90f6a719326983556de79881eb20b5e34bcb4f3b4491326acfc7"
+  },
+  ".rela.plt": {
+   "address": "0000000000404150",
+   "size": 7008,
+   "type": "RELA",
+   "flags": "AI",
+   "sha256": "abe3e5fe3488c9930bfde6b5ef1f85a9bee62241fcb9923a62683eb7c7dab793"
+  },
+  ".init": {
+   "address": "0000000000405cb0",
+   "size": 27,
+   "type": "PROGBITS",
+   "flags": "AX",
+   "sha256": "a0045a41fb267e563281e873aed642c8f136d1c483064c6b9a59e40003cd497e"
+  },
+  ".plt": {
+   "address": "0000000000405cd0",
+   "size": 4688,
+   "type": "PROGBITS",
+   "flags": "AX",
+   "sha256": "d01536823150e554795b8bab69bff97403e0566d884e6284a6ffcebeb5884b48"
+  },
+  ".text": {
+   "address": "0000000000406f20",
+   "size": 5249618,
+   "type": "PROGBITS",
+   "flags": "AX",
+   "sha256": "e7f66754c941bc7b23516e6577bd46af73939729cb60e481bb220ec0eae1c17c"
+  },
+  ".fini": {
+   "address": "0000000000908974",
+   "size": 13,
+   "type": "PROGBITS",
+   "flags": "AX",
+   "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+  },
+  ".rodata": {
+   "address": "00000000009089c0",
+   "size": 132752,
+   "type": "PROGBITS",
+   "flags": "A",
+   "sha256": "d30d4bb06031c5cd6a837da47443663afc382d847af319dbd144ae554142795b"
+  },
+  ".nv_fatbin": {
+   "address": "0000000000929050",
+   "size": 564208,
+   "type": "PROGBITS",
+   "flags": "A",
+   "sha256": "629d8af72b15afd264bd5f26eb120d34fb5b89d37e48b84f816f17cc59f99bd7"
+  },
+  ".eh_frame_hdr": {
+   "address": "00000000009b2c40",
+   "size": 11036,
+   "type": "PROGBITS",
+   "flags": "A",
+   "sha256": "8314227cf4109f0c09ba50acb071ec1ff2d8c2e85f77008ffea4e0b848c42942"
+  },
+  ".eh_frame": {
+   "address": "00000000009b5760",
+   "size": 89048,
+   "type": "PROGBITS",
+   "flags": "A",
+   "sha256": "ca654173d1bd373e1c4467fdc15b0ae16302da568c75a74651cd7e36cf6f35d3"
+  },
+  ".gcc_except_table": {
+   "address": "00000000009cb338",
+   "size": 605,
+   "type": "PROGBITS",
+   "flags": "A",
+   "sha256": "d8189029ccd7cba0a03152102182cd5ba7b860c0d18b210fe8ed11bbc8c9b65e"
+  },
+  ".tdata": {
+   "address": "0000000000bcbc00",
+   "size": 28,
+   "type": "PROGBITS",
+   "flags": "WAT",
+   "sha256": "2975f0e444fc33d94562b678c9f64fbfd6ae1433e4b7fb5603b259665b35114c"
+  },
+  ".tbss": {
+   "address": "0000000000bcbc20",
+   "size": 2168,
+   "type": "NOBITS",
+   "flags": "WAT",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".init_array": {
+   "address": "0000000000bcbc20",
+   "size": 56,
+   "type": "INIT_ARRAY",
+   "flags": "WA",
+   "sha256": "b04db04c97b9b9b5ee07434a788f742ec1a1d03a031d25a3fb08e0b90d36a61a"
+  },
+  ".fini_array": {
+   "address": "0000000000bcbc58",
+   "size": 8,
+   "type": "FINI_ARRAY",
+   "flags": "WA",
+   "sha256": "6d8ce570fbf8168371a5702a041c6dbd73d48c113e97dbff80965f6212872399"
+  },
+  ".data.rel.ro": {
+   "address": "0000000000bcbc60",
+   "size": 176,
+   "type": "PROGBITS",
+   "flags": "WA",
+   "sha256": "1a7f101d93b4c8f743ca855265f1ff20a4cd2f778727d92b505671c08bb7f212"
+  },
+  ".dynamic": {
+   "address": "0000000000bcbd10",
+   "size": 672,
+   "type": "DYNAMIC",
+   "flags": "WA",
+   "sha256": "e2ff26f9ac938e376e826055710759aaa82f0110d0972c2c1456f81c377e2373"
+  },
+  ".got": {
+   "address": "0000000000bcbfb0",
+   "size": 56,
+   "type": "PROGBITS",
+   "flags": "WA",
+   "sha256": "9c5750107a1d452740b173a0e2393372b71876836c0020043de6269dacc1f6d4"
+  },
+  ".got.plt": {
+   "address": "0000000000bcc000",
+   "size": 2360,
+   "type": "PROGBITS",
+   "flags": "WA",
+   "sha256": "090a43f29562453170ddaf334b135d977614fab5f7e6615ec0d58769c411e616"
+  },
+  ".data": {
+   "address": "0000000000bcc940",
+   "size": 3156,
+   "type": "PROGBITS",
+   "flags": "WA",
+   "sha256": "05ad6ec9e5b14fc7b600ebf6f170e06ffe2b4c93bef548ceb6343be580edb673"
+  },
+  ".nvFatBinSegment": {
+   "address": "0000000000bcd598",
+   "size": 120,
+   "type": "PROGBITS",
+   "flags": "WA",
+   "sha256": "74bb1be17e78f69c8bf66996689d2f74f6dd16fa89a413df8f30f3c2a81b68da"
+  },
+  ".bss": {
+   "address": "0000000000bcd620",
+   "size": 84864,
+   "type": "NOBITS",
+   "flags": "WA",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ }
+}

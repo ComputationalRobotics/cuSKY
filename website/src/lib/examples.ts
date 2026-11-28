@@ -14,4 +14,4 @@ export function excerpt(log: string, from: RegExp, to: RegExp): string {
   const b = L.findIndex((l, i) => i >= a && to.test(l));
   return L.slice(Math.max(a, 0), b >= 0 ? b + 1 : undefined).join("\n");
 }
-export const EXAMPLE_JOB = { job: "64497424", node: "an NVIDIA H200 node with an AMD EPYC 9374F CPU", binary: "cuSKY 4dbce0a1", date: "2026-11-28" };
+export const EXAMPLE_JOB = { job: "64533612", node: "an NVIDIA H200 node with an AMD EPYC 9374F CPU", binary: "cuSKY e2fb539e", date: "2026-11-28" };

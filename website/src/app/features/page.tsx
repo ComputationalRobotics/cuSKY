@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Features and architecture" };
 
 const COMPONENTS = [
   { part: "Schur complement factorization and solves", gpu: "cuSOLVER Xpotrf / Xpotrs and cuBLAS symv / trsv on the dense m × m matrix M", when: "on by default from order CUSKY_GPU_MINM = 1,000; below CUSKY_GPU_SOFTM (the benchmarks: 3,000) only when the GPU assembly built M" },
-  { part: "Schur complement assembly", gpu: "shared-memory gathers for light constraints, batched GEMM row products for heavy ones; dense constraints, LP blocks, free variables; M can stay on the device only (CUSKY_GPUASM_NOHOST=1)", when: "CUSKY_GPUASM=1, when BRISK's own estimate of the assembly's work reaches CUSKY_GPUASM_MINFLOPS (2e10; the benchmarks: 5e10), divided by 5 for blocks of order ≥ 4,096" },
-  { part: "Dense block algebra", gpu: "BRISK's large dense kernels on the n × n blocks: products, triangular solves, Cholesky, inverse, tridiagonalization, the eigensolver and the pattern product", when: "CUSKY_DENSE=1, from block order CUSKY_DENSE_MINN = 1,000 (the benchmarks: 1,024)" },
+  { part: "Schur complement assembly", gpu: "shared-memory gathers for light constraints, batched GEMM row products for heavy ones; dense constraints, LP blocks, free variables; M can stay on the device only (CUSKY_GPUASM_NOHOST=1)", when: "CUSKY_GPUASM=1, when BRISK's own estimate of the assembly's work reaches CUSKY_GPUASM_MINFLOPS (default 5e10), divided by 5 for blocks of order ≥ 4,096" },
+  { part: "Dense block algebra", gpu: "BRISK's large dense kernels on the n × n blocks: products, triangular solves, Cholesky, inverse, tridiagonalization, the eigensolver and the pattern product", when: "CUSKY_DENSE=1, from block order CUSKY_DENSE_MINN = 1,024" },
   { part: "Sparse-Z products", gpu: "(Z⁻¹ F_p R)′ for blocks whose Z BRISK keeps as a sparse Cholesky factor: a kernel that reproduces BRISK's sums, then one DGEMM with a device copy of Z⁻¹", when: "CUSKY_ZSP=1, from order CUSKY_ZSP_MINN = 1,024" },
   { part: "Step lengths", gpu: "the Lanczos operator L⁻¹ D L⁻ᵀ of BRISK's step-length computation", when: "with CUSKY_DENSE=1 (CUSKY_DENSE_LZ=0 keeps it on the CPU)" },
   { part: "Sparse Schur factorization, solves and products (structured path)", gpu: "the numeric factorization of BRISK's sparse supernodal Cholesky by the multifrontal method, level by level of its tree (cuBLAS trsm, syrk and gemm; BRISK's tiny-pivot rule in a diagonal-block kernel), the triangular solves and the products with M used by BRISK's residual checks", when: "CUSKY_STRUCT=1 (off by default), for sparse factors of at least 1e11 flops and 1e8 flops per supernode; smaller ones stay on the CPU" },
@@ -18,12 +18,9 @@ const COMPONENTS = [
 
 const MATRIX: [string, string, string][] = [
   ["Semidefinite programs: several PSD blocks, LP blocks, free variables", "Supported", "BRISK's method; the GPU paths serve the semidefinite part"],
-  ["Linear, quadratic and second-order cone programs", "Supported", "solved by BRISK's CPU code"],
   ["SDPA sparse (.dat-s) and SeDuMi MAT-files", "Supported", "both used in the 75-instance benchmark"],
-  ["CBF, MPS and QPS files", "Supported", "read by BRISK's readers"],
   ["Command line (bin/cusky)", "Supported", "the interface built and tested"],
   ["FP64 factorizations (-mixed 0)", "Supported", "the setting the GPU paths were validated with"],
-  ["BRISK's matrix-free IPM, first-order engine, low-rank and Burer–Monteiro methods", "Included", "BRISK's CPU code; CUSKY_MFTRY_GPU=1 sets when BRISK tries the matrix-free method first"],
   ["Structure-aware sparse Newton path (CUSKY_STRUCT=1)", "Optional, off by default", "detected automatically on the Schur pattern; every solve validated against the full M; any failure falls back to BRISK's CPU factorization"],
   ["One GPU per solve", "Supported", "CUSKY_DEVICE selects the GPU"],
   ["Deterministic results", "Yes", "repeated runs reached the same iterations, status and objective (the 75-instance campaign's audit)"],
@@ -36,7 +33,7 @@ export default function Features() {
       <PageHeader eyebrow="Features" title="BRISK's interior-point method, with its heaviest linear algebra on the GPU"
         lead={<>cuSKY is the primal–dual interior-point method of <a className="link" href={BRISK.repo}>BRISK {BRISK.version}</a> with
           the dense Schur complement, its assembly, the large dense block operations and the step-length computation on an NVIDIA GPU.
-          BRISK&apos;s presolve, iterations, step and regularization policies, stopping rules and postsolve are unchanged.</>} />
+          cuSKY presolves the input, factors the Newton system directly and verifies the restored solution.</>} />
 
       <div className="container-page space-y-24 py-16">
         <section aria-labelledby="method" className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -95,7 +92,7 @@ export default function Features() {
           </div>
           <div className="space-y-4">
             <SectionTitle id="fp64" eyebrow="Numerics" title="FP64 throughout the GPU paths" />
-            <p className="leading-relaxed text-ink-2"><code className="font-mono text-[0.9em]">-mixed 0</code> makes every factorization FP64; BRISK&apos;s default would pick FP32 factors from Schur order 1,000. The GPU paths were validated with FP64 factors, and the CUDA kernels are compiled without fused multiply–adds (<code className="font-mono text-[0.9em]">-fmad=false</code>).</p>
+            <p className="leading-relaxed text-ink-2">The default direct solver uses FP64 factors.</p>
             <p className="leading-relaxed text-ink-2">cuSKY is deterministic. In the 75-instance benchmark every repeated run of a configuration reached the same iteration count, status and objective (to 10 digits). A fresh clone&apos;s build reproduced the benchmark&apos;s cuSKY logs line for line on three instances, times aside.</p>
           </div>
         </section>
@@ -142,7 +139,7 @@ export default function Features() {
 
         <section aria-labelledby="formats" className="space-y-8">
           <SectionTitle id="formats" eyebrow="Formats and features" title="What cuSKY reads and supports"
-            lead={<>cuSKY reads what BRISK reads: SDPA sparse files, SeDuMi MAT-files, CBF, MPS and QPS. The 75 benchmark instances came as {Object.entries(fmt).map(([k, v]) => `${v} ${k}`).join(" and ")} inputs.</>} />
+            lead={<>cuSKY reads SDPA sparse files and SeDuMi MAT-files. The 75 benchmark instances came as {Object.entries(fmt).map(([k, v]) => `${v} ${k}`).join(" and ")} inputs.</>} />
           <div className="card overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead><tr className="border-b border-line text-ink"><th className="px-5 py-3 font-semibold">Capability</th><th className="px-5 py-3 font-semibold">In cuSKY</th><th className="px-5 py-3 font-semibold">Notes</th></tr></thead>

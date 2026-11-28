@@ -45,7 +45,7 @@ for m in man:
                      ratio_ours_over_plato=(ours / pt) if ours and pt else None,
                      plato_brisk=page[pn]["BRISK"], our_cusky_default_reported=float(r["A_cusky_reported_time"]) if r.get("A_cusky_reported_time") else None))
 with open(os.path.join(R, "analysis", "plato_page_compare.csv"), "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) + ["note"]); w.writeheader(); w.writerows(rows)
+    w = csv.DictWriter(f, lineterminator="\n", fieldnames=list(rows[0].keys()) + ["note"]); w.writeheader(); w.writerows(rows)
 both = [x for x in rows if x.get("ratio_ours_over_plato") and x["plato_culorads_time"] >= 1]
 rat = [x["ratio_ours_over_plato"] for x in both]
 gm = math.exp(statistics.mean(math.log(r) for r in rat))

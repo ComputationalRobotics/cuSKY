@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AlertIcon, ArrowRight, InfoIcon, LockIcon } from "./Icons";
+import { AlertIcon, ArrowRight, InfoIcon } from "./Icons";
 
 export function PageHeader({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
   return (
@@ -25,12 +25,12 @@ export function SectionTitle({ id, eyebrow, title, lead }: { id?: string; eyebro
   );
 }
 
-export function Callout({ kind = "info", title, children }: { kind?: "info" | "warn" | "private"; title?: string; children: ReactNode }) {
-  const Icon = kind === "warn" ? AlertIcon : kind === "private" ? LockIcon : InfoIcon;
-  const tone = kind === "warn" ? "border-warn/40 bg-warn/[0.06]" : kind === "private" ? "border-ink-3/30 bg-surface-2/70" : "border-crimson/25 bg-crimson/[0.04]";
+export function Callout({ kind = "info", title, children }: { kind?: "info" | "warn"; title?: string; children: ReactNode }) {
+  const Icon = kind === "warn" ? AlertIcon : InfoIcon;
+  const tone = kind === "warn" ? "border-warn/40 bg-warn/[0.06]" : "border-crimson/25 bg-crimson/[0.04]";
   return (
     <div className={`not-prose flex gap-3 rounded-xl border px-4 py-3.5 text-[0.95rem] leading-relaxed text-ink-2 ${tone}`} role="note">
-      <Icon className={`mt-0.5 shrink-0 ${kind === "warn" ? "text-warn" : kind === "private" ? "text-ink-2" : "text-crimson"}`} />
+      <Icon className={`mt-0.5 shrink-0 ${kind === "warn" ? "text-warn" : "text-crimson"}`} />
       <div>{title && <p className="mb-0.5 font-semibold text-ink">{title}</p>}{children}</div>
     </div>
   );

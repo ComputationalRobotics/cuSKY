@@ -5,7 +5,7 @@
 type Box = { x: number; y: number; w: number; h: number; title: string; lines: string[]; gpu?: boolean; id: string };
 
 const BOXES: Box[] = [
-  { id: "input", x: 24, y: 64, w: 150, h: 92, title: "Input", lines: ["SDPA .dat-s, SeDuMi .mat,", "CBF, MPS, QPS"] },
+  { id: "input", x: 24, y: 64, w: 150, h: 92, title: "Input", lines: ["SDPA sparse .dat-s", "SeDuMi .mat"] },
   { id: "presolve", x: 24, y: 196, w: 150, h: 118, title: "Presolve", lines: ["symmetry, facial", "reduction, chordal,", "dependent rows", "(BRISK, CPU)"] },
   { id: "iterate", x: 236, y: 64, w: 196, h: 92, title: "Iterate and policies", lines: ["X, y, Z; predictor–", "corrector, regularization"] },
   { id: "check", x: 640, y: 64, w: 196, h: 92, title: "Convergence check", lines: ["BRISK's stopping rules,", "tolerance 1e-4 by default"] },

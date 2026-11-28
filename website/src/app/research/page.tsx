@@ -46,7 +46,7 @@ export default function Research() {
               <li><strong>GPU factorization.</strong> cuSOLVER factors M in FP64 and solves with it; the right-hand side and Δy are the only per-solve transfers.</li>
               <li><strong>Dense block algebra.</strong> BRISK&apos;s products, triangular solves, inverses and eigensolvers on large blocks, and the Lanczos operator of the step length.</li>
             </ul>
-            <p>Where cuSKY now spends its time on PLATO&apos;s instances, by its own timers: dense block algebra {share("dense")}%, step lengths {share("step")}%, the Schur complement&apos;s assembly {share("schur")}% and factorization and solves {share("chol_solve")}%, presolve {share("presolve")}%, BRISK&apos;s matrix-free first attempt {share("matrix_free_first")}%, and the rest in BRISK&apos;s other work, setup, postsolve, reading and start-up.</p>
+            <p>Across the first run of each PLATO instance at the default tolerance, dense block algebra accounted for {share("dense")}% of end-to-end time, step lengths {share("step")}%, Schur assembly {share("schur")}%, factorization and solves {share("chol_solve")}%, and presolve {share("presolve")}%.</p>
           </div>
         </section>
 
@@ -54,12 +54,12 @@ export default function Research() {
           <SectionTitle id="results" eyebrow="Results" title="Numerical performance" />
           <div className="doc max-w-none">
             <p>
-              On all {P75.instances.length} instances of PLATO&apos;s sparse-SDP benchmark, on one H200 per run, the cuSKY benchmark preset&apos;s shifted geometric mean at its default tolerance was {secs(A.sgm.cusky)} end to end,
+              On all {P75.instances.length} instances of PLATO&apos;s sparse-SDP benchmark, on one H200 per run, the cuSKY direct solver&apos;s shifted geometric mean at its default tolerance was {secs(A.sgm.cusky)} end to end,
               against {secs(A.sgm.culorads)} for cuLoRADS 1.1.0 ({ratio(A.sgmRatio)}). Solved to a DIMACS error of 1e-8:
-              {" "}{P75.views.D.solved.cusky} instances against {P75.views.D.solved.culorads}. Against BRISK 1.6.5 on the CPU, in the paired 75-instance comparison, cuSKY cut the total time
+              {" "}{P75.views.D.solved.cusky} instances against {P75.views.D.solved.culorads}. Against BRISK 1.6.5 on the CPU, in the previous paired 75-instance comparison, cuSKY cut the total time
               {" "}{ratio(HEAD.h4.sum.brisk / HEAD.h4.sum.cusky)} and the SGM₁₀ {ratio(HEAD.h4.sgm.brisk / HEAD.h4.sgm.cusky)} at the cuSKY default of 1e-4.
             </p>
-            <p>The methodology, every view and the per-instance data are on the <Link href="/benchmarks/">benchmark page</Link>; the results and their sources are in <a href={blob("results/plato75_refresh/README.md")}>results/plato75_refresh</a>.</p>
+            <p>The methodology, every view and the per-instance data are on the <Link href="/benchmarks/">benchmark page</Link>; the results and their sources are in <a href={blob("results/plato75_release/README.md")}>results/plato75_release</a>.</p>
           </div>
         </section>
 
@@ -69,12 +69,12 @@ export default function Research() {
             <ul className="doc max-w-none">
               <li><strong>Memory.</strong> M needs 8m² bytes in FP64: problems beyond m ≈ 130,000 do not fit one H200.</li>
               <li><strong>Low-rank problems with large blocks.</strong> When n ≥ 5,000 and the solution has low rank, O(n³) block operations dominate; low-rank methods solve their core faster.</li>
-              <li><strong>CPU phases.</strong> Presolve, postsolve, setup and part of BRISK&apos;s remaining work run on the CPU, about a third of the time on PLATO.</li>
+              <li><strong>CPU phases.</strong> The default PLATO runs spent {share("presolve")}% of end-to-end time in presolve, {share("postsolve")}% in postsolve and {share("setup")}% in setup.</li>
               <li><strong>The structured Newton path.</strong> It applies only to sparse Schur complements, which few PLATO instances have; most use the dense path.
                 It changes the order only where the detected chain&apos;s order costs fewer flops. It does not yet cover BRISK&apos;s other sparse systems, such as the
                 signed system of free variables used in polishing, and its GPU factorization serves only large factors.</li>
             </ul>
-            <Callout title="Future directions">A GPU matrix-free interior-point method, PCG for the Newton system on the GPU, stronger preconditioners, and hybrid methods that switch between matrix-free and factored Schur complements.</Callout>
+            <Callout title="Structured direct factorization">The <Link href="/benchmarks/#structured">structured Newton benchmarks</Link> measure how Schur complement sparsity affects assembly and direct factorization on the GPU.</Callout>
           </div>
         </section>
 

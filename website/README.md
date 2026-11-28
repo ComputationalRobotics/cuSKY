@@ -2,7 +2,7 @@
 
 The research website of cuSKY. It is a static Next.js site, built from the repository's validated benchmark results.
 
-**Do not deploy or publish it without the authors' approval.** It is for local review only. Nothing here configures hosting, GitHub Pages or a domain, and the preview server binds to 127.0.0.1.
+The static export is written to `out/`. The local preview server binds to 127.0.0.1.
 
 ## Current benchmark results
 
@@ -10,12 +10,12 @@ The research website of cuSKY. It is a static Next.js site, built from the repos
 
 | cuSKY settings | Default SDP tolerance | End-to-end SGM₁₀ | At target |
 |---|---:|---:|---:|
-| Ordinary solver settings | 1e-4 | **8.94 s** | 75/75 |
-| Direct-IPM GPU benchmark preset | 1e-4 | **6.21 s** | 75/75 |
+| Previous direct IPM | 1e-4 | **6.21 s** | 75/75 |
+| Release direct IPM | 1e-4 | **6.18 s** | 75/75 |
 
 <!-- /cusky-default-times -->
 
-Both times are end-to-end shifted geometric means with a 10-second shift across all 75 PLATO instances on an NVIDIA H200 and 12 AMD EPYC 9374F cores. The checker verified the returned solutions against the original inputs. [Measurements and configurations](../results/plato75_refresh/README.md)
+Both builds are measured using end-to-end shifted geometric means with a 10-second shift across all 75 PLATO instances on an NVIDIA H200 and 12 AMD EPYC 9374F cores. The checker verified the returned solutions against the original inputs. [Measurements and configurations](../results/plato75_release/README.md)
 
 ## Pages
 
@@ -35,7 +35,7 @@ Both times are end-to-end shifted geometric means with a 10-second shift across 
 The dashboard compares solvers for two separate experiments:
 
 * **75 instances:** cuSKY against cuLoRADS 1.1.0. Choose an accuracy (PLATO-style, 1e-4, 1e-6 or 1e-8) and a time measure.
-* **75 instances:** cuSKY against CPU BRISK 1.6.5 at 1e-4, 1e-6 and 1e-8. Each pair uses the same 12 AMD EPYC 9374F cores, with an NVIDIA H200 for cuSKY.
+* **75 instances:** the previous paired cuSKY build against CPU BRISK 1.6.5 at 1e-4, 1e-6 and 1e-8. Each pair uses the same 12 AMD EPYC 9374F cores, with an NVIDIA H200 for cuSKY.
 
 You can search instances and filter them by family and status. Every chart and the table follow the same selection:
 
@@ -54,13 +54,13 @@ Sort the table by any column. The CSV and JSON buttons export the current select
 
 The pages use `data/plato75.json`, `data/brisk75.json` and `data/structured75.json`. `npm run data` (`scripts/export-data.mjs`) writes them from:
 
-* `results/plato75_refresh/analysis/plato75_analysis.json`;
-* `results/plato75_refresh/analysis/plato75_runs.csv`;
-* `results/plato75_refresh/analysis/plato_page_compare.csv`;
-* `results/plato75_refresh/err6_in_cone/`;
-* `results/plato75_refresh/checks/{S4,S6,S8D}/` (verification outputs);
+* `results/plato75_release/analysis/plato75_analysis.json`;
+* `results/plato75_release/analysis/plato75_runs.csv`;
+* `results/plato75_release/analysis/plato_page_compare.csv`;
+* `results/plato75_release/err6_in_cone/`;
+* `results/plato75_release/checks/{S4,S6,S8D}/` (verification outputs);
 * `results/brisk75_paired/{summary,runs}.json`;
-* `results/plato75_refresh/structured/`, `audit_summary.json` and the ordinary-settings run files.
+* `results/plato75_refresh/structured/` for the previous structured comparison. The release comparison comes from `results/plato75_release/{comparison.json,release-comparison.csv}`.
 
 The export stops if its numbers disagree with the analysis:
 
@@ -71,7 +71,7 @@ The export stops if its numbers disagree with the analysis:
 
 The downloads in `public/data/` are written by the same export and listed with their SHA-256 sums.
 
-`content/examples/` holds real cuSKY logs: job 64497424, on an H200, with the campaigns' build. `run_examples.sbatch` reproduces them.
+The example logs in `content/examples/` were produced by job 64533612 on an NVIDIA H200 with 12 AMD EPYC 9374F cores. The job output records the executable SHA-256.
 
 ## Install, build, run
 
@@ -105,11 +105,11 @@ The first hop asks for your password and verification code; the second uses the 
 To preview the current H200 results on your computer, copy the built site from the cluster and start a local server:
 
 ```sh
-rsync -ac yukuanwei@login.rc.fas.harvard.edu:/n/home00/yukuanwei/cuSKY-audit-fixes/website/out/ ./cusky-site-current/ &&
-  (cd ./cusky-site-current && python3 -m http.server 3001 --bind 127.0.0.1)
+rsync -ac yukuanwei@login.rc.fas.harvard.edu:/n/home00/yukuanwei/cuSKY-release/website/out/ ./cusky-site-release/ &&
+  (cd ./cusky-site-release && python3 -m http.server 3002 --bind 127.0.0.1)
 ```
 
-Open <http://127.0.0.1:3001/> after the server starts. The homepage's “At a glance” panel shows the two times in [Current benchmark results](#current-benchmark-results).
+Open <http://127.0.0.1:3002/> after the server starts. The homepage shows the release default time. The benchmark dashboard compares the previous and release direct solvers at three tolerances.
 
 ## Tests
 

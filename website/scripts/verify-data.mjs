@@ -10,8 +10,8 @@ import { fileURLToPath } from "node:url";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(WEB, "..");
-// (the analysis of results/plato75_refresh: the fixed cuSKY build's runs and cuLoRADS 1.1.0's, checked with the exact-sum checker; see export-data.mjs)
-const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_refresh/analysis/plato75_analysis.json"), "utf8"));
+// (the analysis of results/plato75_release: the fixed cuSKY build's runs and cuLoRADS 1.1.0's, checked with the exact-sum checker; see export-data.mjs)
+const A = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_release/analysis/plato75_analysis.json"), "utf8"));
 const W = JSON.parse(fs.readFileSync(path.join(WEB, "data/plato75.json"), "utf8"));
 const H = JSON.parse(fs.readFileSync(path.join(WEB, "data/brisk75.json"), "utf8"));
 let n = 0, bad = 0;
@@ -112,18 +112,46 @@ for (const [tol, st] of Object.entries(H.settings)) {
 const pubJson = JSON.parse(fs.readFileSync(path.join(WEB, "public/data/plato75.json"), "utf8"));
 eq("download plato75.json = site data", JSON.stringify(pubJson), JSON.stringify(W));
 const structured = JSON.parse(fs.readFileSync(path.join(WEB, "data/structured75.json"), "utf8"));
-const protocol = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_refresh/protocol.json"), "utf8"));
+const protocol = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_release/protocol.json"), "utf8"));
 const websiteReadme = fs.readFileSync(path.join(WEB, "README.md"), "utf8");
-const ordinaryDefault = W.ordinary[protocol.cusky_default_tolerance].fixed;
+// Independently reconstruct both series from timings and the saved-X/y checks.
+const releaseDir = path.join(ROOT, "results/plato75_release");
+for (const [side, directory, checkFolder] of [
+  ["baseline", "plato75_refresh", "previous_checks"], ["fixed", "plato75_release", "checks"],
+]) {
+  const measured = JSON.parse(fs.readFileSync(path.join(ROOT, "results", directory, "runs_parsed.json"), "utf8"));
+  for (const [tol, config] of Object.entries({ "1e-4": "S4", "1e-6": "S6", "1e-8": "S8D" })) {
+    const times = [], scores = [];
+    let passed = 0;
+    for (const { instance } of W.instances) {
+      const runs = measured.filter(row => row.instance === instance && row.config === config);
+      const check = JSON.parse(fs.readFileSync(path.join(releaseDir, checkFolder, config, instance + ".json"), "utf8"));
+      const error = check.valid ? Math.max(...check.dimacs.map(Math.abs)) : Infinity;
+      const med = values => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
+      const flags = runs.map(r => Number(error <= Number(tol) && !r.time_limit_hit && r.wall_s < 4499 && [0, 10, 13, 14, 15].includes(r.exit)));
+      const accepted = flags.reduce((a, b) => a + b, 0) > runs.length / 2;
+      passed += Number(accepted);
+      times.push(med(runs.map(r => r.inner_wall_s)));
+      scores.push(med(runs.map((r, i) => flags[i] ? r.inner_wall_s : 10800)));
+    }
+    const stats = W.releaseComparison[tol][side];
+    eq(side + tol + " checker verdicts", stats.ok, passed);
+    eq(side + tol + " raw SGM", stats.raw_sgm, sgm(times));
+    eq(side + tol + " scored SGM", stats.scored_sgm, sgm(scores));
+    eq(side + tol + " total", stats.total, times.reduce((a, b) => a + b, 0));
+  }
+}
+const release = W.releaseComparison[protocol.cusky_default_tolerance];
+const previousProtocol = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_refresh/protocol.json"), "utf8"));
 for (const [label, seconds, passed] of [
-  ["Ordinary solver settings", ordinaryDefault.raw_sgm, ordinaryDefault.ok],
-  ["Direct-IPM GPU benchmark preset", A.views.A_sum.cusky_sgm10, A.views.B_sum.cusky_solved],
+  ["Previous direct IPM", release.baseline.raw_sgm, release.baseline.ok],
+  ["Release direct IPM", release.fixed.raw_sgm, release.fixed.ok],
 ]) {
   const expected = `| ${label} | ${protocol.cusky_default_tolerance} | **${seconds.toFixed(2)} s** | ${passed}/${W.instances.length} |`;
   eq(`website README: ${label}`, websiteReadme.split("\n").filter(line => line.startsWith(`| ${label} |`)).join("\n"), expected);
 }
-eq("Structured A/B uses current benchmark binary", structured.build.sha256, protocol.binary_sha256);
-eq("BRISK pairing uses current benchmark binary", H.audit.binarySha256.cusky, protocol.binary_sha256);
+eq("Structured A/B uses the archived paired binary", structured.build.sha256, previousProtocol.binary_sha256);
+eq("BRISK pairing uses the archived paired binary", H.audit.binarySha256.cusky, previousProtocol.binary_sha256);
 eq("Structured inputs", structured.instances.length, 75);
 for (const tol of ["S4", "S6", "S8"]) for (const arm of ["A", "B"]) {
   const cells = structured.instances.map(i => i.cells[tol][arm]);
@@ -135,6 +163,6 @@ for (const line of fs.readFileSync(path.join(WEB, "public/data/SHA256SUMS"), "ut
   const [checksum, name] = line.split("  ");
   eq(name + " SHA-256", crypto.createHash("sha256").update(fs.readFileSync(path.join(WEB, "public/data", name))).digest("hex"), checksum);
 }
-eq("ordinary default time on GitHub", readme.includes("**" + W.ordinary["1e-4"].fixed.raw_sgm.toFixed(2) + " s**"), true);
+eq("release default time on GitHub", readme.includes("**" + W.releaseComparison["1e-4"].fixed.raw_sgm.toFixed(2) + " s**"), true);
 console.log(`verify-data: ${n} checks, ${bad} mismatches`);
 process.exit(bad ? 1 : 0);
