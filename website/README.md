@@ -4,6 +4,21 @@ The research website of cuSKY. It is a static Next.js site, built from the repos
 
 The static export is written to `out/`. The local preview server binds to 127.0.0.1.
 
+## Opening the preview from your computer
+
+Run these commands in Terminal on your Mac. They copy the review branch’s built site from the cluster and serve that copy on port 3018.
+
+```sh
+site="$HOME/cusky-site-91a617ea"
+mkdir -p "$site" &&
+rsync -ac yukuanwei@login.rc.fas.harvard.edu:/n/home00/yukuanwei/cuSKY-release/website/out/ "$site/" &&
+python3 -m http.server 3018 --bind 127.0.0.1 --directory "$site"
+```
+
+When Terminal shows `Serving HTTP on 127.0.0.1 port 3018`, open the [cuSKY website preview](http://127.0.0.1:3018/). The first result in the homepage’s “At a glance” panel reads “Shifted geometric mean, end to end” and shows cuSKY and cuLoRADS together.
+
+Keep Terminal open while viewing the site. To pick up a website update, press `Ctrl+C` in that terminal, rerun the commands above, and refresh the page.
+
 ## Current benchmark results
 
 <!-- cusky-default-times -->
@@ -89,27 +104,6 @@ npm run dev             # or the development server, also on 127.0.0.1:3000
 ```
 
 Run builds on a compute node, not on a login node, for example `srun -p test -c 8 --mem=16G -t 00:30:00 npm run build`.
-
-## Opening the preview from your computer
-
-From the `website/` directory where you ran `npm run build`, submit `sbatch serve.sbatch`. It serves that checkout's `out/` on the compute node's loopback interface for two days. The file `preview-<job>.out` in the submission directory records the served directory and the node, shown below as `<node>`. On your own computer, run:
-
-```sh
-ssh -t -L 3000:localhost:3000 yukuanwei@login.rc.fas.harvard.edu ssh -N -L 3000:localhost:3000 <node>
-```
-
-Then open http://localhost:3000.
-
-The first hop asks for your password and verification code; the second uses the cluster's own login to the node, which is allowed while your job runs there. Stop the server with `scancel <job>`.
-
-To preview the current H200 results on your computer, copy the built site from the cluster and start a local server:
-
-```sh
-rsync -ac yukuanwei@login.rc.fas.harvard.edu:/n/home00/yukuanwei/cuSKY-release/website/out/ ./cusky-site-release/ &&
-  (cd ./cusky-site-release && python3 -m http.server 3002 --bind 127.0.0.1)
-```
-
-Open <http://127.0.0.1:3002/> after the server starts. The homepage compares both solvers’ default scores. The benchmark dashboard compares the previous and release direct solvers at three tolerances.
 
 ## Tests
 
