@@ -61,10 +61,6 @@ export default function Home() {
             <p className="mt-2 text-sm text-ink-2">cuSKY against {CULORADS.name} {CULORADS.version}, a GPU solver on PLATO&apos;s sparse-SDP page, at 1e-4 for cuSKY and 1e-5 for cuLoRADS.</p>
             <dl className="mt-5 space-y-4">
               <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <dt className="text-sm text-ink-2">Time to solve at the cuSKY default (1e-4)<br /><span className="text-xs text-ink-3">Direct IPM, end-to-end SGM₁₀ · {P75.releaseComparison["1e-4"].fixed.ok}/75 at target</span></dt>
-                <dd className="shrink-0 text-right text-[1.02rem]">{secs(P75.releaseComparison["1e-4"].fixed.raw_sgm)}</dd>
-              </div>
-              <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
                 <dt className="text-sm text-ink-2">Shifted geometric mean, end to end<br /><span className="text-xs text-ink-3">PLATO score at each solver’s default tolerance</span></dt>
                 <dd className="shrink-0 text-right">
                   <span className="flex items-center justify-end gap-2 text-[1.02rem] text-ink"><Swatch series="cusky" /> {secs(A.sgm.cusky)}</span>
@@ -126,13 +122,13 @@ export default function Home() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-sans text-base font-semibold">75 PLATO instances · cuSKY vs BRISK {BRISK.version}</h3>
-              <span className="chip">Paired CPU and GPU runs</span>
+              <span className="chip">CPU and GPU runs</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Stat accent value={ratio(HEAD.h4.sum.brisk / HEAD.h4.sum.cusky)} label="total runtime speed-up at 1e-4" note={`${tenth(HEAD.h4.sum.brisk)} s → ${tenth(HEAD.h4.sum.cusky)} s over the 75 instances, at cuSKY's default tolerance.`} />
               <Stat value={ratio(HEAD.h4.sgm.brisk / HEAD.h4.sgm.cusky)} label="improvement in SGM₁₀ at 1e-4" note={`${HEAD.h4.sgm.brisk.toFixed(2)} s → ${HEAD.h4.sgm.cusky.toFixed(2)} s.`} />
               <Stat value={`${ratio(HEAD.h6.sum.brisk / HEAD.h6.sum.cusky)} · ${ratio(HEAD.h6.sgm.brisk / HEAD.h6.sgm.cusky)}`} label="total · SGM₁₀ at 1e-6" note={`${tenth(HEAD.h6.sum.brisk)} s → ${tenth(HEAD.h6.sum.cusky)} s; ${HEAD.h6.sgm.brisk.toFixed(2)} s → ${HEAD.h6.sgm.cusky.toFixed(2)} s.`} />
-              <Stat value={`${HEAD.h4.sameStatus} of 75`} label="same final status as BRISK at 1e-4" note="Previous paired build, on the same 12 AMD EPYC 9374F cores as CPU BRISK." />
+              <Stat value={`${HEAD.h4.sameStatus} of 75`} label="same final status as BRISK at 1e-4" note="Both solvers used 12 AMD EPYC 9374F cores." />
             </div>
           </div>
         </div>

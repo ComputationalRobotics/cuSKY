@@ -97,8 +97,9 @@ try {
   for (const f of downloads) { const r = await lp.request.get(`${BASE}/data/${f}`); check(`download /data/${f}`, r.status() === 200 && (await r.body()).length > 100, `HTTP ${r.status()}`); }
   await lp.goto(BASE + "/");
   const glance = await lp.locator('[aria-label="Results at a glance"]').innerText();
-  check("homepage gives raw and scored direct-IPM times at the current tolerance",
-    glance.includes("default (1e-4)") && glance.includes(fmtSecs(P75.releaseComparison["1e-4"].fixed.raw_sgm)) && glance.includes(fmtSecs(P75.views.A.sgm.cusky)));
+  check("homepage shows both default scores in one comparison row",
+    !glance.includes("Time to solve at the cuSKY default") && glance.includes("Shifted geometric mean, end to end") &&
+    glance.includes(fmtSecs(P75.views.A.sgm.cusky)) && glance.includes(fmtSecs(P75.views.A.sgm.culorads)));
   const nf = await lp.request.get(`${BASE}/does-not-exist/`); check("unknown path gives the 404 page", nf.status() === 404 && (await nf.text()).includes("This page does not exist"));
 
   // ---------------------------------------------------------------- 3. header: navigation, theme, search, GitHub icon

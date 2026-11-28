@@ -46,8 +46,6 @@ Each run used an NVIDIA H200 and 12 pinned AMD EPYC 9374F cores. The GPU compari
 
 <!-- plato75-table -->
 
-**Time to solve at the cuSKY default of 1e-4.** With the release Direct-IPM solver, cuSKY reached the target on 75/75 instances. End-to-end SGM₁₀ was **6.18 s**.
-
 | | cuSKY | cuLoRADS 1.1.0 |
 |---|---:|---:|
 | PLATO-style SGM₁₀ at each solver's default, end to end (sum / node3) | **6.18 / 6.18 s** | 98.20 / 290.77 s |
@@ -67,19 +65,19 @@ The table uses 1,249 timed runs at the indicated tolerances. The default view us
 
 ### The 75 PLATO sparse-SDP instances: cuSKY against CPU BRISK 1.6.5
 
-In the archived paired comparison, the unmodified BRISK release ran on the same 12 AMD EPYC 9374F cores as cuSKY for each instance and tolerance. cuSKY also used an NVIDIA H200. Both solvers read the same inputs and wrote solutions for independent verification. The total and SGM₁₀ use median end-to-end seconds over all 75 instances, including every solver outcome, with no scoring penalties. The accuracy columns count solutions that met the requested tolerance under the default checker.
+CPU BRISK and cuSKY each used 12 pinned AMD EPYC 9374F cores per run. cuSKY also used an NVIDIA H200. Both solvers read the same inputs and wrote solutions for independent verification. The total and SGM₁₀ use median end-to-end seconds over all 75 instances, including every solver outcome, with no scoring penalties. The accuracy columns count solutions that met the requested tolerance under the default checker.
 
 <!-- brisk75-table -->
 
 | Tolerance | BRISK total / SGM₁₀ (s) | cuSKY total / SGM₁₀ (s) | Speed-up, total / SGM₁₀ | BRISK / cuSKY at target | Same final status |
 |---|---:|---:|---:|---:|---:|
-| 1e-4 | 1450.3 / 8.69 | 632.1 / 6.38 | 2.29× / 1.36× | 73 / 75 | 73/75 |
-| 1e-6 | 2962.2 / 11.81 | 718.8 / 7.26 | 4.12× / 1.63× | 72 / 73 | 74/75 |
-| 1e-8 | 3826.0 / 14.01 | 970.2 / 8.97 | 3.94× / 1.56× | 68 / 68 | 73/75 |
+| 1e-4 | 1450.3 / 8.69 | 610.1 / 6.18 | 2.38× / 1.41× | 73 / 75 | 73/75 |
+| 1e-6 | 2962.2 / 11.81 | 679.7 / 6.90 | 4.36× / 1.71× | 72 / 73 | 74/75 |
+| 1e-8 | 3826.0 / 14.01 | 951.6 / 8.77 | 4.02× / 1.60× | 68 / 68 | 73/75 |
 
 <!-- /brisk75-table -->
 
-[Paired BRISK protocol and run records](results/brisk75_paired/README.md) · [Per-instance results](website/public/data/brisk75_instances.csv)
+[BRISK and cuSKY run records](website/public/data/brisk75_runs.json) · [Per-instance results](website/public/data/brisk75_instances.csv)
 
 ### Limitations
 

@@ -35,7 +35,7 @@ Both builds are measured using end-to-end shifted geometric means with a 10-seco
 The dashboard compares solvers for two separate experiments:
 
 * **75 instances:** cuSKY against cuLoRADS 1.1.0. Choose an accuracy (PLATO-style, 1e-4, 1e-6 or 1e-8) and a time measure.
-* **75 instances:** the previous paired cuSKY build against CPU BRISK 1.6.5 at 1e-4, 1e-6 and 1e-8. Each pair uses the same 12 AMD EPYC 9374F cores, with an NVIDIA H200 for cuSKY.
+* **75 instances:** cuSKY against CPU BRISK 1.6.5 at 1e-4, 1e-6 and 1e-8. Each run uses 12 pinned AMD EPYC 9374F cores, with an NVIDIA H200 for cuSKY.
 
 You can search instances and filter them by family and status. Every chart and the table follow the same selection:
 
@@ -59,7 +59,7 @@ The pages use `data/plato75.json`, `data/brisk75.json` and `data/structured75.js
 * `results/plato75_release/analysis/plato_page_compare.csv`;
 * `results/plato75_release/err6_in_cone/`;
 * `results/plato75_release/checks/{S4,S6,S8D}/` (verification outputs);
-* `results/brisk75_paired/{summary,runs}.json`;
+* `results/brisk75_paired/{summary,runs}.json` for CPU BRISK and `results/plato75_release/runs_parsed.json` for cuSKY. The BRISK view joins the runs by input and tolerance and uses the independent check on each saved solution;
 * `results/plato75_refresh/structured/` for the previous structured comparison. The release comparison comes from `results/plato75_release/{comparison.json,release-comparison.csv}`.
 
 The export stops if its numbers disagree with the analysis:
@@ -109,7 +109,7 @@ rsync -ac yukuanwei@login.rc.fas.harvard.edu:/n/home00/yukuanwei/cuSKY-release/w
   (cd ./cusky-site-release && python3 -m http.server 3002 --bind 127.0.0.1)
 ```
 
-Open <http://127.0.0.1:3002/> after the server starts. The homepage shows the release default time. The benchmark dashboard compares the previous and release direct solvers at three tolerances.
+Open <http://127.0.0.1:3002/> after the server starts. The homepage compares both solvers’ default scores. The benchmark dashboard compares the previous and release direct solvers at three tolerances.
 
 ## Tests
 

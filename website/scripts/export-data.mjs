@@ -12,7 +12,8 @@
 //   results/plato75_release/analysis/plato75_runs.csv            every timed run with its check
 //   results/plato75_release/err6_in_cone/plato75_analysis.json   the err6 sensitivity
 //   results/plato75_refresh/structured/cells.csv, summary.json   the structured Direct-IPM A/B campaign: PLATO75 rows ONLY
-//   results/brisk75_paired/summary.json, runs.json     CPU BRISK / GPU cuSKY on 75 paired inputs
+//   results/brisk75_paired/{summary,runs}.json         CPU BRISK measurements
+//   results/plato75_release/{runs_parsed.json,checks}  cuSKY measurements for the BRISK comparison
 // Outputs:
 //   data/plato75.json, data/brisk75.json          read by the pages (one source for every number on the site)
 //   public/data/*.json, public/data/*.csv, public/data/SHA256SUMS   the downloads offered on the site
@@ -255,17 +256,70 @@ const plato75 = {
   checks: { derivedCellsMatchingAnalysis: checked, note: "cells derived from the runs: view A equal to the analysis's cells, views B-D reproducing its summaries; every cell's memory equal to its record" },
 };
 
-// CPU BRISK / GPU cuSKY, independently collected from every hardware-matched pair.
-const brisk75 = JSON.parse(fs.readFileSync(SRC.brisk, "utf8"));
-const { settings } = brisk75;
-const names75 = new Set(instances.map((i) => i.instance));
-for (const tol of ["1e-4", "1e-6", "1e-8"]) {
-  const rows = settings[tol].rows;
-  if (rows.length !== 75 || new Set(rows.map((r) => r.instance)).size !== 75 ||
-      rows.some((r) => !names75.has(r.instance))) fail(`BRISK ${tol}: incomplete instance set`);
+// Match the CPU and GPU measurements by input and requested tolerance.
+const readJSON = file => JSON.parse(fs.readFileSync(file, "utf8"));
+const releaseRunsFile = path.join(COR, "runs_parsed.json");
+const releaseRuns = readJSON(releaseRunsFile);
+const cpuSummary = readJSON(SRC.brisk);
+const cpuRecords = readJSON(SRC.briskRuns);
+const briskDownloads = [];
+const settings = {};
+const briskSha = cpuSummary.audit.binarySha256.brisk;
+const configByTol = { "1e-4": "S4", "1e-6": "S6", "1e-8": "S8D" };
+for (const [tol, config] of Object.entries(configByTol)) {
+  const { label, option, rows: cpuRows } = cpuSummary.settings[tol];
+  const rows = [];
+  for (const { instance, family, brisk } of cpuRows) {
+    const cpu = cpuRecords.find(r => r.instance === instance && r.tolerance === tol);
+    const samples = releaseRuns.filter(r => r.instance === instance && r.config === config);
+    const first = samples.find(r => r.repeat === "r1");
+    const check = readJSON(path.join(COR, "checks", config, instance + ".json"));
+    if (!cpu || !first || !check.valid || cpu.binary_sha256.brisk !== briskSha ||
+        check.problem_sha256 !== cpu.input_sha256 || samples.some(r => r.input_sha256 !== cpu.input_sha256) ||
+        samples.length !== (first.inner_wall_s < 60 ? 3 : 1)) fail("Invalid comparison records: " + instance + " " + tol);
+    const timings = [...samples].sort((a, b) => a.inner_wall_s - b.inner_wall_s || a.repeat.localeCompare(b.repeat));
+    const middle = timings[Math.floor(timings.length / 2)];
+    const err = check.max_abs_dimacs;
+    const accepted = samples.filter(r => err <= Number(tol) && !r.time_limit_hit && r.wall_s < 4499 && [0, 10, 13, 14, 15].includes(r.exit));
+    const cusky = { time: middle.inner_wall_s, reported: middle.solver_time_s, status: middle.status, err,
+      iters: middle.iterations, runs: samples.length, qualified: accepted.length > samples.length / 2 };
+    rows.push({ instance, family, brisk, cusky });
+
+    const { job, node, cpu: cpuModel, cores, physical_cores } = cpu;
+    const briskSamples = cpu.runs.filter(r => r.solver === "brisk");
+    const checked = { problem_sha256: check.problem_sha256, dimacs: check.dimacs, max_abs_dimacs: err };
+    briskDownloads.push({ instance, tolerance: tol, input_sha256: cpu.input_sha256,
+      binary_sha256: { brisk: briskSha, cusky: protocol.binary_sha256 },
+      brisk_hardware: { job, node, cpu: cpuModel, cores, physical_cores },
+      cusky_hardware: { cpu: protocol.cpu, gpu: protocol.gpu, cpu_cores_per_run: protocol.cpu_cores_per_run },
+      runs: [...briskSamples, ...samples.map(r => ({ ...r, repeat: Number(r.repeat.slice(1)), check: r === first ? checked : null }))] });
+  }
+  if (rows.length !== 75 || new Set(rows.map(r => r.instance)).size !== 75) fail("Incomplete BRISK view at " + tol);
+  const summary = { sum: {}, sgm: {}, status: {}, qualified: {}, sameStatus: rows.filter(r => r.brisk.status === r.cusky.status).length };
+  for (const solver of ["brisk", "cusky"]) {
+    const cells = rows.map(r => r[solver]);
+    const times = cells.map(c => c.time);
+    summary.sum[solver] = times.reduce((a, b) => a + b, 0);
+    summary.sgm[solver] = sgm(times);
+    summary.qualified[solver] = cells.filter(c => c.qualified).length;
+    summary.status[solver] = {};
+    for (const { status } of cells) summary.status[solver][status] = (summary.status[solver][status] ?? 0) + 1;
+  }
+  settings[tol] = { label, option, rows, summary };
 }
-brisk75.source = Object.fromEntries([["summary", SRC.brisk], ["runs", SRC.briskRuns]].map(
-  ([key, file]) => [key, { file: rel(file), sha256: sha256(file) }]));
+const brisk75 = {
+  experiment: "brisk75", title: cpuSummary.title, settings,
+  hardware: { gpu: cpuSummary.hardware.gpu, host: "12 pinned AMD EPYC 9374F cores per run" },
+  solvers: { brisk: cpuSummary.solvers.brisk, cusky: { name: "cuSKY", build: protocol.solver_revision + ", FP64 direct IPM" } },
+  rules: { shift: SHIFT, time: "Median end-to-end time per solver and instance. Totals and shifted geometric means include all outcomes without penalties.",
+    errors: "Independent DIMACS checks on saved solutions. The BRISK residual is from the median-time run and the cuSKY residual is from its first run." },
+  audit: { pairs: briskDownloads.length, timedRuns: briskDownloads.reduce((n, p) => n + p.runs.length, 0),
+    solutionChecks: briskDownloads.reduce((n, p) => n + p.runs.filter(r => r.check).length, 0),
+    binarySha256: { brisk: briskSha, cusky: protocol.binary_sha256 } },
+  source: Object.fromEntries(Object.entries({ briskSummary: SRC.brisk, briskRuns: SRC.briskRuns, cuskyRuns: releaseRunsFile,
+    cuskyProtocol: SRC.protocol, cuskyComparison: path.join(COR, "release-comparison.csv") }).map(
+      ([key, file]) => [key, { file: rel(file), sha256: sha256(file) }])),
+};
 
 // GitHub renders the root README directly. Refresh its BRISK table from the same validated rows.
 const readmeFile = path.join(ROOT, "README.md");
@@ -302,8 +356,6 @@ const rows = [
 ];
 const platoTable = [
   "<!-- plato75-table -->", "",
-  "**Time to solve at the cuSKY default of 1e-4.** With the release Direct-IPM solver, cuSKY reached the target on " + current.ok + "/75 instances. End-to-end SGM₁₀ was **" + plain(current.raw_sgm) + " s**.",
-  "",
   "| | cuSKY | cuLoRADS 1.1.0 |", "|---|---:|---:|",
   ...rows.map(([label, a, b]) => "| " + label + " | **" + a + "** | " + b + " |"),
   "",
@@ -429,11 +481,12 @@ fs.writeFileSync(path.join(WEB, "public/data/structured75.json"), JSON.stringify
 
 const runFiles = {
   "release-comparison.csv": path.join(COR, "release-comparison.csv"),
-  "plato75_runs.csv": SRC.runs, "brisk75_runs.json": SRC.briskRuns,
+  "plato75_runs.csv": SRC.runs,
   "structured75_runs.csv": path.join(SDI, "runs.csv"), "structured75_checks.csv": path.join(SDI, "checks.csv"),
   "structured75_pairs.json": path.join(SDI, "pairs.json"),
 };
 for (const [name, source] of Object.entries(runFiles)) fs.copyFileSync(source, path.join(WEB, "public/data", name));
-const outs = [...Object.keys(runFiles),"plato75_instances.csv", "plato75.json", "brisk75_instances.csv", "brisk75.json", "structured75_instances.csv", "structured75.json"];
+fs.writeFileSync(path.join(WEB, "public/data/brisk75_runs.json"), JSON.stringify(briskDownloads, null, 1) + "\n");
+const outs = ["brisk75_runs.json", ...Object.keys(runFiles),"plato75_instances.csv", "plato75.json", "brisk75_instances.csv", "brisk75.json", "structured75_instances.csv", "structured75.json"];
 fs.writeFileSync(path.join(WEB, "public/data/SHA256SUMS"), outs.map((f) => `${sha256(path.join(WEB, "public/data", f))}  ${f}`).join("\n") + "\n");
 console.log(`export-data: 75 instances x ${Object.keys(VIEWS).length} views (${checked} derived cells and summaries checked against the analysis), 75 BRISK pairs x 3 settings; wrote data/ and public/data/`);

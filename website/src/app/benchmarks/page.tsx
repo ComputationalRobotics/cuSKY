@@ -41,7 +41,7 @@ export default function Benchmarks() {
       <PageHeader eyebrow="Benchmarks" title="Interactive benchmark dashboard"
         lead={<>cuSKY was compared with {CULORADS.name} {CULORADS.version} and with BRISK 1.6.5 on all 75 instances of{" "}
           <a className="link" href={PLATO.url}>PLATO&apos;s sparse-SDP benchmark</a>. Each run used 12 pinned AMD EPYC 9374F CPU cores.
-          cuSKY and cuLoRADS used an NVIDIA H200 GPU. The BRISK comparison pairs each CPU run with the previous cuSKY build on the same cores.</>} />
+          cuSKY and cuLoRADS used an NVIDIA H200 GPU.</>} />
 
       <div className="container-page py-12">
         <Dashboard />

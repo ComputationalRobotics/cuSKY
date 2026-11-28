@@ -2,25 +2,6 @@
  "generatedBy": "website/scripts/export-data.mjs",
  "experiment": "brisk75",
  "title": "cuSKY vs BRISK 1.6.5 on 75 PLATO instances",
- "hardware": {
-  "gpu": "NVIDIA H200 (141 GB) for cuSKY",
-  "host": "12 pinned AMD EPYC 9374F cores shared by the two solvers in each pair"
- },
- "solvers": {
-  "brisk": {
-   "name": "BRISK 1.6.5",
-   "build": "Unmodified CPU release, compiled on AMD EPYC 9374F"
-  },
-  "cusky": {
-   "name": "cuSKY",
-   "build": "4dbce0a1, FP64 direct IPM"
-  }
- },
- "rules": {
-  "shift": 10,
-  "time": "Median end-to-end time per solver and instance, including input and solution I/O. Totals and shifted geometric means include all outcomes without penalties.",
-  "errors": "Maximum absolute DIMACS error recomputed independently from each saved solution."
- },
  "settings": {
   "1e-4": {
    "label": "1e-4 (cuSKY default)",
@@ -39,8 +20,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.950588073115796,
-      "reported": 3.24,
+      "time": 3.901,
+      "reported": 3.21,
       "status": "OPTIMAL",
       "err": 2.6942779827687663e-9,
       "iters": 9,
@@ -61,8 +42,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.513943859841675,
-      "reported": 5.44,
+      "time": 5.995,
+      "reported": 5.67,
       "status": "OPTIMAL",
       "err": 5.564564129671148e-10,
       "iters": 10,
@@ -83,8 +64,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.005873157642782,
-      "reported": 6.6,
+      "time": 7.462,
+      "reported": 6.87,
       "status": "OPTIMAL",
       "err": 6.353273912170373e-10,
       "iters": 9,
@@ -105,8 +86,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.161025947891176,
-      "reported": 3.27,
+      "time": 4.246,
+      "reported": 3.65,
       "status": "OPTIMAL",
       "err": 0.00009760943033831302,
       "iters": 10,
@@ -127,10 +108,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 21.3757455740124,
-      "reported": 19.59,
+      "time": 21.97,
+      "reported": 21.34,
       "status": "OPTIMAL",
-      "err": 0.0000146698930427776,
+      "err": 0.00001466989304277761,
       "iters": 13,
       "runs": 3,
       "qualified": true
@@ -149,10 +130,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.217819564975798,
-      "reported": 3.89,
+      "time": 4.086,
+      "reported": 3.92,
       "status": "OPTIMAL",
-      "err": 0.00002593474370453916,
+      "err": 0.000025934743704539154,
       "iters": 11,
       "runs": 3,
       "qualified": true
@@ -171,10 +152,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.328042453038506,
-      "reported": 1.73,
+      "time": 1.865,
+      "reported": 1.49,
       "status": "OPTIMAL",
-      "err": 0.000007432060128250428,
+      "err": 0.000007432060128250429,
       "iters": 12,
       "runs": 3,
       "qualified": true
@@ -193,10 +174,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.3449684479273856,
-      "reported": 1.89,
+      "time": 2.486,
+      "reported": 2.04,
       "status": "OPTIMAL",
-      "err": 0.000030801708547485135,
+      "err": 0.00003080170854748514,
       "iters": 11,
       "runs": 3,
       "qualified": true
@@ -215,8 +196,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.250337625853717,
-      "reported": 3.94,
+      "time": 4.001,
+      "reported": 3.84,
       "status": "OPTIMAL",
       "err": 0.000032217280036135556,
       "iters": 11,
@@ -237,8 +218,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.699911231175065,
-      "reported": 3.29,
+      "time": 5.288,
+      "reported": 3.87,
       "status": "OPTIMAL",
       "err": 0.00001571311225542805,
       "iters": 13,
@@ -259,8 +240,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.202256293036044,
-      "reported": 6.59,
+      "time": 8.068,
+      "reported": 7.21,
       "status": "OPTIMAL",
       "err": 5.6427691165374515e-11,
       "iters": 9,
@@ -281,8 +262,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.162405788898468,
-      "reported": 7.1,
+      "time": 7.454,
+      "reported": 7.13,
       "status": "OPTIMAL",
       "err": 6.373729240601064e-10,
       "iters": 10,
@@ -303,8 +284,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.208871553186327,
-      "reported": 4.61,
+      "time": 4.569,
+      "reported": 4.21,
       "status": "OPTIMAL",
       "err": 0.00003462951240331468,
       "iters": 10,
@@ -325,8 +306,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 11.354827987961471,
-      "reported": 6.76,
+      "time": 6.972,
+      "reported": 6.61,
       "status": "OPTIMAL",
       "err": 0.000006728396137328303,
       "iters": 14,
@@ -347,12 +328,12 @@
       "qualified": true
      },
      "cusky": {
-      "time": 38.14701370801777,
-      "reported": 25.32,
+      "time": 61.144,
+      "reported": 48.36,
       "status": "OPTIMAL",
       "err": 0.000009275945364142481,
       "iters": 13,
-      "runs": 3,
+      "runs": 1,
       "qualified": true
      }
     },
@@ -369,8 +350,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 39.064210255630314,
-      "reported": 26.12,
+      "time": 35.97,
+      "reported": 31.34,
       "status": "OPTIMAL",
       "err": 0.000009275945364142481,
       "iters": 13,
@@ -391,8 +372,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.552433807053603,
-      "reported": 5.9,
+      "time": 6.46,
+      "reported": 6.04,
       "status": "OPTIMAL",
       "err": 0.000020522445739302647,
       "iters": 9,
@@ -413,10 +394,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.714065444190055,
-      "reported": 3.31,
+      "time": 3.56,
+      "reported": 3.38,
       "status": "OPTIMAL",
-      "err": 0.000029563008150937534,
+      "err": 0.00002956300815093134,
       "iters": 9,
       "runs": 3,
       "qualified": true
@@ -435,10 +416,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.398397288750857,
-      "reported": 5.64,
+      "time": 6.562,
+      "reported": 6.1,
       "status": "OPTIMAL",
-      "err": 0.000016895103036048338,
+      "err": 0.000016895103036048335,
       "iters": 9,
       "runs": 3,
       "qualified": true
@@ -457,10 +438,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 12.371735580265522,
-      "reported": 11.24,
+      "time": 11.515,
+      "reported": 10.98,
       "status": "OPTIMAL",
-      "err": 0.00001524051385325581,
+      "err": 0.000015240513853258558,
       "iters": 10,
       "runs": 3,
       "qualified": true
@@ -479,8 +460,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.550213913898915,
-      "reported": 0.41,
+      "time": 0.547,
+      "reported": 0.42,
       "status": "OPTIMAL",
       "err": 0.0000047477869110128674,
       "iters": 18,
@@ -501,8 +482,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 42.67101732827723,
-      "reported": 33.08,
+      "time": 39.895,
+      "reported": 37.26,
       "status": "OPTIMAL",
       "err": 0.000021061147791018024,
       "iters": 17,
@@ -523,8 +504,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.17888799495995,
-      "reported": 8.97,
+      "time": 10.025,
+      "reported": 9.7,
       "status": "OPTIMAL",
       "err": 1.753217295698989e-7,
       "iters": 18,
@@ -545,8 +526,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.037240109872073,
-      "reported": 8.52,
+      "time": 9.466,
+      "reported": 9.07,
       "status": "OPTIMAL",
       "err": 0.00009051400207466538,
       "iters": 44,
@@ -567,8 +548,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.7999911247752607,
-      "reported": 2.58,
+      "time": 2.767,
+      "reported": 2.62,
       "status": "OPTIMAL",
       "err": 0.00001841055714924877,
       "iters": 13,
@@ -589,8 +570,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 12.056808987166733,
-      "reported": 5,
+      "time": 5.996,
+      "reported": 5.63,
       "status": "OPTIMAL",
       "err": 0.000004165922076926194,
       "iters": 18,
@@ -611,8 +592,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.61011823406443,
-      "reported": 2.21,
+      "time": 2.954,
+      "reported": 2.72,
       "status": "OPTIMAL",
       "err": 0.000021714275463097562,
       "iters": 9,
@@ -633,8 +614,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.201076255994849,
-      "reported": 0.99,
+      "time": 0.155,
+      "reported": 0.02,
       "status": "OPTIMAL",
       "err": 0.000028624660905048983,
       "iters": 7,
@@ -655,7 +636,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.18604700779542327,
+      "time": 0.155,
       "reported": 0.03,
       "status": "OPTIMAL",
       "err": 0.0000011013358746735331,
@@ -677,8 +658,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 55.317441541701555,
-      "reported": 49.38,
+      "time": 45.153,
+      "reported": 44.65,
       "status": "OPTIMAL",
       "err": 0.000009777831793688064,
       "iters": 50,
@@ -699,10 +680,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.3008175380527973,
-      "reported": 0.98,
+      "time": 1.189,
+      "reported": 0.9,
       "status": "OPTIMAL",
-      "err": 0.000006408182806403788,
+      "err": 0.000006408182806403775,
       "iters": 8,
       "runs": 3,
       "qualified": true
@@ -721,10 +702,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.583150215970818,
-      "reported": 0.44,
+      "time": 0.478,
+      "reported": 0.36,
       "status": "OPTIMAL",
-      "err": 4.474135758107019e-7,
+      "err": 4.47413575810699e-7,
       "iters": 8,
       "runs": 3,
       "qualified": true
@@ -743,8 +724,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.116431436967105,
-      "reported": 3.64,
+      "time": 4.178,
+      "reported": 3.81,
       "status": "OPTIMAL",
       "err": 0.000017246418979737596,
       "iters": 13,
@@ -765,8 +746,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.662472545169294,
-      "reported": 4.8,
+      "time": 5.942,
+      "reported": 5.06,
       "status": "OPTIMAL",
       "err": 0.000028001230669096293,
       "iters": 13,
@@ -787,7 +768,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.5027904668822885,
+      "time": 0.468,
       "reported": 0.33,
       "status": "OPTIMAL",
       "err": 0.00001763647207209118,
@@ -809,8 +790,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.5881442483514547,
-      "reported": 1.34,
+      "time": 1.552,
+      "reported": 1.39,
       "status": "OPTIMAL",
       "err": 0.000003821432307038464,
       "iters": 5,
@@ -831,8 +812,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.449387494008988,
-      "reported": 2.52,
+      "time": 10.302,
+      "reported": 9.77,
       "status": "OPTIMAL",
       "err": 0.000024463660295829087,
       "iters": 12,
@@ -853,8 +834,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 29.516849980223924,
-      "reported": 18.11,
+      "time": 21.353,
+      "reported": 20.34,
       "status": "OPTIMAL",
       "err": 0.00009091447745009335,
       "iters": 21,
@@ -875,8 +856,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 13.938449200009927,
-      "reported": 13.19,
+      "time": 13.845,
+      "reported": 13.05,
       "status": "OPTIMAL",
       "err": 0.00002252655338070142,
       "iters": 22,
@@ -897,10 +878,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.4915231321938336,
-      "reported": 2.87,
+      "time": 3.23,
+      "reported": 2.86,
       "status": "OPTIMAL",
-      "err": 1.8563398453216033e-8,
+      "err": 1.8563398453206176e-8,
       "iters": 16,
       "runs": 3,
       "qualified": true
@@ -919,8 +900,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.091178247705102,
-      "reported": 3.6,
+      "time": 4.436,
+      "reported": 4.01,
       "status": "OPTIMAL",
       "err": 0.0000042446713746715835,
       "iters": 7,
@@ -941,8 +922,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 11.872008846141398,
-      "reported": 11.13,
+      "time": 12.104,
+      "reported": 11.47,
       "status": "OPTIMAL",
       "err": 0.00008928282333966897,
       "iters": 8,
@@ -963,7 +944,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.30594433285295963,
+      "time": 0.262,
       "reported": 0.12,
       "status": "OPTIMAL",
       "err": 0.000022839892394761202,
@@ -985,8 +966,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.3345478340052068,
-      "reported": 0.1,
+      "time": 0.23,
+      "reported": 0.11,
       "status": "OPTIMAL",
       "err": 0.000004693266153073834,
       "iters": 9,
@@ -1007,7 +988,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.25051273591816425,
+      "time": 0.272,
       "reported": 0.12,
       "status": "OPTIMAL",
       "err": 0.00007898649761750298,
@@ -1029,8 +1010,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.9803231861442327,
-      "reported": 2.59,
+      "time": 3.251,
+      "reported": 2.81,
       "status": "OPTIMAL",
       "err": 0.00008816095959987177,
       "iters": 16,
@@ -1051,7 +1032,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.22946739615872502,
+      "time": 0.254,
       "reported": 0.11,
       "status": "OPTIMAL",
       "err": 0.000055567092931623414,
@@ -1073,7 +1054,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.20267184311524034,
+      "time": 0.202,
       "reported": 0.03,
       "status": "OPTIMAL",
       "err": 0.00001772531942034059,
@@ -1095,8 +1076,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.1924858499551192,
-      "reported": 0.05,
+      "time": 0.257,
+      "reported": 0.13,
       "status": "OPTIMAL",
       "err": 0.00002351797551636701,
       "iters": 7,
@@ -1117,8 +1098,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 29.4508025101386,
-      "reported": 14.33,
+      "time": 14.901,
+      "reported": 14.16,
       "status": "OPTIMAL",
       "err": 0.0000332125192305764,
       "iters": 20,
@@ -1139,8 +1120,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.260167859029025,
-      "reported": 5.17,
+      "time": 11.002,
+      "reported": 6.86,
       "status": "OPTIMAL",
       "err": 3.337821130183585e-8,
       "iters": 4,
@@ -1161,8 +1142,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.073858912102878,
-      "reported": 4.15,
+      "time": 10.149,
+      "reported": 6.28,
       "status": "OPTIMAL",
       "err": 0.00002140584277832717,
       "iters": 3,
@@ -1183,8 +1164,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.559773585293442,
-      "reported": 2.21,
+      "time": 2.065,
+      "reported": 1.75,
       "status": "OPTIMAL",
       "err": 2.1268070270452535e-7,
       "iters": 12,
@@ -1205,8 +1186,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.439099371084012,
-      "reported": 4.75,
+      "time": 6.012,
+      "reported": 5.32,
       "status": "OPTIMAL",
       "err": 4.4851984752334134e-7,
       "iters": 11,
@@ -1227,8 +1208,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.354066807311028,
-      "reported": 2.62,
+      "time": 3.792,
+      "reported": 2.85,
       "status": "OPTIMAL",
       "err": 0.00006387829361584212,
       "iters": 11,
@@ -1249,7 +1230,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.45498431473970413,
+      "time": 0.51,
       "reported": 0.31,
       "status": "OPTIMAL",
       "err": 0.000054105006923743715,
@@ -1271,8 +1252,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.649893883150071,
-      "reported": 1.35,
+      "time": 1.242,
+      "reported": 0.87,
       "status": "OPTIMAL",
       "err": 0.00005963532230091685,
       "iters": 17,
@@ -1293,8 +1274,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.873426056001335,
-      "reported": 6.33,
+      "time": 7.223,
+      "reported": 6.8,
       "status": "OPTIMAL",
       "err": 0.00008428162425874626,
       "iters": 16,
@@ -1315,8 +1296,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.245476042851806,
-      "reported": 3.98,
+      "time": 4.482,
+      "reported": 4.33,
       "status": "OPTIMAL",
       "err": 0.00008151909971268527,
       "iters": 29,
@@ -1337,8 +1318,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 27.737365314969793,
-      "reported": 21.16,
+      "time": 19.414,
+      "reported": 18.98,
       "status": "OPTIMAL",
       "err": 0.00006403408946514123,
       "iters": 39,
@@ -1359,10 +1340,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.4587857951410115,
+      "time": 0.44,
       "reported": 0.31,
       "status": "OPTIMAL",
-      "err": 0.00002076658485136444,
+      "err": 0.000020766584851369642,
       "iters": 14,
       "runs": 3,
       "qualified": true
@@ -1381,8 +1362,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.182075219694525,
-      "reported": 5.49,
+      "time": 6.28,
+      "reported": 5.75,
       "status": "OPTIMAL",
       "err": 0.0000250814140390167,
       "iters": 13,
@@ -1403,10 +1384,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.9176560128107667,
-      "reported": 2.45,
+      "time": 2.427,
+      "reported": 2.03,
       "status": "OPTIMAL",
-      "err": 0.000006585384959980804,
+      "err": 0.000006585384959980798,
       "iters": 8,
       "runs": 3,
       "qualified": true
@@ -1425,8 +1406,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.7667747242376208,
-      "reported": 0.59,
+      "time": 0.768,
+      "reported": 0.6,
       "status": "OPTIMAL",
       "err": 0.00001554830273938582,
       "iters": 11,
@@ -1447,8 +1428,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 7.413446694146842,
-      "reported": 6.68,
+      "time": 7.932,
+      "reported": 7.15,
       "status": "OPTIMAL",
       "err": 0.000004760757766338719,
       "iters": 8,
@@ -1469,8 +1450,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.315764531958848,
-      "reported": 3.85,
+      "time": 3.964,
+      "reported": 3.54,
       "status": "OPTIMAL",
       "err": 1.7363348794046975e-10,
       "iters": 7,
@@ -1491,8 +1472,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 8.802761869039387,
-      "reported": 8.37,
+      "time": 8.843,
+      "reported": 8.42,
       "status": "OPTIMAL",
       "err": 3.518121513646971e-10,
       "iters": 6,
@@ -1513,8 +1494,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 38.17381929792464,
-      "reported": 37.58,
+      "time": 39.848,
+      "reported": 39.01,
       "status": "OPTIMAL",
       "err": 3.504381566715965e-9,
       "iters": 5,
@@ -1535,8 +1516,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.002987769898027,
-      "reported": 4.97,
+      "time": 5.705,
+      "reported": 4.73,
       "status": "OPTIMAL",
       "err": 0.00008861703314750214,
       "iters": 21,
@@ -1557,8 +1538,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.3717284123413265,
-      "reported": 2.98,
+      "time": 3.201,
+      "reported": 2.58,
       "status": "OPTIMAL",
       "err": 0.00008249883000776218,
       "iters": 10,
@@ -1579,10 +1560,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.7382659569848329,
-      "reported": 0.47,
+      "time": 0.628,
+      "reported": 0.51,
       "status": "OPTIMAL",
-      "err": 0.00003360260552863429,
+      "err": 0.0000336026055286336,
       "iters": 36,
       "runs": 3,
       "qualified": true
@@ -1601,8 +1582,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.192054681945592,
-      "reported": 4.12,
+      "time": 4.863,
+      "reported": 4.54,
       "status": "OPTIMAL",
       "err": 0.000053540288966152234,
       "iters": 45,
@@ -1623,8 +1604,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.9283686601556838,
-      "reported": 1.59,
+      "time": 17.855,
+      "reported": 17.5,
       "status": "OPTIMAL",
       "err": 0.0000976514467646894,
       "iters": 37,
@@ -1645,8 +1626,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.09605079004541,
-      "reported": 7.37,
+      "time": 8.008,
+      "reported": 7.56,
       "status": "OPTIMAL",
       "err": 0.00007825120168160251,
       "iters": 48,
@@ -1667,8 +1648,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.3967262096703053,
-      "reported": 2.84,
+      "time": 4.018,
+      "reported": 3.44,
       "status": "OPTIMAL",
       "err": 3.89487146969467e-8,
       "iters": 8,
@@ -1680,11 +1661,11 @@
    "summary": {
     "sum": {
      "brisk": 1450.312361762568,
-     "cusky": 632.0986539534642
+     "cusky": 610.0640000000003
     },
     "sgm": {
      "brisk": 8.687691163945956,
-     "cusky": 6.383279661882188
+     "cusky": 6.177825673663175
     },
     "status": {
      "brisk": {
@@ -1719,8 +1700,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.5296886819414794,
-      "reported": 3.43,
+      "time": 3.413,
+      "reported": 3.02,
       "status": "OPTIMAL",
       "err": 1.010632073548706e-11,
       "iters": 11,
@@ -1741,8 +1722,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.466954682953656,
-      "reported": 5.33,
+      "time": 6.283,
+      "reported": 5.94,
       "status": "OPTIMAL",
       "err": 1.6284545963084895e-11,
       "iters": 12,
@@ -1763,8 +1744,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.358958954922855,
-      "reported": 7.04,
+      "time": 8.429,
+      "reported": 7.87,
       "status": "OPTIMAL",
       "err": 3.764824114318275e-12,
       "iters": 11,
@@ -1785,8 +1766,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.464979826007038,
-      "reported": 3.91,
+      "time": 4.768,
+      "reported": 4.36,
       "status": "OPTIMAL",
       "err": 7.445361471663632e-8,
       "iters": 12,
@@ -1807,8 +1788,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 30.23866578983143,
-      "reported": 28.6,
+      "time": 29.103,
+      "reported": 28.52,
       "status": "OPTIMAL",
       "err": 2.5305682061692424e-7,
       "iters": 18,
@@ -1829,8 +1810,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.907475222018547,
-      "reported": 6.52,
+      "time": 7.183,
+      "reported": 7.01,
       "status": "OPTIMAL",
       "err": 3.214731724437331e-7,
       "iters": 19,
@@ -1851,10 +1832,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.455811229068786,
-      "reported": 2.02,
+      "time": 2.257,
+      "reported": 1.85,
       "status": "OPTIMAL",
-      "err": 2.5798472327620963e-7,
+      "err": 2.5798472327620883e-7,
       "iters": 13,
       "runs": 3,
       "qualified": true
@@ -1873,8 +1854,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.2039226358756423,
-      "reported": 1.74,
+      "time": 2.35,
+      "reported": 1.95,
       "status": "OPTIMAL",
       "err": 8.245321116055439e-7,
       "iters": 12,
@@ -1895,8 +1876,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.896429268002976,
-      "reported": 5.61,
+      "time": 5.716,
+      "reported": 5.51,
       "status": "OPTIMAL",
       "err": 3.420691401639261e-7,
       "iters": 16,
@@ -1917,8 +1898,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.826277538202703,
-      "reported": 3.39,
+      "time": 5.167,
+      "reported": 4.45,
       "status": "OPTIMAL",
       "err": 1.2255722567556156e-7,
       "iters": 15,
@@ -1939,8 +1920,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.30847742035985,
-      "reported": 6.72,
+      "time": 8.146,
+      "reported": 7.27,
       "status": "OPTIMAL",
       "err": 4.1378715071903274e-10,
       "iters": 9,
@@ -1961,8 +1942,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.917551467660815,
-      "reported": 6.9,
+      "time": 7.893,
+      "reported": 7.57,
       "status": "OPTIMAL",
       "err": 2.2284033510847015e-10,
       "iters": 10,
@@ -1983,8 +1964,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.752940231002867,
-      "reported": 5.04,
+      "time": 7.428,
+      "reported": 7.04,
       "status": "OPTIMAL",
       "err": 6.195220209128721e-7,
       "iters": 12,
@@ -2005,8 +1986,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 11.622562023345381,
-      "reported": 6.83,
+      "time": 6.993,
+      "reported": 6.67,
       "status": "OPTIMAL",
       "err": 5.701683722514699e-7,
       "iters": 15,
@@ -2027,8 +2008,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 39.547082839068025,
-      "reported": 26.56,
+      "time": 44.678,
+      "reported": 39.13,
       "status": "OPTIMAL",
       "err": 3.6182240326868555e-7,
       "iters": 14,
@@ -2049,8 +2030,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 41.13118017092347,
-      "reported": 27.54,
+      "time": 35.496,
+      "reported": 30.94,
       "status": "OPTIMAL",
       "err": 3.6182240326868555e-7,
       "iters": 14,
@@ -2071,10 +2052,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.105367781943642,
-      "reported": 9.42,
+      "time": 8.89,
+      "reported": 8.51,
       "status": "OPTIMAL",
-      "err": 8.16740010738034e-8,
+      "err": 8.167400107379222e-8,
       "iters": 14,
       "runs": 3,
       "qualified": true
@@ -2093,10 +2074,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.3682390712201595,
-      "reported": 5.09,
+      "time": 5.314,
+      "reported": 5.11,
       "status": "OPTIMAL",
-      "err": 2.1232960706232643e-7,
+      "err": 2.123296255588576e-7,
       "iters": 14,
       "runs": 3,
       "qualified": true
@@ -2115,10 +2096,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.2939284411259,
-      "reported": 8.56,
+      "time": 8.637,
+      "reported": 8.26,
       "status": "OPTIMAL",
-      "err": 1.9263319782198626e-7,
+      "err": 1.9263319782196075e-7,
       "iters": 14,
       "runs": 3,
       "qualified": true
@@ -2137,10 +2118,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 18.93965230602771,
-      "reported": 17.93,
+      "time": 20.183,
+      "reported": 19.67,
       "status": "OPTIMAL",
-      "err": 2.020130618692467e-7,
+      "err": 2.0201304568884645e-7,
       "iters": 17,
       "runs": 3,
       "qualified": true
@@ -2159,8 +2140,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.558565081038978,
-      "reported": 0.43,
+      "time": 0.584,
+      "reported": 0.44,
       "status": "OPTIMAL",
       "err": 1.3341380249093355e-7,
       "iters": 19,
@@ -2181,10 +2162,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 43.07429641811177,
-      "reported": 33.6,
+      "time": 40.471,
+      "reported": 37.75,
       "status": "OPTIMAL",
-      "err": 9.565797334717458e-7,
+      "err": 9.565797473285558e-7,
       "iters": 18,
       "runs": 3,
       "qualified": true
@@ -2203,8 +2184,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.842773295007646,
-      "reported": 10.55,
+      "time": 10.143,
+      "reported": 9.88,
       "status": "OPTIMAL",
       "err": 5.651866599149268e-7,
       "iters": 20,
@@ -2225,8 +2206,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 16.600947964936495,
-      "reported": 15.13,
+      "time": 16.651,
+      "reported": 16.28,
       "status": "SOLVED TO REDUCED ACCURACY",
       "err": 0.0000023812052685867734,
       "iters": 58,
@@ -2247,8 +2228,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.917734381277114,
-      "reported": 2.65,
+      "time": 3.166,
+      "reported": 2.96,
       "status": "OPTIMAL",
       "err": 6.78294497952813e-7,
       "iters": 14,
@@ -2269,8 +2250,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.162902605254203,
-      "reported": 4.81,
+      "time": 6.366,
+      "reported": 5.98,
       "status": "OPTIMAL",
       "err": 1.9838130616345974e-7,
       "iters": 19,
@@ -2291,8 +2272,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.703033769968897,
-      "reported": 2.32,
+      "time": 2.749,
+      "reported": 2.49,
       "status": "OPTIMAL",
       "err": 2.496564805614552e-7,
       "iters": 11,
@@ -2313,7 +2294,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.18158887198660523,
+      "time": 0.161,
       "reported": 0.02,
       "status": "OPTIMAL",
       "err": 2.139539220595742e-7,
@@ -2335,8 +2316,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.16551286214962602,
-      "reported": 0.03,
+      "time": 0.16,
+      "reported": 0.04,
       "status": "OPTIMAL",
       "err": 1.1007309730783985e-8,
       "iters": 5,
@@ -2357,8 +2338,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 55.55675548501313,
-      "reported": 49.79,
+      "time": 53.693,
+      "reported": 53.26,
       "status": "OPTIMAL",
       "err": 1.3710064943291067e-8,
       "iters": 71,
@@ -2379,8 +2360,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.854988703969866,
-      "reported": 1.37,
+      "time": 1.573,
+      "reported": 1.28,
       "status": "OPTIMAL",
       "err": 5.0173092074482815e-8,
       "iters": 11,
@@ -2401,10 +2382,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.5168042308650911,
-      "reported": 0.38,
+      "time": 0.69,
+      "reported": 0.5,
       "status": "OPTIMAL",
-      "err": 3.9625149053127095e-9,
+      "err": 3.96251490530801e-9,
       "iters": 10,
       "runs": 3,
       "qualified": true
@@ -2423,8 +2404,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.584589701145887,
-      "reported": 4.15,
+      "time": 4.429,
+      "reported": 4.02,
       "status": "OPTIMAL",
       "err": 2.8860366789044237e-7,
       "iters": 15,
@@ -2445,8 +2426,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.435559357982129,
-      "reported": 4.58,
+      "time": 6.54,
+      "reported": 5.66,
       "status": "OPTIMAL",
       "err": 7.032837126735542e-7,
       "iters": 14,
@@ -2467,8 +2448,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.4767472571693361,
-      "reported": 0.32,
+      "time": 0.463,
+      "reported": 0.35,
       "status": "OPTIMAL",
       "err": 1.7636068772031166e-7,
       "iters": 6,
@@ -2489,8 +2470,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.5775730041787028,
-      "reported": 1.34,
+      "time": 1.477,
+      "reported": 1.32,
       "status": "OPTIMAL",
       "err": 3.8106285682459884e-8,
       "iters": 6,
@@ -2511,8 +2492,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.169353710953146,
-      "reported": 2.31,
+      "time": 3.418,
+      "reported": 2.86,
       "status": "OPTIMAL",
       "err": 1.2975618714735038e-7,
       "iters": 14,
@@ -2533,8 +2514,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 29.856142335920595,
-      "reported": 18.67,
+      "time": 20.426,
+      "reported": 19.65,
       "status": "OPTIMAL",
       "err": 5.383142184311126e-7,
       "iters": 24,
@@ -2555,8 +2536,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 14.947719572111964,
-      "reported": 14.19,
+      "time": 15.049,
+      "reported": 14.58,
       "status": "OPTIMAL",
       "err": 3.3721241019286733e-7,
       "iters": 25,
@@ -2577,10 +2558,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.4845056692138314,
-      "reported": 3,
+      "time": 3.574,
+      "reported": 3.21,
       "status": "OPTIMAL",
-      "err": 8.082221324346957e-10,
+      "err": 8.082221324907646e-10,
       "iters": 18,
       "runs": 3,
       "qualified": true
@@ -2599,8 +2580,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.331628110259771,
-      "reported": 3.84,
+      "time": 4.691,
+      "reported": 4.26,
       "status": "OPTIMAL",
       "err": 5.1122884088262405e-8,
       "iters": 9,
@@ -2621,8 +2602,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 14.897956310305744,
-      "reported": 14.11,
+      "time": 15.113,
+      "reported": 14.53,
       "status": "OPTIMAL",
       "err": 4.3464279692338917e-7,
       "iters": 10,
@@ -2643,8 +2624,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.24332115601282567,
-      "reported": 0.12,
+      "time": 0.252,
+      "reported": 0.13,
       "status": "OPTIMAL",
       "err": 1.0695127443135454e-7,
       "iters": 15,
@@ -2665,8 +2646,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.34959267312660813,
-      "reported": 0.17,
+      "time": 0.249,
+      "reported": 0.11,
       "status": "OPTIMAL",
       "err": 2.9649602217183297e-8,
       "iters": 11,
@@ -2687,8 +2668,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.2719058869406581,
-      "reported": 0.12,
+      "time": 0.255,
+      "reported": 0.13,
       "status": "OPTIMAL",
       "err": 4.865114091623889e-8,
       "iters": 13,
@@ -2709,8 +2690,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.5978003409691155,
-      "reported": 3.23,
+      "time": 3.499,
+      "reported": 3.09,
       "status": "OPTIMAL",
       "err": 6.056183346738405e-7,
       "iters": 20,
@@ -2731,8 +2712,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.27535602590069175,
-      "reported": 0.14,
+      "time": 0.222,
+      "reported": 0.11,
       "status": "OPTIMAL",
       "err": 3.4683310481225555e-7,
       "iters": 16,
@@ -2753,8 +2734,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.17696259589865804,
-      "reported": 0.03,
+      "time": 0.196,
+      "reported": 0.07,
       "status": "OPTIMAL",
       "err": 7.42767382653735e-7,
       "iters": 9,
@@ -2775,8 +2756,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.463541142991744,
-      "reported": 0.34,
+      "time": 0.179,
+      "reported": 0.04,
       "status": "OPTIMAL",
       "err": 2.317735208975987e-7,
       "iters": 10,
@@ -2797,8 +2778,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 30.049627942964435,
-      "reported": 15.38,
+      "time": 16.135,
+      "reported": 15.53,
       "status": "OPTIMAL",
       "err": 6.042061808470157e-7,
       "iters": 21,
@@ -2819,10 +2800,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 11.774475050158799,
-      "reported": 7.07,
+      "time": 12.33,
+      "reported": 7.77,
       "status": "OPTIMAL",
-      "err": 7.437317251132936e-8,
+      "err": 7.437317251138479e-8,
       "iters": 5,
       "runs": 3,
       "qualified": true
@@ -2841,8 +2822,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.345446275081486,
-      "reported": 5.22,
+      "time": 12.219,
+      "reported": 7.7,
       "status": "OPTIMAL",
       "err": 5.265904315022716e-8,
       "iters": 4,
@@ -2863,10 +2844,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.5844018352217972,
-      "reported": 2.19,
+      "time": 2.645,
+      "reported": 2.3,
       "status": "OPTIMAL",
-      "err": 1.5400732128570748e-8,
+      "err": 1.540073212854049e-8,
       "iters": 13,
       "runs": 3,
       "qualified": true
@@ -2885,8 +2866,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.793728149030358,
-      "reported": 4.99,
+      "time": 5.791,
+      "reported": 5.2,
       "status": "OPTIMAL",
       "err": 6.957978204195587e-9,
       "iters": 12,
@@ -2907,8 +2888,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.8195578758604825,
-      "reported": 3.1,
+      "time": 4.675,
+      "reported": 3.73,
       "status": "OPTIMAL",
       "err": 8.719407907870072e-7,
       "iters": 13,
@@ -2929,8 +2910,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.522688967641443,
-      "reported": 0.33,
+      "time": 0.486,
+      "reported": 0.35,
       "status": "OPTIMAL",
       "err": 6.36733757837833e-7,
       "iters": 15,
@@ -2951,8 +2932,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.3495504893362522,
-      "reported": 0.97,
+      "time": 1.506,
+      "reported": 1.17,
       "status": "OPTIMAL",
       "err": 6.070880786710404e-7,
       "iters": 20,
@@ -2973,8 +2954,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 7.632297244854271,
-      "reported": 7.1,
+      "time": 7.836,
+      "reported": 7.51,
       "status": "OPTIMAL",
       "err": 9.87224369624838e-7,
       "iters": 18,
@@ -2995,8 +2976,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.241620800923556,
-      "reported": 4.89,
+      "time": 4.96,
+      "reported": 4.75,
       "status": "OPTIMAL",
       "err": 5.713434336912671e-7,
       "iters": 36,
@@ -3017,8 +2998,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 28.82681814604439,
-      "reported": 22.49,
+      "time": 23.747,
+      "reported": 23.31,
       "status": "OPTIMAL",
       "err": 9.629337930824836e-7,
       "iters": 52,
@@ -3039,7 +3020,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.4689579689875245,
+      "time": 0.465,
       "reported": 0.33,
       "status": "OPTIMAL",
       "err": 7.159479474324025e-7,
@@ -3061,8 +3042,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 16.797207694966346,
-      "reported": 16.26,
+      "time": 16.963,
+      "reported": 16.57,
       "status": "SOLVED TO REDUCED ACCURACY",
       "err": 0.000005133998316404492,
       "iters": 48,
@@ -3083,8 +3064,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.8983798366971314,
-      "reported": 2.5,
+      "time": 3.049,
+      "reported": 2.66,
       "status": "OPTIMAL",
       "err": 5.986388909167655e-8,
       "iters": 9,
@@ -3105,8 +3086,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.8646537368185818,
-      "reported": 0.7,
+      "time": 0.892,
+      "reported": 0.71,
       "status": "OPTIMAL",
       "err": 1.4687119535057538e-7,
       "iters": 14,
@@ -3127,10 +3108,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.224489676300436,
-      "reported": 8.43,
+      "time": 9.664,
+      "reported": 8.97,
       "status": "OPTIMAL",
-      "err": 4.9875422792100806e-8,
+      "err": 4.98754227921012e-8,
       "iters": 10,
       "runs": 3,
       "qualified": true
@@ -3149,8 +3130,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.153029876761138,
-      "reported": 4.7,
+      "time": 4.463,
+      "reported": 4.1,
       "status": "OPTIMAL",
       "err": 1.990095708721792e-12,
       "iters": 8,
@@ -3171,8 +3152,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.657840946223587,
-      "reported": 9.24,
+      "time": 9.684,
+      "reported": 9.35,
       "status": "OPTIMAL",
       "err": 7.280334369243473e-11,
       "iters": 7,
@@ -3193,8 +3174,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 39.29030819796026,
-      "reported": 38.69,
+      "time": 43.327,
+      "reported": 42.91,
       "status": "OPTIMAL",
       "err": 2.7233450927971724e-11,
       "iters": 6,
@@ -3215,8 +3196,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.037854968104511,
-      "reported": 6.96,
+      "time": 8.016,
+      "reported": 7,
       "status": "OPTIMAL",
       "err": 4.892048837707054e-7,
       "iters": 25,
@@ -3237,8 +3218,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.635749934939668,
-      "reported": 3.41,
+      "time": 3.549,
+      "reported": 2.93,
       "status": "OPTIMAL",
       "err": 1.7348389020963368e-7,
       "iters": 13,
@@ -3259,10 +3240,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.883859867695719,
-      "reported": 1.61,
+      "time": 1.861,
+      "reported": 1.68,
       "status": "OPTIMAL",
-      "err": 2.2038552877344308e-8,
+      "err": 2.2038555041835457e-8,
       "iters": 75,
       "runs": 3,
       "qualified": true
@@ -3281,8 +3262,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 6.537823745049536,
-      "reported": 5.46,
+      "time": 6.222,
+      "reported": 5.81,
       "status": "OPTIMAL",
       "err": 3.7480554439620357e-7,
       "iters": 51,
@@ -3303,7 +3284,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.17726023204159,
+      "time": 1.962,
       "reported": 1.82,
       "status": "OPTIMAL",
       "err": 8.369645256944366e-7,
@@ -3325,8 +3306,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 23.90756947780028,
-      "reported": 22.2,
+      "time": 28.428,
+      "reported": 26.82,
       "status": "OPTIMAL",
       "err": 7.893065913594463e-9,
       "iters": 101,
@@ -3347,8 +3328,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.714321536011994,
-      "reported": 3.15,
+      "time": 4.048,
+      "reported": 3.45,
       "status": "OPTIMAL",
       "err": 2.087452137716334e-11,
       "iters": 9,
@@ -3360,11 +3341,11 @@
    "summary": {
     "sum": {
      "brisk": 2962.2436173799797,
-     "cusky": 718.8018245756393
+     "cusky": 679.6889999999997
     },
     "sgm": {
-     "brisk": 11.807615736408021,
-     "cusky": 7.260208189553751
+     "brisk": 11.807615736408017,
+     "cusky": 6.897392169477172
     },
     "status": {
      "brisk": {
@@ -3400,8 +3381,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.176704000215977,
-      "reported": 3.52,
+      "time": 3.56,
+      "reported": 3.15,
       "status": "OPTIMAL",
       "err": 2.5848720810898704e-13,
       "iters": 13,
@@ -3422,8 +3403,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.254298235755414,
-      "reported": 5.06,
+      "time": 6.214,
+      "reported": 5.87,
       "status": "OPTIMAL",
       "err": 2.41626478307588e-13,
       "iters": 12,
@@ -3444,8 +3425,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.613122473005205,
-      "reported": 7.22,
+      "time": 8.092,
+      "reported": 7.52,
       "status": "OPTIMAL",
       "err": 8.992985624886814e-14,
       "iters": 13,
@@ -3466,8 +3447,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.554585901089013,
-      "reported": 3.94,
+      "time": 4.705,
+      "reported": 4.25,
       "status": "OPTIMAL",
       "err": 2.7150126588343817e-9,
       "iters": 13,
@@ -3488,8 +3469,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 40.592332609929144,
-      "reported": 38.95,
+      "time": 45.948,
+      "reported": 44.35,
       "status": "OPTIMAL",
       "err": 2.160664611200494e-9,
       "iters": 26,
@@ -3510,8 +3491,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.474259242997505,
-      "reported": 10.14,
+      "time": 9.913,
+      "reported": 9.58,
       "status": "OPTIMAL",
       "err": 1.379898190116815e-9,
       "iters": 28,
@@ -3532,10 +3513,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.3716286341659725,
-      "reported": 1.88,
+      "time": 2.526,
+      "reported": 2.07,
       "status": "OPTIMAL",
-      "err": 9.846911182152935e-9,
+      "err": 9.846911182156087e-9,
       "iters": 14,
       "runs": 3,
       "qualified": true
@@ -3554,8 +3535,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.33601168775931,
-      "reported": 1.9,
+      "time": 3.061,
+      "reported": 2.16,
       "status": "OPTIMAL",
       "err": 4.417114148470657e-9,
       "iters": 15,
@@ -3576,8 +3557,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 7.9900007280521095,
-      "reported": 7.7,
+      "time": 8.127,
+      "reported": 7.83,
       "status": "OPTIMAL",
       "err": 3.3492893086749246e-9,
       "iters": 23,
@@ -3598,8 +3579,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.297350037959404,
-      "reported": 3.91,
+      "time": 5.451,
+      "reported": 4.74,
       "status": "OPTIMAL",
       "err": 2.2589001385576174e-9,
       "iters": 17,
@@ -3620,8 +3601,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.193833841010928,
-      "reported": 6.58,
+      "time": 8.171,
+      "reported": 7.27,
       "status": "OPTIMAL",
       "err": 1.2989047954817435e-13,
       "iters": 10,
@@ -3642,8 +3623,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.2646289980039,
-      "reported": 4.55,
+      "time": 4.593,
+      "reported": 4.46,
       "status": "OPTIMAL",
       "err": 1.6421427659358729e-12,
       "iters": 11,
@@ -3664,8 +3645,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 11.070422681048512,
-      "reported": 5.63,
+      "time": 6.009,
+      "reported": 5.67,
       "status": "OPTIMAL",
       "err": 1.9487228092579637e-9,
       "iters": 15,
@@ -3686,8 +3667,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 12.188495174050331,
-      "reported": 7.31,
+      "time": 7.472,
+      "reported": 7.11,
       "status": "OPTIMAL",
       "err": 4.390532671885648e-9,
       "iters": 17,
@@ -3708,8 +3689,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 41.64361970173195,
-      "reported": 28.95,
+      "time": 48.632,
+      "reported": 43.16,
       "status": "OPTIMAL",
       "err": 2.4081808874981772e-9,
       "iters": 16,
@@ -3730,8 +3711,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 45.08952255221084,
-      "reported": 31.72,
+      "time": 39.912,
+      "reported": 35.47,
       "status": "OPTIMAL",
       "err": 2.4081808874981772e-9,
       "iters": 16,
@@ -3752,10 +3733,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.382807106012478,
-      "reported": 9.49,
+      "time": 10.886,
+      "reported": 10.42,
       "status": "OPTIMAL",
-      "err": 1.8380633617229174e-9,
+      "err": 1.8380633617350575e-9,
       "iters": 15,
       "runs": 3,
       "qualified": true
@@ -3774,8 +3755,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 9.51121607189998,
-      "reported": 9.16,
+      "time": 9.62,
+      "reported": 9.45,
       "status": "SOLVED TO REDUCED ACCURACY",
       "err": 1.150524625680841e-7,
       "iters": 24,
@@ -3796,10 +3777,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.656589524820447,
-      "reported": 10.02,
+      "time": 10.98,
+      "reported": 10.57,
       "status": "OPTIMAL",
-      "err": 4.3733193537385923e-10,
+      "err": 4.373319353897802e-10,
       "iters": 17,
       "runs": 3,
       "qualified": true
@@ -3818,8 +3799,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 31.08084375737235,
-      "reported": 30.06,
+      "time": 32.586,
+      "reported": 32.07,
       "status": "SOLVED TO REDUCED ACCURACY",
       "err": 3.2106427279774814e-8,
       "iters": 25,
@@ -3840,8 +3821,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.6959355701692402,
-      "reported": 0.57,
+      "time": 0.605,
+      "reported": 0.47,
       "status": "OPTIMAL",
       "err": 5.4245828232822325e-9,
       "iters": 20,
@@ -3862,8 +3843,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 67.54292577505112,
-      "reported": 58.17,
+      "time": 71.522,
+      "reported": 61.81,
       "status": "OPTIMAL",
       "err": 1.5834589654096898e-9,
       "iters": 23,
@@ -3884,8 +3865,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.345219790004194,
-      "reported": 10.05,
+      "time": 12.225,
+      "reported": 11.9,
       "status": "OPTIMAL",
       "err": 1.515699497267226e-11,
       "iters": 21,
@@ -3906,8 +3887,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 23.821225124876946,
-      "reported": 22.39,
+      "time": 23.598,
+      "reported": 23.23,
       "status": "OPTIMAL",
       "err": 1.1988603308579879e-9,
       "iters": 112,
@@ -3928,8 +3909,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.9591100052930415,
-      "reported": 2.7,
+      "time": 3.246,
+      "reported": 3.08,
       "status": "OPTIMAL",
       "err": 4.1259032363212705e-9,
       "iters": 16,
@@ -3950,8 +3931,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 13.619233726058155,
-      "reported": 10.38,
+      "time": 12.517,
+      "reported": 12.18,
       "status": "OPTIMAL",
       "err": 2.412397977991984e-10,
       "iters": 24,
@@ -3972,8 +3953,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.8588796450058,
-      "reported": 2.5,
+      "time": 3.134,
+      "reported": 2.84,
       "status": "OPTIMAL",
       "err": 8.849491187678726e-10,
       "iters": 13,
@@ -3994,7 +3975,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.19443392613902688,
+      "time": 0.142,
       "reported": 0.03,
       "status": "OPTIMAL",
       "err": 2.238436962362551e-9,
@@ -4016,8 +3997,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.3050782009959221,
-      "reported": 0.17,
+      "time": 0.178,
+      "reported": 0.04,
       "status": "OPTIMAL",
       "err": 1.1007289734149088e-10,
       "iters": 6,
@@ -4038,8 +4019,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 54.92999993870035,
-      "reported": 49.38,
+      "time": 50.207,
+      "reported": 49.77,
       "status": "SOLVED TO REDUCED ACCURACY",
       "err": 1.3499585965168106e-8,
       "iters": 71,
@@ -4060,8 +4041,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.600826574023813,
-      "reported": 1.29,
+      "time": 1.851,
+      "reported": 1.49,
       "status": "OPTIMAL",
       "err": 4.729764179376738e-12,
       "iters": 15,
@@ -4082,10 +4063,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.6156399408355355,
-      "reported": 0.48,
+      "time": 0.524,
+      "reported": 0.41,
       "status": "OPTIMAL",
-      "err": 9.52736253499849e-11,
+      "err": 9.527362535043968e-11,
       "iters": 11,
       "runs": 3,
       "qualified": true
@@ -4104,8 +4085,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.620707739144564,
-      "reported": 4.23,
+      "time": 4.838,
+      "reported": 4.4,
       "status": "OPTIMAL",
       "err": 8.751097018150618e-10,
       "iters": 17,
@@ -4126,8 +4107,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 7.815814062952995,
-      "reported": 6.03,
+      "time": 8.081,
+      "reported": 7.23,
       "status": "OPTIMAL",
       "err": 8.496805333659338e-9,
       "iters": 16,
@@ -4148,8 +4129,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.4699217942543328,
-      "reported": 0.32,
+      "time": 0.452,
+      "reported": 0.33,
       "status": "OPTIMAL",
       "err": 1.7636084814753872e-9,
       "iters": 7,
@@ -4170,8 +4151,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.7968067643232644,
-      "reported": 1.32,
+      "time": 1.525,
+      "reported": 1.35,
       "status": "OPTIMAL",
       "err": 3.8105707478309734e-10,
       "iters": 7,
@@ -4192,8 +4173,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.787378062028438,
-      "reported": 2.94,
+      "time": 3.46,
+      "reported": 2.9,
       "status": "OPTIMAL",
       "err": 5.390179895609864e-9,
       "iters": 15,
@@ -4214,8 +4195,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 71.78992821206339,
-      "reported": 59.69,
+      "time": 61.725,
+      "reported": 50.39,
       "status": "OPTIMAL",
       "err": 5.516133291857565e-10,
       "iters": 31,
@@ -4236,8 +4217,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 35.764688819646835,
-      "reported": 34.87,
+      "time": 36.096,
+      "reported": 35.63,
       "status": "NUMERICAL DIFFICULTIES",
       "err": 0.00000201808962928552,
       "iters": 63,
@@ -4258,8 +4239,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.8977968068793416,
-      "reported": 3.36,
+      "time": 3.879,
+      "reported": 3.52,
       "status": "OPTIMAL",
       "err": 1.1474957713325173e-11,
       "iters": 21,
@@ -4280,8 +4261,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.126467010937631,
-      "reported": 4.51,
+      "time": 5.669,
+      "reported": 5.23,
       "status": "OPTIMAL",
       "err": 8.754765370782637e-10,
       "iters": 12,
@@ -4302,8 +4283,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 16.043495947960764,
-      "reported": 15.32,
+      "time": 16.644,
+      "reported": 16.04,
       "status": "OPTIMAL",
       "err": 5.27041354984466e-10,
       "iters": 11,
@@ -4324,8 +4305,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.28773991391062737,
-      "reported": 0.13,
+      "time": 0.253,
+      "reported": 0.14,
       "status": "OPTIMAL",
       "err": 7.130906451468364e-9,
       "iters": 19,
@@ -4346,8 +4327,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.3786140838637948,
-      "reported": 0.23,
+      "time": 0.259,
+      "reported": 0.15,
       "status": "OPTIMAL",
       "err": 2.463137206222645e-10,
       "iters": 13,
@@ -4368,7 +4349,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.25416464312002063,
+      "time": 0.267,
       "reported": 0.12,
       "status": "OPTIMAL",
       "err": 4.917011588557711e-9,
@@ -4390,8 +4371,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.129920713137835,
-      "reported": 3.77,
+      "time": 4.019,
+      "reported": 3.64,
       "status": "OPTIMAL",
       "err": 6.477460005097915e-10,
       "iters": 22,
@@ -4412,8 +4393,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.27216587914153934,
-      "reported": 0.11,
+      "time": 0.291,
+      "reported": 0.17,
       "status": "OPTIMAL",
       "err": 4.229385651550467e-9,
       "iters": 19,
@@ -4434,7 +4415,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.16831323178485036,
+      "time": 0.157,
       "reported": 0.03,
       "status": "OPTIMAL",
       "err": 5.7903358393595055e-9,
@@ -4456,7 +4437,7 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.22464484896045178,
+      "time": 0.197,
       "reported": 0.04,
       "status": "OPTIMAL",
       "err": 8.173759276847605e-9,
@@ -4478,8 +4459,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 31.063294386025518,
-      "reported": 16.46,
+      "time": 17.289,
+      "reported": 16.92,
       "status": "OPTIMAL",
       "err": 9.69682233407423e-9,
       "iters": 24,
@@ -4500,8 +4481,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.117953068111092,
-      "reported": 5.97,
+      "time": 12.353,
+      "reported": 8.3,
       "status": "OPTIMAL",
       "err": 4.0023457965552896e-10,
       "iters": 7,
@@ -4522,8 +4503,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.668514423072338,
-      "reported": 5.58,
+      "time": 12.529,
+      "reported": 8.43,
       "status": "OPTIMAL",
       "err": 6.207545196158083e-10,
       "iters": 6,
@@ -4544,10 +4525,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.3768345350399613,
-      "reported": 1.98,
+      "time": 2.578,
+      "reported": 2.23,
       "status": "OPTIMAL",
-      "err": 9.868340132427095e-11,
+      "err": 9.868340130473446e-11,
       "iters": 15,
       "runs": 3,
       "qualified": true
@@ -4566,8 +4547,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 6.358467636629939,
-      "reported": 5.67,
+      "time": 5.653,
+      "reported": 5.15,
       "status": "OPTIMAL",
       "err": 1.8048103539979803e-11,
       "iters": 14,
@@ -4588,8 +4569,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 5.218800595961511,
-      "reported": 3.53,
+      "time": 4.996,
+      "reported": 3.95,
       "status": "OPTIMAL",
       "err": 1.147773631323474e-9,
       "iters": 16,
@@ -4610,8 +4591,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.5781994280405343,
-      "reported": 0.36,
+      "time": 0.522,
+      "reported": 0.39,
       "status": "OPTIMAL",
       "err": 3.793069983904666e-9,
       "iters": 16,
@@ -4632,8 +4613,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 2.242671627085656,
-      "reported": 1.93,
+      "time": 2.038,
+      "reported": 1.72,
       "status": "OPTIMAL",
       "err": 1.723253961711298e-9,
       "iters": 30,
@@ -4654,8 +4635,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 8.035955906379968,
-      "reported": 7.47,
+      "time": 8.325,
+      "reported": 7.82,
       "status": "OPTIMAL",
       "err": 4.298712206461782e-9,
       "iters": 20,
@@ -4676,8 +4657,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 9.705538262031041,
-      "reported": 8.26,
+      "time": 7.796,
+      "reported": 7.66,
       "status": "SOLVED TO REDUCED ACCURACY",
       "err": 2.1822185196343536e-7,
       "iters": 47,
@@ -4698,8 +4679,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 65.07374149514362,
-      "reported": 59.01,
+      "time": 72.736,
+      "reported": 66.07,
       "status": "OPTIMAL",
       "err": 5.578874019439562e-9,
       "iters": 126,
@@ -4720,8 +4701,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 0.5232191840186715,
-      "reported": 0.37,
+      "time": 0.578,
+      "reported": 0.46,
       "status": "OPTIMAL",
       "err": 1.4387110662583152e-9,
       "iters": 17,
@@ -4742,8 +4723,8 @@
       "qualified": false
      },
      "cusky": {
-      "time": 16.596580094192177,
-      "reported": 16.07,
+      "time": 16.532,
+      "reported": 15.95,
       "status": "NUMERICAL DIFFICULTIES",
       "err": 0.000005133998316404492,
       "iters": 48,
@@ -4764,10 +4745,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.940260267816484,
-      "reported": 3.52,
+      "time": 3.778,
+      "reported": 3.38,
       "status": "OPTIMAL",
-      "err": 5.933595226677198e-10,
+      "err": 5.933595226683021e-10,
       "iters": 11,
       "runs": 3,
       "qualified": true
@@ -4786,8 +4767,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 1.086619095876813,
-      "reported": 0.85,
+      "time": 1.025,
+      "reported": 0.88,
       "status": "SOLVED TO REDUCED ACCURACY",
       "err": 3.461368101275595e-10,
       "iters": 18,
@@ -4808,10 +4789,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.972041014116257,
-      "reported": 9.18,
+      "time": 14.545,
+      "reported": 13.98,
       "status": "OPTIMAL",
-      "err": 8.186489101659514e-10,
+      "err": 8.186489101665653e-10,
       "iters": 12,
       "runs": 3,
       "qualified": true
@@ -4830,8 +4811,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 4.625259426422417,
-      "reported": 4.19,
+      "time": 4.713,
+      "reported": 4.3,
       "status": "OPTIMAL",
       "err": 5.482595976963619e-13,
       "iters": 8,
@@ -4852,8 +4833,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 10.994230176322162,
-      "reported": 10.61,
+      "time": 11.732,
+      "reported": 11.37,
       "status": "OPTIMAL",
       "err": 3.204798730589317e-13,
       "iters": 8,
@@ -4874,8 +4855,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 48.62457314832136,
-      "reported": 48.05,
+      "time": 50.407,
+      "reported": 50.03,
       "status": "OPTIMAL",
       "err": 3.3814418784608573e-13,
       "iters": 7,
@@ -4896,8 +4877,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 9.727511995937675,
-      "reported": 8.3,
+      "time": 33.487,
+      "reported": 33.12,
       "status": "OPTIMAL",
       "err": 1.6441065922663751e-9,
       "iters": 31,
@@ -4918,8 +4899,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 7.218472286011092,
-      "reported": 3.79,
+      "time": 4.502,
+      "reported": 3.88,
       "status": "OPTIMAL",
       "err": 9.325895694592414e-9,
       "iters": 14,
@@ -4940,10 +4921,10 @@
       "qualified": false
      },
      "cusky": {
-      "time": 1.8012962839566171,
-      "reported": 1.57,
+      "time": 1.827,
+      "reported": 1.68,
       "status": "SOLVED TO REDUCED ACCURACY",
-      "err": 2.2038552877344308e-8,
+      "err": 2.2038555041835457e-8,
       "iters": 75,
       "runs": 3,
       "qualified": false
@@ -4962,8 +4943,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 12.418108001817018,
-      "reported": 11.21,
+      "time": 18.609,
+      "reported": 18.23,
       "status": "OPTIMAL",
       "err": 8.248204914584691e-9,
       "iters": 97,
@@ -4984,10 +4965,10 @@
       "qualified": true
      },
      "cusky": {
-      "time": 47.85238228319213,
-      "reported": 47.46,
+      "time": 5.702,
+      "reported": 5.3,
       "status": "OPTIMAL",
-      "err": 1.0594450983579925e-10,
+      "err": 1.059444475091429e-10,
       "iters": 96,
       "runs": 3,
       "qualified": true
@@ -5006,8 +4987,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 24.307745011989027,
-      "reported": 22.56,
+      "time": 29.565,
+      "reported": 29.06,
       "status": "OPTIMAL",
       "err": 2.3400172398586308e-9,
       "iters": 105,
@@ -5028,8 +5009,8 @@
       "qualified": true
      },
      "cusky": {
-      "time": 3.9679528018459678,
-      "reported": 3.37,
+      "time": 3.773,
+      "reported": 3.24,
       "status": "OPTIMAL",
       "err": 2.087452137716334e-11,
       "iters": 9,
@@ -5041,11 +5022,11 @@
    "summary": {
     "sum": {
      "brisk": 3826.0269169544918,
-     "cusky": 970.1555721457116
+     "cusky": 951.6090000000003
     },
     "sgm": {
-     "brisk": 14.010337094736993,
-     "cusky": 8.972340107310558
+     "brisk": 14.010337094736975,
+     "cusky": 8.767356497039906
     },
     "status": {
      "brisk": {
@@ -5067,94 +5048,54 @@
    }
   }
  },
- "audit": {
-  "retimedPairs": 15,
-  "excludedAttempts": 35,
-  "excludedAssignments": {
-   "AlH_1-Sigma+_STO-6GN14r20g1T2_5-1e-4": [
-    "64496928-0",
-    "64496928-2"
-   ],
-   "G40_mb-1e-4": [
-    "64497515-0",
-    "64497515-1"
-   ],
-   "G60_mb-1e-4": [
-    "64496926-0",
-    "64496926-2"
-   ],
-   "NH4+.1A1.STO6GN.r18-1e-4": [
-    "64497513-0",
-    "64497513-1",
-    "64497513-2"
-   ],
-   "reimer5-1e-4": [
-    "64496892-1",
-    "64496892-2"
-   ],
-   "AlH_1-Sigma+_STO-6GN14r20g1T2_5-1e-6": [
-    "64496929-0",
-    "64496929-1"
-   ],
-   "G40_mb-1e-6": [
-    "64497516-0",
-    "64497516-1"
-   ],
-   "G60_mb-1e-6": [
-    "64496927-0",
-    "64496927-1",
-    "64496927-2",
-    "64496927-3"
-   ],
-   "AlH_1-Sigma+_STO-6GN14r20g1T2_5-1e-8": [
-    "64496930-0",
-    "64496930-1"
-   ],
-   "CH2_1A1_STO-6GN8r14g1T2-1e-8": [
-    "64497514-0",
-    "64497514-1"
-   ],
-   "e_moment_stable_17_0.5_2_2-1e-8": [
-    "64496892-0",
-    "64496892-1"
-   ],
-   "neosfbr30e8-1e-8": [
-    "64497654-0",
-    "64497654-1",
-    "64497654-2",
-    "64497654-3"
-   ],
-   "taha1b-1e-8": [
-    "64496892-2",
-    "64502426-0"
-   ],
-   "theta123-1e-8": [
-    "64502427-0",
-    "64502427-1"
-   ],
-   "vibra5-1e-8": [
-    "64502429-0",
-    "64502429-1"
-   ]
+ "hardware": {
+  "gpu": "NVIDIA H200 (141 GB) for cuSKY",
+  "host": "12 pinned AMD EPYC 9374F cores per run"
+ },
+ "solvers": {
+  "brisk": {
+   "name": "BRISK 1.6.5",
+   "build": "Unmodified CPU release, compiled on AMD EPYC 9374F"
   },
+  "cusky": {
+   "name": "cuSKY",
+   "build": "e2fb539e527f638c1655fb077444d3df2f3b2825, FP64 direct IPM"
+  }
+ },
+ "rules": {
+  "shift": 10,
+  "time": "Median end-to-end time per solver and instance. Totals and shifted geometric means include all outcomes without penalties.",
+  "errors": "Independent DIMACS checks on saved solutions. The BRISK residual is from the median-time run and the cuSKY residual is from its first run."
+ },
+ "audit": {
   "pairs": 225,
-  "timedRuns": 1294,
-  "solutionChecks": 1294,
-  "hosts": 9,
-  "gpus": 24,
+  "timedRuns": 1292,
+  "solutionChecks": 850,
   "binarySha256": {
    "brisk": "d3d427ca04aaa72f5778807c26cb150d9c79d26c962a22e1c38089feab74c5d6",
-   "cusky": "763f1856a743c363b12bca38d662431ee801a894bfe46cd4c76608ba222a5952"
+   "cusky": "2c2de1e1d6fab7e7d75fd11f8e7acadfebcebe4c71de4aa87d300b869f01ed46"
   }
  },
  "source": {
-  "summary": {
+  "briskSummary": {
    "file": "results/brisk75_paired/summary.json",
    "sha256": "da0b7b476c91008eed3b6a24f3dbd77bd4750380906259be82a96fdfe329291d"
   },
-  "runs": {
+  "briskRuns": {
    "file": "results/brisk75_paired/runs.json",
    "sha256": "d44def8c0dc2ee0acbed9b9548a5d5be2d00a486b2b9a44cac9153489ae36712"
+  },
+  "cuskyRuns": {
+   "file": "results/plato75_release/runs_parsed.json",
+   "sha256": "dce64d8ddc5f98b10176d2635ed604610e8bb1489116dd665d12254d81b07abf"
+  },
+  "cuskyProtocol": {
+   "file": "results/plato75_release/protocol.json",
+   "sha256": "9f6caeaaaa65165bd0a48e16efe0f5656e3c1f111c266e32439a7ddfe9663340"
+  },
+  "cuskyComparison": {
+   "file": "results/plato75_release/release-comparison.csv",
+   "sha256": "e001f8b783adad6bad8af988724f8961cd91d683e299f10322581bcc7e75dd6f"
   }
  }
 }

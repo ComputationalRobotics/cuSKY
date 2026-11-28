@@ -158,13 +158,13 @@ export default function Dashboard() {
       {/* the one control row: everything below follows it */}
       <div className="card space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
-          <Field label="Experiment" tip="Both comparisons use 75 PLATO instances and 12 AMD EPYC 9374F cores. The BRISK view shows the previous paired cuSKY build.">
+          <Field label="Experiment" tip="Both comparisons use 75 PLATO instances and 12 AMD EPYC 9374F cores.">
             <Segmented label="Experiment" testid="ctl-experiment" value={exp} onChange={changeExp}
-              options={[{ value: "plato75", label: "75 instances · vs cuLoRADS" }, { value: "brisk75", label: "75 instances · vs BRISK (previous build)" }]} />
+              options={[{ value: "plato75", label: "75 instances · vs cuLoRADS" }, { value: "brisk75", label: "75 instances · vs BRISK" }]} />
           </Field>
           <Field label="Accuracy" tip={exp === "plato75"
             ? "PLATO-style: cuSKY at 1e-4 and cuLoRADS at 1e-5, results flagged by their DIMACS error (a > 1e-4 counts its time; f > 1e-2 counts 10,800 s). 1e-4, 1e-6, 1e-8: each solver set to that tolerance; solved only if the independently recomputed DIMACS error is at most the threshold."
-            : "BRISK and cuSKY both ran at 1e-4, 1e-6 and 1e-8. Each returned solution was checked independently."}>
+            : "BRISK and cuSKY both ran at 1e-4, 1e-6 and 1e-8. Saved solutions were checked independently."}>
             <Segmented label="Accuracy" testid="ctl-accuracy" value={eff} onChange={setSetting}
               options={exp === "plato75"
                 ? [{ value: "A", label: "PLATO-style" }, { value: "B", label: "1e-4" }, { value: "C", label: "1e-6" }, { value: "D", label: "1e-8" }]
