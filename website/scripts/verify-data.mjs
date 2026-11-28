@@ -113,6 +113,15 @@ const pubJson = JSON.parse(fs.readFileSync(path.join(WEB, "public/data/plato75.j
 eq("download plato75.json = site data", JSON.stringify(pubJson), JSON.stringify(W));
 const structured = JSON.parse(fs.readFileSync(path.join(WEB, "data/structured75.json"), "utf8"));
 const protocol = JSON.parse(fs.readFileSync(path.join(ROOT, "results/plato75_refresh/protocol.json"), "utf8"));
+const websiteReadme = fs.readFileSync(path.join(WEB, "README.md"), "utf8");
+const ordinaryDefault = W.ordinary[protocol.cusky_default_tolerance].fixed;
+for (const [label, seconds, passed] of [
+  ["Ordinary solver settings", ordinaryDefault.raw_sgm, ordinaryDefault.ok],
+  ["Direct-IPM GPU benchmark preset", A.views.A_sum.cusky_sgm10, A.views.B_sum.cusky_solved],
+]) {
+  const expected = `| ${label} | ${protocol.cusky_default_tolerance} | **${seconds.toFixed(2)} s** | ${passed}/${W.instances.length} |`;
+  eq(`website README: ${label}`, websiteReadme.split("\n").filter(line => line.startsWith(`| ${label} |`)).join("\n"), expected);
+}
 eq("Structured A/B uses current benchmark binary", structured.build.sha256, protocol.binary_sha256);
 eq("BRISK pairing uses current benchmark binary", H.audit.binarySha256.cusky, protocol.binary_sha256);
 eq("Structured inputs", structured.instances.length, 75);

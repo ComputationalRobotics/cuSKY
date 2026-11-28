@@ -4,6 +4,19 @@ The research website of cuSKY. It is a static Next.js site, built from the repos
 
 **Do not deploy or publish it without the authors' approval.** It is for local review only. Nothing here configures hosting, GitHub Pages or a domain, and the preview server binds to 127.0.0.1.
 
+## Current benchmark results
+
+<!-- cusky-default-times -->
+
+| cuSKY settings | Default SDP tolerance | End-to-end SGM₁₀ | At target |
+|---|---:|---:|---:|
+| Ordinary solver settings | 1e-4 | **8.94 s** | 75/75 |
+| Direct-IPM GPU benchmark preset | 1e-4 | **6.21 s** | 75/75 |
+
+<!-- /cusky-default-times -->
+
+Both times are end-to-end shifted geometric means with a 10-second shift across all 75 PLATO instances on an NVIDIA H200 and 12 AMD EPYC 9374F cores. The checker verified the returned solutions against the original inputs. [Measurements and configurations](../results/plato75_refresh/README.md)
+
 ## Pages
 
 | path | content |

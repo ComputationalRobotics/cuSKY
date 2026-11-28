@@ -278,7 +278,8 @@ for (const tol of ["1e-4", "1e-6", "1e-8"]) {
   briskTable.push(`| ${tol} | ${sum.brisk.toFixed(1)} / ${sgm.brisk.toFixed(2)} | ${sum.cusky.toFixed(1)} / ${sgm.cusky.toFixed(2)} | ${(sum.brisk / sum.cusky).toFixed(2)}× / ${(sgm.brisk / sgm.cusky).toFixed(2)}× | ${qualified.brisk} / ${qualified.cusky} | ${sameStatus}/75 |`);
 }
 const defaults = views.A;
-const ordinary = plato75.ordinary["1e-4"].fixed;
+const tolerance = protocol.cusky_default_tolerance;
+const ordinary = plato75.ordinary[tolerance].fixed;
 const plain = (v) => v.toFixed(2);
 const display = (v) => v.toLocaleString("en-US");
 const norm = (side, field) => plain(A.views.A_sum[side + "_" + field]) + " / " + plain(A.views.A[side + "_" + field]) + " s";
@@ -311,6 +312,23 @@ const platoBlock = /<!-- plato75-table -->[\s\S]*?<!-- \/plato75-table -->/g;
 if (Array.from(doc.matchAll(platoBlock)).length !== 1) fail("Missing or duplicate PLATO table in README");
 const synced = doc.replace(platoBlock, platoTable.join("\n")).replace(tableBlock, [...briskTable, "", "<!-- /brisk75-table -->"].join("\n"));
 if (doc !== synced) fs.writeFileSync(readmeFile, synced);
+
+const websiteReadme = path.join(WEB, "README.md");
+const websiteDoc = fs.readFileSync(websiteReadme, "utf8");
+const defaultTimesBlock = /<!-- cusky-default-times -->[\s\S]*?<!-- \/cusky-default-times -->/g;
+if (Array.from(websiteDoc.matchAll(defaultTimesBlock)).length !== 1) fail("Missing or duplicate default times table in website/README.md");
+if (views.B.threshold !== Number(tolerance) || views.B.configs.cusky !== defaults.configs.cusky)
+  fail("Default headline times and qualification counts must use the same cuSKY tolerance");
+const defaultTimesTable = [
+  "<!-- cusky-default-times -->", "",
+  "| cuSKY settings | Default SDP tolerance | End-to-end SGM₁₀ | At target |",
+  "|---|---:|---:|---:|",
+  `| Ordinary solver settings | ${tolerance} | **${plain(ordinary.raw_sgm)} s** | ${ordinary.ok}/${instances.length} |`,
+  `| Direct-IPM GPU benchmark preset | ${tolerance} | **${plain(defaults.sgm.cusky)} s** | ${views.B.solved.cusky}/${instances.length} |`,
+  "", "<!-- /cusky-default-times -->",
+];
+const updatedWebsiteDoc = websiteDoc.replace(defaultTimesBlock, defaultTimesTable.join("\n"));
+if (websiteDoc !== updatedWebsiteDoc) fs.writeFileSync(websiteReadme, updatedWebsiteDoc);
 
 // --------------------------------------------------------------------------------------------------- outputs
 fs.mkdirSync(path.join(WEB, "data"), { recursive: true });
