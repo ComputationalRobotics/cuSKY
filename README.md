@@ -8,6 +8,12 @@ Harvard Computational Robotics Group ([computationalrobotics.seas.harvard.edu](h
 
 **Authors:** Yukuan Wei, Shucheng Kang, Haoran Sun, Heng Yang
 
+## News
+
+- We released **cuSKY v0**, a semidefinite programming solver that uses a primal–dual interior-point method with GPU-accelerated direct solves. [Benchmark results](#results)
+
+## Overview
+
 cuSKY is the primal–dual interior-point method of [BRISK 1.6.5](https://github.com/MilanKorda/brisk) (Milan Korda) with its heaviest linear algebra moved to an NVIDIA GPU. It solves
 
 ```
