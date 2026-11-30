@@ -6,7 +6,7 @@ import { GROUP } from "@/lib/site";
 export default function GroupLogo({ height = 28, className = "" }: { height?: number; className?: string }) {
   const width = Math.round((height * GROUP.logo.width) / GROUP.logo.height);
   return (
-    <a href={GROUP.url} className={`inline-block rounded-md bg-white px-3 py-2 ring-1 ring-line transition hover:ring-ink-3/50 ${className}`}
+    <a href={GROUP.url} className={`inline-block rounded-md bg-white px-3 py-2 transition ${className}`}
       aria-label="Computational Robotics logo (opens the research group website)" data-testid="group-logo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={GROUP.logo.src} alt={GROUP.logo.alt} width={width} height={height} style={{ width, height }} className="block max-w-none" />
