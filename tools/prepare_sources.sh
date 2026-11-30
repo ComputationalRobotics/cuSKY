@@ -7,6 +7,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cp -a $ROOT/third_party/brisk-1.6.5/. $ROOT/brisk/
 chmod -R u+w $ROOT/brisk
 patch --batch --fuzz=0 -d "$ROOT/brisk" -p1 < "$ROOT/tools/sedumi_sparse_vectors.patch"
+patch --batch --fuzz=0 -d "$ROOT/brisk" -p1 < "$ROOT/tools/presolve_certificates.patch"
 python3 -I $ROOT/tools/apply_gpu_hooks.py $ROOT/third_party/brisk-1.6.5 $ROOT/brisk
 python3 -I $ROOT/tools/apply_prof_hooks.py $ROOT/brisk
 python3 -I $ROOT/tools/apply_dump_hooks.py $ROOT/brisk

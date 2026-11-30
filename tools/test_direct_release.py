@@ -7,6 +7,7 @@ import tempfile
 
 import numpy as np
 import dimacs_check as dc
+from test_presolve_certificates import check_presolve_certificates
 
 ROOT = Path(__file__).resolve().parents[1]
 BINARY = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "bin/cusky"
@@ -23,6 +24,7 @@ def run(problem, *options, **environment):
 
 
 def main(work):
+    check_presolve_certificates(BINARY, work)
     # Infeasible examples need either a certificate or an honest failure to
     # meet tolerance. The independent checker evaluates the actual exports.
     for problem in sorted(FIXTURES.iterdir()):

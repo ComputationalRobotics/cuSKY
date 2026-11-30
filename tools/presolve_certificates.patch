@@ -1,0 +1,367 @@
+--- a/presolve.c
++++ b/presolve.c
+@@ -14,6 +14,7 @@
+  * Objective values are unchanged: <C, V W V'> = <V'CV, W>.
+  */
+ #include "brisk.h"
++#include "cusky_sum.h"
+ int g_fr_maxdepth = -1;   /* -frdepth (main.c sets it per solve; -1: no limit) */
+ int g_fr_depth_used = 0;  /* the depth of the facial reduction made in this run (for the advice; main.c resets it) */
+ #include <stdio.h>
+@@ -79,38 +80,42 @@
+     free(mark);
+ }
+ 
+-/* S == sgn * a a' ?  (a dense, length n) */
++/* The expansion represents both binary64 products exactly, including subnormals. */
++static long double product_difference(double a, double b, double c, double d) {
++    if ((a == c && b == d) || (a == d && b == c)) return 0;
++    CuskySum sum = {0};
++    cusky_sum_product(&sum, a, b, 0);
++    cusky_sum_product(&sum, -c, d, 0);
++    return cusky_sum_take(&sum);
++}
++
++/* A nonzero pivot column u certifies rank one iff spp * Sij = ui * uj
++ * on every position. Check its support also, including implicit zeros. */
+ static int rank1_test(const SpSym *S, int n, double *a, double *sgn) {
+     int p = -1;
+-    double best = 0, amax = 0;
++    double spp = 0;
++    for (int k = 0; k < S->nnz; k++)
++        if (S->row[k] == S->col[k] && fabs(S->val[k]) > fabs(spp)) {
++            p = S->row[k]; spp = S->val[k];
++        }
++    if (p < 0) return 0;
++    memset(a, 0, sizeof(double) * n);
+     for (int k = 0; k < S->nnz; k++) {
+-        amax = fmax(amax, fabs(S->val[k]));
+-        if (S->row[k] == S->col[k] && fabs(S->val[k]) > best) { best = fabs(S->val[k]); p = S->row[k]; }
+-    }
+-    if (p < 0) return 0;
+-    double spp = 0;
+-    memset(a, 0, sizeof(double) * n);
+-    for (int k = 0; k < S->nnz; k++) if (S->row[k] == p && S->col[k] == p) spp = S->val[k];
+-    *sgn = spp > 0 ? 1.0 : -1.0;
+-    double ap = sqrt(fabs(spp));
++        if (S->row[k] == p) a[S->col[k]] = S->val[k];
++        else if (S->col[k] == p) a[S->row[k]] = S->val[k];
++    }
++    long long support = 0;
++    for (int i = 0; i < n; i++) support += a[i] != 0;
++    if (S->nnz != support * (support + 1) / 2) return 0;
++    for (int k = 0; k < S->nnz; k++) {
++        const double u = a[S->row[k]], v = a[S->col[k]];
++        if (!u || !v || product_difference(spp, S->val[k], u, v) != 0) return 0;
++    }
++    *sgn = spp > 0 ? 1 : -1;
++    /* Keep the established substitution and postsolve scaling. */
++    const double ap = sqrt(fabs(spp));
++    for (int i = 0; i < n; i++) if (a[i] != 0) a[i] /= *sgn * ap;
+     a[p] = ap;
+-    for (int k = 0; k < S->nnz; k++) {
+-        if (S->row[k] == S->col[k]) continue;
+-        if (S->row[k] == p) a[S->col[k]] = S->val[k] / (*sgn * ap);
+-        else if (S->col[k] == p) a[S->row[k]] = S->val[k] / (*sgn * ap);
+-    }
+-    long supp = 0;
+-    for (int k = 0; k < n; k++) supp += (a[k] != 0);
+-    if ((long)S->nnz != supp * (supp + 1) / 2) return 0;
+-    /* every stored entry must lie in the support of a (together with the count this
+-     * makes the pattern exactly supp x supp) */
+-    for (int k = 0; k < S->nnz; k++)
+-        if (a[S->row[k]] == 0 || a[S->col[k]] == 0) return 0;
+-    double tol = 1e-12 * amax;
+-    for (int k = 0; k < S->nnz; k++) {
+-        double v = *sgn * a[S->row[k]] * a[S->col[k]];
+-        if (fabs(v - S->val[k]) > tol) return 0;
+-    }
+     return 1;
+ }
+ 
+@@ -310,10 +315,6 @@
+     memcpy(Sc, S, sizeof(int) * s);
+     *Sout = Sc; *sout = s; *Nout = N; *kout = k;
+     return 1;
+-}
+-static int psd_nullspace(const SpSym *A, int n, int smax, double *sgn, int **Sout, int *sout,
+-                         double **Nout, int *kout, double **Uout) {
+-    return psd_nullspace_tol(A, n, smax, 1e-10, 0.0, sgn, Sout, sout, Nout, kout, Uout);
+ }
+ 
+ static int g_bfr_sparse = 0;   /* (the entry-by-entry compression: the faces of clique_faces only, so that the others keep their bits) */
+@@ -442,11 +443,11 @@
+ /* old - vi vj / d exactly in double, or 0 */
+ static int ex_update(double old, double vi, double vj, double d, double *out) {
+     const double q = vi * vj;
+-    if (fma(vi, vj, -q) != 0.0) return 0;
++    if (!isfinite(q) || product_difference(vi, vj, q, 1) != 0) return 0;
+     const double r = q / d;
+-    if (fma(r, d, -q) != 0.0) return 0;
++    if (!isfinite(r) || product_difference(r, d, q, 1) != 0) return 0;
+     const double s = old - r, bb = s - old;
+-    if ((old - (s - bb)) + (-r - bb) != 0.0) return 0;
++    if (!isfinite(s) || (old - (s - bb)) + (-r - bb) != 0.0) return 0;
+     *out = s;
+     return 1;
+ }
+@@ -535,6 +536,39 @@
+     } else { free(piv); free(cp); free(ci); free(cv); }
+     return r;
+ }
++static int psd_nullspace(const SpSym *A, int n, int smax, double *sgn, int **Sout, int *sout,
++                         double **Nout, int *kout, double **Uout) {
++    /* For a two-index support, Sylvester's criterion resolves even a determinant
++     * smaller than the eigensolver's roundoff. Rank one was tested separately. */
++    if (A->nr == 2) {
++        double diagonal[2] = {0, 0}, off = 0;
++        for (int q = 0; q < A->nnz; q++) {
++            if (A->row[q] == A->col[q]) diagonal[A->row[q] != A->rows[0]] = A->val[q];
++            else off = A->val[q];
++        }
++        if (product_difference(diagonal[0], diagonal[1], off, off) <= 0) return 0;
++        *sgn = diagonal[0] > 0 ? 1 : -1;
++        *sout = 2; *kout = 0;
++        *Sout = malloc(2 * sizeof(int)); memcpy(*Sout, A->rows, 2 * sizeof(int));
++        *Nout = calloc(2, sizeof(double));
++        if (Uout) { *Uout = calloc(4, sizeof(double)); (*Uout)[0] = (*Uout)[3] = 1; }
++        return 1;
++    }
++    if (!psd_nullspace_tol(A, n, smax, 1e-10, 0.0, sgn, Sout, sout, Nout, kout, Uout)) return 0;
++    if (*kout) {
++        /* A small eigenvalue can have either sign. Use the numerical basis
++         * only when exact signed elimination confirms its rank and inertia. */
++        double sign;
++        int rank = psd_terms(A, n, smax, &sign, NULL);
++        if (rank == 0 || rank != *sout - *kout || sign != *sgn) {
++            free(*Sout); *Sout = NULL; free(*Nout); *Nout = NULL;
++            if (Uout) { free(*Uout); *Uout = NULL; }
++            return 0;
++        }
++    }
++    return 1;
++}
++
+ /* the null space (s x k, k = s - r) and range (s x r) bases of the terms on the support, dense, for the postsolve: a
+  * non-pivot coordinate u gives e_u with the pivots solved in reverse elimination order (c_t' v = 0 for every t) */
+ static void psd_terms_bases(const PsdTerms *T, double **Nout, double **Uout, int *kout) {
+@@ -1979,7 +2013,7 @@
+                 const int sdp = B->type == BLK_SDP;
+                 E[w].key = ((uint64_t)k << 44) | (sdp ? c * (c + 1) / 2 + r : r);
+                 E[w].con = B->con[t];
+-                E[w].v = sdp && r != c ? M_SQRT2 * S->val[e] : S->val[e];   /* <A, B> counts an off-diagonal pair twice */
++                E[w].v = S->val[e];   /* independence is invariant under column scaling; certify on the input bits */
+                 w++;
+             }
+         }
+@@ -2007,7 +2041,10 @@
+     }
+     w = 0;                                     /* (one entry per constraint and position; no zeros: a zero is no entry) */
+     for (size_t q = 0; q < ne; q++) {
+-        if (w > 0 && E[w - 1].key == E[q].key && E[w - 1].con == E[q].con) E[w - 1].v += E[q].v; else E[w++] = E[q];
++        if (w > 0 && E[w - 1].key == E[q].key && E[w - 1].con == E[q].con) {
++            free(E); return 0;  /* no certificate on a rounded merge of duplicate positions */
++        }
++        E[w++] = E[q];
+     }
+     { size_t z = 0; for (size_t q = 0; q < w; q++) if (E[q].v != 0.0) E[z++] = E[q]; w = z; }
+     ne = w;
+@@ -2067,7 +2104,8 @@
+             const double v0 = prp[i + 1] > prp[i] ? E[pe[prp[i]]].v : 1.0;
+             for (int p = prp[i]; p < prp[i + 1]; p++) {
+                 const DepEnt *e = &E[pe[p]]; ss += e->v * e->v;
+-                int ex; const double mt = frexp(e->v / v0, &ex);
++                int ex, e0; double base = frexp(v0, &e0);
++                int adj; const double mt = frexp(frexp(e->v, &ex) / base, &adj); ex += adj - e0;
+                 const int64_t mq = llrint(mt * 1099511627776.0);   /* (40 bits of the value over the first one) */
+                 h = (h ^ e->key) * 1099511628211ULL; h = (h ^ (uint64_t)mq) * 1099511628211ULL; h = (h ^ (uint64_t)(ex + 2048)) * 1099511628211ULL;
+             }
+@@ -2076,7 +2114,6 @@
+         }
+         /* (sorted by the hash, then the index: the representative of a class is its first constraint) */
+         qsort(ph, (size_t)m, sizeof(DepPH), cmp_depph);
+-        const double ctol0 = 1e-8 * (bsc0 > 0 ? bsc0 : 1.0);
+         char *cd = calloc((size_t)m + 1, 1);
+         for (int a = 0; a < m; ) {
+             int z = a + 1; while (z < m && ph[z].h == ph[a].h) z++;
+@@ -2085,16 +2122,15 @@
+                 const double vi = E[pe[prp[i]]].v;
+                 for (int y = x + 1; y < z; y++) {
+                     const int j = ph[y].i; if (cd[j] || prp[j + 1] - prp[j] != prp[i + 1] - prp[i]) continue;
+-                    const double vj = E[pe[prp[j]]].v, r = vj / vi;
++                    const double vj = E[pe[prp[j]]].v;
+                     int same = 1;
+                     for (int t = 0; t < prp[i + 1] - prp[i] && same; t++) {
+                         const DepEnt *ei = &E[pe[prp[i] + t]], *ej = &E[pe[prp[j] + t]];
+-                        if (ei->key != ej->key || fabs(ej->v - r * ei->v) > 1e-14 * fabs(ej->v)) same = 0;
++                        if (ei->key != ej->key || product_difference(vi, ej->v, vj, ei->v) != 0) same = 0;
+                     }
+                     if (!same) continue;
+-                    const double rel = fabs(bb[j] - r * bb[i]) / nrm[j];
+-                    if (rel > ctol0) { nparbad++; continue; }
+-                    cd[j] = 1; pdead[cmap[j]] = 1; npar++; if (rel > rpar) rpar = rel;
++                    if (product_difference(vi, bb[j], vj, bb[i]) != 0) { nparbad++; continue; }
++                    cd[j] = 1; pdead[cmap[j]] = 1; npar++;
+                 }
+             }
+             a = z;
+@@ -2310,14 +2346,13 @@
+     u = malloc(sizeof(double) * (ng + 1));
+     double bsc = 0;
+     for (int i = 0; i < m; i++) if (d0[i] > 0) bsc = fmax(bsc, fabs(bb[i]) / sqrt(d0[i]));
+-    const double ctol = 1e-8 * (bsc > 0 ? bsc : 1.0);
+     int nd = 0, nbad = 0, nkeep = 0;
+     double sdep = 0, skeep = INFINITY, rd = 0;
+     /* the flagged constraints in chunks, their solves together (schol_solve_many) */
+     int *fl = malloc(sizeof(int) * (nf + 1)), nfl = 0;
+     for (int i = 0; i < m; i++) if (flag[i]) {
+-        if (!(d0[i] > 0)) { if (bb[i] == 0) { dead[i] = 1; nd++; } else nbad++; }   /* an empty constraint: consistent only with b_i = 0 */
+-        else fl[nfl++] = i;
++        if (rp[i] == rp[i + 1]) { if (bb[i] == 0) { dead[i] = 1; nd++; } else nbad++; }   /* an empty constraint: consistent only with b_i = 0 */
++        else if (d0[i] > 0 && isfinite(d0[i])) fl[nfl++] = i;
+     }
+     int ch = (int)((1u << 23) / ((size_t)m + 1)); if (ch < 1) ch = 1; if (ch > nfl) ch = nfl > 0 ? nfl : 1;
+     x = malloc(sizeof(double) * (size_t)m * ch); wk = malloc(sizeof(double) * ((size_t)m * ch + m + 1));
+@@ -2390,8 +2425,35 @@
+         }
+         for (int c = 0; c < nc; c++) {
+             const int i = fl[c0 + c]; const double sn = snc[c], rel = relc[c];
+-            if (sn > stol) { nkeep++; if (sn < skeep) skeep = sn; continue; }
+-            if (rel > ctol) { nbad++; continue; }
++            if (!(sn <= stol)) { nkeep++; if (sn < skeep) skeep = sn; continue; }
++            /* The Gram solve only proposes multipliers. Prove cancellation
++             * at every original matrix position and at the right-hand side. */
++            double *coeff = x + (size_t)c * m;
++            int certified = 0;
++            for (int attempt = 0; attempt < 2 && !certified; attempt++) {
++                if (attempt) {
++                    for (int j = 0; j < m; j++) {
++                        double nearest = nearbyint(coeff[j]);
++                        if (fabs(coeff[j] - nearest) <= 1e-12 * fmax(1.0, fabs(coeff[j])))
++                            coeff[j] = nearest;
++                    }
++                }
++                certified = 1;
++                for (size_t col = 0; col < ng && certified; col++) {
++                    CuskySum sum = {0};
++                    for (size_t t = gs[col]; t < gs[col + 1]; t++) {
++                        const int j = E[t].con;
++                        if (j == i) cusky_sum_add(&sum, E[t].v);
++                        else if (!flag[j]) cusky_sum_product(&sum, -coeff[j], E[t].v, 0);
++                    }
++                    certified = cusky_sum_take(&sum) == 0;
++                }
++            }
++            if (!certified) { nkeep++; continue; }
++            CuskySum rhs = {0};
++            cusky_sum_add(&rhs, bb[i]);
++            for (int j = 0; j < m; j++) if (!flag[j]) cusky_sum_product(&rhs, -coeff[j], bb[j], 0);
++            if (cusky_sum_take(&rhs) != 0) { nbad++; continue; }
+             dead[i] = 1; nd++;
+             if (sn > sdep) sdep = sn;
+             if (rel > rd) rd = rel;
+--- a/freeelim.c
++++ b/freeelim.c
+@@ -216,8 +216,6 @@
+ static int cmp_hp(const void *x, const void *y) { uint64_t a = ((const HP *)x)->h, b = ((const HP *)y)->h; return a < b ? -1 : a > b; }
+ static int cmpu(const void *x, const void *y) { uint64_t a = *(const uint64_t *)x, b = *(const uint64_t *)y; return a < b ? -1 : a > b; }
+ typedef struct { uint64_t k; int f; } KF;
+-typedef struct { uint64_t k; size_t q; } KQ;     /* (entry key, triplet index), for the dependent-row test */
+-static int cmp_kq(const void *x, const void *y) { uint64_t a = ((const KQ *)x)->k, b = ((const KQ *)y)->k; return a < b ? -1 : a > b; }
+ static int cmp_kf(const void *x, const void *y) { uint64_t a = ((const KF *)x)->k, b = ((const KF *)y)->k; return a < b ? -1 : a > b; }
+ static int kf_find(const KF *kf, int n, uint64_t key) {
+     int lo = 0, hi = n - 1;
+@@ -679,76 +677,6 @@
+     for (int r = 0; r <= m; r++) { free(R[r].e); R[r].e = NULL; }
+     double *bn = fx(sizeof(double) * (mn + 1));
+     for (int r = 0; r < m; r++) if (newof[r] >= 0) bn[newof[r]] = b[r];
+-    /* 4.30: rows left numerically dependent by the elimination (roa_acrobot_d6_K: 3 of 3112,
+-     * against 150 exactly empty ones) make the Schur complement singular from the first
+-     * iteration and put a floor of 1e-6 on the residual. They are found from the null
+-     * vectors of the row-normalized Gram matrix (dense eigenvalues, so m <= 4000 only) and
+-     * dropped one per null vector (the row with the largest weight), when their rhs is
+-     * consistent (v'b = 0). */
+-    int ndep2 = 0;
+-    int *back0 = fx(sizeof(int) * (mn + 1));
+-    for (int r = 0, w = 0; r < m; r++) if (newof[r] >= 0) back0[w++] = r;
+-#define bn_of(r_) (b[back0[(r_)]])
+-    if (mn >= 2 && mn <= 4000 && getenv("BRISK_DEPROWS")) {     /* opt-in: the eigenvalues cost O(m^3) and it did not lift roa_acrobot_d6_K's floor */
+-        double *G = fx(sizeof(double) * (size_t)mn * mn), *nrm = fx(sizeof(double) * (mn + 1));
+-        KQ *kq = fx(sizeof(KQ) * (nt + 1));
+-        for (size_t q = 0; q < nt; q++) { kq[q].k = KEY(tb[q], ti[q] < tj[q] ? ti[q] : tj[q], ti[q] < tj[q] ? tj[q] : ti[q]); kq[q].q = q; }
+-        qsort(kq, nt, sizeof(KQ), cmp_kq);
+-        for (size_t q = 0; q < nt; q++) if (tc[q] >= 0) { double w = (ti[q] != tj[q] && bsz[tb[q]] > 0) ? 2.0 : 1.0; nrm[tc[q]] += w * tv[q] * tv[q]; }
+-        for (int r = 0; r < mn; r++) nrm[r] = sqrt(nrm[r]) + 1e-300;
+-        for (size_t a0 = 0; a0 < nt; ) {
+-            size_t b0 = a0 + 1;
+-            while (b0 < nt && kq[b0].k == kq[a0].k) b0++;
+-            for (size_t x = a0; x < b0; x++) for (size_t y = a0; y < b0; y++) {
+-                const size_t qx = kq[x].q, qy = kq[y].q;
+-                if (tc[qx] < 0 || tc[qy] < 0) continue;
+-                const double w = (ti[qx] != tj[qx] && bsz[tb[qx]] > 0) ? 2.0 : 1.0;
+-                G[tc[qx] + (size_t)tc[qy] * mn] += w * tv[qx] * tv[qy] / (nrm[tc[qx]] * nrm[tc[qy]]);
+-            }
+-            a0 = b0;
+-        }
+-        double *ev = fx(sizeof(double) * (mn + 1)); int lwork = 3 * mn + 64, info = 0; double *work = fx(sizeof(double) * lwork);
+-        BL(dsyev_)("V", "L", &mn, G, &mn, ev, work, &lwork, &info);
+-        if (info == 0) {
+-            /* reduced rows -> file rows, for the drop */
+-            int *back = fx(sizeof(int) * (mn + 1));
+-            for (int r = 0, w = 0; r < m; r++) if (newof[r] >= 0) back[w++] = r;
+-            char *gone = fx(mn + 1);
+-            for (int e = 0; e < mn && ev[e] < 1e-11 * ev[mn - 1]; e++) {
+-                const double *v = G + (size_t)e * mn;
+-                double vb = 0, vn = 0; int best = -1; double bw = 0;
+-                for (int r = 0; r < mn; r++) {
+-                    vb += v[r] * bn_of(r); vn += fabs(v[r]);
+-                    if (!gone[r] && fabs(v[r]) > bw) { bw = fabs(v[r]); best = r; }
+-                }
+-                if (best < 0 || fabs(vb) > 1e-9 * (1.0 + vn)) continue;
+-                gone[best] = 1; dead[back[best]] = 2; ndep2++;
+-            }
+-            if (ndep2) {
+-                /* renumber */
+-                mn = 0;
+-                for (int r = 0; r < m; r++) newof[r] = dead[r] ? -1 : mn++;
+-                free(F->row2file); F->row2file = fx(sizeof(int) * (mn + 1));
+-                for (int r = 0; r < m; r++) if (newof[r] >= 0) F->row2file[newof[r]] = P->orig ? P->orig[r] : r;
+-                F->mnew = mn;
+-                /* rebuild the triplets with the new numbering */
+-                size_t w = 0;
+-                for (size_t q = 0; q < nt; q++) {
+-                    if (tc[q] >= 0) { const int fr = back[tc[q]]; if (dead[fr]) continue; tc[w] = newof[fr]; }
+-                    else tc[w] = -1;
+-                    tb[w] = tb[q]; ti[w] = ti[q]; tj[w] = tj[q]; tv[w] = tv[q]; w++;
+-                }
+-                nt = w;
+-            }
+-            free(back); free(gone);
+-        }
+-        if (verbose && (ndep2 || getenv("BRISK_FEDBG")))
+-            printf("presolve: %d row(s) numerically dependent after the elimination dropped (Gram eigenvalues %.1e .. %.1e)\n", ndep2, ev[0], ev[mn - 1 < 0 ? 0 : (mn - 1)]);
+-        free(G); free(nrm); free(kq); free(ev); free(work);
+-    }
+-    free(back0);
+-    /* the rhs of the surviving rows (after the dependent-row drop, maybe) */
+-    for (int r = 0; r < m; r++) if (newof[r] >= 0) bn[newof[r]] = b[r];
+     Problem Q;
+     /* 4.30: LP slots that no surviving row or the objective touches are dropped (the dual
+      * form leaves 2m empty y slots behind: 30654 dummy variables on roa_vdp_inner_d12_I,
+@@ -777,6 +705,16 @@
+     if (fedbg) printf("   [free-elim: LP slots compacted %.2fs]\n", wtime() - tfe0);
+     problem_from_trips(&Q, mn, nb, bsz, bn, nt, tc, tb, ti, tj, tv);
+     if (fedbg) printf("   [free-elim: problem built from the triplets %.2fs]\n", wtime() - tfe0);
++    /* Keep this opt-in pass on the same exact row/RHS certificate as -deprows.
++     * Q.orig carries the survivors back to free elimination's postsolve map. */
++    const char *dep = getenv("BRISK_DEPROWS");
++    if (dep && strcmp(dep, "1") == 0 && mn >= 2 && mn <= 4000) {
++        for (int i = 0; i < mn; i++) Q.orig[i] = i;
++        int inconsistent = 0;
++        remove_dependent_rows(&Q, verbose, 1e-8, &inconsistent);
++        for (int i = 0; i < Q.m; i++) F->row2file[i] = F->row2file[Q.orig[i]];
++        mn = F->mnew = Q.m;
++    }
+     free(P->blk); free(P->b); free(P->b0); free(P->orig);
+     P->blk = Q.blk; P->b = Q.b; P->b0 = Q.b0; P->m = mn;
+     P->orig = fx(sizeof(int) * (mn + 1));
